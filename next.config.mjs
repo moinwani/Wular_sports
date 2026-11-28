@@ -16,6 +16,9 @@ const nextConfig = {
         // Photo links carry a fingerprint (?v=…) or are unique uploads, so a
         // resized photo can be kept for a month instead of being redone every minute
         minimumCacheTTL: 2678400,
+        // Show resized photos as images, not as a file download (Next's default is
+        // 'attachment', which made AI tools and some apps treat them as downloads)
+        contentDispositionType: 'inline',
     },
     async redirects() {
         // Blog posts taken off the site → the post that replaced each one

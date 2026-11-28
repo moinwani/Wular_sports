@@ -1,4 +1,4 @@
-const OG_IMAGE = 'https://cdn.jsdelivr.net/gh/moinwani/Wular_sports@main/assets/images/brand/og-image.jpg';
+const OG_IMAGE = 'https://wularsports.com/api/photo/repo/assets/images/brand/og-image.jpg';
 
 export const organizationSchema = {
     "@context": "https://schema.org",
@@ -6,8 +6,8 @@ export const organizationSchema = {
     "name": "Wular Sports",
     "alternateName": "Wular Sports Kashmir",
     "url": "https://wularsports.com/",
-    "logo": "https://cdn.jsdelivr.net/gh/moinwani/Wular_sports@main/assets/images/brand/logo.png",
-    "image": "https://cdn.jsdelivr.net/gh/moinwani/Wular_sports@main/assets/images/brand/og-image.jpg",
+    "logo": "https://wularsports.com/api/photo/repo/assets/images/brand/logo.png",
+    "image": "https://wularsports.com/api/photo/repo/assets/images/brand/og-image.jpg",
     "description": "Wular Sports is a handcrafted Kashmiri Willow cricket bat manufacturer based in Srinagar, Jammu & Kashmir, specialising in hard tennis bats.",
     "foundingDate": "2015",
     "founder": { "@type": "Person", "name": "Moin Wani" },
@@ -38,7 +38,7 @@ export const localBusinessSchema = {
     "@type": "LocalBusiness",
     "name": "Wular Sports",
     "url": "https://wularsports.com/",
-    "logo": "https://cdn.jsdelivr.net/gh/moinwani/Wular_sports@main/assets/images/brand/logo.png",
+    "logo": "https://wularsports.com/api/photo/repo/assets/images/brand/logo.png",
     "image": OG_IMAGE,
     "description": "Premium handcrafted Kashmiri willow cricket bats — hard tennis, soft tennis, and leather ball bats. Proudly made in Srinagar, Kashmir.",
     "telephone": "+91-9320622451",

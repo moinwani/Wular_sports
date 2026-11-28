@@ -17,8 +17,7 @@ import { Icon } from '../components/common/Icon';
 import { WatchBuyVideo } from '../components/product/WatchBuyVideo';
 import { ProductReviews } from '../components/product/ProductReviews';
 import { ProductCard } from '../components/product/ProductCard';
-import { getCDNUrl } from '../services/githubService';
-import { absoluteUrl } from '../lib/blog';
+import { getCDNUrl, sitePhotoUrl } from '../services/githubService';
 import { oaiProductViewed, oaiItemsAdded } from '../services/openaiPixel';
 
 export interface ProductDetailsViewProps {
@@ -231,7 +230,7 @@ export const ProductDetailsView: FC<ProductDetailsViewProps> = ({ product, onAdd
                 "material": "Kashmiri Willow",
                 "countryOfOrigin": "IN",
                 // Full https:// addresses (admin-uploaded photos are stored as /api/photo/… paths)
-                "image": (Array.isArray(product.image) ? product.image : [product.image]).map(img => absoluteUrl(getCDNUrl(img))),
+                "image": (Array.isArray(product.image) ? product.image : [product.image]).map(img => sitePhotoUrl(img)),
                 "description": product.description,
                 "aggregateRating": videoReviews.rating ? {
                     "@type": "AggregateRating",
@@ -308,7 +307,7 @@ export const ProductDetailsView: FC<ProductDetailsViewProps> = ({ product, onAdd
                 title={`${product.name} | Wular Sports`}
                 description={metaDescription(product)}
                 keywords={`${product.name}, buy ${product.name}, ${product.category.join(', ')}, cricket bat price, Kashmir willow bat`}
-                ogImage={`/_next/image?url=${encodeURIComponent(getCDNUrl(productImage))}&w=1200&q=75`}
+                ogImage={productImage}
                 ogType="product"
                 canonicalUrl={`https://wularsports.com/product/${product.id}`}
                 structuredData={structuredData}

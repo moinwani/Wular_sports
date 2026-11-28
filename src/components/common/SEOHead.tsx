@@ -1,6 +1,6 @@
 import Head from 'next/head';
 import { FC } from 'react';
-import { absoluteUrl } from '../../lib/blog';
+import { sitePhotoUrl } from '../../services/githubService';
 
 /** JSON-LD inside <script>: escape "<" so text like "</script>" in a product
  *  description or post can never end the script tag early */
@@ -32,7 +32,7 @@ export const SEOHead: FC<SEOHeadProps> = ({
 }) => {
     // Share previews (WhatsApp, Facebook, X) need a full https:// address —
     // photos uploaded from the admin panel are stored as /api/photo/… paths
-    const image = absoluteUrl(ogImage);
+    const image = sitePhotoUrl(ogImage);
     return (
     <Head>
         <title>{title}</title>

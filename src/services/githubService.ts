@@ -46,3 +46,16 @@ export function getCDNUrl(pathOrUrl: string, sha?: string): string {
     const baseUrl = `${REPO_PREFIX}${cleanPath}`;
     return version ? `${baseUrl}?v=${version}` : baseUrl;
 }
+
+/**
+ * The same photo served from wularsports.com itself (/api/photo/repo/…, a
+ * 1200px JPEG). Used where other services fetch our photos: link previews
+ * (og:image), Google's product and article data, and AI search tools. They
+ * fetch these more reliably from the site's own address than from jsDelivr
+ * or Next's /_next/image (which answers as a download and varies by browser).
+ */
+export function sitePhotoUrl(pathOrUrl: string): string {
+    const url = getCDNUrl(pathOrUrl);
+    if (url.startsWith(REPO_PREFIX)) return `https://wularsports.com/api/photo/repo/${url.slice(REPO_PREFIX.length)}`;
+    return url.startsWith('/') ? `https://wularsports.com${url}` : url;
+}

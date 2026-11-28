@@ -4,7 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { BlogPost } from '../types';
 import { SEOHead } from '../components/common/SEOHead';
-import { absoluteUrl, isoDateOf, ManagedPost, pageTitleFor } from '../lib/blog';
+import { isoDateOf, ManagedPost, pageTitleFor } from '../lib/blog';
 import { getCDNUrl } from '../services/githubService';
 import { Breadcrumb } from '../components/common/Breadcrumb';
 import { Icon } from '../components/common/Icon';
@@ -48,7 +48,7 @@ export const BlogPostView: FC<BlogPostViewProps> = ({ post, relatedPosts, articl
                 title={pageTitleFor(post as ManagedPost)}
                 description={post.description}
                 canonicalUrl={`https://wularsports.com/blog/${post.id}`}
-                ogImage={absoluteUrl(post.image)}
+                ogImage={post.image}
                 ogType="article"
                 keywords={`${post.category}, ${post.title}, kashmir willow cricket bat, Wular Sports`}
                 structuredData={articleSchema}

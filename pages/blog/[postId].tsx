@@ -2,8 +2,9 @@ import { GetStaticPaths, GetStaticProps } from 'next';
 import { BlogPostView } from '../../src/views/BlogPostView';
 import { BlogPost } from '../../src/types';
 import { blogForPage, BLOG_REVALIDATE_SECONDS } from '../../src/lib/blogServer';
+import { sitePhotoUrl } from '../../src/services/githubService';
 import { cleanArticleHtml } from '../../src/lib/articleHtml';
-import { absoluteUrl, isLive, isoDateOf, livePosts, relatedTo, toSummary } from '../../src/lib/blog';
+import { isLive, isoDateOf, livePosts, relatedTo, toSummary } from '../../src/lib/blog';
 
 interface Props {
     post: BlogPost;
@@ -43,7 +44,7 @@ export const getStaticProps: GetStaticProps<Props> = async ({ params }) => {
                 "@type": "BlogPosting",
                 "headline": post.title.slice(0, 110),
                 "description": post.description,
-                "image": [absoluteUrl(post.image)],
+                "image": [sitePhotoUrl(post.image)],
                 "datePublished": published || post.date,
                 "dateModified": post.modifiedAt || published || post.date,
                 "inLanguage": "en-IN",
@@ -58,7 +59,7 @@ export const getStaticProps: GetStaticProps<Props> = async ({ params }) => {
                     "name": "Wular Sports",
                     "logo": {
                         "@type": "ImageObject",
-                        "url": "https://cdn.jsdelivr.net/gh/moinwani/Wular_sports@main/assets/images/brand/logo.png",
+                        "url": "https://wularsports.com/api/photo/repo/assets/images/brand/logo.png",
                     },
                 },
                 "mainEntityOfPage": {

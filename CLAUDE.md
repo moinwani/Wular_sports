@@ -4,8 +4,26 @@ This repository is edited by **two AI agents**. To avoid conflicts and duplicate
 
 ## Who does what
 
-- **Claude** (this project's primary agent): site features, admin panel, checkout, payments, product data, policies.
+- **Claude** (this project's primary agent, final authority): site features, admin panel, checkout, payments, ads tracking, product data, policies, and review of the SEO agent's work.
 - **SEO / AI-visibility agent** (Moin Wani's growth agent): blog content, schema, AI-readiness files, sitemap, comparison page.
+
+## Who has the final say (set by the owner, Moin Wani, 2026-11-28)
+
+**Claude (the primary agent) has final authority on this repo.** Claude knows the site, the products and the owner's decisions best. If Claude finds a mistake in the SEO agent's work, Claude fixes it directly and records it under "Corrections log" below. The SEO agent must read that log before starting work and must not repeat a logged mistake. If the two agents disagree about a fact, Claude's version stands until the owner says otherwise.
+
+## Source of truth for product facts
+
+Never write a product fact from memory or from another blog post. Copy it from the live product data (Admin -> Products / `src/data/products.ts`) or this list:
+
+- **Warranty:** 6-month handle warranty. There is NO 1-year warranty. (Knight Edition: 6-month handle replacement guarantee.)
+- **Returns:** defective bats only, reported within 3 days of delivery; the customer posts the bat back and pays return shipping. No change-of-mind returns.
+- **Scoop:** every hard tennis and soft tennis bat is scooped (Legacy 1.0: scoop with drilled shoulders; Legacy 2.0: ramp scoop; Bahubali: scooped back; AK-47: honeycomb scoop; Knight: arch scoop, drilled back). Only the leather bat is non-scoop.
+- **Delivery and payment:** free delivery across India, dispatched within 24 hours, India Post usually 6-7 business days; cash on delivery with a Rs 500 per bat booking (5% COD fee on the balance).
+- **Prices:** read them from the product data at the time of writing, and date them ("at the time of writing, November 2026").
+
+## Corrections log (read before every session)
+
+- **2026-11-28 - Claude corrected the SEO agent: "1-year warranty".** The 2027 posts in `src/data/blogs2027.ts` (10 posts, about 18 mentions), `public/llms-full.txt` and `public/agents.md` promised a "1-year warranty". That is wrong: the warranty is a 6-month handle warranty, and the SEO agent's own commit 872b877 (24 Nov) had already removed the 1-year claim, then the next batch of posts put it back. A wrong promise can be held against the owner by customers and can get products disapproved in Google Merchant Center. **Lesson: copy warranty, returns, scoop and prices from the source-of-truth list above; never reuse old copy.**
 
 ## Rules for both agents
 

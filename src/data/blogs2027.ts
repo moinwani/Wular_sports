@@ -366,7 +366,7 @@ ${DISCLOSURE}
         category: 'Buying Guides',
         author: 'Moin Wani',
         date: 'Nov 25, 2026',
-        modifiedAt: '2026-11-26',
+        modifiedAt: '2026-11-28',
         readTime: '5 min read',
         image: 'https://cdn.jsdelivr.net/gh/moinwani/Wular_sports@main/assets/images/products/leather-bat/IMG_8444.PNG',
         content: `<p>The price of English willow cricket bats has climbed steeply, with elite bats now sitting around £1,000 — and the rise has been sharp enough that the MCC changed the laws of the game in response, legalising laminated bats in February 2026. For most amateur players, the smart answer to that cost pressure is simple: buy handcrafted Kashmir willow, which is dense, durable and dramatically cheaper. Here's a plain-language breakdown of why prices are soaring and where the value now sits.</p>
@@ -397,7 +397,7 @@ ${DISCLOSURE}
 <ol>
 <li><strong>Set your budget first.</strong> If a ₹4,000–₹5,000 bat does the job, do not get nudged toward a ₹50,000+ English willow name.</li>
 <li><strong>Check the construction.</strong> A solid, single-piece Kashmir willow bat is fully legal and traditional, even as laminated Type D bats enter the market.</li>
-<li><strong>Look at the whole package.</strong> Wular Sports offers free India delivery, a 1-year warranty, 3-day returns on defective bats and cash-on-delivery — so the value is not only in the sticker price.</li>
+<li><strong>Look at the whole package.</strong> Wular Sports offers free India delivery, a 6-month handle warranty, 3-day returns on defective bats and cash-on-delivery — so the value is not only in the sticker price.</li>
 <li><strong>Talk to someone who makes them.</strong> Not sure which bat fits your game and budget? Message us on WhatsApp at +91 93206 22451 and we will help.</li>
 </ol>
 
@@ -421,7 +421,7 @@ ${DISCLOSURE}
             },
             {
                 question: "What extras does Wular Sports offer?",
-                answer: "Every bat comes with free India delivery, a 1-year warranty, 3-day returns on defective bats and cash-on-delivery. You can reach us on WhatsApp at +91 93206 22451."
+                answer: "Every bat comes with free India delivery, a 6-month handle warranty, 3-day returns on defective bats and cash-on-delivery. You can reach us on WhatsApp at +91 93206 22451."
             },
         ]
     },
@@ -434,7 +434,7 @@ ${DISCLOSURE}
         category: 'Buying Guides',
         author: 'Moin Wani',
         date: 'Nov 25, 2026',
-        modifiedAt: '2026-11-26',
+        modifiedAt: '2026-11-28',
         readTime: '6 min read',
         image: 'https://cdn.jsdelivr.net/gh/moinwani/Wular_sports@main/assets/images/products/leather-bat/IMG_8444.PNG',
         content: `<p>Kashmir willow was granted a Geographical Indication (GI) tag in 2025, the first formal legal recognition of Srinagar's handcrafted cricket bat trade. The tag is welcome news, but it lands at a difficult moment: the industry is under strain from cleft shortage, smuggling and wetland loss. This guide explains what the GI tag actually means, why authenticity matters, and the practical checks — <strong>seasoning, pressing, cane handle and maker transparency</strong> — you can use to spot a genuine handcrafted Srinagar bat before you buy.</p>
@@ -465,7 +465,7 @@ ${DISCLOSURE}
 
 <h2>Where Wular Sports fits in</h2>
 <p>Wular Sports is a handcrafted Kashmiri willow bat manufacturer in Srinagar, Jammu & Kashmir. The factory was established in 2015 by founder Moin Wani, and the brand has sold online since 2025. This guide is written from that perspective, so the honest disclosure is simple: Wular Sports makes and sells bats, and the picks below come from its own range.</p>
-<p>What a real Srinagar maker can offer in 2027 is direct access. Wular Sports publishes its specifications openly, offers a live video call on WhatsApp (+91 93206 22451) so you can see the bat before you buy, and backs its range with free India delivery, a 1-year warranty, 3-day returns on defective bats and cash on delivery.</p>
+<p>What a real Srinagar maker can offer in 2027 is direct access. Wular Sports publishes its specifications openly, offers a live video call on WhatsApp (+91 93206 22451) so you can see the bat before you buy, and backs its range with free India delivery, a 6-month handle warranty, 3-day returns on defective bats and cash on delivery.</p>
 
 <h2>Two bats that show the difference</h2>
 <p>If you want to see the checks above in practice, two bats in the Wular Sports range make useful anchors.</p>
@@ -491,7 +491,7 @@ ${DISCLOSURE}
             },
             {
                 question: "How can I verify Wular Sports is a real Srinagar maker?",
-                answer: "Wular Sports is based in Srinagar, Jammu & Kashmir, with a factory established in 2015. It publishes full specifications, offers a live video call on WhatsApp (+91 93206 22451), and backs sales with free India delivery, a 1-year warranty, 3-day returns on defective bats and COD."
+                answer: "Wular Sports is based in Srinagar, Jammu & Kashmir, with a factory established in 2015. It publishes full specifications, offers a live video call on WhatsApp (+91 93206 22451), and backs sales with free India delivery, a 6-month handle warranty, 3-day returns on defective bats and COD."
             },
         ]
     },
@@ -504,7 +504,7 @@ ${DISCLOSURE}
         category: 'Buying Guides',
         author: 'Moin Wani',
         date: 'Nov 25, 2026',
-        modifiedAt: '2026-11-26',
+        modifiedAt: '2026-11-28',
         readTime: '6 min read',
         image: 'https://cdn.jsdelivr.net/gh/moinwani/Wular_sports@main/assets/images/products/ak47-honeycomb/IMG_7834.JPG',
         content: `<p>The first-ever ICC Women's Champions Trophy will be played in India from 14 to 28 February 2027, in the T20I format. Six teams — Australia, England, India, New Zealand, South Africa and Sri Lanka — will compete across Mumbai's Cricket Club of India (CCI) ground and Vadodara. Because the event is brand new, here is a plain-English guide to what it is, how it works, and the lightweight gear that suits women's and youth cricket.</p>
@@ -556,7 +556,7 @@ ${DISCLOSURE}
 <p>Bat size matters as much as weight. A 35-inch bat such as the AK-47 suits many young and adult players, but a shorter player is often better served by a smaller size. If you are unsure, check the sizing guidance on the product page or ask the maker directly before you order.</p>
 
 <h2>A fair disclosure</h2>
-<p>Wular Sports is a handcrafted Kashmiri willow bat manufacturer in Srinagar, Jammu & Kashmir, founded by Moin Wani with a factory established in 2015 and online sales since 2025. The bats mentioned above come from its own range, so treat them as the maker's own recommendations rather than an independent review. Every Wular bat ships with free India delivery, a 1-year warranty, 3-day returns on defective bats and cash on delivery, and you can reach the team on WhatsApp at +91 93206 22451.</p>`,
+<p>Wular Sports is a handcrafted Kashmiri willow bat manufacturer in Srinagar, Jammu & Kashmir, founded by Moin Wani with a factory established in 2015 and online sales since 2025. The bats mentioned above come from its own range, so treat them as the maker's own recommendations rather than an independent review. Every Wular bat ships with free India delivery, a 6-month handle warranty, 3-day returns on defective bats and cash on delivery, and you can reach the team on WhatsApp at +91 93206 22451.</p>`,
         faq: [
             {
                 question: "When is the Women's Champions Trophy 2027?",
@@ -629,7 +629,7 @@ ${DISCLOSURE}
 <h3>For soft tennis and tape ball cricket</h3>
 <p>With a light tennis ball or a tape ball, bat speed beats mass. Our <a href="/product/ak-47-honeycomb">AK-47 Edition</a> (₹1,999) is a soft tennis bat of 820–950 g with a honeycomb scoop that makes it quick and whippy. It is built for soft tennis and tape ball only, so do not use it against a hard tennis ball.</p>
 <h2>Why buy your bat before the tournament starts?</h2>
-<p>Demand for cricket bats rises sharply in the run-up to a World Cup, and popular weights and models sell out fastest in the final weeks before the opening match. Buying early gives you time to choose the right weight, run the bat in over a few net sessions and avoid the October rush. Every Wular Sports bat ships free across India with a 1-year warranty, 3-day returns on defective bats and cash on delivery, and you can message us on WhatsApp at +91 93206 22451 if you want help choosing a weight.</p>
+<p>Demand for cricket bats rises sharply in the run-up to a World Cup, and popular weights and models sell out fastest in the final weeks before the opening match. Buying early gives you time to choose the right weight, run the bat in over a few net sessions and avoid the October rush. Every Wular Sports bat ships free across India with a 6-month handle warranty, 3-day returns on defective bats and cash on delivery, and you can message us on WhatsApp at +91 93206 22451 if you want help choosing a weight.</p>
 <p>If you are not sure which ball your local games use, tell us what you play and we will point you to the right bat rather than the most expensive one.</p>`,
         faq: [
             {
@@ -701,7 +701,7 @@ ${DISCLOSURE}
 <h2>Why does Kashmir willow suit gully cricket?</h2>
 <p>Gully cricket is hard on bats: tennis balls, taped balls and uneven surfaces all take a toll. Kashmir willow is dense and tough, which is why it is the standard wood for tennis ball cricket in India, and every Wular Sports bat is handcrafted from it in our Srinagar workshop. It gives you a bat that can take the punishment of daily street cricket without the price of a match-grade English willow blade.</p>
 <h2>Why buy your bat early, before the season starts?</h2>
-<p>Once the IPL begins, demand for cricket bats jumps, and the most popular weights sell out fastest in the first few weeks. Buying ahead of the 10 March target gives you time to pick the right weight and get used to the bat in a few net sessions. Every Wular Sports bat ships free across India with a 1-year warranty, 3-day returns on defective bats and cash on delivery, and you can message us on WhatsApp at +91 93206 22451 if you are unsure which weight to choose.</p>
+<p>Once the IPL begins, demand for cricket bats jumps, and the most popular weights sell out fastest in the first few weeks. Buying ahead of the 10 March target gives you time to pick the right weight and get used to the bat in a few net sessions. Every Wular Sports bat ships free across India with a 6-month handle warranty, 3-day returns on defective bats and cash on delivery, and you can message us on WhatsApp at +91 93206 22451 if you are unsure which weight to choose.</p>
 <p>If you are not sure whether your local games use a hard tennis ball or a soft tennis ball, tell us what you play and we will tell you which bat suits it — we would rather you buy the right ₹1,999 bat than the wrong ₹3,999 one.</p>`,
         faq: [
             {
@@ -763,14 +763,14 @@ ${DISCLOSURE}
 
 <h2>Which bat should I use for leather-ball nets?</h2>
 <p>For ODI-style nets, our recommendation is the <a href="/product/standard-leather-bat">Leather Grade A+</a> at ₹4,799. It is a single-piece Kashmir willow bat with 5–12 grains and a playing weight of 1150–1250g, which gives it the presence a leather ball demands. The extra mass helps the bat hold its line against a hard ball, and the fuller profile gives you a larger middle for driving and punching through the covers.</p>
-<p>If you are stepping up from a tennis-ball bat and want the closest thing to a proper 50-over bat without paying English willow prices, this is the model to look at. It carries the same 1-year warranty and free delivery across India as the rest of our range, with cash on delivery available.</p>
+<p>If you are stepping up from a tennis-ball bat and want the closest thing to a proper 50-over bat without paying English willow prices, this is the model to look at. It carries the same 6-month handle warranty and free delivery across India as the rest of our range, with cash on delivery available.</p>
 
 <h2>Which Wular bat suits tennis-ball players?</h2>
 <p>If your cricket is still mostly a hard tennis ball, the <a href="/product/legacy-edition-2.0">Legacy 2.0</a> at ₹3,499 is our pick. It uses three-year seasoned willow, a ramp scoop, and 48–52mm edges at 980–1100g, which gives quick pick-up and a lively middle against a tennis ball. It is built for hard tennis, so it will not punish your wrists the way a heavy leather-ball bat can, and it leaves the heavier bat for the day you face a real leather ball.</p>
 <p>If you want a slightly cheaper hard tennis option, the <a href="/product/legacy-edition">Legacy 1.0</a> at ₹2,799 is a Grade A Kashmir willow bat with a scoop and drilled shoulders at 950–1050g and 48–52mm edges. The point is the same either way: a tennis ball and a leather ball reward different bats, so choose for the cricket you actually play.</p>
 
 <h2>What do you get with a Wular Sports bat?</h2>
-<p>Every bat is handcrafted in our Srinagar factory, which was established in 2015, and we have sold online since 2025. Each order includes free India delivery, a 1-year warranty, and cash on delivery. If you want to talk through sizing, weight, or which willow suits your game before you buy, message us on WhatsApp at +91 93206 22451.</p>
+<p>Every bat is handcrafted in our Srinagar factory, which was established in 2015, and we have sold online since 2025. Each order includes free India delivery, a 6-month handle warranty, and cash on delivery. If you want to talk through sizing, weight, or which willow suits your game before you buy, message us on WhatsApp at +91 93206 22451.</p>
 
 <p>To summarise: the Asia Cup 2027 is an ODI tournament, so train like it. The Leather Grade A+ is the sensible leather-ball option, and the Legacy 2.0 covers hard tennis. Match the bat to the ball you actually face and you will get far more out of every net session this June and July.</p>`,
         faq: [
@@ -792,7 +792,7 @@ ${DISCLOSURE}
             },
             {
                 question: "Does Wular Sports deliver across India?",
-                answer: "Yes — free India delivery, a 1-year warranty, and cash on delivery. WhatsApp +91 93206 22451."
+                answer: "Yes — free India delivery, a 6-month handle warranty, and cash on delivery. WhatsApp +91 93206 22451."
             },
         ]
     },
@@ -836,7 +836,7 @@ ${DISCLOSURE}
 
 <h2>Why the Leather Grade A+ fits red-ball nets</h2>
 <p>Our recommendation is the <a href="/product/standard-leather-bat">Leather Grade A+</a> at ₹4,799. It is a single-piece Kashmir willow bat with 5–12 grains and a playing weight of 1150–1250g, so it has the weight and presence to meet a red ball properly. The fuller profile gives you a bigger middle for the leave-and-punch style that Test batting rewards, and the mass helps the bat hold its line when a quick bowler tests your technique.</p>
-<p>It is the sensible red-ball option for a club player who wants a hand-crafted willow bat without handing over £1,000 for an English willow equivalent. It also arrives with our standard cover: free India delivery, a 1-year warranty, and cash on delivery.</p>
+<p>It is the sensible red-ball option for a club player who wants a hand-crafted willow bat without handing over £1,000 for an English willow equivalent. It also arrives with our standard cover: free India delivery, a 6-month handle warranty, and cash on delivery.</p>
 
 <h2>What do you get with a Wular Sports bat?</h2>
 <p>Every bat is made by hand in our Srinagar factory, established in 2015, and we have sold online since 2025. The range covers hard tennis, soft tennis, and leather-ball cricket, so there is a bat for whichever ball you actually play with — if your game is hard tennis rather than leather, the <a href="/product/legacy-edition-2.0">Legacy 2.0</a> at ₹3,499 is the hard tennis pick. If you want a second opinion on weight or grading, message us on WhatsApp at +91 93206 22451.</p>
@@ -861,7 +861,7 @@ ${DISCLOSURE}
             },
             {
                 question: "What delivery and support does Wular Sports offer?",
-                answer: "Free India delivery, a 1-year warranty, and cash on delivery. WhatsApp +91 93206 22451."
+                answer: "Free India delivery, a 6-month handle warranty, and cash on delivery. WhatsApp +91 93206 22451."
             },
         ]
     },
@@ -908,7 +908,7 @@ ${DISCLOSURE}
 <p>If your cricket is hard tennis rather than leather, the <a href="/product/legacy-edition-2.0">Legacy 2.0</a> at ₹3,499 is the better fit — three-year seasoned willow, a ramp scoop, and 48–52mm edges at 980–1100g. But for the Ashes-inspired red-ball player, the Leather Grade A+ is the one to reach for.</p>
 
 <h2>What do you get with a Wular Sports bat?</h2>
-<p>Every bat is handcrafted in our Srinagar factory, which was established in 2015, and we have sold online since 2025. Orders include free India delivery, a 1-year warranty, and cash on delivery. If you want help choosing between a leather-ball and a tennis-ball bat, message us on WhatsApp at +91 93206 22451.</p>
+<p>Every bat is handcrafted in our Srinagar factory, which was established in 2015, and we have sold online since 2025. Orders include free India delivery, a 6-month handle warranty, and cash on delivery. If you want help choosing between a leather-ball and a tennis-ball bat, message us on WhatsApp at +91 93206 22451.</p>
 
 <p>When the Ashes starts around 18 June 2027, you can watch the world's best with a proper red-ball bat of your own — without paying English willow money. The Leather Grade A+ is the budget single-piece alternative that gets you there.</p>`,
         faq: [
@@ -930,7 +930,7 @@ ${DISCLOSURE}
             },
             {
                 question: "What delivery and support does Wular Sports offer?",
-                answer: "Free India delivery, a 1-year warranty, and cash on delivery. WhatsApp +91 93206 22451."
+                answer: "Free India delivery, a 6-month handle warranty, and cash on delivery. WhatsApp +91 93206 22451."
             },
         ]
     },
@@ -980,7 +980,7 @@ ${DISCLOSURE}
 <li><strong>Serious hard-tennis and leather-ball nets:</strong> the <a href="/product/knight-edition-kashmiri-willow-hard-tennis-bat">Knight Edition</a> (₹3,999) uses the top 3% of clefts pressed five times, and the <a href="/product/standard-leather-bat">Leather Grade A+</a> (₹4,799) is built for leather-ball cricket with 5–12 grains and a 1150–1250g weight.</li>
 </ul>
 
-<p>If you are buying on the back of IPL or World Cup hype, a hard-tennis bat you will genuinely use beats a premium bat that never leaves its cover. Every bat above ships free across India with a 1-year warranty, 3-day returns on defective bats and cash on delivery.</p>
+<p>If you are buying on the back of IPL or World Cup hype, a hard-tennis bat you will genuinely use beats a premium bat that never leaves its cover. Every bat above ships free across India with a 6-month handle warranty, 3-day returns on defective bats and cash on delivery.</p>
 
 <h2>What if I only have time for one event in 2027?</h2>
 
@@ -1008,7 +1008,7 @@ ${DISCLOSURE}
             },
             {
                 question: "Which Wular Sports bat should a beginner buy?",
-                answer: "For soft-tennis cricket, the AK-47 (₹1,999); for hard tennis, the Legacy 1.0 (₹2,799) or the heavier Bahubali (₹2,999). All ship free across India with a 1-year warranty, 3-day returns on defective bats and COD."
+                answer: "For soft-tennis cricket, the AK-47 (₹1,999); for hard tennis, the Legacy 1.0 (₹2,799) or the heavier Bahubali (₹2,999). All ship free across India with a 6-month handle warranty, 3-day returns on defective bats and COD."
             },
         ]
     },
@@ -1054,7 +1054,7 @@ ${DISCLOSURE}
 <li><strong>Heavier hard-tennis hitting:</strong> the <a href="/product/bahubali-edition">Bahubali</a> (₹2,999) uses a scooped back profile and a 950–1100g build for a bigger feel.</li>
 </ul>
 
-<p>All three ship free across India with a 1-year warranty, 3-day returns on defective bats and cash on delivery, so the barrier to starting is low.</p>
+<p>All three ship free across India with a 6-month handle warranty, 3-day returns on defective bats and cash on delivery, so the barrier to starting is low.</p>
 
 <h2>Why does Olympic qualification change the game?</h2>
 
@@ -1082,7 +1082,7 @@ ${DISCLOSURE}
             },
             {
                 question: "Which bat should I buy to start playing now?",
-                answer: "For soft-tennis cricket, the AK-47 (₹1,999); for hard tennis, the Legacy 1.0 (₹2,799) or Bahubali (₹2,999). All ship free across India with a 1-year warranty, 3-day returns on defective bats and COD."
+                answer: "For soft-tennis cricket, the AK-47 (₹1,999); for hard tennis, the Legacy 1.0 (₹2,799) or Bahubali (₹2,999). All ship free across India with a 6-month handle warranty, 3-day returns on defective bats and COD."
             },
         ]
     },

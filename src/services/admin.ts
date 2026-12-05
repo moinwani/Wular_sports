@@ -268,6 +268,8 @@ export interface MarketingData {
     visitors: VisitorTrail[];
     metaConfigured: boolean;
     openaiConfigured?: boolean;
+    /** Private link Google Ads imports WhatsApp sales from */
+    googleAdsFeedUrl?: string;
 }
 
 export const fetchMarketing = async (): Promise<MarketingData> => {

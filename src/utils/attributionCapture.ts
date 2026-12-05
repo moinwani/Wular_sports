@@ -20,7 +20,7 @@ const OPPREF_MS = 30 * 86400000;
 const KEEP_MS = 90 * 86400000;
 const PARAMS: [keyof Touch, string][] = [
     ['source', 'utm_source'], ['medium', 'utm_medium'], ['campaign', 'utm_campaign'],
-    ['content', 'utm_content'], ['term', 'utm_term'], ['fbclid', 'fbclid'], ['gclid', 'gclid'],
+    ['content', 'utm_content'], ['term', 'utm_term'], ['fbclid', 'fbclid'], ['gclid', 'gclid'], ['gbraid', 'gbraid'], ['wbraid', 'wbraid'],
 ];
 
 const read = (): { first?: Touch; last?: Touch } => {
@@ -137,7 +137,8 @@ export const syncVisitor = async (event: 'whatsapp' | 'checkout'): Promise<void>
         const res = await fetch('/api/visitor', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${await user.getIdToken()}` },
-            body: JSON.stringify({ event, attribution: a }),
+            // The page they were on: Meta needs it to report a later WhatsApp sale as a website purchase
+            body: JSON.stringify({ event, attribution: a, pageUrl: window.location.origin + window.location.pathname }),
             // The WhatsApp app is opening — let the request finish in the background
             keepalive: true,
         });

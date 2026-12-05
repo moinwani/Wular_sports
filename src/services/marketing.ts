@@ -64,7 +64,7 @@ export const describeTouch = (t?: Touch | null): string => {
     if (!t) return '';
     if (t.campaign) return `${t.source || 'ad'} · ${t.campaign}${t.content ? ` · ${t.content}` : ''}`;
     if (t.source) return t.source;
-    if (t.gclid) return 'Google ad click';
+    if (t.gclid || t.gbraid || t.wbraid) return 'Google ad click';
     if (t.fbclid) return 'Instagram/Facebook link';
     return t.referrer ? hostOf(t.referrer) : '';
 };

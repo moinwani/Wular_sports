@@ -47,6 +47,7 @@ export const MarketingSetup: FC = () => {
         const web = recent.filter(o => o.channel === 'website' || (!o.channel && o.source !== 'whatsapp_pre_website'));
         const tagged = web.filter(o => classifyTouch(o.attribution?.last) === 'meta_ads' || classifyTouch(o.attribution?.first) === 'meta_ads');
         const recorded = recent.filter(o => o.recordedBy === 'admin');
+        const googleWa = recorded.filter(o => o.attribution?.last?.gclid || o.attribution?.first?.gclid).length;
         const lastSpend = marketing.spend.reduce((m, s) => (s.to > m ? s.to : m), '');
         // Meta's own reply to each purchase we reported (stored on the order)
         const reported = recent.filter(o => o.metaPurchase);
@@ -73,6 +74,7 @@ export const MarketingSetup: FC = () => {
             webOrders: web.length,
             taggedOrders: tagged.length,
             recordedSales: recorded.length,
+            googleWa,
             codes: marketing.campaigns.filter(c => c.code && c.status === 'active').length,
             lastSpend,
         };
@@ -157,6 +159,18 @@ export const MarketingSetup: FC = () => {
                 <ol className="mk-steps" start={3}>
                     <li>When the chat turns into a sale, press <strong>Record WhatsApp sale</strong> and type the code. The sale is credited to that campaign and sent to Meta, matched by the customer’s phone number.</li>
                 </ol>
+            </section>
+
+            <section className="an-panel">
+                <div className="an-head"><h2>Google Ads · count WhatsApp sales</h2></div>
+                <p className="mk-p">When someone clicks your Google ad, visits the site and then buys over WhatsApp, record the sale here as usual. It is added to a private file that Google Ads reads every day, so those sales count as conversions and Google learns who buys.</p>
+                {marketing.googleAdsFeedUrl ? <CopyBox label="Private import link (keep it to yourself)" text={marketing.googleAdsFeedUrl} /> : <p className="crm-warn">The import link isn’t available on this server.</p>}
+                <ol className="mk-steps">
+                    <li>Google Ads → <strong>Goals → Conversions → + New conversion action → Import</strong> → “Other data sources or CRMs” → <strong>Track conversions from clicks</strong>.</li>
+                    <li>Name it exactly <code>WhatsApp purchase</code>, category <strong>Purchase</strong>, value “Use different values for each conversion” (default 3000), count <strong>One</strong>.</li>
+                    <li>Then <strong>Uploads → Schedules → +</strong>: choose <strong>HTTPS</strong>, paste the link above, and run it <strong>daily</strong>. If HTTPS isn’t offered, make a Google Sheet, type <code>=IMPORTDATA("the link")</code> in cell A1, and schedule the upload from that sheet.</li>
+                </ol>
+                <p className="mk-p crm-muted">{health.googleWa ? `${health.googleWa} WhatsApp sale${health.googleWa === 1 ? '' : 's'} from Google ad clicks in the last 30 days are in the file.` : 'No WhatsApp sale from a Google ad click recorded yet.'} Only sales from people who clicked a Google ad are listed; website orders are already counted by the Google tag.</p>
             </section>
 
             <section className="an-panel">

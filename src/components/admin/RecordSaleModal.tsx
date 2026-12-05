@@ -63,7 +63,7 @@ export const RecordSaleModal: FC<{ draft: SaleDraft; onClose: () => void }> = ({
     const [sendToMeta, setSendToMeta] = useState(true);
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState('');
-    const [done, setDone] = useState<{ meta: any; foundWebsiteVisit: boolean } | null>(null);
+    const [done, setDone] = useState<{ meta: any; foundWebsiteVisit: boolean; googleClick?: boolean } | null>(null);
 
     useEffect(() => {
         const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
@@ -148,7 +148,7 @@ export const RecordSaleModal: FC<{ draft: SaleDraft; onClose: () => void }> = ({
                 sendToMeta: sendToMeta && marketing.metaConfigured && !tooOldForMeta,
             });
             if (res.error) return setError(res.error);
-            setDone({ meta: res.meta, foundWebsiteVisit: res.foundWebsiteVisit });
+            setDone({ meta: res.meta, foundWebsiteVisit: res.foundWebsiteVisit, googleClick: res.googleClick });
         } catch {
             setError('Could not save — check your connection and try again.');
         } finally {
@@ -178,9 +178,16 @@ export const RecordSaleModal: FC<{ draft: SaleDraft; onClose: () => void }> = ({
                             {done.foundWebsiteVisit && <p>We linked it to their website visit, so the ad gets the credit.</p>}
                             <p className="crm-muted">
                                 Meta: {!done.meta ? (marketing.metaConfigured ? 'not sent (you unticked it)' : 'not connected')
-                                    : done.meta.status === 'sent' ? '✓ sale sent — your ads will learn from it'
+                                    : done.meta.status === 'sent' ? (done.meta.as === 'website'
+                                        ? '✓ sent as a website purchase (they came through the website) — your ads will learn from it'
+                                        : '✓ sale sent — your ads will learn from it')
                                         : done.meta.status === 'skipped' ? `skipped — ${done.meta.reason}`
                                             : `✗ ${done.meta.reason}`}
+                            </p>
+                            <p className="crm-muted">
+                                Google Ads: {done.googleClick
+                                    ? '✓ they came from a Google ad — the sale goes to Google Ads with the next daily import'
+                                    : 'not from a Google ad click, so there is nothing to send to Google'}
                             </p>
                         </div>
                         <div className="crm-save-row">

@@ -63,6 +63,9 @@ export interface Touch {
     term?: string;       // utm_term (ad set name)
     fbclid?: string;
     gclid?: string;
+    /** Google's click ids for iPhone/iPad traffic (sent instead of gclid on some iOS clicks) */
+    gbraid?: string;
+    wbraid?: string;
     referrer?: string;
     landing?: string;    // first page of the visit
     at?: string;         // ISO time of the visit
@@ -113,11 +116,11 @@ export const classifyTouch = (t?: Touch | null): SourceId | null => {
             if (paid || s === 'meta') return 'meta_ads';
             return /insta|^ig$/.test(s) ? 'instagram' : 'facebook';
         }
-        if (/google|adwords/.test(s)) return paid || t.gclid ? 'google_ads' : 'search';
+        if (/google|adwords/.test(s)) return paid || t.gclid || t.gbraid || t.wbraid ? 'google_ads' : 'search';
         if (/youtube|^yt$/.test(s)) return paid ? 'google_ads' : 'youtube';
         return 'other';
     }
-    if (t.gclid) return 'google_ads';
+    if (t.gclid || t.gbraid || t.wbraid) return 'google_ads';
     // Meta adds fbclid to both ad clicks and post links — without UTM tags
     // we can't tell which, so it stays its own honest bucket.
     if (t.fbclid) return 'meta_untagged';
@@ -126,7 +129,7 @@ export const classifyTouch = (t?: Touch | null): SourceId | null => {
 
 /* ───────────── Sanitising (API routes store only these shapes) ───────────── */
 
-const TOUCH_KEYS: (keyof Touch)[] = ['source', 'medium', 'campaign', 'content', 'term', 'fbclid', 'gclid', 'referrer', 'landing', 'at'];
+const TOUCH_KEYS: (keyof Touch)[] = ['source', 'medium', 'campaign', 'content', 'term', 'fbclid', 'gclid', 'gbraid', 'wbraid', 'referrer', 'landing', 'at'];
 const clip = (v: unknown, n: number) => (typeof v === 'string' && v.trim() ? v.trim().slice(0, n) : undefined);
 
 export const sanitizeTouch = (t: any): Touch | undefined => {

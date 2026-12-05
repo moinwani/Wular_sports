@@ -27,6 +27,10 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     }
 
     const event = req.body?.event === 'whatsapp' ? 'whatsapp' : 'checkout';
+    const userAgent = String(req.headers['user-agent'] || '').slice(0, 400);
+    const ip = getClientIp(req);
+    const rawPage = typeof req.body?.pageUrl === 'string' ? req.body.pageUrl : '';
+    const pageUrl = /^https:\/\/(www\.)?wularsports\.com\/[\w\-./]*$/.test(rawPage) ? rawPage.slice(0, 300) : 'https://wularsports.com/';
     const attribution = sanitizeAttribution(req.body?.attribution);
     const ref = attribution?.ref;
     if (!ref) return res.status(400).json({ error: 'Missing visitor ref' });
@@ -41,6 +45,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
             const update: Record<string, any> = {
                 uid,
                 updatedAt: FieldValue.serverTimestamp(),
+                // Browser details from this visit, so a WhatsApp sale recorded later can be
+                // reported to Meta as a website purchase (Meta requires these for website events)
+                client: { userAgent, ip, pageUrl, at: new Date().toISOString() },
                 ...(rest.first || rest.last || rest.fbc || rest.fbp ? { attribution: rest } : {}),
             };
             if (event === 'whatsapp') {

@@ -8,6 +8,7 @@ import {
 } from '../../../src/lib/marketing';
 import { metaConfigured, phoneDigits, purchaseFromOrder, sendPurchase } from '../../../src/lib/metaCapi';
 import { openaiConfigured, orderEventFromOrder, sendOpenAiEvent, sendOpenAiOrder } from '../../../src/lib/openaiCapi';
+import { feedUrl, googleClickOf } from '../../../src/lib/googleAdsImport';
 
 /**
  * Admin-only marketing store (Admin SDK — these collections stay closed to
@@ -65,7 +66,7 @@ async function loadAll() {
             updatedAt: iso(x.updatedAt),
         };
     });
-    return { campaigns, spend, coupons, visitors };
+    return { campaigns, spend, coupons, visitors, googleAdsFeedUrl: feedUrl() };
 }
 
 /* ───────────── Campaigns & spend ───────────── */
@@ -191,7 +192,12 @@ async function findVisitor(ref: string, phone: string) {
     }
     if (!visitorRef) return null;
     const snap = await db.collection(VISITORS).doc(visitorRef).get();
-    return { ref: visitorRef, attribution: snap.exists ? snap.get('attribution') : null };
+    return {
+        ref: visitorRef,
+        attribution: snap.exists ? snap.get('attribution') : null,
+        // Browser details saved when they tapped WhatsApp on the site
+        client: snap.exists ? snap.get('client') : null,
+    };
 }
 
 async function recordSale(b: any) {
@@ -237,6 +243,14 @@ async function recordSale(b: any) {
     const visitor = await findVisitor(normalizeCode(b.ref), phone10);
     const web = sanitizeAttribution({ ...(visitor?.attribution || {}), ref: visitor?.ref });
     const attribution: Record<string, any> = { ...(web || {}) };
+    // They came through the website and tapped WhatsApp there: the sale started on the
+    // website, so Meta gets it as a website purchase (it needs that visit's browser details)
+    const visitorClient = visitor?.client?.userAgent ? {
+        userAgent: String(visitor.client.userAgent).slice(0, 400),
+        ip: String(visitor.client.ip || '').slice(0, 64),
+        pageUrl: String(visitor.client.pageUrl || 'https://wularsports.com/').slice(0, 300),
+    } : null;
+    const cameViaWebsite = !!(visitorClient && (web?.first || web?.last || web?.fbc || web?.fbp));
     if (source || campaignId || adCode) {
         const campaigns = source ? [] : (await db.collection(CAMPAIGNS).get()).docs.map(d => ({ id: d.id, ...(d.data() as any) })) as Campaign[];
         attribution.manual = {
@@ -277,6 +291,7 @@ async function recordSale(b: any) {
         ...(status === 'delivered' ? { deliveredAt: Timestamp.fromMillis(createdAt) } : {}),
         updatedAt: FieldValue.serverTimestamp(),
         ...(Object.keys(attribution).length ? { attribution } : {}),
+        ...(cameViaWebsite ? { client: visitorClient } : {}),
     };
 
     const ref = db.collection('orders').doc();
@@ -284,7 +299,8 @@ async function recordSale(b: any) {
 
     let meta = null;
     if (b.sendToMeta !== false && metaConfigured()) {
-        meta = await sendPurchase(purchaseFromOrder(ref.id, order, 'chat', createdAt));
+        meta = await sendPurchase(purchaseFromOrder(ref.id, order, cameViaWebsite ? 'website' : 'chat', createdAt));
+        if (meta) (meta as any).as = cameViaWebsite ? 'website' : 'chat';
         await ref.update({ metaPurchase: meta });
     }
 
@@ -303,6 +319,8 @@ async function recordSale(b: any) {
         meta,
         openai,
         foundWebsiteVisit: !!(web?.first || web?.last),
+        // Listed in the Google Ads import file (they came from a Google ad click)
+        googleClick: !!googleClickOf(web),
     };
 }
 

@@ -38,6 +38,7 @@ To keep the site consistent, copy product facts from the live product data (Admi
 - **2026-11-28 (Claude):** all hard/soft tennis bats are now scooped (only leather is non-scoop); returns are now "3-day on defective bats". SEO agent synced blog copy to match on 2026-11-28.
 - **2026-11-28 (Claude):** photos for crawlers now come from the site's own address. Use `sitePhotoUrl()` (src/services/githubService.ts) for any image URL in schema, og:image or AI files: it maps jsDelivr repo photos to `https://wularsports.com/api/photo/repo/...` (1200px, inline). AI chat tools could not load jsDelivr / `/_next/image` photos.
 - **2026-11-28 (Claude):** warranty wording synced to "6-month handle warranty" in `src/data/blogs2027.ts`, `public/llms-full.txt` and `public/agents.md` (some copy still said 1-year). Added the shared product facts list above.
+- **2026-12-05 (Claude):** WhatsApp sales recorded in Admin are now sent to Meta as website purchases when the buyer tapped WhatsApp on the site (`visitors/{ref}.client` keeps that visit's browser details), and listed for Google Ads offline import at `/api/google-ads/whatsapp-sales` (private key). Google click ids `gbraid`/`wbraid` are now captured too.
 - **2026-11-28 (SEO agent):** added 5 posts (Asia Cup, WTC Final, Ashes, 2027 calendar hub, Olympics LA28) to `src/data/blogs2027.ts`.
 
 ---

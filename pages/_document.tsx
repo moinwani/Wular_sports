@@ -53,7 +53,12 @@ export default function Document() {
             <Head>
                 <meta charSet="UTF-8" />
                 <script dangerouslySetInnerHTML={{ __html: OPENAI_PIXEL }} />
-                <link rel="icon" href="https://cdn.jsdelivr.net/gh/moinwani/Wular_sports@main/assets/images/brand/site-icon.png" type="image/png" />
+                {/* Round black badge with the white WS logo (public/). Served from our own
+                    domain: Google shows it in a circle next to our search results */}
+                <link rel="icon" href="/favicon.ico" sizes="48x48" />
+                <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+                <link rel="icon" href="/icon-512.png" type="image/png" sizes="512x512" />
+                <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
                 {/* Our own fonts (public/fonts) — the two used above the fold load first */}
                 <link rel="preload" href="/fonts/oswald-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
                 <link rel="preload" href="/fonts/lato-400-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />

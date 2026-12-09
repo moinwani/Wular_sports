@@ -59,7 +59,7 @@ export const getStaticProps: GetStaticProps<Props> = async ({ params }) => {
                     "name": "Wular Sports",
                     "logo": {
                         "@type": "ImageObject",
-                        "url": "https://wularsports.com/api/photo/repo/assets/images/brand/logo.png",
+                        "url": "https://wularsports.com/api/photo/repo/assets/images/brand/logo-badge.png",
                     },
                 },
                 "mainEntityOfPage": {

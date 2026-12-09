@@ -3,6 +3,7 @@ import { blogsGrowth } from '../data/blogsGrowth';
 import { blogsGuides } from '../data/blogsGuides';
 import { blogsTrending } from '../data/blogsTrending';
 import { blogs2027 } from '../data/blogs2027';
+import { blogsMarket } from '../data/blogsMarket';
 import { isoDateOf } from './blog';
 import type { ManagedPost } from './blog';
 import RETIRED from '../data/retiredPosts.json';
@@ -16,7 +17,7 @@ export const RETIRED_POSTS: Record<string, string> = RETIRED;
 const live = (p: ManagedPost) => !(p.id in RETIRED_POSTS);
 
 /** Every post that ships with the site's code */
-const BUILT_IN_POSTS: ManagedPost[] = [...blogs2027, ...blogsTrending, ...blogsGuides, ...blogsGrowth, ...blogs].filter(live);
+const BUILT_IN_POSTS: ManagedPost[] = [...blogsMarket, ...blogs2027, ...blogsTrending, ...blogsGuides, ...blogsGrowth, ...blogs].filter(live);
 const BUILT_IN_BY_ID = new Map(BUILT_IN_POSTS.map(p => [p.id, p]));
 
 /**

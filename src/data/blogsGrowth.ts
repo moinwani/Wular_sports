@@ -14,67 +14,129 @@ const IMG = 'https://cdn.jsdelivr.net/gh/moinwani/Wular_sports@main/assets/image
 export const blogsGrowth: BlogPost[] = [
     {
         id: 'tennis-cricket-bat-buying-guide-india',
-        title: 'Tennis Cricket Bat Buying Guide (India): How to Choose a Tennis Ball Bat',
-        seoTitle: 'Tennis Cricket Bat Buying Guide (India)',
-        description: 'How to choose a tennis cricket bat in India: hard or soft tennis ball, the right weight, edges, scoop and willow, plus a comparison of Wular Sports bats.',
+        title: 'Tennis Cricket Bat: The Complete Guide for India (How to Choose, Use and Care for One)',
+        seoTitle: 'Tennis Cricket Bat: The Complete Guide (India)',
+        description: 'Everything about tennis cricket bats: hard vs soft tennis, willow, pressing, weight, edges, scoop, size, price, red flags, care and which bat suits each format.',
         category: 'Buying Guides',
         author: 'Moin Wani',
         date: 'Nov 10, 2026',
-        modifiedAt: '2026-11-28',
-        readTime: '6 min read',
+        modifiedAt: '2026-12-10',
+        readTime: '14 min read',
         image: `${IMG}/legacy-2.0/photo_6078080698049826303_w.jpg`,
-        content: `<p>The right tennis cricket bat depends first on the ball you play with. For a heavy (hard) tennis ball of about 130–140 grams, choose a Kashmir willow bat of 950–1100 grams with thick 46–52 mm edges. For a light tennis ball or tape ball, choose a lighter bat of 820–950 grams, ideally with a scoop. Get the ball type and the weight right and most other choices fall into place.</p>
+        content: `<p>The right tennis cricket bat depends first on the ball you play with. For a heavy (hard) tennis ball, choose a hard-pressed Kashmir willow bat of 950–1100 grams with thick 46–52 mm edges. For a light tennis ball or tape ball, choose a lighter scooped bat of 820–950 grams. Get the ball and the weight right and most other choices fall into place; this guide covers everything else, from willow and pressing to size, price, red flags and care.</p>
 <h2>What is a tennis cricket bat?</h2>
-<p>A tennis cricket bat is a bat built for tennis ball cricket rather than leather ball cricket. Compared with a leather bat it is lighter, often longer in the blade, and shaped to hit a ball that is lighter and bounces more. Most tennis bats sold in India are made from Kashmir willow because it is dense, tough and affordable. You can see every tennis ball bat we make on our <a href="/tennis-cricket-bats">tennis cricket bats</a> page.</p>
+<p>A tennis cricket bat is a bat built for tennis ball cricket rather than leather ball cricket. Compared with a leather ball bat it is usually lighter, often longer in the blade, with thicker edges and a scooped back, and it is shaped to hit a ball that is lighter and bouncier than a leather ball. Almost every good tennis bat sold in India is made from Kashmir willow, because it is dense, tough and affordable. You can see every tennis ball bat we make on our <a href="/tennis-cricket-bats">tennis cricket bats</a> page.</p>
+<h2>Which kinds of cricket use a tennis bat?</h2>
+<p>Tennis ball cricket is not one game but several, and the ball changes from one to another. That is why the same bat does not suit everyone.</p>
+<table>
+<thead><tr><th>Format</th><th>Usual ball</th><th>Bat that suits it</th></tr></thead>
+<tbody>
+<tr><td>Gully and street cricket</td><td>Light tennis ball, tape ball, rubber ball</td><td>Light soft tennis bat with a scoop</td></tr>
+<tr><td>Box and turf cricket</td><td>Light or heavy tennis ball (depends on the venue)</td><td>Light bat for light balls, hard tennis bat for heavy balls</td></tr>
+<tr><td>Tape ball cricket</td><td>Tennis ball wrapped in electrical tape</td><td>Soft tennis bat for light tape, hard tennis bat for heavy tape</td></tr>
+<tr><td>Colony and local tournaments</td><td>Heavy tennis ball</td><td>Hard-pressed hard tennis bat</td></tr>
+<tr><td>Night and big-prize tournaments</td><td>Heaviest tennis balls</td><td>Hard tennis bat at the upper end of the weight range</td></tr>
+<tr><td>Televised leagues</td><td>Tennis ball, often with tape-ball overs</td><td>Hard tennis bat</td></tr>
+</tbody>
+</table>
+<p>Our guides to <a href="/blog/gully-cricket-rules-and-best-bat">gully cricket</a>, <a href="/blog/best-bat-for-box-cricket-turf">box cricket</a>, <a href="/blog/how-to-make-tape-ball-cricket">tape ball cricket</a> and <a href="/blog/best-bat-for-vicky-ball-heavy-tennis-ball">heavy-ball and night tournaments</a> go into each format.</p>
 <h2>Hard tennis ball or soft tennis ball: which bat do you need?</h2>
 <p>This is the choice that matters most. A bat made for one ball performs badly, or breaks, with the other.</p>
 <table>
 <thead><tr><th>You play with</th><th>Bat type</th><th>Typical weight</th><th>Edges</th></tr></thead>
 <tbody>
-<tr><td>Heavy tennis ball (130–140 g), tournament or box cricket</td><td><a href="/hard-tennis-bats">Hard tennis bat</a></td><td>950–1100 g</td><td>46–52 mm</td></tr>
+<tr><td>Heavy tennis ball, tournament or competitive box cricket</td><td><a href="/hard-tennis-bats">Hard tennis bat</a></td><td>950–1100 g</td><td>46–52 mm</td></tr>
 <tr><td>Light tennis ball, tape ball, gully cricket</td><td><a href="/soft-tennis-bats">Soft tennis bat</a></td><td>820–950 g</td><td>40–45 mm</td></tr>
 </tbody>
 </table>
-<p>A hard tennis bat is hard-pressed so the face does not dent under a heavy ball. A soft tennis bat gives up some mass for bat speed, which is what sends a light ball a long way. If you play both formats regularly, own one of each rather than compromising. Our guide to <a href="/blog/hard-tennis-vs-soft-tennis-vs-tape-ball-bat-guide">hard tennis vs soft tennis vs tape ball bats</a> goes deeper into the differences.</p>
-<h2>What weight should a tennis cricket bat be?</h2>
-<p>Pick the heaviest bat you can swing freely for a whole innings. For hard tennis that is usually 950–1050 grams for touch players and 1050–1100 grams for power hitters. For soft tennis, 820–950 grams suits almost everyone. A simple test: hold the bat straight out in your top hand for ten seconds. If your arm shakes, go lighter.</p>
-<p>Pickup matters as much as the number on the scale. Two bats of the same weight can feel very different depending on where the wood sits, which is where the profile comes in.</p>
-<h2>Scoop or non-scoop for tennis ball cricket?</h2>
-<p>A scoop bat has wood carved out of the back. That lowers the pickup weight while keeping the edges thick, so the bat swings faster. A non-scoop (flat or full-profile) bat keeps all its wood behind the ball and feels more solid on straight drives and big hits.</p>
-<ul>
-<li><strong>Choose a scoop</strong> if you rely on bat speed, play a lot of lofted and wristy shots, or want a lighter feel.</li>
-<li><strong>Choose a non-scoop</strong> if you hit hard and straight and like a heavier, more stable feel through the ball.</li>
-</ul>
-<p>There is more detail in our <a href="/blog/scoop-vs-non-scoop-cricket-bat-guide">scoop vs non-scoop guide</a>.</p>
+<p>A hard tennis bat is hard-pressed so the face does not dent under a heavy ball. A soft tennis bat gives up some mass for bat speed, which is what sends a light ball a long way. If you play both formats regularly, own one of each rather than compromising. Our guide to <a href="/blog/hard-tennis-vs-soft-tennis-vs-tape-ball-bat-guide">hard tennis vs soft tennis vs tape ball bats</a> goes deeper, and <a href="/blog/hard-tennis-ball-weight-guide-130g-140g">this guide to ball weights</a> explains how to tell the balls apart.</p>
+<h2>How is a tennis bat different from a leather ball bat?</h2>
+<p>A leather ball bat is heavier (usually 1150–1250 grams), has a full profile with no deep scoop, must stay within the edge and width limits in the Laws of Cricket, and needs hours of knocking-in before it meets a new leather ball. A tennis bat is lighter, often has thicker edges than the Laws allow for leather cricket, is usually scooped, and needs far less preparation. Using a leather bat for tennis cricket feels slow; using a tennis bat against a leather ball can crack it. See <a href="/blog/tennis-bat-vs-leather-bat-difference">tennis bat vs leather bat</a> for the full comparison.</p>
 <h2>Which willow is best for a tennis ball bat?</h2>
-<p>Kashmir willow is the best all-round choice. It is denser and harder than English willow, so it copes with heavy tennis balls, concrete pitches and rough outfields, and it costs much less. English willow is softer and made for leather ball cricket; it is wasted, and easily damaged, in tennis ball cricket. Very cheap bats are often made of poplar ("popular willow"), which is light and fine for casual soft ball games but dents and cracks quickly against a hard tennis ball.</p>
-<h2>Wular Sports tennis cricket bats compared</h2>
-<p>All of these are handcrafted in Srinagar from Kashmir willow and arrive knocked-in and oiled, with a bat cover, toe guard and extra grip.</p>
+<p>Kashmir willow is the best all-round choice. It is denser and harder than English willow, so it copes with heavy tennis balls, taped balls, concrete pitches and rough outfields, and it costs much less. English willow is softer and made for leather ball cricket; in tennis cricket it is wasted and easily damaged. Very cheap bats are often made of poplar ("popular willow"), which is light and fine for casual soft-ball games but dents and cracks quickly against a hard tennis ball.</p>
+<ul>
+<li><a href="/blog/kashmir-willow-vs-english-willow-tennis-ball-cricket">Kashmir willow vs English willow for tennis cricket</a></li>
+<li><a href="/blog/popular-willow-vs-kashmir-willow-bat">Popular (poplar) willow vs Kashmir willow</a></li>
+<li><a href="/blog/kashmir-willow-grades-explained">Kashmir willow grades explained</a></li>
+</ul>
+<h2>Why pressing matters more than most buyers think</h2>
+<p>Pressing squeezes the willow fibres of the face and edges under heavy pressure so the blade is firm enough to take repeated hits. It is the spec almost nobody asks about and the one that decides how long a hard tennis bat lasts. An under-pressed bat feels lively for a few weeks, then dents and cracks against a heavy ball. An over-pressed bat lasts but feels dead. You cannot see pressing, so ask the maker directly whether the blade is hard-pressed. Our <a href="/blog/what-is-a-hard-pressed-cricket-bat">guide to hard-pressed bats</a> explains how to tell.</p>
+<h2>What weight should a tennis cricket bat be?</h2>
+<p>Pick the heaviest bat you can swing freely for a whole innings. As a starting point:</p>
 <table>
-<thead><tr><th>Bat</th><th>Ball</th><th>Weight</th><th>Edges</th><th>Profile</th></tr></thead>
+<thead><tr><th>Player</th><th>Soft tennis / tape ball</th><th>Hard tennis ball</th></tr></thead>
 <tbody>
-<tr><td><a href="/product/ak-47-honeycomb">AK-47 Edition</a></td><td>Soft tennis, tape ball</td><td>820–950 g</td><td>40–45 mm</td><td>Honeycomb scoop</td></tr>
-<tr><td><a href="/product/legacy-edition">Legacy Edition 1.0</a></td><td>Hard tennis</td><td>950–1050 g</td><td>48–52 mm</td><td>Scoop with drilled shoulders</td></tr>
-<tr><td><a href="/product/bahubali-edition">Bahubali Edition</a></td><td>Hard tennis</td><td>950–1100 g</td><td>46–52 mm</td><td>Scooped back</td></tr>
-<tr><td><a href="/product/legacy-edition-2.0">Legacy Edition 2.0</a></td><td>Hard tennis</td><td>980–1100 g</td><td>48–52 mm</td><td>Ramp scoop</td></tr>
-<tr><td><a href="/product/knight-edition-kashmiri-willow-hard-tennis-bat">Knight Edition</a></td><td>Hard tennis</td><td>950–1050 g</td><td>About 50 mm</td><td>Arch scoop, drilled back</td></tr>
+<tr><td>Quick hands, plays wristy shots and ramps</td><td>820–880 g</td><td>950–1000 g</td></tr>
+<tr><td>Most adult players</td><td>860–920 g</td><td>980–1050 g</td></tr>
+<tr><td>Strong power hitters who swing straight</td><td>900–950 g</td><td>1050–1100 g</td></tr>
 </tbody>
 </table>
-<p>Current prices are on each product page. As a rule, the Legacy 1.0 is the all-round starting point, the Bahubali suits straight power hitters, the Legacy 2.0 adds longer-seasoned willow and a ramp scoop, and the Knight Edition is our top hard tennis bat.</p>
-<h2>What should you check before buying a tennis bat online?</h2>
+<p>A simple test: hold the bat straight out in your top hand for ten seconds. If your arm shakes, go lighter. Pickup matters as much as the number on the scale: two bats of the same weight can feel very different depending on where the wood sits. More in <a href="/blog/choosing-the-right-bat-weight">choosing the right bat weight</a>.</p>
+<h2>How thick should the edges be?</h2>
+<p>Thick edges put more wood across the whole face, so shots off the edge or the bottom of the bat still travel. Soft tennis bats usually have edges of about 40–45 mm; hard tennis bats about 46–52 mm. Thicker edges add weight, so the scoop on the back is what keeps a thick-edged bat light enough to swing. See <a href="/blog/cricket-bat-edges-explained">cricket bat edges explained</a>.</p>
+<h2>Scoop designs decoded</h2>
+<p>A scoop is wood carved out of the back of the blade. It lowers the pickup weight while keeping thick edges, so the bat swings faster. Makers give scoops different names; the common shapes are:</p>
+<ul>
+<li><strong>Honeycomb scoop:</strong> a pattern of hollows cut into the back for a very light pickup, ideal for light balls.</li>
+<li><strong>Ramp (minimal) scoop:</strong> a gentle scoop that keeps more wood behind the middle, good for heavy balls.</li>
+<li><strong>Arch scoop with a drilled back:</strong> an arch-shaped scoop with holes drilled in the back to move weight away from the middle.</li>
+<li><strong>Scoop with drilled shoulders:</strong> holes in the shoulders of the bat so the pickup feels lighter in the hands.</li>
+<li><strong>Non-scoop (flat back):</strong> all the wood stays behind the ball; heavier in the hands.</li>
+</ul>
+<p>Every Wular Sports tennis bat is scooped; only our leather ball bat is non-scoop. Our guides to the <a href="/blog/best-scoop-bat-tennis-cricket">best scoop bat for tennis cricket</a> and to <a href="/blog/single-blade-double-blade-triple-blade-cricket-bat">single, double and triple blade bats</a> explain the trade-offs.</p>
+<h2>Which size: 35 or 36 inches?</h2>
+<p>Adult tennis bats are sold by total length, usually 35 or 36 inches. Players up to about 5 feet 7 inches are usually more comfortable with 35 inches; taller players and straight hitters often prefer 36. For children and shorter players, use our <a href="/blog/cricket-bat-size-guide-india">cricket bat size guide</a> (note that we make full-size adult bats only).</p>
+<h2>Handle and grip</h2>
+<p>A cane handle with rubber inserts absorbs the shock of mistimed hits far better than a plain wooden handle, which matters with heavy balls. Handle shape and thickness change how the bat sits in your hands; one grip suits most players, while players with big hands or a wish for less wrist sting add a second. See <a href="/blog/cricket-bat-handle-shapes-explained">handle shapes explained</a>, <a href="/blog/the-singapore-cane-handle-advantage">the Singapore cane handle</a> and <a href="/blog/how-to-change-cricket-bat-grip">how to change a grip</a>.</p>
+<h2>How much does a good tennis bat cost?</h2>
+<p>Under about ₹1,000 you are usually buying poplar or plastic. Between ₹1,000 and ₹2,000 you get entry-level Kashmir willow, often light and lightly pressed. From about ₹2,000 to ₹4,000 you get properly seasoned, hard-pressed Kashmir willow with a cane handle, which is where most regular players should buy. Above that you are mostly paying for selected wood and finishing. Our <a href="/blog/tennis-cricket-bat-price-india">tennis bat price guide</a> breaks each band down.</p>
+<h2>Seven red flags before you buy</h2>
+<ol>
+<li><strong>The listing does not say whether the bat is for hard or soft tennis ball.</strong></li>
+<li><strong>No weight range is given,</strong> or the weight is suspiciously light for a "hard tennis" bat.</li>
+<li><strong>"Kashmir willow" at a price that cannot pay for real willow.</strong> Pale, very light, grainless wood is usually poplar.</li>
+<li><strong>No mention of pressing</strong> for a bat sold for heavy balls.</li>
+<li><strong>A plain wooden handle</strong> on a bat meant for hard hitting.</li>
+<li><strong>No return policy for defects,</strong> or no way to contact the seller.</li>
+<li><strong>Stickers that promise a lot</strong> ("Grade 1", "player edition") with no detail behind them; see <a href="/blog/cricket-bat-stickers-grade-labels-explained">what bat labels really mean</a>.</li>
+</ol>
+<h2>Caring for a tennis bat so it lasts</h2>
+<ul>
+<li><strong>First week:</strong> a tennis bat needs far less preparation than a leather bat. A few gentle hits with an old ball before a heavy-ball match is enough; see <a href="/blog/do-tennis-cricket-bats-need-knocking-in">do tennis bats need knocking in?</a></li>
+<li><strong>Oil:</strong> only raw, unpolished faces need a thin coat of raw linseed oil now and then; see <a href="/blog/how-to-oil-a-cricket-bat">how to oil a bat</a>.</li>
+<li><strong>Toe:</strong> keep a toe guard on and never tap the toe on concrete or wet ground.</li>
+<li><strong>Storage:</strong> dry, out of the sun and away from heaters; see <a href="/blog/how-to-store-a-cricket-bat">how to store a bat</a>.</li>
+<li><strong>Cracks:</strong> fix small edge cracks early; see <a href="/blog/how-to-repair-cracked-cricket-bat">how to repair a cracked bat</a>.</li>
+</ul>
+<h2>Wular Sports tennis cricket bats compared</h2>
+<p>All of these are handcrafted in Srinagar from Kashmir willow and arrive knocked-in and oiled, with a bat cover, toe guard and extra grip, and a 6-month handle warranty. Prices at the time of writing, December 2026 (the product pages always show the current price):</p>
+<table>
+<thead><tr><th>Bat</th><th>Ball</th><th>Weight</th><th>Edges</th><th>Back</th><th>Price</th></tr></thead>
+<tbody>
+<tr><td><a href="/product/ak-47-honeycomb">AK-47 Edition</a></td><td>Soft tennis, tape ball</td><td>820–950 g</td><td>40–45 mm</td><td>Honeycomb scoop</td><td>₹1,999</td></tr>
+<tr><td><a href="/product/legacy-edition">Legacy Edition 1.0</a></td><td>Hard tennis</td><td>950–1050 g</td><td>48–52 mm</td><td>Scoop with drilled shoulders</td><td>₹2,799</td></tr>
+<tr><td><a href="/product/bahubali-edition">Bahubali Edition</a></td><td>Hard tennis</td><td>950–1100 g</td><td>46–52 mm</td><td>Scooped back</td><td>₹2,999</td></tr>
+<tr><td><a href="/product/legacy-edition-2.0">Legacy Edition 2.0</a></td><td>Hard tennis, heavy balls</td><td>980–1100 g</td><td>48–52 mm</td><td>Ramp scoop</td><td>₹3,499</td></tr>
+<tr><td><a href="/product/knight-edition-kashmiri-willow-hard-tennis-bat">Knight Edition</a></td><td>Hard tennis</td><td>950–1050 g</td><td>About 50 mm</td><td>Arch scoop, drilled back</td><td>₹3,999</td></tr>
+</tbody>
+</table>
+<p>As a rule: the AK-47 is for light balls; the Legacy 1.0 is the all-round starting point for heavy balls; the Bahubali goes up to 1100 grams for power hitters; the Legacy 2.0 adds 3-year seasoned willow and a ramp scoop for the heaviest balls; and the Knight Edition, made from our top-grade clefts, is our best hard tennis bat. If you want a particular weight, finish or handle, the <a href="/#customize">custom bat builder</a> builds one to order.</p>
+<h2>What to check before buying a tennis bat online</h2>
 <ul>
 <li><strong>Ball type:</strong> the listing should say clearly whether the bat is for hard or soft tennis ball.</li>
-<li><strong>Weight range and size:</strong> ask for a specific weight if you have a preference; most adult tennis bats are 35 or 36 inches.</li>
+<li><strong>Weight range and length:</strong> ask for a specific weight if you have a preference.</li>
 <li><strong>Handle:</strong> a cane handle absorbs shock far better than a plain wooden one.</li>
-<li><strong>Preparation:</strong> the bat should arrive knocked-in and oiled, or you will need to do it before playing.</li>
-<li><strong>Delivery and returns:</strong> check delivery time, return window and whether cash on delivery is offered.</li>
+<li><strong>Preparation:</strong> the bat should arrive knocked-in and oiled.</li>
+<li><strong>Delivery, returns and payment:</strong> check the delivery time, what happens if the bat arrives defective, and whether cash on delivery is offered.</li>
 </ul>
-<p>At Wular Sports, delivery is free across India, orders are dispatched within 24 hours, defective bats can be returned within 3 days of delivery, and cash on delivery is available with a ₹500 per bat booking. If you are unsure which bat suits you, message us on WhatsApp and we will help you choose.</p>`,
+<p>At Wular Sports, delivery is free across India, orders are dispatched within 24 hours, defective bats can be returned within 3 days of delivery, and cash on delivery is available with a ₹500 per bat booking. If you are unsure which bat suits you, message us on WhatsApp with the ball you play with and your height, and we will help you choose.</p>`,
         faq: [
-            { question: 'Which bat is best for tennis ball cricket?', answer: 'For a heavy tennis ball, a Kashmir willow hard tennis bat of 950–1100 grams with 46–52 mm edges. For a light tennis ball or tape ball, a soft tennis bat of 820–950 grams, ideally with a scoop.' },
-            { question: 'Can I use a leather bat for tennis ball cricket?', answer: 'You can, but it will feel slow. Leather ball bats weigh 1150–1250 grams and are shaped for a hard leather ball, while tennis bats are lighter and designed for bat speed.' },
-            { question: 'Is a scoop bat better for tennis ball cricket?', answer: 'A scoop bat is better if you want a lighter pickup and faster swing. A non-scoop bat is better if you prefer a solid, heavier feel for straight power hitting. Neither is better for everyone.' },
-            { question: 'What size tennis cricket bat should an adult buy?', answer: 'Most adult tennis cricket bats are 35 or 36 inches long. Choose the length that lets you stand comfortably in your stance without stooping or reaching.' },
+            { question: 'Which bat is best for tennis ball cricket?', answer: 'For a heavy tennis ball, a hard-pressed Kashmir willow hard tennis bat of 950–1100 grams with 46–52 mm edges. For a light tennis ball or tape ball, a scooped soft tennis bat of 820–950 grams.' },
+            { question: 'Which wood is best for a tennis cricket bat?', answer: 'Kashmir willow. It is denser and tougher than English willow, copes with heavy and taped balls and hard pitches, and costs much less. Poplar (popular willow) is only suitable for casual light-ball games.' },
+            { question: 'Can I use a leather bat for tennis ball cricket?', answer: 'You can, but it will feel slow. Leather ball bats weigh 1150–1250 grams and are shaped for a hard leather ball, while tennis bats are lighter and built for bat speed.' },
+            { question: 'Is a scoop bat better for tennis ball cricket?', answer: 'A scoop bat is better if you want a lighter pickup and faster swing, which suits most tennis cricket. A non-scoop bat keeps more wood behind the ball for a heavier, more solid feel.' },
+            { question: 'What size tennis cricket bat should an adult buy?', answer: 'Most adult tennis cricket bats are 35 or 36 inches long. Players up to about 5 feet 7 inches usually prefer 35 inches; taller players and straight hitters often choose 36.' },
+            { question: 'How much should I spend on a tennis cricket bat?', answer: 'For regular play, about ₹2,000–4,000 buys properly seasoned, hard-pressed Kashmir willow with a cane handle. Below about ₹1,000 you are usually buying poplar or plastic.' },
         ],
     },
     {

@@ -9,7 +9,7 @@
 
 export type SourceId =
     | 'meta_ads' | 'google_ads' | 'influencer'
-    | 'instagram' | 'facebook' | 'meta_untagged' | 'youtube' | 'search'
+    | 'instagram' | 'facebook' | 'meta_untagged' | 'youtube' | 'search' | 'ai_chat'
     | 'referral' | 'repeat' | 'direct' | 'other' | 'unknown' | 'legacy';
 
 export interface SourceDef {
@@ -30,6 +30,7 @@ export const SOURCES: SourceDef[] = [
     { id: 'meta_untagged', label: 'Instagram/Facebook link (untagged)', paid: false, pickable: false },
     { id: 'youtube', label: 'YouTube', paid: false, pickable: true },
     { id: 'search', label: 'Google search', paid: false, pickable: true },
+    { id: 'ai_chat', label: 'AI assistant (ChatGPT, Gemini, Perplexity, Claude, Copilot)', paid: false, pickable: true },
     { id: 'referral', label: 'Friend / word of mouth', paid: false, pickable: true },
     { id: 'repeat', label: 'Repeat customer', paid: false, pickable: true },
     { id: 'direct', label: 'Website, no source', paid: false, pickable: false },
@@ -90,6 +91,10 @@ export interface Attribution {
 
 const lower = (v?: string) => (v || '').toLowerCase();
 
+/** AI assistants that link to sources (ChatGPT also tags links utm_source=chatgpt.com) */
+const AI_HOST = /(^|\.)(chatgpt\.com|openai\.com|perplexity\.ai|claude\.ai|copilot\.microsoft\.com|gemini\.google\.com|chat\.deepseek\.com|you\.com|meta\.ai|grok\.com)$/;
+const AI_SOURCE = /chatgpt|openai|perplexity|claude|copilot|gemini|deepseek|grok|meta\.ai/;
+
 /** Classify an external referrer URL; null for our own site or no referrer. */
 export const classifyReferrer = (ref?: string): SourceId | null => {
     if (!ref) return null;
@@ -99,6 +104,7 @@ export const classifyReferrer = (ref?: string): SourceId | null => {
     if (/(^|\.)instagram\.com$/.test(host)) return 'instagram';
     if (/(^|\.)(facebook|messenger)\.com$/.test(host) || host === 'fb.me' || host === 'fb.com') return 'facebook';
     if (/(^|\.)youtube\.com$/.test(host) || host === 'youtu.be') return 'youtube';
+    if (AI_HOST.test(host)) return 'ai_chat';
     if (/(^|\.)google\.[a-z.]+$/.test(host) || /(^|\.)(bing|duckduckgo|yahoo)\.com$/.test(host)) return 'search';
     return 'other';
 };
@@ -110,6 +116,7 @@ export const classifyTouch = (t?: Touch | null): SourceId | null => {
     const m = lower(t.medium);
     const paid = /paid|cpc|ppc|cpm|^ads?$|_ads?$|sponsored/.test(m);
     if (s) {
+        if (AI_SOURCE.test(s) && !paid) return 'ai_chat';
         // Checked first: influencer links are often tagged utm_source=instagram&utm_medium=influencer
         if (/influenc|creator|collab/.test(s) || /influenc|creator|collab/.test(m)) return 'influencer';
         if (s === 'meta' || /facebook|instagram|^fb$|^ig$|^an$|messenger/.test(s)) {

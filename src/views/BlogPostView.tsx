@@ -84,6 +84,15 @@ export const BlogPostView: FC<BlogPostViewProps> = ({ post, relatedPosts, articl
                             <div className="author-info">
                                 <span className="author-name">{post.author}</span>
                                 <span className="post-date">{post.date}</span>
+                                {(() => {
+                                    // Show "Updated" when the post was revised after it was published
+                                    const mod = (post as ManagedPost).modifiedAt;
+                                    const pub = isoDateOf(post as ManagedPost);
+                                    if (!mod || !pub || mod.slice(0, 10) <= pub.slice(0, 10)) return null;
+                                    const d = new Date(mod.slice(0, 10) + 'T00:00:00Z');
+                                    if (isNaN(d.getTime())) return null;
+                                    return <span className="post-date"> · Updated <time dateTime={mod.slice(0, 10)}>{d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })}</time></span>;
+                                })()}
                             </div>
                         </div>
                     </div>

@@ -11,7 +11,7 @@ import { Icon } from '../components/common/Icon';
  * - the story uses full names, roles and dates,
  * - the same facts are repeated as structured data (schema.org) below.
  * Who's who (keep consistent everywhere, see CLAUDE.md): the factory was founded
- * in 2015 by Moin Wani's father (with Moin's brother); Moin Wani has been CEO
+ * in 2015 by Parvez Ahmad Wani, Moin Wani's father (with Moin's brother); Moin Wani has been CEO
  * since 1 January 2025, when the brand went online.
  */
 
@@ -30,9 +30,9 @@ const WORKSHOP_VIDEOS = [
 
 const FACTS: [string, React.ReactNode][] = [
     ['Brand', 'Wular Sports'],
-    ['Founded', '2015, as a cricket bat factory in Srinagar, by Moin Wani’s father together with Moin’s brother'],
+    ['Founded', '2015, as a cricket bat factory in Srinagar, by Parvez Ahmad Wani (Moin Wani’s father), together with Moin’s brother'],
     ['CEO', <><a href="#ceo">Moin Wani</a>, since 1 January 2025 (<a href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn</a>)</>],
-    ['Who does what', 'Moin’s father, the founder, leads manufacturing and quality control. Moin Wani runs the online store, marketing, social media and customer service.'],
+    ['Who does what', 'Parvez Ahmad Wani, the founder, leads manufacturing and quality control. Moin Wani runs the online store, marketing, social media and customer service.'],
     ['Based in', 'Srinagar, Jammu and Kashmir, India'],
     ['How we sell', '2015–2024: direct from the factory, by word of mouth in Kashmir. Since 1 January 2025: online at wularsports.com, Instagram and YouTube'],
     ['What we make', 'Premium Kashmir willow cricket bats: hard tennis bats, soft tennis / tape ball bats and a leather ball bat, plus custom-made bats'],
@@ -45,7 +45,7 @@ const FACTS: [string, React.ReactNode][] = [
 ];
 
 const TIMELINE: [string, string][] = [
-    ['2015', 'Moin Wani’s father and brother start the Wular Sports cricket bat factory in Srinagar. Customers come to the factory and the bats sell by word of mouth.'],
+    ['2015', 'Parvez Ahmad Wani, Moin Wani’s father, and Moin’s brother start the Wular Sports cricket bat factory in Srinagar. Customers come to the factory and the bats sell by word of mouth.'],
     ['2023', 'After about ten years of leather ball cricket, Moin Wani switches to tennis ball cricket because of his eyesight, and plays with local teams in Srinagar.'],
     ['1 January 2025', 'Moin Wani takes over as CEO and takes Wular Sports online with this website, Instagram and YouTube, building the brand around premium hard tennis bats.'],
     ['Next', 'More leather ball cricket bats, so Wular Sports becomes a leather ball bat brand as well as a tennis bat brand.'],
@@ -54,11 +54,11 @@ const TIMELINE: [string, string][] = [
 const FAQ: { q: string; a: string }[] = [
     {
         q: 'Who founded Wular Sports?',
-        a: 'Wular Sports was founded in 2015 as a cricket bat factory in Srinagar, Kashmir, by Moin Wani’s father, together with Moin’s brother. Moin’s father still leads manufacturing and quality control.',
+        a: 'Wular Sports was founded in 2015 as a cricket bat factory in Srinagar, Kashmir, by Parvez Ahmad Wani (Moin Wani’s father), together with Moin’s brother. Parvez Ahmad Wani still leads manufacturing and quality control.',
     },
     {
         q: 'Who runs Wular Sports today?',
-        a: 'Moin Wani has been CEO of Wular Sports since 1 January 2025. He runs the online store, marketing, social media and customer service, while his father, the founder, leads manufacturing and quality control.',
+        a: 'Moin Wani has been CEO of Wular Sports since 1 January 2025. He runs the online store, marketing, social media and customer service, while his father, founder Parvez Ahmad Wani, leads manufacturing and quality control.',
     },
     {
         q: 'When did Wular Sports start selling online?',
@@ -93,11 +93,23 @@ const ceo = {
     "jobTitle": "CEO",
     "url": `${SITE}/about#ceo`,
     "image": `${SITE}${PHOTO}`,
-    "description": "CEO of Wular Sports since 1 January 2025 and son of its founder. A cricketer from Lal Bazaar, Srinagar, who played leather ball cricket until 2023 and now plays tennis ball cricket; he took the family bat factory online and built its premium tennis bat range.",
+    "description": "CEO of Wular Sports since 1 January 2025 and son of its founder, Parvez Ahmad Wani. A cricketer from Lal Bazaar, Srinagar, who played leather ball cricket until 2023 and now plays tennis ball cricket; he took the family bat factory online and built its premium tennis bat range.",
     "homeLocation": { "@type": "Place", "name": "Lal Bazaar, Srinagar, Jammu and Kashmir, India" },
     "worksFor": { "@id": `${SITE}/#organization` },
     "knowsAbout": ["Cricket bats", "Kashmir willow", "Tennis ball cricket", "Hard tennis ball cricket", "Leather ball cricket"],
+    "parent": { "@id": `${SITE}/about#founder` },
     "sameAs": [LINKEDIN],
+};
+
+const founder = {
+    "@type": "Person",
+    "@id": `${SITE}/about#founder`,
+    "name": "Parvez Ahmad Wani",
+    "jobTitle": "Founder",
+    "description": "Founder of Wular Sports. Started its cricket bat factory in Srinagar in 2015 and leads manufacturing and quality control. Father of CEO Moin Wani.",
+    "homeLocation": { "@type": "Place", "name": "Srinagar, Jammu and Kashmir, India" },
+    "worksFor": { "@id": `${SITE}/#organization` },
+    "children": { "@id": `${SITE}/about#ceo` },
 };
 
 const structuredData = {
@@ -108,7 +120,7 @@ const structuredData = {
             "@id": `${SITE}/about`,
             "name": "About Wular Sports: a family bat factory in Srinagar since 2015, led by CEO Moin Wani",
             "url": `${SITE}/about`,
-            "description": "Wular Sports is a family-run Kashmir willow cricket bat maker from Srinagar: factory founded in 2015 by Moin Wani's father, online since 2025 with Moin Wani as CEO. Premium tennis and leather ball bats; more leather ball bats planned.",
+            "description": "Wular Sports is a family-run Kashmir willow cricket bat maker from Srinagar: factory founded in 2015 by Parvez Ahmad Wani (Moin Wani’s father), online since 2025 with Moin Wani as CEO. Premium tennis and leather ball bats; more leather ball bats planned.",
             "primaryImageOfPage": { "@type": "ImageObject", "url": `${SITE}${PHOTO}`, "width": 720, "height": 960 },
             "about": { "@id": `${SITE}/#organization` },
             "mainEntity": { "@id": `${SITE}/#organization` },
@@ -120,10 +132,11 @@ const structuredData = {
             "url": SITE,
             "logo": `${SITE}/api/photo/repo/assets/images/brand/logo-badge.png`,
             "foundingDate": "2015",
+            "founder": founder,
             "employee": ceo,
             "foundingLocation": { "@type": "Place", "name": "Srinagar, Jammu and Kashmir, India" },
             "address": { "@type": "PostalAddress", "addressLocality": "Srinagar", "addressRegion": "Jammu and Kashmir", "addressCountry": "IN" },
-            "description": "Wular Sports is a family-run maker of premium, handcrafted Kashmir willow cricket bats in Srinagar, Kashmir. Its factory was founded in 2015 by Moin Wani's father; since 1 January 2025 Moin Wani has led the business as CEO and sold online. It makes hard tennis bats, soft tennis / tape ball bats and a leather ball bat, with more leather ball bats planned. Free delivery across India.",
+            "description": "Wular Sports is a family-run maker of premium, handcrafted Kashmir willow cricket bats in Srinagar, Kashmir. Its factory was founded in 2015 by Parvez Ahmad Wani (Moin Wani’s father); since 1 January 2025 Moin Wani has led the business as CEO and sold online. It makes hard tennis bats, soft tennis / tape ball bats and a leather ball bat, with more leather ball bats planned. Free delivery across India.",
             "slogan": "Professional-grade Kashmir willow bats for tennis ball and leather ball cricket",
             "knowsAbout": ["Kashmir willow cricket bats", "Hard tennis cricket bats", "Soft tennis cricket bats", "Tape ball cricket bats", "Leather ball cricket bats"],
             "vatID": "01AHZPW4306K1ZU",
@@ -206,13 +219,13 @@ export const AboutView: FC = () => (
             <section className="about-section" id="story">
                 <h2>Our Story: From a Family Factory to an Online Brand</h2>
                 <p>
-                    Wular Sports began in 2015 as a cricket bat factory in Srinagar, started by Moin Wani’s father together with Moin’s
+                    Wular Sports began in 2015 as a cricket bat factory in Srinagar, started by Parvez Ahmad Wani (Moin Wani’s father), together with Moin’s
                     brother. For its first ten years the factory had no website and no social media: customers came to the factory, and
                     the bats were sold by word of mouth across the Kashmir Valley.
                 </p>
                 <p>
                     On 1 January 2025, Moin Wani took over the running of the business as CEO and took Wular Sports online, with this
-                    website, Instagram and YouTube. His father, the founder, still leads manufacturing and quality control in the factory.
+                    website, Instagram and YouTube. His father, founder Parvez Ahmad Wani, still leads manufacturing and quality control in the factory.
                     Moin handles the online store, marketing, social media and customer service. The name comes from Wular Lake, the
                     largest freshwater lake in Jammu and Kashmir.
                 </p>
@@ -232,7 +245,7 @@ export const AboutView: FC = () => (
                     </figure>
                     <div className="about-founder-text">
                         <p>
-                            <strong>Moin Wani is the CEO of Wular Sports and the son of its founder.</strong> He is a cricketer from Lal
+                            <strong>Moin Wani is the CEO of Wular Sports and the son of its founder, Parvez Ahmad Wani.</strong> He is a cricketer from Lal
                             Bazaar, Srinagar, who played leather ball cricket for about ten years and has played tennis ball cricket since
                             2023. Since 1 January 2025 he has run the family business and taken it online.
                         </p>
@@ -295,7 +308,7 @@ export const AboutView: FC = () => (
             <section className="about-section" id="workshop">
                 <h2>Inside Our Srinagar Factory</h2>
                 <p>
-                    Every Wular Sports bat is handcrafted in the family factory in Srinagar, where Moin’s father leads manufacturing and
+                    Every Wular Sports bat is handcrafted in the family factory in Srinagar, where founder Parvez Ahmad Wani leads manufacturing and
                     quality control. A seasoned Kashmir willow cleft is shaped by hand, hard-pressed, fitted with a cane handle, given its
                     scoop, sanded, oiled and knocked in, so it arrives ready to play. These short videos were filmed in the factory. For
                     the step-by-step story, read{' '}

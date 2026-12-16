@@ -10,7 +10,7 @@ export const organizationSchema = {
     "image": "https://wularsports.com/api/photo/repo/assets/images/brand/og-image.jpg",
     "description": "Wular Sports is a handcrafted Kashmiri Willow cricket bat manufacturer based in Srinagar, Jammu & Kashmir, specialising in hard tennis bats.",
     "foundingDate": "2015",
-    "founder": { "@type": "Person", "name": "Moin Wani" },
+    "founder": { "@type": "Person", "@id": "https://wularsports.com/about#founder", "name": "Moin Wani", "jobTitle": "Founder", "url": "https://wularsports.com/about#founder", "image": "https://wularsports.com/images/founder-moin-wani.jpg", "sameAs": ["https://www.linkedin.com/in/moin-wani"] },
     "address": { "@type": "PostalAddress", "addressLocality": "Srinagar", "addressRegion": "Jammu and Kashmir", "addressCountry": "IN" },
     "vatID": "01AHZPW4306K1ZU",
     "contactPoint": { "@type": "ContactPoint", "telephone": "+91-9320622451", "contactType": "customer service", "availableLanguage": ["English", "Hindi", "Urdu"] },

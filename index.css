@@ -7035,3 +7035,35 @@ button.nav-cart { background: none; border: 0; font: inherit; line-height: inher
         font-size: 0.88rem;
     }
 }
+
+/* About page: company timeline */
+.about-timeline {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0 0;
+    border-left: 2px solid rgba(212, 175, 55, 0.4);
+}
+
+.about-timeline li {
+    position: relative;
+    padding: 0 0 1.1rem 1.25rem;
+    color: rgba(255, 255, 255, 0.85);
+    line-height: 1.6;
+    text-align: left;
+}
+
+.about-timeline li::before {
+    content: '';
+    position: absolute;
+    left: -7px;
+    top: 0.45rem;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--golden);
+}
+
+.about-timeline strong {
+    display: block;
+    color: var(--golden);
+}

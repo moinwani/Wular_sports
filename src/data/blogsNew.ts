@@ -185,7 +185,7 @@ export const blogsNew: BlogPost[] = [
         category: 'Guides',
         author: 'Moin Wani',
         date: 'Jul 15, 2026',
-        modifiedAt: '2026-11-28',
+        modifiedAt: '2026-12-16',
         readTime: '8 min read',
         image: 'https://cdn.jsdelivr.net/gh/moinwani/Wular_sports@main/assets/images/products/bahubali/photo_6078080698049826380_w.jpg',
         content: `<p>Hard tennis balls come in a few weight classes, and that weight quietly decides how the ball comes off your bat. A standard 130g ball rewards a balanced, medium-weight Kashmir willow blade, while a 140g or heavier ball asks for a firmer, harder-pressed face with strong edges. Here is exactly how each weight behaves and which Wular Sports hard-tennis bat matches it.</p>
@@ -230,7 +230,7 @@ export const blogsNew: BlogPost[] = [
 <h2>How do you care for a Kashmir willow hard tennis bat?</h2>
 <p>A Kashmir willow hard-tennis bat lasts much longer with a little routine care. Keep it dry and away from moisture, and avoid leaving it in a hot car or in direct sun for long spells, which can dry the willow and cause fine cracks. Give the face a light oiling now and then to keep it supple, and store it flat or upright in a cool, dry place between games. Because every Wular bat leaves Srinagar already knocked and oiled, you can start playing immediately and simply maintain that condition through the season.</p>
 <p>One final note: this guide is about hard tennis balls. If you play with a soft tennis ball instead, that is a lighter, softer game that needs a different, lighter bat — see our <a href="/soft-tennis-bats">soft tennis bats</a> for the right match.</p>
-<p>Written by Moin Wani, founder of Wular Sports. Published Jul 15, 2026.</p>`,
+<p>Written by Moin Wani, CEO of Wular Sports. Published Jul 15, 2026.</p>`,
         faq: [
             {
                 question: "What weight is a standard hard tennis ball?",
@@ -262,7 +262,7 @@ export const blogsNew: BlogPost[] = [
         category: 'Guides',
         author: 'Moin Wani',
         date: 'Jul 15, 2026',
-        modifiedAt: '2026-11-28',
+        modifiedAt: '2026-12-16',
         readTime: '9 min read',
         image: 'https://cdn.jsdelivr.net/gh/moinwani/Wular_sports@main/assets/images/products/ak47-honeycomb/IMG_7834.JPG',
         content: `<p>Hard tennis, soft tennis and tape ball are three very different games, and each one wants a different kind of bat. Hard tennis and tape ball cricket demand a firmer, heavier Kashmir willow blade, while soft tennis cricket needs a light, quick bat with a forgiving scoop profile. Here is exactly how the three formats differ and which Wular Sports bat fits each one.</p>
@@ -310,7 +310,7 @@ export const blogsNew: BlogPost[] = [
 <li><strong>Honeycomb scoop:</strong> strips weight for quick, soft tennis play.</li>
 </ul>
 <p>Every Wular bat is handcrafted from Kashmir willow with a Singapore cane handle and leaves the workshop fully knocked and oiled, so whichever format you choose, the bat is ready to play on arrival. If you are still unsure between hard and soft, a quick look at the ball in your kit bag will settle it: firm and heavy means hard tennis, soft and spongy means soft tennis, and taped up means tape ball.</p>
-<p>Written by Moin Wani, founder of Wular Sports. Published Jul 15, 2026.</p>
+<p>Written by Moin Wani, CEO of Wular Sports. Published Jul 15, 2026.</p>
 <h2>Which format is most common in Indian gully cricket?</h2>
 <p>Hard tennis and tape ball are the two big formats across India's streets, societies and grounds, with hard tennis the default for organised tournaments and tape ball for casual evening games. Soft tennis is more common among juniors, beginners and indoor or low-impact games, where the softer ball keeps the game safe and the equipment forgiving. Knowing which one you actually play most is the fastest way to narrow down the bat — and the quickest way to avoid the mistake of buying a heavy hard-tennis bat for a soft-ball game, or a light soft-tennis bat that gets bullied by a hard ball.</p>
 
@@ -355,12 +355,12 @@ export const blogsNew: BlogPost[] = [
         category: 'Craftsmanship',
         author: 'Moin Wani',
         date: 'Jul 15, 2026',
-        modifiedAt: '2026-11-28',
+        modifiedAt: '2026-12-16',
         readTime: '9 min read',
         image: 'https://cdn.jsdelivr.net/gh/moinwani/Wular_sports@main/assets/images/products/leather-bat/IMG_8444.PNG',
-        content: `<p>Wular Sports is a handcrafted Kashmiri Willow cricket bat manufacturer based in Srinagar, Jammu & Kashmir, India, with a factory running since 2015 and an online store live since 2025. Every bat is made by hand from naturally seasoned willow, fitted with a Singapore cane handle and fully knocked and oiled before it ships. Here is how the craft works, step by step, from founder Moin Wani's workshop to your kit bag.</p>
+        content: `<p>Wular Sports is a handcrafted Kashmiri Willow cricket bat manufacturer based in Srinagar, Jammu & Kashmir, India, with a factory running since 2015 and an online store live since 2025. Every bat is made by hand from naturally seasoned willow, fitted with a cane handle and fully knocked and oiled before it ships. Here is how the craft works, step by step, from the family workshop in Srinagar to your kit bag.</p>
 <h2>Who is behind Wular Sports?</h2>
-<p>Wular Sports was founded by Moin Wani in Srinagar. The workshop has been making bats since 2015, building quietly on the region's long tradition of willow craftsmanship, and moved online in 2025 to reach players across India. The brand's name comes from Wular Lake, the largest freshwater lake in Jammu & Kashmir, and its promise is simple: honest, handcrafted bats at honest prices, with no shortcuts on the willow.</p>
+<p>Wular Sports is a family business in Srinagar. Moin Wani's father founded the bat factory in 2015, together with Moin's brother, and for ten years sold bats by word of mouth across the Kashmir Valley. On 1 January 2025 Moin Wani took over as CEO and took the brand online to reach players across India; his father still leads manufacturing and quality control. The brand's name comes from Wular Lake, the largest freshwater lake in Jammu & Kashmir, and its promise is simple: honest, handcrafted bats at honest prices, with no shortcuts on the willow.</p>
 <h2>Why Kashmir willow?</h2>
 <p>Kashmir willow is grown in the Kashmir Valley and has become one of the most respected bat timbers in the game. It offers an excellent balance of strength and ping at a price that serious club and street cricketers can actually afford. Wular Sports sources this willow and seasons it naturally for one to three years before a single bat is shaped, which is what gives the blades their firm, responsive feel.</p>
 <h2>How is a Wular Sports bat made?</h2>
@@ -396,9 +396,9 @@ export const blogsNew: BlogPost[] = [
 </ul>
 <h2>How to reach the workshop</h2>
 <p>If you want to ask about a bat, check stock or simply talk willow, the team is easy to reach. Message on WhatsApp at +91 93206 22451, email wularsports@gmail.com, or follow @wular.sports on Instagram and @wularsports on YouTube to watch the bats take shape. Whether you are a gully regular or a club cricketer, the same handcrafted standard goes into every blade that leaves Srinagar.</p>
-<p>Written by Moin Wani, founder of Wular Sports. Published Jul 15, 2026.</p>
+<p>Written by Moin Wani, CEO of Wular Sports. Published Jul 15, 2026.</p>
 <h2>How does Wular Sports control quality in the workshop?</h2>
-<p>Every bat passes through the same hands and the same checks before it leaves Srinagar. The willow cleft is inspected for grain and density, shaped to its profile, hard-pressed, and fitted with a Singapore cane handle. Before dispatch the bat is oiled, knocked in and checked for balance, edge shape and finish. Because the workshop is small and founder-run, a single pair of eyes — Moin Wani's — sees each blade through from cleft to courier. That consistency is what keeps the scooped Legacy 1.0, the ramp-scooped Legacy 2.0 and the scooped Bahubali playing to the same standard, bat after bat.</p>
+<p>Every bat passes through the same hands and the same checks before it leaves Srinagar. The willow cleft is inspected for grain and density, shaped to its profile, hard-pressed, and fitted with a Singapore cane handle. Before dispatch the bat is oiled, knocked in and checked for balance, edge shape and finish. Because the workshop is small and family-run, manufacturing and quality control stay with the founder, Moin Wani's father, who sees each blade through from cleft to courier. That consistency is what keeps the scooped Legacy 1.0, the ramp-scooped Legacy 2.0 and the scooped Bahubali playing to the same standard, bat after bat.</p>
 
 <h2>Can I order a customised bat?</h2>
 <p>Yes. Wular Sports offers full customisation for both tennis and leather ball bats, including blade profile, scoop, weight range, length, handle type, toe guard, sticker design and finish. Custom bats are handmade to order from the same seasoned Kashmir willow used in the standard range, so the build quality is identical. To place a custom order, use the customisation section on the <a href="/">homepage</a> or message the workshop directly on WhatsApp at +91 93206 22451 and describe exactly what you want.</p>
@@ -413,7 +413,7 @@ export const blogsNew: BlogPost[] = [
             },
             {
                 question: "Who founded Wular Sports?",
-                answer: "Moin Wani, who runs the Srinagar workshop and oversees every bat from cleft to finish."
+                answer: "Moin Wani's father founded the Wular Sports bat factory in Srinagar in 2015, together with Moin's brother, and still leads manufacturing and quality control. Moin Wani has been CEO since 1 January 2025 and runs the online store, marketing and customer service."
             },
             {
                 question: "How long is the willow seasoned?",

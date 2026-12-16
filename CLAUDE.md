@@ -27,7 +27,7 @@ To keep the site consistent, copy product facts from the live product data (Admi
 
 ## What the SEO/AI-visibility agent has done (Nov 2026)
 
-- Organization schema (founder Moin Wani, foundingDate 2015, Srinagar address, GSTIN) and Product schema (sku, category, material, aggregateRating).
+- Organization schema (foundingDate 2015; CEO Moin Wani — see the 2026-12-16 note on who founded what; Srinagar address, GSTIN) and Product schema (sku, category, material, aggregateRating).
 - AI-readiness: `public/llms.txt`, `public/llms-full.txt`, `public/agents.md`.
 - 11 first-mover 2027/2028 blog posts in `src/data/blogs2027.ts` (bat law, English willow prices, World Cup, IPL, GI tag, Women's Champions Trophy, Asia Cup, WTC Final, Ashes, 2027 calendar hub, Olympics LA28).
 - Comparison hub page `/comparison`.
@@ -35,7 +35,7 @@ To keep the site consistent, copy product facts from the live product data (Admi
 
 ## Recent changes (please keep updated)
 
-- **2026-12-16 (Claude):** About page rebuilt around the founder's own story (Moin Wani: weak left eye from birth, ~10 years of leather ball cricket at Khan Bagh, Lal Bazaar, state-level trials, moved to tennis ball cricket, started Wular Sports for premium professional-grade tennis bats; **more leather ball bats are planned**). Same story added to llms.txt, llms-full.txt and agents.md. Founder photo: `public/images/founder-moin-wani.jpg`; LinkedIn: https://www.linkedin.com/in/moin-wani. Use these facts, not new ones, when mentioning the founder.
+- **2026-12-16 (Claude):** **Who's who (use this everywhere):** Wular Sports' bat factory was founded in Srinagar in 2015 by Moin Wani's **father** (with Moin's brother); sales were word of mouth only until **1 January 2025**, when **Moin Wani became CEO** and took the brand online (website, Instagram, YouTube). Father = founder, leads manufacturing and quality control; Moin = CEO, online store, marketing, social media, customer service. Do NOT call Moin the founder. Moin's story (weak left eye from birth; leather ball cricket from age 14–15 until 2023 at Khan Bagh, Lal Bazaar; state-level trials; tennis ball cricket since 2023; built the premium tennis range) and **plans for more leather ball bats** are on /about and in llms.txt, llms-full.txt, agents.md. Fixed the older "founded by Moin Wani" lines in blogs2027.ts and blogsNew.ts. Photo: `public/images/moin-wani-ceo-wular-sports.jpg`; LinkedIn: https://www.linkedin.com/in/moin-wani.
 - **2026-11-28 (Claude):** all hard/soft tennis bats are now scooped (only leather is non-scoop); returns are now "3-day on defective bats". SEO agent synced blog copy to match on 2026-11-28.
 - **2026-11-28 (Claude):** photos for crawlers now come from the site's own address. Use `sitePhotoUrl()` (src/services/githubService.ts) for any image URL in schema, og:image or AI files: it maps jsDelivr repo photos to `https://wularsports.com/api/photo/repo/...` (1200px, inline). AI chat tools could not load jsDelivr / `/_next/image` photos.
 - **2026-11-28 (Claude):** warranty wording synced to "6-month handle warranty" in `src/data/blogs2027.ts`, `public/llms-full.txt` and `public/agents.md` (some copy still said 1-year). Added the shared product facts list above.

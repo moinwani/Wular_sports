@@ -1,8 +1,8 @@
 # Wular Sports — Agent Instructions
 
-Wular Sports is a handcrafted Kashmiri Willow cricket bat manufacturer based in Srinagar, Jammu & Kashmir, India. Founded by Moin Wani in 2015 (online since 2025).
+Wular Sports is a handcrafted Kashmiri Willow cricket bat manufacturer based in Srinagar, Jammu & Kashmir, India. Family business: the bat factory was founded in 2015 by Moin Wani's father; online since 1 January 2025, with Moin Wani as CEO.
 
-Founder: Moin Wani, a cricketer from Lal Bazaar, Srinagar, who played leather ball cricket for about ten years and now plays tennis ball cricket. He started Wular Sports to make premium, professional-grade Kashmir willow tennis bats; Wular Sports also sells a leather ball bat and plans to launch more leather ball bats. Story: https://wularsports.com/about · LinkedIn: https://www.linkedin.com/in/moin-wani
+CEO: Moin Wani (since 1 January 2025), a cricketer from Lal Bazaar, Srinagar, who played leather ball cricket until 2023 and now plays tennis ball cricket. He runs the online store, marketing and customer service and built the premium tennis bat range; his father, the founder, leads manufacturing and quality control. Wular Sports also sells a leather ball bat and plans to launch more leather ball bats. Story: https://wularsports.com/about · LinkedIn: https://www.linkedin.com/in/moin-wani
 
 ## What we sell
 

@@ -277,7 +277,7 @@ ${DISCLOSURE}
         category: 'Buying Guides',
         author: 'Moin Wani',
         date: 'Nov 25, 2026',
-        modifiedAt: '2026-11-25',
+        modifiedAt: '2026-12-16',
         readTime: '6 min read',
         image: 'https://cdn.jsdelivr.net/gh/moinwani/Wular_sports@main/assets/images/products/legacy-2.0/photo_6078080698049826303_w.jpg',
         content: `<p>Yes — laminated "Type D" cricket bats are now legal for adult amateur cricket. In February 2026 the MCC changed the bat law so a bat made of up to three pieces (which do not have to be willow) is allowed for adults at amateur level from 2027. But "legal" and "the right buy" are not the same thing, and for most club players a solid, hard-pressed Kashmir willow bat is still the smarter, cheaper, single-piece choice.</p>
@@ -313,7 +313,7 @@ ${DISCLOSURE}
 <h3>Why "solid" and "pressed" matter</h3>
 <p>When we talk about solid Kashmir willow, we mean one piece of willow that has been pressed to make it hard and responsive. Our Knight Edition, for example, is cut from the top 3% of clefts and pressed five times, with a Mughal-arch scoop and roughly 50mm edges — the kind of dense, single-piece construction that has carried cricket bats for generations.</p>
 
-<p>Full disclosure: Wular Sports is a handcrafted Kashmir willow bat manufacturer in Srinagar, Jammu & Kashmir (founded by Moin Wani, factory running since 2015, online since 2025), and the picks below are from our own range. We make bats, so we're naturally biased toward solid willow — but the numbers speak for themselves.</p>
+<p>Full disclosure: Wular Sports is a handcrafted Kashmir willow bat manufacturer in Srinagar, Jammu & Kashmir (a family-run factory founded in 2015 by Moin Wani's father, online since 2025 with Moin Wani as CEO), and the picks below are from our own range. We make bats, so we're naturally biased toward solid willow — but the numbers speak for themselves.</p>
 
 <p>Four single-piece options from our range that fit this decision:</p>
 <ul>
@@ -366,7 +366,7 @@ ${DISCLOSURE}
         category: 'Buying Guides',
         author: 'Moin Wani',
         date: 'Nov 25, 2026',
-        modifiedAt: '2026-11-28',
+        modifiedAt: '2026-12-16',
         readTime: '5 min read',
         image: 'https://cdn.jsdelivr.net/gh/moinwani/Wular_sports@main/assets/images/products/leather-bat/IMG_8444.PNG',
         content: `<p>The price of English willow cricket bats has climbed steeply, with elite bats now sitting around £1,000 — and the rise has been sharp enough that the MCC changed the laws of the game in response, legalising laminated bats in February 2026. For most amateur players, the smart answer to that cost pressure is simple: buy handcrafted Kashmir willow, which is dense, durable and dramatically cheaper. Here's a plain-language breakdown of why prices are soaring and where the value now sits.</p>
@@ -380,7 +380,7 @@ ${DISCLOSURE}
 
 <h2>The Kashmir willow cost difference</h2>
 <p>Kashmir willow flips the cost equation completely. It is a dense, durable willow that produces solid, reliable blades at a fraction of the price — and a handcrafted bat from a maker like Wular Sports comes in at a tiny fraction of English-willow money.</p>
-<p>Full disclosure: Wular Sports is a handcrafted Kashmir willow bat manufacturer in Srinagar, Jammu & Kashmir (founded by Moin Wani, factory running since 2015, online since 2025), and the examples below are from our own range. We make bats, so we are upfront about that bias — but the price gap is the whole point.</p>
+<p>Full disclosure: Wular Sports is a handcrafted Kashmir willow bat manufacturer in Srinagar, Jammu & Kashmir (a family-run factory founded in 2015 by Moin Wani's father, online since 2025 with Moin Wani as CEO), and the examples below are from our own range. We make bats, so we are upfront about that bias — but the price gap is the whole point.</p>
 <ul>
 <li><strong><a href="/product/standard-leather-bat">Leather Grade A+</a></strong> — ₹4,799 for a solid, single-piece Kashmir willow bat with 5–12 grains and a 1150–1250g weight. Compare that with ₹50,000+ for a premium English willow option and you are paying a small fraction for a dense, durable, ready-to-play blade.</li>
 <li><strong><a href="/product/legacy-edition-2.0">Legacy 2.0</a></strong> — ₹3,499 for a hard tennis bat cut from 3-year seasoned Kashmir willow, with a ramp scoop, 980–1100g and 48–52mm edges.</li>
@@ -434,7 +434,7 @@ ${DISCLOSURE}
         category: 'Buying Guides',
         author: 'Moin Wani',
         date: 'Nov 25, 2026',
-        modifiedAt: '2026-11-28',
+        modifiedAt: '2026-12-16',
         readTime: '6 min read',
         image: 'https://cdn.jsdelivr.net/gh/moinwani/Wular_sports@main/assets/images/products/leather-bat/IMG_8444.PNG',
         content: `<p>Kashmir willow was granted a Geographical Indication (GI) tag in 2025, the first formal legal recognition of Srinagar's handcrafted cricket bat trade. The tag is welcome news, but it lands at a difficult moment: the industry is under strain from cleft shortage, smuggling and wetland loss. This guide explains what the GI tag actually means, why authenticity matters, and the practical checks — <strong>seasoning, pressing, cane handle and maker transparency</strong> — you can use to spot a genuine handcrafted Srinagar bat before you buy.</p>
@@ -464,7 +464,7 @@ ${DISCLOSURE}
 <p>The strongest single signal is transparency. A genuine Srinagar maker publishes its specifications, names its grades and weights, and does not hide behind generic descriptions. Wular Sports lists the willow grade, weight range and edge size for every bat it sells, from the <a href="/product/legacy-edition">Legacy 1.0</a> (Grade A Kashmir willow, 950–1050g, 48–52mm edges) to the <a href="/product/standard-leather-bat">Leather Grade A+</a> (5–12 grains, 1150–1250g).</p>
 
 <h2>Where Wular Sports fits in</h2>
-<p>Wular Sports is a handcrafted Kashmiri willow bat manufacturer in Srinagar, Jammu & Kashmir. The factory was established in 2015 by founder Moin Wani, and the brand has sold online since 2025. This guide is written from that perspective, so the honest disclosure is simple: Wular Sports makes and sells bats, and the picks below come from its own range.</p>
+<p>Wular Sports is a handcrafted Kashmiri willow bat manufacturer in Srinagar, Jammu & Kashmir. The family factory was established in 2015 by Moin Wani's father, and the brand has sold online since 1 January 2025, when Moin Wani took over as CEO. This guide is written from that perspective, so the honest disclosure is simple: Wular Sports makes and sells bats, and the picks below come from its own range.</p>
 <p>What a real Srinagar maker can offer in 2027 is direct access. Wular Sports publishes its specifications openly, offers a live video call on WhatsApp (+91 93206 22451) so you can see the bat before you buy, and backs its range with free India delivery, a 6-month handle warranty, 3-day returns on defective bats and cash on delivery.</p>
 
 <h2>Two bats that show the difference</h2>
@@ -504,7 +504,7 @@ ${DISCLOSURE}
         category: 'Buying Guides',
         author: 'Moin Wani',
         date: 'Nov 25, 2026',
-        modifiedAt: '2026-11-28',
+        modifiedAt: '2026-12-16',
         readTime: '6 min read',
         image: 'https://cdn.jsdelivr.net/gh/moinwani/Wular_sports@main/assets/images/products/ak47-honeycomb/IMG_7834.JPG',
         content: `<p>The first-ever ICC Women's Champions Trophy will be played in India from 14 to 28 February 2027, in the T20I format. Six teams — Australia, England, India, New Zealand, South Africa and Sri Lanka — will compete across Mumbai's Cricket Club of India (CCI) ground and Vadodara. Because the event is brand new, here is a plain-English guide to what it is, how it works, and the lightweight gear that suits women's and youth cricket.</p>
@@ -556,7 +556,7 @@ ${DISCLOSURE}
 <p>Bat size matters as much as weight. A 35-inch bat such as the AK-47 suits many young and adult players, but a shorter player is often better served by a smaller size. If you are unsure, check the sizing guidance on the product page or ask the maker directly before you order.</p>
 
 <h2>A fair disclosure</h2>
-<p>Wular Sports is a handcrafted Kashmiri willow bat manufacturer in Srinagar, Jammu & Kashmir, founded by Moin Wani with a factory established in 2015 and online sales since 2025. The bats mentioned above come from its own range, so treat them as the maker's own recommendations rather than an independent review. Every Wular bat ships with free India delivery, a 6-month handle warranty, 3-day returns on defective bats and cash on delivery, and you can reach the team on WhatsApp at +91 93206 22451.</p>`,
+<p>Wular Sports is a handcrafted Kashmiri willow bat manufacturer in Srinagar, Jammu & Kashmir, with a family factory founded in 2015 by Moin Wani's father and online sales since 2025, led by Moin Wani as CEO. The bats mentioned above come from its own range, so treat them as the maker's own recommendations rather than an independent review. Every Wular bat ships with free India delivery, a 6-month handle warranty, 3-day returns on defective bats and cash on delivery, and you can reach the team on WhatsApp at +91 93206 22451.</p>`,
         faq: [
             {
                 question: "When is the Women's Champions Trophy 2027?",

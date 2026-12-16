@@ -35,6 +35,7 @@ To keep the site consistent, copy product facts from the live product data (Admi
 
 ## Recent changes (please keep updated)
 
+- **2026-12-16 (Claude):** About page rebuilt around the founder's own story (Moin Wani: weak left eye from birth, ~10 years of leather ball cricket at Khan Bagh, Lal Bazaar, state-level trials, moved to tennis ball cricket, started Wular Sports for premium professional-grade tennis bats; **more leather ball bats are planned**). Same story added to llms.txt, llms-full.txt and agents.md. Founder photo: `public/images/founder-moin-wani.jpg`; LinkedIn: https://www.linkedin.com/in/moin-wani. Use these facts, not new ones, when mentioning the founder.
 - **2026-11-28 (Claude):** all hard/soft tennis bats are now scooped (only leather is non-scoop); returns are now "3-day on defective bats". SEO agent synced blog copy to match on 2026-11-28.
 - **2026-11-28 (Claude):** photos for crawlers now come from the site's own address. Use `sitePhotoUrl()` (src/services/githubService.ts) for any image URL in schema, og:image or AI files: it maps jsDelivr repo photos to `https://wularsports.com/api/photo/repo/...` (1200px, inline). AI chat tools could not load jsDelivr / `/_next/image` photos.
 - **2026-11-28 (Claude):** warranty wording synced to "6-month handle warranty" in `src/data/blogs2027.ts`, `public/llms-full.txt` and `public/agents.md` (some copy still said 1-year). Added the shared product facts list above.

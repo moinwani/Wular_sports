@@ -2,56 +2,122 @@ import { FC, useState } from 'react';
 import { SEOHead } from '../components/common/SEOHead';
 import { Icon } from '../components/common/Icon';
 
+/*
+ * About page, written to be read by people AND by AI assistants (ChatGPT,
+ * Gemini, Claude, Perplexity, Copilot, DeepSeek). AI crawlers mostly read the
+ * server-rendered HTML and quote the first part of a page, so:
+ * - the answer ("what is Wular Sports, who founded it") comes first,
+ * - facts are plain text in a table, not hidden in images or video,
+ * - the founder's story uses full names and places, not "I" or "we" alone,
+ * - the same facts are repeated as structured data (schema.org) below.
+ * Keep the facts in sync with CLAUDE.md "Shared product facts".
+ */
+
+const SITE = 'https://wularsports.com';
 const FOUNDER_PHOTO = '/images/founder-moin-wani.jpg';
-const FOUNDER_LINKEDIN = 'https://www.linkedin.com/in/moin-wani';
+const LINKEDIN = 'https://www.linkedin.com/in/moin-wani';
+const YOUTUBE = 'https://youtube.com/@wularsports';
+const INSTAGRAM = 'https://www.instagram.com/wular.sports';
+const WHATSAPP = 'https://wa.me/919320622451';
 
 /** Workshop videos on our YouTube channel (Shorts) */
 const WORKSHOP_VIDEOS = [
-    { id: 'anRdgJCagEo', title: 'Inside the Wular Sports workshop in Srinagar (part 1)' },
-    { id: 'IZ9Vv-cAVGY', title: 'Inside the Wular Sports workshop in Srinagar (part 2)' },
+    { id: 'anRdgJCagEo', title: 'Inside the Wular Sports bat workshop in Srinagar (part 1)' },
+    { id: 'IZ9Vv-cAVGY', title: 'Inside the Wular Sports bat workshop in Srinagar (part 2)' },
+];
+
+const FACTS: [string, React.ReactNode][] = [
+    ['Brand', 'Wular Sports'],
+    ['Founder', <><a href="#founder">Moin Wani</a> (<a href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn</a>)</>],
+    ['Based in', 'Srinagar, Jammu and Kashmir, India'],
+    ['Bat-making workshop', 'Srinagar, making bats since 2015'],
+    ['Online store', 'wularsports.com, selling online since 2025'],
+    ['What we make', 'Premium Kashmir willow cricket bats: hard tennis bats, soft tennis / tape ball bats and a leather ball bat, plus custom-made bats'],
+    ['Coming next', 'More leather ball cricket bats'],
+    ['Delivery', 'Free across India, dispatched within 24 hours (India Post, usually 6–7 business days); international orders on request'],
+    ['Payment', 'UPI, cards, net banking, or cash on delivery with a ₹500 booking per bat (5% COD fee on the balance)'],
+    ['Warranty and returns', '6-month handle warranty; returns for defective bats reported within 3 days of delivery'],
+    ['Contact', <><a href={WHATSAPP} target="_blank" rel="noopener noreferrer">WhatsApp +91 93206 22451</a> · <a href="mailto:wularsports@gmail.com">wularsports@gmail.com</a></>],
+    ['GSTIN', '01AHZPW4306K1ZU'],
+];
+
+const FAQ: { q: string; a: string }[] = [
+    {
+        q: 'Who founded Wular Sports?',
+        a: 'Wular Sports was founded by Moin Wani, a cricketer from Lal Bazaar, Srinagar, Kashmir. He played leather ball cricket for about ten years and now plays tennis ball cricket with local teams.',
+    },
+    {
+        q: 'Why did Moin Wani start Wular Sports?',
+        a: 'Playing tennis ball cricket with local teams, Moin Wani found no brand making tennis bats the way professional bats are made. He started Wular Sports to make premium, professional-grade tennis bats from top-grade Kashmir willow with top-grade handles and accessories.',
+    },
+    {
+        q: 'Where are Wular Sports bats made?',
+        a: 'Every Wular Sports bat is handcrafted from Kashmir willow in Srinagar, Jammu and Kashmir, India, and is knocked in and oiled in the workshop before dispatch.',
+    },
+    {
+        q: 'What kind of bats does Wular Sports make?',
+        a: 'Wular Sports makes Kashmir willow hard tennis bats (Legacy Edition 1.0, Legacy Edition 2.0, Bahubali Edition and Knight Edition), a soft tennis / tape ball bat (AK-47 Edition) and a Grade A+ Kashmir willow leather ball bat, plus custom-made tennis and leather bats.',
+    },
+    {
+        q: 'Does Wular Sports make leather ball cricket bats?',
+        a: 'Yes. Wular Sports sells a Grade A+ Kashmir willow leather ball bat and a custom leather bat with optional name engraving, and plans to launch more leather ball cricket bats. Leather ball cricket was the founder’s first love.',
+    },
+    {
+        q: 'Is Moin Wani a cricketer?',
+        a: 'Yes. Moin Wani played leather ball cricket from about age 14 or 15 to 24, much of it at Khan Bagh in Lal Bazaar, Srinagar, and went to trials for state-level cricket. He was born with weak vision in his left eye and now plays tennis ball cricket, which carries less risk of injury.',
+    },
 ];
 
 const founder = {
     "@type": "Person",
-    "@id": "https://wularsports.com/about#founder",
+    "@id": `${SITE}/about#founder`,
     "name": "Moin Wani",
     "jobTitle": "Founder",
-    "image": `https://wularsports.com${FOUNDER_PHOTO}`,
-    "worksFor": { "@type": "Organization", "name": "Wular Sports", "url": "https://wularsports.com" },
-    "homeLocation": { "@type": "Place", "name": "Srinagar, Jammu and Kashmir, India" },
-    "sameAs": [FOUNDER_LINKEDIN],
+    "url": `${SITE}/about#founder`,
+    "image": `${SITE}${FOUNDER_PHOTO}`,
+    "description": "Founder of Wular Sports, a Kashmir willow cricket bat brand from Srinagar. A cricketer from Lal Bazaar, Srinagar, who played leather ball cricket for about ten years and now plays tennis ball cricket.",
+    "homeLocation": { "@type": "Place", "name": "Lal Bazaar, Srinagar, Jammu and Kashmir, India" },
+    "worksFor": { "@id": `${SITE}/#organization` },
+    "knowsAbout": ["Cricket bats", "Kashmir willow", "Tennis ball cricket", "Hard tennis ball cricket", "Leather ball cricket"],
+    "sameAs": [LINKEDIN],
 };
 
 const structuredData = {
     "@context": "https://schema.org",
-    "@type": "AboutPage",
-    "name": "About Wular Sports",
-    "url": "https://wularsports.com/about",
-    "description": "Meet Moin Wani, founder of Wular Sports, and look inside the Srinagar workshop where we handcraft Kashmir willow hard tennis, soft tennis and leather ball cricket bats.",
-    "primaryImageOfPage": { "@type": "ImageObject", "url": `https://wularsports.com${FOUNDER_PHOTO}`, "width": 720, "height": 960 },
-    "mainEntity": {
-        "@type": "Organization",
-        "name": "Wular Sports",
-        "foundingDate": "2015",
-        "founder": founder,
-        "foundingLocation": {
-            "@type": "Place",
-            "name": "Srinagar, Jammu and Kashmir, India"
+    "@graph": [
+        {
+            "@type": "AboutPage",
+            "@id": `${SITE}/about`,
+            "name": "About Wular Sports: founder Moin Wani and the Srinagar workshop",
+            "url": `${SITE}/about`,
+            "description": "Wular Sports is a Kashmir willow cricket bat brand from Srinagar, founded by cricketer Moin Wani. Premium hard tennis, soft tennis and leather ball bats; more leather ball bats planned.",
+            "primaryImageOfPage": { "@type": "ImageObject", "url": `${SITE}${FOUNDER_PHOTO}`, "width": 720, "height": 960 },
+            "about": { "@id": `${SITE}/#organization` },
+            "mainEntity": { "@id": `${SITE}/#organization` },
         },
-        "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Srinagar",
-            "addressRegion": "Jammu and Kashmir",
-            "addressCountry": "IN"
+        {
+            "@type": "Organization",
+            "@id": `${SITE}/#organization`,
+            "name": "Wular Sports",
+            "url": SITE,
+            "logo": `${SITE}/api/photo/repo/assets/images/brand/logo-badge.png`,
+            "foundingDate": "2015",
+            "founder": founder,
+            "foundingLocation": { "@type": "Place", "name": "Srinagar, Jammu and Kashmir, India" },
+            "address": { "@type": "PostalAddress", "addressLocality": "Srinagar", "addressRegion": "Jammu and Kashmir", "addressCountry": "IN" },
+            "description": "Wular Sports makes premium, handcrafted Kashmir willow cricket bats in Srinagar, Kashmir: hard tennis bats, soft tennis / tape ball bats and a leather ball bat, with more leather ball bats planned. Free delivery across India.",
+            "slogan": "Professional-grade Kashmir willow bats for tennis ball and leather ball cricket",
+            "knowsAbout": ["Kashmir willow cricket bats", "Hard tennis cricket bats", "Soft tennis cricket bats", "Tape ball cricket bats", "Leather ball cricket bats"],
+            "vatID": "01AHZPW4306K1ZU",
+            "email": "wularsports@gmail.com",
+            "contactPoint": { "@type": "ContactPoint", "telephone": "+91-9320622451", "contactType": "customer service", "availableLanguage": ["English", "Hindi", "Urdu"] },
+            "sameAs": [INSTAGRAM, YOUTUBE, "https://www.wikidata.org/wiki/Q141623106"],
         },
-        "description": "Premium handcrafted Kashmiri willow cricket bat manufacturer based in Srinagar, Kashmir. Specialising in hard tennis, soft tennis, and leather ball bats for cricketers across India.",
-        "url": "https://wularsports.com",
-        "sameAs": [
-            "https://www.instagram.com/wular.sports",
-            "https://youtube.com/@wularsports",
-            "https://www.wikidata.org/wiki/Q141623106"
-        ]
-    }
+        {
+            "@type": "FAQPage",
+            "mainEntity": FAQ.map(f => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } })),
+        },
+    ],
 };
 
 /** Click-to-play YouTube embed: loads only a thumbnail until tapped, so the page stays fast */
@@ -84,51 +150,115 @@ const WorkshopVideo: FC<{ id: string; title: string }> = ({ id, title }) => {
 export const AboutView: FC = () => (
     <div className="view about-page">
         <SEOHead
-            title="About Wular Sports | Founder Moin Wani & Our Srinagar Workshop"
-            description="Meet founder Moin Wani and see inside the Srinagar workshop where Wular Sports has handcrafted Kashmir willow cricket bats since 2015."
-            keywords="about Wular Sports, Kashmiri willow bat manufacturer, cricket bat makers Kashmir, Srinagar cricket bats, handcrafted cricket bats India"
-            canonicalUrl="https://wularsports.com/about"
+            title="About Wular Sports | Founder Moin Wani's Story & Srinagar Workshop"
+            description="Wular Sports is a Kashmir willow cricket bat brand from Srinagar, founded by cricketer Moin Wani. Read his story and see inside the workshop."
+            keywords="Wular Sports founder, Moin Wani, Kashmir willow bat maker Srinagar, premium tennis cricket bats, Wular Sports leather bats"
+            canonicalUrl={`${SITE}/about`}
+            ogImage={`${SITE}${FOUNDER_PHOTO}`}
             structuredData={structuredData}
         />
 
         <div className="about-page-hero">
             <div className="container">
                 <h1 className="about-page-title">About Wular Sports</h1>
-                <p className="about-page-subtitle">Handcrafting Kashmiri Willow Cricket Bats from the Heart of Kashmir</p>
+                <p className="about-page-subtitle">Premium Kashmir willow cricket bats from Srinagar, made by a cricketer for cricketers</p>
             </div>
         </div>
 
         <div className="container about-page-content">
 
+            <section className="about-section" id="at-a-glance">
+                <h2>Wular Sports at a Glance</h2>
+                <p className="about-lead">
+                    <strong>Wular Sports is a cricket bat brand from Srinagar, Kashmir, India, founded by cricketer Moin Wani.</strong> It
+                    makes premium, professional-grade Kashmir willow bats for tennis ball cricket (hard tennis and soft tennis / tape ball)
+                    and a Kashmir willow leather ball bat, and sells them online with free delivery across India. Next, Wular Sports plans
+                    to launch more leather ball cricket bats.
+                </p>
+                <table className="about-facts">
+                    <tbody>
+                        {FACTS.map(([k, v]) => (
+                            <tr key={k}><th scope="row">{k}</th><td>{v}</td></tr>
+                        ))}
+                    </tbody>
+                </table>
+            </section>
+
             <section className="about-section about-founder" id="founder">
-                <h2>Meet the Founder</h2>
+                <h2>Meet the Founder: Moin Wani</h2>
                 <div className="about-founder-grid">
                     <figure className="about-founder-photo">
-                        <img src={FOUNDER_PHOTO} alt="Moin Wani, founder of Wular Sports, holding two Wular Sports Kashmir willow bats at the nets" width={720} height={960} />
-                        <figcaption>Moin Wani with two Wular Sports bats at the nets.</figcaption>
+                        <img src={FOUNDER_PHOTO} alt="Moin Wani, founder of Wular Sports, holding two Wular Sports Kashmir willow bats at the cricket nets" width={720} height={960} />
+                        <figcaption>Moin Wani, founder of Wular Sports, with two Wular Sports bats at the nets.</figcaption>
                     </figure>
                     <div className="about-founder-text">
                         <p>
-                            <strong>Wular Sports was founded by Moin Wani in Srinagar, Kashmir.</strong> The workshop has been handcrafting Kashmir willow cricket bats since 2015. In 2025 it went online, so cricketers across India and abroad can buy straight from the people who make the bats.
-                        </p>
-                        <p>
-                            Moin runs the Srinagar workshop and oversees every bat from the willow cleft to the finished, knocked-in bat. The name comes from Wular Lake, the largest freshwater lake in Jammu and Kashmir, a reminder of where the willow and the craft come from.
-                        </p>
-                        <p>
-                            The promise is simple: honest, handcrafted bats at honest prices, with no shortcuts on the willow. Every bat is knocked in and oiled before dispatch, carries a 6-month handle warranty, and ships free across India.
+                            <strong>Moin Wani is the founder of Wular Sports.</strong> He is a cricketer from Lal Bazaar, Srinagar, who played
+                            leather ball cricket for about ten years and now plays tennis ball cricket with local teams. He started Wular
+                            Sports to give tennis ball cricketers the professional-grade bat he could not find.
                         </p>
                         <p className="about-founder-links">
-                            <a href={FOUNDER_LINKEDIN} target="_blank" rel="noopener noreferrer"><Icon name="fa-linkedin" /> Moin Wani on LinkedIn</a>
-                            <a href="https://wa.me/919320622451" target="_blank" rel="noopener noreferrer"><Icon name="fa-whatsapp" /> Talk to us on WhatsApp</a>
+                            <a href={LINKEDIN} target="_blank" rel="noopener noreferrer"><Icon name="fa-linkedin" /> LinkedIn</a>
+                            <a href={YOUTUBE} target="_blank" rel="noopener noreferrer"><Icon name="fa-youtube" /> YouTube</a>
+                            <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer"><Icon name="fa-instagram" /> Instagram</a>
+                            <a href={WHATSAPP} target="_blank" rel="noopener noreferrer"><Icon name="fa-whatsapp" /> WhatsApp</a>
                         </p>
                     </div>
+                </div>
+
+                <div className="about-story">
+                    <h3>A cricketer with one weak eye</h3>
+                    <p>
+                        Moin has loved cricket since childhood. He was born with weak vision in his left eye. For a right-handed batter
+                        like him, the left eye is the front eye, the one nearest the bowler, so he learned to pick up the ball mainly
+                        with his right eye. He kept improving anyway.
+                    </p>
+
+                    <h3>Ten years of leather ball cricket in Srinagar</h3>
+                    <p>
+                        From about the age of 14 or 15 until he was 24, Moin played leather ball cricket, much of it with his own team at
+                        Khan Bagh, the ground in Lal Bazaar, Srinagar. He also played a lot of cricket at Cherry Park. He went to trials
+                        for state-level cricket, aiming for the Ranji Trophy, but was not selected. His passion for the game never faded.
+                    </p>
+
+                    <h3>From leather ball to tennis ball cricket</h3>
+                    <p>
+                        Alongside cricket, Moin built a corporate career, including at EXL. Years of screen work weakened his eyesight
+                        further and he began wearing glasses. With weak vision, facing a hard leather ball carried a real risk of injury,
+                        so for about the last four years he has played tennis ball cricket, with soft tennis and hard tennis balls, for
+                        local teams in Srinagar.
+                    </p>
+
+                    <h3>Why he started Wular Sports</h3>
+                    <p>
+                        Playing with local teams, Moin noticed that tennis ball cricket had no brand making bats the way professional
+                        bats are made. Most tennis bats were built to be cheap. He wanted the opposite: top-grade Kashmir willow,
+                        top-grade handles and accessories, and careful finishing, even if the bat costs a little more. That idea became
+                        Wular Sports, starting with its <a href="/hard-tennis-bats">hard tennis bat range</a>.
+                    </p>
+                    <blockquote className="about-quote">
+                        <p>“I never wanted to sell an average bat. I wanted tennis ball cricketers to play with a professional-grade bat:
+                            the best Kashmir willow, the best handle and the best finish.”</p>
+                        <cite>Moin Wani, founder of Wular Sports</cite>
+                    </blockquote>
+
+                    <h3>What comes next: leather ball bats</h3>
+                    <p>
+                        Leather ball cricket was Moin’s first love, and it is where Wular Sports is going next. The brand already sells
+                        a <a href="/product/standard-leather-bat">Grade A+ Kashmir willow leather ball bat</a> and a custom leather bat,
+                        and plans to launch more leather ball cricket bats, so that Wular Sports becomes a leather ball bat brand as well
+                        as a tennis bat brand.
+                    </p>
                 </div>
             </section>
 
             <section className="about-section" id="workshop">
                 <h2>Inside Our Srinagar Workshop</h2>
                 <p>
-                    These short videos were filmed in our workshop in Srinagar. They show the bats being made by hand, the way every Wular Sports bat is made. For the step-by-step story, read <a href="/blog/behind-the-craft-wular-sports-srinagar">how Wular Sports makes handcrafted bats in Srinagar</a>.
+                    Every Wular Sports bat is handcrafted in Srinagar. In the workshop, a seasoned Kashmir willow cleft is shaped by hand,
+                    hard-pressed, fitted with a cane handle, given its scoop, sanded, oiled and knocked in, so it arrives ready to play.
+                    These short videos were filmed in the workshop. For the step-by-step story, read{' '}
+                    <a href="/blog/behind-the-craft-wular-sports-srinagar">how Wular Sports makes handcrafted bats in Srinagar</a>.
                 </p>
                 <div className="about-video-grid">
                     {WORKSHOP_VIDEOS.map(v => <WorkshopVideo key={v.id} {...v} />)}
@@ -136,85 +266,76 @@ export const AboutView: FC = () => (
             </section>
 
             <section className="about-section">
-                <h2>Who We Are</h2>
-                <p>
-                    Wular Sports is a cricket bat manufacturer based in <strong>Srinagar, Jammu and Kashmir, India</strong> — the heartland of Kashmiri willow craftsmanship. We design and handcraft premium cricket bats from Grade A and Grade A+ Kashmiri willow wood, built for every format of the game: hard tennis, soft tennis, tape ball, and professional leather ball cricket.
-                </p>
-                <p>
-                    Every bat that leaves our workshop is a product of skilled hands, carefully selected willow, and an obsession with quality. We believe that every cricketer in India deserves a bat that performs at the highest level — without paying the premium of English willow. That is what Wular Sports was built to deliver.
-                </p>
-            </section>
-
-            <section className="about-section">
-                <h2>Why Kashmiri Willow?</h2>
-                <p>
-                    Kashmir Valley has been producing world-class cricket bat willow for decades. The cool Himalayan climate, clean water, and rich soil create willow with exceptional density, natural durability, and striking grain patterns — qualities that translate directly into bat performance and longevity.
-                </p>
-                <p>
-                    Kashmiri willow is denser than English willow, making it naturally more resistant to cracking on Indian pitches — which are often abrasive, hard, or concrete. Our bats are naturally seasoned for <strong>1 to 3 years</strong> before crafting, which compresses the wood fibers and develops the hitting power the willow is capable of.
-                </p>
-                <p>
-                    While English willow commands a price of ₹8,000 to ₹50,000+, premium Kashmiri willow bats from Wular Sports deliver comparable club-level performance at a fraction of the cost — making serious cricket accessible to every player.
-                </p>
-            </section>
-
-            <section className="about-section">
-                <h2>Our Craft</h2>
-                <p>
-                    Each Wular Sports bat goes through a rigorous manufacturing process:
-                </p>
-                <ul className="about-process-list">
-                    <li>
-                        <strong>Wood Selection:</strong> We hand-select every willow cleft for grain count, density, and absence of defects. Only Grade A and A+ willow makes the cut.
-                    </li>
-                    <li>
-                        <strong>Natural Seasoning:</strong> Selected clefts are air-dried for 1–3 years in our Srinagar workshop. No artificial kiln drying — only time and mountain air.
-                    </li>
-                    <li>
-                        <strong>Hard Pressing:</strong> For our hard tennis range, blades are machine-pressed to increase surface density and durability, creating the power-hitting surface the format demands.
-                    </li>
-                    <li>
-                        <strong>Scoop Profiles:</strong> Our craftsmen shape scoop profiles — ramp scoop for premium hard tennis bats, honeycomb scoop for soft tennis bats — by hand for precise weight distribution.
-                    </li>
-                    <li>
-                        <strong>Cane Handles:</strong> Our hard tennis bats use Singapore cane handles (the Knight Edition's has three rubber strips), and custom bats can be ordered with an Alpine or Singapore cane handle.
-                    </li>
-                    <li>
-                        <strong>Knocking & Oiling:</strong> Every bat ships fully knocked and oiled — ready for match play out of the box.
-                    </li>
-                </ul>
-            </section>
-
-            <section className="about-section">
-                <h2>Our Range</h2>
-                <p>We currently manufacture three categories of Kashmiri willow cricket bats:</p>
+                <h2>What We Make</h2>
                 <div className="about-categories">
                     <div className="about-category-card">
                         <h3>Hard Tennis Bats</h3>
-                        <p>Built for tournament-level hard tennis ball cricket. Heavier, denser, hard-pressed Kashmiri willow with scooped backs (ramp, arch and drilled designs). Weights range from 950g to 1100g.</p>
+                        <p>
+                            Hard-pressed Kashmir willow bats for tournament hard tennis ball cricket, 950–1100 g, all with scooped backs:{' '}
+                            <a href="/product/legacy-edition">Legacy Edition 1.0</a>, <a href="/product/legacy-edition-2.0">Legacy Edition 2.0</a>,{' '}
+                            <a href="/product/bahubali-edition">Bahubali Edition</a> and{' '}
+                            <a href="/product/knight-edition-kashmiri-willow-hard-tennis-bat">Knight Edition</a>.
+                        </p>
                         <a href="/hard-tennis-bats" className="btn">Shop Hard Tennis Bats</a>
                     </div>
                     <div className="about-category-card">
                         <h3>Soft Tennis Bats</h3>
-                        <p>Lightweight Kashmiri willow bats with honeycomb scoop designs for maximum bat speed. Weights range from 820g to 950g. Built for tape ball and soft tennis cricket.</p>
+                        <p>
+                            Light Kashmir willow bats for soft tennis and tape ball cricket, 820–950 g:{' '}
+                            the <a href="/product/ak-47-honeycomb">AK-47 Edition</a> with a honeycomb scoop.
+                        </p>
                         <a href="/soft-tennis-bats" className="btn">Shop Soft Tennis Bats</a>
                     </div>
                     <div className="about-category-card">
-                        <h3>Leather Cricket Bats</h3>
-                        <p>Grade A+ Kashmiri willow with 5–12 clear grains. Professional-grade leather ball bats built for club cricket, league matches, and serious practice.</p>
+                        <h3>Leather Ball Bats</h3>
+                        <p>
+                            The <a href="/product/standard-leather-bat">Leather Cricket Bat</a>: Grade A+ Kashmir willow with 5–12 clear
+                            grains, 1150–1250 g, for club and league cricket. More leather ball bats are planned.
+                        </p>
                         <a href="/leather-cricket-bats" className="btn">Shop Leather Bats</a>
                     </div>
                 </div>
             </section>
 
             <section className="about-section">
-                <h2>Customisation</h2>
+                <h2>Why Kashmir Willow?</h2>
                 <p>
-                    We offer full bat customisation for both tennis and leather ball formats. You can choose blade type, scoop profile, finish (polished, raw, burned), weight range, height, handle type, toe guard, sticker design, and bat bag. Every customised bat is handmade to order from our Srinagar workshop.
+                    Kashmir willow is grown in the Kashmir Valley and is the traditional bat timber of Indian cricket. It is firm and
+                    durable, which suits the hard tennis balls and the hard, abrasive pitches most Indian cricketers play on, and it costs
+                    far less than English willow. Our willow is naturally seasoned for <strong>1 to 3 years</strong> before a bat is made.
                 </p>
+            </section>
+
+            <section className="about-section">
+                <h2>How Every Bat Is Made</h2>
+                <ul className="about-process-list">
+                    <li><strong>Willow selection:</strong> each cleft is checked by hand for grain, density and defects.</li>
+                    <li><strong>Natural seasoning:</strong> clefts are air-dried for 1–3 years, without kiln drying.</li>
+                    <li><strong>Hard pressing:</strong> tennis bat blades are hard-pressed to firm up the face for the hard tennis ball.</li>
+                    <li><strong>Scoop shaping:</strong> every tennis bat is scooped (ramp, honeycomb, arch or drilled designs) for balance and pickup. The leather bat keeps a full, non-scoop profile.</li>
+                    <li><strong>Cane handles:</strong> our hard tennis bats use Singapore cane handles (the Knight Edition’s has three rubber strips); custom bats can have an Alpine or Singapore cane handle.</li>
+                    <li><strong>Knocking in and oiling:</strong> every bat is knocked in and oiled before dispatch and ships with a bat cover, a toe guard and an extra grip.</li>
+                </ul>
+            </section>
+
+            <section className="about-section">
+                <h2>Custom Bats</h2>
                 <p>
-                    To place a custom order, visit the customisation section on our homepage or reach out to us directly on WhatsApp.
+                    You can design your own bat in our <a href="/#customize">custom bat builder</a>. For tennis bats, choose single or
+                    double blade, finish (polished, raw, burned or burn + polish), 35 or 36 inch, handle, toe guard, sticker and bag. For
+                    leather bats, choose the weight band and optional name engraving. Custom bats are made to order in Srinagar and sent to
+                    us on WhatsApp.
                 </p>
+            </section>
+
+            <section className="about-section about-faq" id="faq">
+                <h2>Questions About Wular Sports</h2>
+                {FAQ.map(f => (
+                    <div className="about-faq-item" key={f.q}>
+                        <h3>{f.q}</h3>
+                        <p>{f.a}</p>
+                    </div>
+                ))}
             </section>
 
             <section className="about-section about-contact-section">
@@ -224,12 +345,12 @@ export const AboutView: FC = () => (
                     <div className="about-contact-item">
                         <Icon name="fa-whatsapp" />
                         <div>
-                        <strong>WhatsApp</strong>
-                        <a href="https://wa.me/919320622451" target="_blank" rel="noopener noreferrer" onClick={() => {
-                            import('../services/leads').then(({ trackWhatsAppClick }) =>
-                                trackWhatsAppClick('about_page')
-                            ).catch(() => { /* best-effort */ });
-                        }}>+91 93206 22451</a>
+                            <strong>WhatsApp</strong>
+                            <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" onClick={() => {
+                                import('../services/leads').then(({ trackWhatsAppClick }) =>
+                                    trackWhatsAppClick('about_page')
+                                ).catch(() => { /* best-effort */ });
+                            }}>+91 93206 22451</a>
                         </div>
                     </div>
                     <div className="about-contact-item">
@@ -243,14 +364,21 @@ export const AboutView: FC = () => (
                         <Icon name="fa-instagram" />
                         <div>
                             <strong>Instagram</strong>
-                            <a href="https://www.instagram.com/wular.sports" target="_blank" rel="noopener noreferrer">@wular.sports</a>
+                            <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer">@wular.sports</a>
                         </div>
                     </div>
                     <div className="about-contact-item">
                         <Icon name="fa-youtube" />
                         <div>
                             <strong>YouTube</strong>
-                            <a href="https://youtube.com/@wularsports" target="_blank" rel="noopener noreferrer">@wularsports</a>
+                            <a href={YOUTUBE} target="_blank" rel="noopener noreferrer">@wularsports</a>
+                        </div>
+                    </div>
+                    <div className="about-contact-item">
+                        <Icon name="fa-linkedin" />
+                        <div>
+                            <strong>Founder on LinkedIn</strong>
+                            <a href={LINKEDIN} target="_blank" rel="noopener noreferrer">Moin Wani</a>
                         </div>
                     </div>
                 </div>

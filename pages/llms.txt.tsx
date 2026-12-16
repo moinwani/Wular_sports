@@ -39,6 +39,10 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
         '',
         'Wular Sports is a cricket bat maker based in Srinagar, Jammu and Kashmir, India, specialising in Kashmir willow bats for tennis ball cricket (hard tennis and soft tennis / tape ball) and for leather ball cricket. Founded by Moin Wani. Every bat is made from naturally seasoned Kashmir willow, hard-pressed, fitted with a cane handle, and shipped knocked-in and oiled with a bat cover, toe guard and extra grip.',
         '',
+        '## Founder',
+        '',
+        `Wular Sports was founded by Moin Wani, a cricketer from Lal Bazaar, Srinagar. Born with weak vision in his left eye, he played leather ball cricket for about ten years (from age 14–15 to 24, much of it at Khan Bagh, Lal Bazaar) and went to trials for state-level cricket. Worsening eyesight moved him to tennis ball cricket, which he has played with local teams for about four years. Finding no brand that made tennis bats to a professional standard, he started Wular Sports to make premium, professional-grade Kashmir willow tennis bats with top-grade willow, handles and accessories. Leather ball cricket was his first love: Wular Sports already sells a Kashmir willow leather ball bat and plans to launch more leather ball bats. Founder story: ${SITE}/about#founder · LinkedIn: https://www.linkedin.com/in/moin-wani`,
+        '',
         '## Key facts',
         '',
         `- Price range: ${priceRange(products)} (Indian rupees), free delivery across India included`,
@@ -71,10 +75,11 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
         '## More',
         '',
         `- [Bat comparison](${SITE}/comparison): Wular Sports hard tennis bats side by side`,
-        `- [About Wular Sports](${SITE}/about): the workshop, the craft and the people`,
+        `- [About Wular Sports](${SITE}/about): founder Moin Wani's story, workshop videos and key facts`,
         `- [Return policy](${SITE}/return-policy)`,
         '- Instagram: https://www.instagram.com/wular.sports',
         '- YouTube: https://youtube.com/@wularsports',
+        '- Founder on LinkedIn: https://www.linkedin.com/in/moin-wani',
         '',
     ].join('\n');
 

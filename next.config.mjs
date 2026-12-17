@@ -4,21 +4,14 @@ const nextConfig = {
     reactStrictMode: true,
     poweredByHeader: false,
     images: {
-        remotePatterns: [
-            { protocol: 'https', hostname: 'cdn.jsdelivr.net' },
-            // Product photos uploaded from the admin panel
-            { protocol: 'https', hostname: '*.public.blob.vercel-storage.com' },
-            // YouTube thumbnails on the reviews strip — resized, WebP, cached a month (YouTube's own cache is 2h)
-            { protocol: 'https', hostname: 'i.ytimg.com', pathname: '/vi/**' },
-        ],
-        formats: ['image/webp', 'image/avif'],
-        deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048],
-        // Photo links carry a fingerprint (?v=…) or are unique uploads, so a
-        // resized photo can be kept for a month instead of being redone every minute
-        minimumCacheTTL: 2678400,
-        // Show resized photos as images, not as a file download (Next's default is
-        // 'attachment', which made AI tools and some apps treat them as downloads)
-        contentDispositionType: 'inline',
+        // Photos are resized WITHOUT Vercel Image Optimization (metered on the free
+        // plan): repo photos are resized at build time (scripts/resize-images.mjs →
+        // public/img), admin uploads by /api/photo/products?w=… — see the loader.
+        // deviceSizes + imageSizes must match WIDTHS in the loader and the script.
+        loader: 'custom',
+        loaderFile: './src/utils/imageLoader.ts',
+        deviceSizes: [640, 828, 1200, 1600],
+        imageSizes: [128, 256, 384],
     },
     async redirects() {
         // Blog posts taken off the site → the post that replaced each one

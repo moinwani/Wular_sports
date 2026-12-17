@@ -38,3 +38,6 @@ analytics/data/*.ndjson
 *.xls
 *.csv
 analytics/data/whatsapp_orders_preview.ndjson
+
+# Resized photos, made at build time by scripts/resize-images.mjs
+public/img

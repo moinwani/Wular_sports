@@ -53,6 +53,12 @@ const nextConfig = {
                 headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
             },
             {
+                // Resized photos (scripts/resize-images.mjs): links carry the photo's
+                // fingerprint (?v=…), so a replaced photo gets a new link
+                source: '/img/:file*',
+                headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+            },
+            {
                 source: '/(.*)',
                 headers: [
                     { key: 'X-Frame-Options', value: 'DENY' },

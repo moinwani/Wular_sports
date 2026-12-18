@@ -20,6 +20,9 @@ const BUYING_GUIDES: { id: string; label: string }[] = [
     { id: 'best-hard-tennis-bat-under-3000', label: 'Best hard tennis bat under ₹3,000' },
     { id: 'best-hard-tennis-bat-under-4000', label: 'Best hard tennis bat under ₹4,000' },
     { id: 'best-cricket-bat-under-2000', label: 'Best cricket bat under ₹2,000' },
+    { id: 'best-kashmir-willow-bat', label: 'Best Kashmir willow bat' },
+    { id: 'kashmir-willow-bat-price-india', label: 'Kashmir willow bat price' },
+    { id: 'kashmir-willow-vs-english-willow-tennis-ball-cricket', label: 'Kashmir willow vs English willow' },
 ];
 
 interface BlogPostViewProps {

@@ -10,7 +10,7 @@ export const blogsBuyB: BlogPost[] = [
         id: 'best-hard-tennis-bat-under-3000',
         title: 'Best Hard Tennis Bat Under ₹3,000 in 2027: What Your Money Should Get You',
         seoTitle: 'Best Hard Tennis Bat Under ₹3,000 in 2027',
-        description: 'Best hard tennis bat under ₹3,000: what this budget should get you, the red flags of cheap bats, and Legacy 1.0 (₹2,799) vs Bahubali (₹2,999) compared.',
+        description: 'Best hard tennis bat under ₹3,000: what this budget should get you, red flags of cheap bats, and two Kashmir willow picks: Legacy 1.0 vs Bahubali.',
         category: 'Buying Guides',
         ...WHEN,
         readTime: '7 min read',
@@ -129,12 +129,12 @@ export const blogsBuyB: BlogPost[] = [
         id: 'best-hard-tennis-bat-under-4000',
         title: 'Best Hard Tennis Bat Under ₹4,000 (and ₹5,000) in 2027: What a Premium Bat Really Buys',
         seoTitle: 'Best Hard Tennis Bat Under ₹4,000 & ₹5,000',
-        description: 'Best hard tennis bat under ₹4,000 or ₹5,000: what a premium bat’s extra money buys, when it is not worth it, and Legacy 2.0 (₹3,499) vs Knight (₹3,999).',
+        description: 'Best hard tennis bat under ₹4,000 or ₹5,000: what premium Kashmir willow buys, when it is not worth it, and Legacy 2.0 (₹3,499) vs Knight (₹3,999).',
         category: 'Buying Guides',
         ...WHEN,
         readTime: '7 min read',
         image: `${IMG}/legacy-2.0/photo_6078080698049826304_w.jpg`,
-        content: `<p>If you have ₹3,500–5,000 for a hard tennis bat, spend it on things you can check: longer-seasoned willow, better clefts, heavier pressing and a stronger handle, not on stickers or a big MRP. Our picks: the <a href="/product/legacy-edition-2.0">Legacy Edition 2.0</a> (₹3,499) for most players who want a premium bat, especially with heavy balls, and the <a href="/product/knight-edition-kashmiri-willow-hard-tennis-bat">Knight Edition</a> (₹3,999) for regular tournament players who want our best willow and a 6-month handle replacement guarantee. If you play a few casual games a month, you do not need to spend this much.</p>
+        content: `<p>If you have ₹3,500–5,000 for a hard tennis bat, spend it on things you can check: longer-seasoned Kashmir willow, better clefts, heavier pressing and a stronger handle, not on stickers or a big MRP. Our picks: the <a href="/product/legacy-edition-2.0">Legacy Edition 2.0</a> (₹3,499) for most players who want a premium bat, especially with heavy balls, and the <a href="/product/knight-edition-kashmiri-willow-hard-tennis-bat">Knight Edition</a> (₹3,999) for regular tournament players who want our best willow and a 6-month handle replacement guarantee. If you play a few casual games a month, you do not need to spend this much.</p>
 <p>Prices are from our website at the time of writing, December 2026, with free delivery across India. This guide explains what the extra money really buys in any premium hard tennis bat, how to tell when it is worth it, and how our two premium bats differ for the 2027 season.</p>
 <h2>Premium hard tennis bats compared (December 2026)</h2>
 <table>
@@ -230,12 +230,12 @@ export const blogsBuyB: BlogPost[] = [
         id: 'heavy-hard-tennis-bat-guide',
         title: 'Heavy Hard Tennis Bat (1,050–1,100 g): Who Should Use One, and the Best Picks for 2027',
         seoTitle: 'Heavy Tennis Bat (1,100 g): Who Should Use One?',
-        description: 'A heavy tennis bat (1,050–1,100 g) suits strong hitters and heavy balls, not everyone. Who should use one, pickup vs dead weight, and the best heavy picks.',
+        description: 'A heavy tennis bat (1,050–1,100 g) suits strong hitters and heavy balls. Who should use one, pickup vs dead weight, and the best heavy Kashmir willow bats.',
         category: 'Buying Guides',
         ...WHEN,
         readTime: '7 min read',
         image: `${IMG}/bahubali/photo_6078080698049826382_w.jpg`,
-        content: `<p>A heavy hard tennis bat, roughly 1,050–1,100 g, suits strong batters who play with heavy tennis balls and can still swing the bat fast for a whole innings. It does not suit most beginners, smaller players, or batters who rely on quick wrists and late shots; for them, 950–1050 g is usually better. If a heavy bat is right for you, our picks are the <a href="/product/legacy-edition-2.0">Legacy Edition 2.0</a> (980–1100 g, ₹3,499), the <a href="/product/bahubali-edition">Bahubali Edition</a> (950–1100 g, ₹2,999) and a custom <a href="/#customize">Double Blade bat</a> (950–1100 g). Ask us on WhatsApp for a bat from the heavy end of the range.</p>
+        content: `<p>A heavy hard tennis bat, roughly 1,050–1,100 g of dense, hard-pressed willow (usually Kashmir willow), suits strong batters who play with heavy tennis balls and can still swing the bat fast for a whole innings. It does not suit most beginners, smaller players, or batters who rely on quick wrists and late shots; for them, 950–1050 g is usually better. If a heavy bat is right for you, our picks are the <a href="/product/legacy-edition-2.0">Legacy Edition 2.0</a> (980–1100 g, ₹3,499), the <a href="/product/bahubali-edition">Bahubali Edition</a> (950–1100 g, ₹2,999) and a custom <a href="/#customize">Double Blade bat</a> (950–1100 g). Ask us on WhatsApp for a bat from the heavy end of the range.</p>
 <p>Prices are at the time of writing, December 2026, with free delivery across India. Below: who gains from a heavy bat, who loses, why two bats of the same weight can feel very different, and how to make sure you actually get a heavy one when you order online.</p>
 <h2>Heavy tennis bats at a glance</h2>
 <table>
@@ -309,6 +309,9 @@ export const blogsBuyB: BlogPost[] = [
 <li><strong>Skipping the warm-up.</strong> Swing gently before you bat; full swings with a cold body and a heavy bat strain wrists and shoulders.</li>
 <li><strong>Switching just before a tournament.</strong> If you move to a heavier bat, give yourself a few net sessions with it first.</li>
 </ul>
+<h2>Why Kashmir willow suits a heavy hard tennis bat</h2>
+<p>Kashmir willow is denser and firmer than English willow, so a bat reaches 1,050–1,100 g without an oversized blade, and the face stands up to heavy tennis balls match after match. Hard pressing firms the face further, which is why a heavy bat should always be hard-pressed. Our heavy picks are made from naturally seasoned Kashmir willow, hard-pressed and handcrafted in Srinagar, and arrive knocked in and oiled. For more on the timber itself, read <a href="/blog/why-kashmiri-willow-is-perfect-for-hard-tennis-cricket">why Kashmir willow suits hard tennis cricket</a>.</p>
+
 <h2>Which heavy bat should you buy?</h2>
 <ul>
 <li><strong>Heavy balls and regular tournaments:</strong> <a href="/product/legacy-edition-2.0">Legacy Edition 2.0</a>, 980–1100 g, 48–52 mm edges, ramp scoop, premium Singapore cane handle, ₹3,499.</li>
@@ -329,12 +332,12 @@ export const blogsBuyB: BlogPost[] = [
         id: 'best-tennis-bat-brand-india',
         title: 'Best Tennis Bat Brand in India? How to Judge a Bat Maker Before You Buy (2027)',
         seoTitle: 'Best Tennis Bat Brand in India? How to Judge',
-        description: 'Which is the best tennis bat brand in India? An 8-point checklist to judge any bat maker before you buy, and how Wular Sports measures up, honestly.',
+        description: 'Which is the best tennis bat brand in India? An 8-point checklist to judge any bat maker, and how Wular Sports, a Kashmir willow bat maker, measures up.',
         category: 'Buying Guides',
         ...WHEN,
         readTime: '8 min read',
         image: `${IMG}/ak47-honeycomb/IMG_7899.JPG`,
-        content: `<p>There is no single best tennis bat brand in India for everyone. The best brand for you is a maker that tells you exactly what you are buying, makes bats that suit your ball and style, and stands behind them in writing. Before you pay any brand, check eight things: who makes the bat and where, the willow and its seasoning, the full specs, real photos and videos, the warranty wording, the return rules, genuine reviews, and how the seller answers your questions. Below is that checklist, and then how Wular Sports measures up against it, honestly.</p>
+        content: `<p>There is no single best tennis bat brand in India for everyone. The best brand for you is a maker that tells you exactly what you are buying, makes bats that suit your ball and style, and stands behind them in writing. Before you pay any brand, check eight things: who makes the bat and where, the willow and its seasoning (for tennis bats, usually Kashmir willow), the full specs, real photos and videos, the warranty wording, the return rules, genuine reviews, and how the seller answers your questions. Below is that checklist, and then how Wular Sports measures up against it, honestly.</p>
 <h2>The 8-point checklist for judging any bat maker</h2>
 <table>
 <thead><tr><th>Check</th><th>A good maker</th><th>Warning sign</th></tr></thead>

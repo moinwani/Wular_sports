@@ -80,7 +80,7 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
     'hard-tennis': {
         seoTitle: 'Hard Tennis Cricket Bats (Kashmir Willow)',
         guides: /hard tennis|scoop|tennis (ball )?cricket bat/i,
-        pinned: ['best-hard-tennis-bat', 'best-hard-tennis-bat-under-3000', 'best-hard-tennis-bat-under-4000', 'heavy-hard-tennis-bat-guide'],
+        pinned: ['best-hard-tennis-bat', 'best-kashmir-willow-bat', 'best-hard-tennis-bat-under-3000', 'best-hard-tennis-bat-under-4000', 'heavy-hard-tennis-bat-guide'],
         faqHeading: 'Hard tennis cricket bats: common questions',
         faq: products => [
             {
@@ -133,7 +133,7 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
     },
     'leather-ball': {
         seoTitle: 'Leather Ball Cricket Bats (Kashmir Willow)',
-        pinned: ['best-leather-cricket-bat-2027', 'best-leather-cricket-bat-under-5000-india', 'best-cricket-bat-2027'],
+        pinned: ['best-leather-cricket-bat-2027', 'kashmir-willow-leather-bat-buying-guide', 'best-leather-cricket-bat-under-5000-india', 'best-cricket-bat-2027'],
         guides: /leather|english willow|grade|care|maintenance|knock/i,
         faqHeading: 'Leather ball cricket bats: common questions',
         faq: products => [
@@ -169,7 +169,7 @@ export const TENNIS_HUB = {
     keywords: 'tennis cricket bat, tennis ball cricket bat, tennis bat for cricket, hard tennis bat, soft tennis bat, tape ball bat, kashmir willow tennis bat',
     bodyText: 'Tennis ball cricket is the most played form of the game in India, and the right bat depends on the ball. Hard tennis ball cricket uses a heavy ball of about 130–140 grams, so it needs a dense Kashmir willow bat of roughly 950–1100 grams with thick edges that will not crack. Soft tennis and tape ball cricket use a much lighter ball, where a lighter bat of 820–950 grams with a scooped back gives the bat speed that matters most. Every Wular Sports tennis bat is handcrafted in Srinagar, Kashmir from seasoned Kashmir willow, hard-pressed for durability, fitted with a cane handle, and shipped knocked-in and oiled with a bat cover, toe guard and extra grip. Use the comparison table to match weight, edge thickness and profile to the ball you play with.',
     guides: /tennis|scoop|tape ball/i,
-    pinned: ['best-tennis-cricket-bat-2027', 'best-hard-tennis-bat', 'best-soft-tennis-bat-2027', 'best-cricket-bat-2027'],
+    pinned: ['best-tennis-cricket-bat-2027', 'best-hard-tennis-bat', 'best-kashmir-willow-bat', 'best-soft-tennis-bat-2027', 'best-cricket-bat-2027'],
     faqHeading: 'Tennis cricket bats: common questions',
     faq: (products: ProductFull[]): Faq[] => [
         {

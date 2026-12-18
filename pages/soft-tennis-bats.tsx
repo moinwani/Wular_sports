@@ -9,6 +9,6 @@ export default function SoftTennisBatsPage({ guides }: { guides: Guide[] }) {
 }
 
 export const getStaticProps: GetStaticProps = async () => ({
-    props: { ...(await catalogPageProps()), guides: await guidesFor(CATEGORY_SEO['soft-tennis'].guides) },
+    props: { ...(await catalogPageProps()), guides: await guidesFor(CATEGORY_SEO['soft-tennis'].guides, 6, CATEGORY_SEO['soft-tennis'].pinned) },
     revalidate: PAGE_REVALIDATE_SECONDS,
 });

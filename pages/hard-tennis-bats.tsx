@@ -9,6 +9,6 @@ export default function HardTennisBatsPage({ guides }: { guides: Guide[] }) {
 }
 
 export const getStaticProps: GetStaticProps = async () => ({
-    props: { ...(await catalogPageProps()), guides: await guidesFor(CATEGORY_SEO['hard-tennis'].guides) },
+    props: { ...(await catalogPageProps()), guides: await guidesFor(CATEGORY_SEO['hard-tennis'].guides, 6, CATEGORY_SEO['hard-tennis'].pinned) },
     revalidate: PAGE_REVALIDATE_SECONDS,
 });

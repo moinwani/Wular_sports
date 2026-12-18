@@ -10,6 +10,6 @@ export default function TennisCricketBatsPage({ guides }: { guides: Guide[] }) {
 }
 
 export const getStaticProps: GetStaticProps = async () => ({
-    props: { ...(await catalogPageProps()), guides: await guidesFor(TENNIS_HUB.guides, 6) },
+    props: { ...(await catalogPageProps()), guides: await guidesFor(TENNIS_HUB.guides, 8, TENNIS_HUB.pinned) },
     revalidate: PAGE_REVALIDATE_SECONDS,
 });

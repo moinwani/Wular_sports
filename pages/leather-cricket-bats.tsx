@@ -9,6 +9,6 @@ export default function LeatherCricketBatsPage({ guides }: { guides: Guide[] }) 
 }
 
 export const getStaticProps: GetStaticProps = async () => ({
-    props: { ...(await catalogPageProps()), guides: await guidesFor(CATEGORY_SEO['leather-ball'].guides) },
+    props: { ...(await catalogPageProps()), guides: await guidesFor(CATEGORY_SEO['leather-ball'].guides, 6, CATEGORY_SEO['leather-ball'].pinned) },
     revalidate: PAGE_REVALIDATE_SECONDS,
 });

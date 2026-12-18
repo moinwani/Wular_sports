@@ -13,6 +13,8 @@ import { blogsDepthF } from '../data/blogsDepthF';
 import { blogsDepthG } from '../data/blogsDepthG';
 import { blogsDepthH } from '../data/blogsDepthH';
 import { blogsDepthI } from '../data/blogsDepthI';
+import { blogsBuyA } from '../data/blogsBuyA';
+import { blogsBuyB } from '../data/blogsBuyB';
 import { isoDateOf } from './blog';
 import type { ManagedPost } from './blog';
 import RETIRED from '../data/retiredPosts.json';
@@ -26,7 +28,7 @@ export const RETIRED_POSTS: Record<string, string> = RETIRED;
 const live = (p: ManagedPost) => !(p.id in RETIRED_POSTS);
 
 /** Every post that ships with the site's code */
-const BUILT_IN_POSTS: ManagedPost[] = [...blogsDepthF, ...blogsDepthG, ...blogsDepthH, ...blogsDepthI, ...blogsDepthA, ...blogsDepthB, ...blogsDepthC, ...blogsDepthD, ...blogsDepthE, ...blogsMarket, ...blogs2027, ...blogsTrending, ...blogsGuides, ...blogsGrowth, ...blogs].filter(live);
+const BUILT_IN_POSTS: ManagedPost[] = [...blogsBuyA, ...blogsBuyB, ...blogsDepthF, ...blogsDepthG, ...blogsDepthH, ...blogsDepthI, ...blogsDepthA, ...blogsDepthB, ...blogsDepthC, ...blogsDepthD, ...blogsDepthE, ...blogsMarket, ...blogs2027, ...blogsTrending, ...blogsGuides, ...blogsGrowth, ...blogs].filter(live);
 const BUILT_IN_BY_ID = new Map(BUILT_IN_POSTS.map(p => [p.id, p]));
 
 /**

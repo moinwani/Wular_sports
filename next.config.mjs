@@ -13,6 +13,12 @@ const nextConfig = {
         deviceSizes: [640, 828, 1200, 1600],
         imageSizes: [128, 256, 384],
     },
+    async rewrites() {
+        // Repo photos are served from the site itself (not jsDelivr), so the GitHub
+        // repo can be private: /assets/images/<file> → a 1200px copy made at build
+        // time (see /api/photo/repo and scripts/resize-images.mjs)
+        return [{ source: '/assets/images/:path*', destination: '/api/photo/repo/assets/images/:path*' }];
+    },
     async redirects() {
         // Blog posts taken off the site → the post that replaced each one
         const retired = JSON.parse(readFileSync(new URL('./src/data/retiredPosts.json', import.meta.url), 'utf8'));

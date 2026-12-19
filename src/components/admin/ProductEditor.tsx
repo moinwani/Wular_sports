@@ -4,6 +4,7 @@ import { Category, productImages, productSizes, slugify } from '../../lib/catalo
 import type { ProductFull } from '../../types';
 import { inr } from './format';
 import { Icon } from '../common/Icon';
+import { getCDNUrl } from '../../services/githubService';
 
 interface Props {
     product: ProductFull | null;      // null = new product
@@ -168,7 +169,7 @@ export const ProductEditor: FC<Props> = ({ product, categories, photosReady, onS
                         <div className="pe-photos">
                             {images.map((url, i) => (
                                 <figure key={url} className="pe-photo">
-                                    <img src={url} alt={`Photo ${i + 1}`} loading="lazy" />
+                                    <img src={getCDNUrl(url)} alt={`Photo ${i + 1}`} loading="lazy" />
                                     {i === 0 && <span className="pe-photo__main">Main</span>}
                                     <div className="pe-photo__tools">
                                         <button onClick={() => setImages(move(images, i, -1))} disabled={i === 0} aria-label="Move earlier"><Icon name="fa-chevron-left" /></button>

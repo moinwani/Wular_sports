@@ -5,6 +5,7 @@ import type { ProductFull } from '../../types';
 import { ProductEditor } from './ProductEditor';
 import { inr } from './format';
 import { Icon } from '../common/Icon';
+import { getCDNUrl } from '../../services/githubService';
 
 type View = 'products' | 'categories';
 
@@ -135,7 +136,7 @@ export const ProductsManagement: FC = () => {
                             return (
                                 <li key={p.id} className={`pm-item ${p.hidden ? 'is-hidden' : ''}`}>
                                     <button className="pm-thumb" onClick={() => setEditing(p)} aria-label={`Edit ${p.name}`}>
-                                        {img ? <img src={img} alt="" loading="lazy" /> : <Icon name="fa-box-open" />}
+                                        {img ? <img src={getCDNUrl(img)} alt="" loading="lazy" /> : <Icon name="fa-box-open" />}
                                     </button>
                                     <div className="pm-info">
                                         <strong>{p.name.split(' — ')[0]}</strong>

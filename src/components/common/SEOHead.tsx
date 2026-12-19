@@ -23,7 +23,7 @@ export const SEOHead: FC<SEOHeadProps> = ({
     title = 'Wular Sports — Handcrafted Kashmiri Willow Cricket Bats',
     description = 'Buy premium handcrafted Kashmiri willow cricket bats online. Hard tennis, soft tennis & leather ball bats made in Srinagar, Kashmir. Free delivery across India.',
     keywords = 'kashmiri willow cricket bat, hard tennis bat Kashmir, soft tennis bat buy online, leather cricket bat Kashmir, scoop bat, Wular Sports',
-    ogImage = 'https://cdn.jsdelivr.net/gh/moinwani/Wular_sports@main/assets/images/brand/og-image.jpg',
+    ogImage = 'assets/images/brand/og-image.jpg',
     ogType = 'website',
     canonicalUrl,
     structuredData,

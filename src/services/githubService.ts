@@ -32,9 +32,13 @@ export function assetFiles(folder: string): AssetFile[] {
 }
 
 /**
- * CDN link for a repo file, with its fingerprint. Full links to the repo get
- * the fingerprint added; photos uploaded from the admin panel (Vercel Blob,
- * /api/photo/…) and other outside links are returned unchanged.
+ * Site link for a repo file (/assets/…?v=<fingerprint>), served by
+ * wularsports.com itself — NOT by jsDelivr, so the GitHub repo can be private.
+ * <Image> turns it into a resized static file (src/utils/imageLoader.ts); a
+ * plain <img> gets a 1200px copy via the /assets/images rewrite in
+ * next.config.mjs. Old jsDelivr links (still stored in product data) are
+ * converted too; photos uploaded from the admin panel (/api/photo/…) and other
+ * outside links are returned unchanged.
  */
 export function getCDNUrl(pathOrUrl: string, sha?: string): string {
     if ((/^https?:\/\//.test(pathOrUrl) && !pathOrUrl.startsWith(REPO_PREFIX)) || pathOrUrl.startsWith('/api/photo/')) return pathOrUrl;
@@ -43,7 +47,7 @@ export function getCDNUrl(pathOrUrl: string, sha?: string): string {
     cleanPath = (cleanPath.startsWith('/') ? cleanPath.substring(1) : cleanPath).split('?')[0];
 
     const version = (sha || VERSIONS[cleanPath] || '').substring(0, 7);
-    const baseUrl = `${REPO_PREFIX}${cleanPath}`;
+    const baseUrl = `/${cleanPath}`;
     return version ? `${baseUrl}?v=${version}` : baseUrl;
 }
 
@@ -56,6 +60,6 @@ export function getCDNUrl(pathOrUrl: string, sha?: string): string {
  */
 export function sitePhotoUrl(pathOrUrl: string): string {
     const url = getCDNUrl(pathOrUrl);
-    if (url.startsWith(REPO_PREFIX)) return `https://wularsports.com/api/photo/repo/${url.slice(REPO_PREFIX.length)}`;
+    if (url.startsWith('/assets/')) return `https://wularsports.com/api/photo/repo${url}`;
     return url.startsWith('/') ? `https://wularsports.com${url}` : url;
 }

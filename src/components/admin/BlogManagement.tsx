@@ -3,6 +3,7 @@ import { blogAction, fetchAdminBlog, uploadProductPhoto, discardProductPhoto } f
 import { DEFAULT_AUTHOR, ManagedPost, displayDate, pageTitleFor, readTimeFor, seoChecks, slugify } from '../../lib/blog';
 import { RichTextEditor } from './RichTextEditor';
 import { Icon } from '../common/Icon';
+import { getCDNUrl } from '../../services/githubService';
 
 type Filter = 'all' | 'live' | 'draft';
 const today = () => new Date(Date.now() + 5.5 * 3600000).toISOString().slice(0, 10);
@@ -136,7 +137,7 @@ const PostEditor: FC<{
                     <section className="crm-section">
                         <h3>Cover photo</h3>
                         <div className="be-cover">
-                            {image ? <img src={image} alt="" /> : <div className="be-cover__empty"><Icon name="fa-plus" /></div>}
+                            {image ? <img src={getCDNUrl(image)} alt="" /> : <div className="be-cover__empty"><Icon name="fa-plus" /></div>}
                             <div className="be-cover__actions">
                                 <label className="btn mk-file">
                                     {uploading ? 'Uploading…' : image ? 'Change photo' : 'Upload photo'}
@@ -279,7 +280,7 @@ export const BlogManagement: FC = () => {
                 {shown.map(p => (
                     <li key={p.id} className={`pm-item ${p.published === false ? 'is-hidden' : ''}`}>
                         <button className="pm-thumb" onClick={() => setEditing(p)} aria-label={`Edit ${p.title}`}>
-                            {p.image ? <img src={p.image} alt="" loading="lazy" /> : <Icon name="fa-newspaper" />}
+                            {p.image ? <img src={getCDNUrl(p.image)} alt="" loading="lazy" /> : <Icon name="fa-newspaper" />}
                         </button>
                         <div className="pm-info">
                             <strong>{p.title}</strong>

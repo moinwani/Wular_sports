@@ -57,7 +57,7 @@ export function orderEventFromOrder(orderId: string, o: any, source: 'website' |
         cities: one(c.city),
         regions: one(c.state),
         postal_codes: c.pincode && /^[A-Za-z0-9 -]{1,32}$/.test(String(c.pincode).trim()) ? [String(c.pincode).trim()] : undefined,
-        countries: !c.country || /india/i.test(c.country) ? ['IN'] : undefined,
+        countries: !c.country || /india/i.test(c.country) ? ['IN'] : c.country === 'United States' ? ['US'] : undefined,
         ip_address: isWeb && o.client?.ip ? o.client.ip : undefined,
         user_agent: isWeb && o.client?.userAgent ? o.client.userAgent : undefined,
         obref: a.obref || undefined,

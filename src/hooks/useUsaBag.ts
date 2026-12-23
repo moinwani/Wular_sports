@@ -1,0 +1,47 @@
+import { useSyncExternalStore } from 'react';
+
+/**
+ * The bag for the US shop: kept apart from the Indian cart, so prices in
+ * dollars and rupees never mix. Remembered in this browser.
+ */
+export interface UsaBagLine { id: string; size: string; quantity: number }
+
+const KEY = 'ws_usa_bag';
+const EMPTY: UsaBagLine[] = [];
+let lines: UsaBagLine[] | null = null;
+const listeners = new Set<() => void>();
+
+const read = (): UsaBagLine[] => {
+    if (lines) return lines;
+    try {
+        const saved = JSON.parse(localStorage.getItem(KEY) || '[]');
+        lines = Array.isArray(saved)
+            ? saved.filter(l => l && typeof l.id === 'string' && Number.isInteger(l.quantity) && l.quantity > 0)
+                .map(l => ({ id: l.id, size: String(l.size || ''), quantity: l.quantity }))
+            : [];
+    } catch {
+        lines = [];
+    }
+    return lines;
+};
+
+const write = (next: UsaBagLine[]) => {
+    lines = next;
+    try { localStorage.setItem(KEY, JSON.stringify(next)); } catch { /* private mode */ }
+    listeners.forEach(l => l());
+};
+
+const subscribe = (l: () => void) => { listeners.add(l); return () => { listeners.delete(l); }; };
+
+export const usaBag = {
+    /** "Buy now" on a bat already in the bag keeps the quantity as it is */
+    add: (id: string, size: string) => {
+        if (!read().some(l => l.id === id && l.size === size)) write([...read(), { id, size, quantity: 1 }]);
+    },
+    update: (index: number, change: Partial<Pick<UsaBagLine, 'size' | 'quantity'>>) =>
+        write(read().map((l, i) => (i === index ? { ...l, ...change } : l))),
+    remove: (index: number) => write(read().filter((_, i) => i !== index)),
+    clear: () => write([]),
+};
+
+export const useUsaBag = () => useSyncExternalStore(subscribe, read, () => EMPTY);

@@ -2,18 +2,13 @@ import { FC, ReactNode } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { SEOHead } from '../components/common/SEOHead';
-import { Icon } from '../components/common/Icon';
+import { UsaBuy, UsaPhotos, UsaPrice, UsaSpecs, UsaWhatsApp } from '../components/usa/UsaBat';
 import { useCatalog } from '../context/CatalogContext';
-import { useVisitorRef } from '../hooks/useVisitorRef';
-import { whatsAppLinkWithRef } from '../utils/helpers';
 import { getCDNUrl } from '../services/githubService';
 import { productsIn } from '../lib/catalog';
-import { faqSchema, shortName, specOf } from '../lib/seoContent';
+import { faqSchema, shortName } from '../lib/seoContent';
 import type { ProductFull } from '../types';
-import {
-    INR_PER_USD, USA_DELIVERY_USD, USA_PATH, USA_TEAM_MESSAGE, USD_RATE_DATE,
-    deliveredUsd, sizeText, toUsd, usaFaq, usaOrderMessage, usdRange, usWeight,
-} from '../lib/usa';
+import { USA_COUNTRY, USA_DELIVERY_USD, USA_PATH, USA_TEAM_MESSAGE, deliveredUsd, usaFaq, usaQuestionMessage, usdRange, usWeight } from '../lib/usa';
 
 const URL = `https://wularsports.com${USA_PATH}`;
 const TITLE = 'Cricket Bats USA: Leather & Hard Tennis Bats | Wular Sports';
@@ -21,103 +16,38 @@ const DESCRIPTION = `Kashmir willow cricket bats shipped to every US state for $
 
 const LAKE_PHOTO = 'assets/images/products/leather-bat/IMG_8444.PNG';
 const KNIGHT_PHOTO = 'assets/images/products/knight/knight-edition-front-back.jpg';
-/** Photos that show the bat best at a large size; every other bat uses its first shop photo */
-const FEATURE_PHOTO: Record<string, string> = {
-    'standard-leather-bat': 'assets/images/products/leather-bat/IMG_3629.JPG',
-    'ak-47-honeycomb': 'assets/images/products/ak47-honeycomb/IMG_7836.JPG',
-    'legacy-edition-2.0': 'assets/images/products/legacy-2.0/photo_6078080698049826304_w.jpg',
-    'knight-edition-kashmiri-willow-hard-tennis-bat': KNIGHT_PHOTO,
-};
-const photoOf = (p: ProductFull) => getCDNUrl(FEATURE_PHOTO[p.id] || (Array.isArray(p.image) ? p.image[0] : p.image) || LAKE_PHOTO);
-const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
-/** Opens WhatsApp with the order already started; the click is counted like every other WhatsApp button */
-const WhatsAppButton: FC<{ message: string; source: string; product?: ProductFull; children: ReactNode }> = ({ message, source, product, children }) => {
-    const visitorRef = useVisitorRef();
-    return (
-        <a
-            href={whatsAppLinkWithRef(message, visitorRef)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn usa-btn"
-            onClick={() => {
-                import('../services/leads').then(({ trackWhatsAppClick }) =>
-                    trackWhatsAppClick(source, product?.name, { type: 'usa_order' })
-                ).catch(() => { /* best-effort */ });
-            }}
-        >
-            <Icon name="fa-whatsapp" /> {children}
-        </a>
-    );
-};
-
-const Price: FC<{ product: ProductFull }> = ({ product }) => (
-    <p className="usa-price">
-        <strong>${deliveredUsd(product.price)}</strong> with delivery
-        <span>${toUsd(product.price)} bat + ${USA_DELIVERY_USD} delivery. US duty extra.</span>
-    </p>
+const Details: FC<{ product: ProductFull }> = ({ product }) => (
+    <>
+        <h3><Link href={`${USA_PATH}/${product.id}`}>{shortName(product)}</Link></h3>
+        <UsaPrice product={product} />
+        <UsaSpecs product={product} />
+        <UsaBuy product={product} />
+        <Link href={`${USA_PATH}/${product.id}`} className="usa-more">More about this bat</Link>
+    </>
 );
 
-const Specs: FC<{ product: ProductFull }> = ({ product }) => {
-    const w = usWeight([product]);
-    const scoop = specOf(product, 'scoop profile');
-    const rows: [string, string][] = [
-        ['Weight', w ? `${w.imperial} (${w.metric})` : ''],
-        ['Edges', specOf(product, 'edge').replace(/(\d)\s*mm\s*–\s*(\d+)\s*mm/, '$1–$2 mm')],
-        ['Grains', specOf(product, 'grains')],
-        ['Back', /^non-?scoop$/i.test(scoop) ? 'Full, no scoop' : scoop],
-        ['Size', sizeText(product)],
-    ];
-    return (
-        <dl className="usa-specs">
-            {rows.filter(([, v]) => v).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{cap(v)}</dd></div>)}
-        </dl>
-    );
-};
-
-const Actions: FC<{ product: ProductFull }> = ({ product }) => (
-    <div className="usa-actions">
-        <WhatsAppButton message={usaOrderMessage(product)} source="usa_page_bat" product={product}>Order this bat</WhatsAppButton>
-        <Link href={`/product/${product.id}`} className="usa-more">Photos and full details</Link>
-    </div>
-);
-
-/** One bat: a large photo beside its details. Several bats: a grid. */
-const Bats: FC<{ products: ProductFull[]; flip?: boolean; children?: ReactNode }> = ({ products, flip, children }) => {
-    if (products.length === 1) {
-        const p = products[0];
-        return (
-            <div className={`usa-feature${flip ? ' usa-feature-flip' : ''}`}>
-                <Image src={photoOf(p)} alt={`${shortName(p)} by Wular Sports`} width={828} height={1035} sizes="(max-width: 860px) 100vw, 520px" />
-                <div>
-                    <h3>{shortName(p)}</h3>
-                    <Price product={p} />
-                    <Specs product={p} />
-                    <Actions product={p} />
-                    {children}
-                </div>
-            </div>
-        );
-    }
-    return (
+/** One bat: large photos beside its details. Several bats: a grid. */
+const Bats: FC<{ products: ProductFull[]; flip?: boolean; children?: ReactNode }> = ({ products, flip, children }) => (
+    products.length === 1 ? (
+        <div className={`usa-feature${flip ? ' usa-feature-flip' : ''}`}>
+            <UsaPhotos product={products[0]} sizes="(max-width: 860px) 100vw, 520px" />
+            <div><Details product={products[0]} />{children}</div>
+        </div>
+    ) : (
         <>
             <div className="usa-grid">
                 {products.map(p => (
                     <article key={p.id} className="usa-card">
-                        <Image src={photoOf(p)} alt={`${shortName(p)} by Wular Sports`} width={640} height={853} sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 280px" />
-                        <div>
-                            <h3>{shortName(p)}</h3>
-                            <Price product={p} />
-                            <Specs product={p} />
-                            <Actions product={p} />
-                        </div>
+                        <UsaPhotos product={p} sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 280px" />
+                        <Details product={p} />
                     </article>
                 ))}
             </div>
             {children}
         </>
-    );
-};
+    )
+);
 
 export const UsaView: FC = () => {
     const { products, categories } = useCatalog();
@@ -145,7 +75,7 @@ export const UsaView: FC = () => {
                 name: 'Cricket bats for players in the USA',
                 description: DESCRIPTION,
                 inLanguage: 'en-US',
-                audience: { '@type': 'Audience', geographicArea: { '@type': 'Country', name: 'United States' } },
+                audience: { '@type': 'Audience', geographicArea: { '@type': 'Country', name: USA_COUNTRY } },
             },
             {
                 '@type': 'BreadcrumbList',
@@ -158,7 +88,7 @@ export const UsaView: FC = () => {
                 '@type': 'ItemList',
                 name: 'Kashmir willow cricket bats shipped to the USA',
                 itemListElement: [...leather, ...hard, ...soft].map((p, i) => ({
-                    '@type': 'ListItem', position: i + 1, name: shortName(p), url: `https://wularsports.com/product/${p.id}`,
+                    '@type': 'ListItem', position: i + 1, name: shortName(p), url: `${URL}/${p.id}`,
                 })),
             },
             faqSchema(faq),
@@ -182,11 +112,11 @@ export const UsaView: FC = () => {
                     <h1>Cricket bats for players in the USA</h1>
                     <p>
                         Leather ball, hard tennis ball and tape ball bats, handmade from Kashmir willow in our family
-                        workshop in Srinagar. Delivery is <strong>${USA_DELIVERY_USD} per bat</strong> to any US state.
+                        workshop in Srinagar. Pay in dollars. Delivery is <strong>${USA_DELIVERY_USD} per bat</strong> to any US state.
                     </p>
                     <div className="usa-actions">
-                        <WhatsAppButton message={usaOrderMessage()} source="usa_page_top">Order on WhatsApp</WhatsAppButton>
-                        <a href="#prices" className="usa-more">See bats and prices</a>
+                        <a href="#prices" className="btn usa-btn">Shop bats</a>
+                        <UsaWhatsApp message={usaQuestionMessage()} source="usa_page_top">Ask us on WhatsApp</UsaWhatsApp>
                     </div>
                 </div>
                 <div className="usa-hero-photos">
@@ -197,24 +127,19 @@ export const UsaView: FC = () => {
 
             <section className="usa-section" id="prices">
                 <h2>Which ball do you play with?</h2>
-                <div className="usa-table-wrap">
-                    <table className="usa-table">
-                        <thead><tr><th scope="col">Ball</th><th scope="col">Bat weight</th><th scope="col">Price with delivery</th></tr></thead>
-                        <tbody>
-                            {kinds.map(k => (
-                                <tr key={k.id}>
-                                    <th scope="row"><a href={`#${k.id}`}>{k.ball}</a><span>{k.note}</span></th>
-                                    <td>{usWeight(k.bats)?.imperial}<span>{usWeight(k.bats)?.metric}</span></td>
-                                    <td>{usdRange(k.bats, deliveredUsd)}<span>{k.bats.length === 1 ? shortName(k.bats[0]) : `${k.bats.length} bats`}</span></td>
-                                </tr>
-                            ))}
-                        </tbody>
-                    </table>
-                </div>
-                <p className="usa-note">
-                    Dollar prices are approximate, at ₹{INR_PER_USD} to $1 ({USD_RATE_DATE}). You pay in rupees and your bank
-                    converts it. US import duty is not included; we confirm it before you pay.
-                </p>
+                <table className="usa-table">
+                    <thead><tr><th scope="col">Ball</th><th scope="col">Bat weight</th><th scope="col">Price with delivery</th></tr></thead>
+                    <tbody>
+                        {kinds.map(k => (
+                            <tr key={k.id}>
+                                <th scope="row"><a href={`#${k.id}`}>{k.ball}</a><span>{k.note}</span></th>
+                                <td>{usWeight(k.bats)?.imperial}<span>{usWeight(k.bats)?.metric}</span></td>
+                                <td>{usdRange(k.bats, deliveredUsd)}<span>{k.bats.length === 1 ? shortName(k.bats[0]) : `${k.bats.length} bats`}</span></td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+                <p className="usa-note">US import duty is not included. We tell you the amount before we ship your bat.</p>
             </section>
 
             {leather.length > 0 && (
@@ -224,12 +149,7 @@ export const UsaView: FC = () => {
                         Made for club, school and college cricket and long net sessions. Kashmir willow is harder than English
                         willow, so it stands up well to old balls and rough pitches, and costs far less.
                     </p>
-                    <Bats products={leather}>
-                        <p className="usa-extra">
-                            Want a different weight, or your name on the bat? We also make{' '}
-                            <Link href="/#customize">custom leather ball bats</Link> to order.
-                        </p>
-                    </Bats>
+                    <Bats products={leather} />
                 </section>
             )}
 
@@ -256,12 +176,12 @@ export const UsaView: FC = () => {
                 <div>
                     <h2>How to order from the USA</h2>
                     <ol className="usa-steps">
-                        <li><strong>Message us on WhatsApp</strong> with the bat, the size and your ZIP code.</li>
-                        <li><strong>We confirm your total:</strong> the bat, ${USA_DELIVERY_USD} delivery and any US import duty, with an expected delivery date.</li>
-                        <li><strong>Pay in full online.</strong> Cash on delivery is only available in India.</li>
+                        <li><strong>Choose your bat and size</strong> and tap Buy now.</li>
+                        <li><strong>Enter your US address</strong> and pay in dollars by card.</li>
+                        <li><strong>We tell you the import duty,</strong> if any, before we ship.</li>
                         <li><strong>We send your bat</strong> from Srinagar, knocked in and oiled, with a cover, toe guard and extra grip.</li>
                     </ol>
-                    <p>No WhatsApp? Email <a href="mailto:wularsports@gmail.com?subject=Bat%20order%20from%20the%20USA">wularsports@gmail.com</a>.</p>
+                    <p>Rather order with a person? <UsaWhatsApp message={usaQuestionMessage()} source="usa_page_steps" className="">Message us on WhatsApp</UsaWhatsApp> or email <a href="mailto:wularsports@gmail.com?subject=Bat%20order%20from%20the%20USA">wularsports@gmail.com</a>.</p>
                 </div>
                 <div className="usa-team">
                     <h2>Ordering for your team?</h2>
@@ -269,20 +189,13 @@ export const UsaView: FC = () => {
                         Send us one list with each player&rsquo;s bat and size, and one address. Several bats in one box usually cost
                         less per bat to send, so we give you one delivery price for the whole box.
                     </p>
-                    <WhatsAppButton message={USA_TEAM_MESSAGE} source="usa_page_team">Get a team price</WhatsAppButton>
+                    <UsaWhatsApp message={USA_TEAM_MESSAGE} source="usa_page_team" className="btn usa-btn">Get a team price</UsaWhatsApp>
                 </div>
             </section>
 
             <section className="usa-section" id="faq">
                 <h2>Questions from US players</h2>
-                <div className="usa-faq">
-                    {faq.map(f => (
-                        <details key={f.question} className="blog-faq__item">
-                            <summary>{f.question}</summary>
-                            <p>{f.answer}</p>
-                        </details>
-                    ))}
-                </div>
+                <UsaFaq faq={faq} />
                 <p className="usa-links">
                     More help: <Link href="/blog/buy-kashmir-willow-tennis-bat-usa-uk-canada">buying a bat from abroad</Link>,{' '}
                     <Link href="/blog/kashmir-willow-leather-bat-buying-guide">choosing a leather ball bat</Link>,{' '}
@@ -293,3 +206,14 @@ export const UsaView: FC = () => {
         </div>
     );
 };
+
+export const UsaFaq: FC<{ faq: { question: string; answer: string }[] }> = ({ faq }) => (
+    <div className="usa-faq">
+        {faq.map(f => (
+            <details key={f.question} className="blog-faq__item">
+                <summary>{f.question}</summary>
+                <p>{f.answer}</p>
+            </details>
+        ))}
+    </div>
+);

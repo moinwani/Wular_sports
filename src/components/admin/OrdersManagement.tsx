@@ -164,7 +164,7 @@ export const OrdersManagement: FC = () => {
                                         </div>
                                     </td>
                                     <td>{order.items?.length || 0} items</td>
-                                    <td className="order-total">₹{order.total?.toLocaleString()}</td>
+                                    <td className="order-total">₹{order.total?.toLocaleString()}{order.currency === 'USD' && <><br />(${order.usdTotal} paid)</>}</td>
                                     <td>
                                         <select
                                             value={order.status}
@@ -344,6 +344,20 @@ export const OrdersManagement: FC = () => {
                                         <span>Coupon {selectedOrder.couponCode || ''}</span>
                                         <span></span>
                                         <span>−₹{Number(selectedOrder.discount).toLocaleString('en-IN')}</span>
+                                    </div>
+                                )}
+                                {selectedOrder.deliveryCharge > 0 && (
+                                    <div className="order-item-row">
+                                        <span>Delivery to {selectedOrder.customerAddress?.country}</span>
+                                        <span></span>
+                                        <span>₹{Number(selectedOrder.deliveryCharge).toLocaleString('en-IN')}</span>
+                                    </div>
+                                )}
+                                {selectedOrder.currency === 'USD' && (
+                                    <div className="order-item-row">
+                                        <span>{selectedOrder.status === 'pending' ? 'To be paid' : 'Paid'} in US dollars (duty not included)</span>
+                                        <span></span>
+                                        <span>${selectedOrder.usdTotal}</span>
                                     </div>
                                 )}
                                 <div className="order-total-row">

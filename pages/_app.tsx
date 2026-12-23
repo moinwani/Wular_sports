@@ -13,6 +13,7 @@ import { startGoogleOneTap } from '../src/services/googleIdentity';
 import { CatalogProvider } from '../src/context/CatalogContext';
 import '../index.css';
 import { oaiPageViewed } from '../src/services/openaiPixel';
+import { isUsaPath } from '../src/lib/usaRegion';
 
 declare global {
     interface Window {
@@ -29,6 +30,7 @@ function AppShell({ Component, pageProps }: AppProps) {
     const router = useRouter();
     const { cart, cartTotal, isCartOpen, openCart, closeCart, addToCart, removeFromCart, updateQuantity } = useCart();
     const { toast, showToast, clearToast } = useToast();
+    const atCheckout = router.pathname === '/checkout' || router.pathname === '/usa/checkout';
 
     // Google One Tap ("Continue as …") — 4 seconds after the page has loaded, so
     // it never competes with the page itself. Not on checkout (it would cover the
@@ -36,7 +38,7 @@ function AppShell({ Component, pageProps }: AppProps) {
     // Signing in only pre-fills checkout: it does NOT subscribe anyone to emails
     // (the privacy policy promises newsletters only to people who opt in).
     useEffect(() => {
-        const excluded = () => /^\/(checkout|admin)/.test(window.location.pathname);
+        const excluded = () => /^\/(checkout|usa\/checkout|admin)/.test(window.location.pathname);
         if (excluded()) return;
 
         const handleCredential = async (credential: string) => {
@@ -85,7 +87,7 @@ function AppShell({ Component, pageProps }: AppProps) {
                 <Component {...pageProps} />
             </main>
             {/* A focused checkout: no footer links pulling shoppers away */}
-            {router.pathname !== '/checkout' && <Footer />}
+            {!atCheckout && <Footer />}
 
             <CartSidebar
                 isOpen={isCartOpen}
@@ -103,15 +105,16 @@ function AppShell({ Component, pageProps }: AppProps) {
             <Toast
                 message={toast?.message || ''}
                 // "Added to cart" is noise once the shopper is already at checkout
-                isVisible={!!toast && router.pathname !== '/checkout'}
+                isVisible={!!toast && !atCheckout}
                 type={toast?.type}
                 onClose={clearToast}
             />
             {/* Contact buttons would cover admin tables and distract at checkout (it has its own WhatsApp link) */}
-            {!router.pathname.startsWith('/admin') && router.pathname !== '/checkout' && (
+            {!router.pathname.startsWith('/admin') && !atCheckout && (
                 <>
                     <FloatingButtons />
-                    <FloatingCallButton />
+                    {/* A call to India from the USA is expensive, and the button covers the price on phones */}
+                    {!isUsaPath(router.pathname) && <FloatingCallButton />}
                 </>
             )}
             <ExitIntentPopup />

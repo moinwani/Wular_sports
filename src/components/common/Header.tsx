@@ -7,6 +7,8 @@ import { useCart } from '../../context/CartContext';
 import { getCDNUrl } from '../../services/githubService';
 import { Icon } from './Icon';
 import { useCatalog } from '../../context/CatalogContext';
+import { useUsaBag } from '../../hooks/useUsaBag';
+import { USA_NAV, isUsaPath } from '../../lib/usaRegion';
 
 const LOGO_URL = getCDNUrl('assets/images/brand/logo.png');
 
@@ -14,6 +16,9 @@ export const Header: FC = memo(() => {
     const router = useRouter();
     const { cartItemCount, openCart } = useCart();
     const navCategories = useCatalog().categories.filter(c => c.showInNav);
+    // On the US pages the header is the US shop's: its own menu, and a bag in dollars
+    const usa = isUsaPath(router.pathname);
+    const usaBagCount = useUsaBag().reduce((n, l) => n + l.quantity, 0);
     const [isLogoDimmed, setIsLogoDimmed] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const [isHeaderVisible, setIsHeaderVisible] = useState(true);
@@ -79,16 +84,20 @@ export const Header: FC = memo(() => {
                         >
                             <Icon name="fa-bars" />
                         </button>
-                        <Link href="/collection" className="nav-link">Shop All</Link>
-                        {navCategories.map(c => (
-                            <Link key={c.id} href={c.path} className="nav-link">{c.navLabel}</Link>
-                        ))}
+                        {usa ? USA_NAV.map(l => <Link key={l.href} href={l.href} className="nav-link">{l.label}</Link>) : (
+                            <>
+                                <Link href="/collection" className="nav-link">Shop All</Link>
+                                {navCategories.map(c => (
+                                    <Link key={c.id} href={c.path} className="nav-link">{c.navLabel}</Link>
+                                ))}
+                            </>
+                        )}
                     </div>
 
                     <Link
-                        href="/"
+                        href={usa ? '/usa' : '/'}
                         className="nav-brand-centered"
-                        aria-label="Go to homepage"
+                        aria-label={usa ? 'Go to the US shop' : 'Go to homepage'}
                         onClick={() => { setIsLogoDimmed(true); setTimeout(() => setIsLogoDimmed(false), 300); }}
                     >
                         <Image
@@ -104,11 +113,17 @@ export const Header: FC = memo(() => {
                     <div className="nav-section-right">
                         <Link href="/blog" className="nav-link">Blog</Link>
                         <Link href="/about" className="nav-link">About</Link>
-                        <button type="button" className="nav-cart" onClick={openCart} aria-label={cartItemCount > 0 ? `Open cart (${cartItemCount} item${cartItemCount === 1 ? '' : 's'})` : 'Open cart'}>
+                        {usa ? (
+                            <Link href="/usa/checkout" className="nav-cart" aria-label={`Your bag (${usaBagCount})`}>
+                                <Icon name="fa-shopping-cart" aria-hidden="true" />
+                                {usaBagCount > 0 && <span className="cart-badge">{usaBagCount}</span>}
+                                <span className="cart-text">Bag</span>
+                            </Link>
+                        ) : <button type="button" className="nav-cart" onClick={openCart} aria-label={cartItemCount > 0 ? `Open cart (${cartItemCount} item${cartItemCount === 1 ? '' : 's'})` : 'Open cart'}>
                             <Icon name="fa-shopping-cart" aria-hidden="true" />
                             {cartItemCount > 0 && <span className="cart-badge">{cartItemCount}</span>}
                             <span className="cart-text">Cart</span>
-                        </button>
+                        </button>}
                     </div>
                 </nav>
             </header>

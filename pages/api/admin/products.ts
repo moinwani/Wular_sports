@@ -67,7 +67,7 @@ const LIST_PAGES = ['/', '/collection', '/tennis-cricket-bats', '/usa', '/review
 /** Every product page shows other products ("More to explore") and feeds the cart its prices */
 async function allProductPages(): Promise<string[]> {
     const snap = await db.collection(PRODUCTS).get();
-    return snap.docs.filter(d => !d.get('hidden')).map(d => `/product/${d.id}`);
+    return snap.docs.filter(d => !d.get('hidden')).flatMap(d => [`/product/${d.id}`, `/usa/${d.id}`]);
 }
 const pathsFor = (categories: Category[], names: string[]) =>
     categories.filter(c => names.includes(c.name)).map(c => c.path);
@@ -125,6 +125,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
                 const failed = await refreshPages(res, [
                     ...LIST_PAGES,
                     `/product/${product.id}`,
+                    `/usa/${product.id}`,
                     ...(await allProductPages()),
                     ...pathsFor(categories, [...product.category, ...(prev?.category || [])]),
                 ]);
@@ -140,7 +141,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
                 await ref.delete();
                 await deleteUnusedPhotos(productImages(prev));
                 const categories = await loadCategories();
-                const failed = await refreshPages(res, [...LIST_PAGES, `/product/${id}`, ...(await allProductPages()), ...pathsFor(categories, prev.category || [])]);
+                const failed = await refreshPages(res, [...LIST_PAGES, `/product/${id}`, `/usa/${id}`, ...(await allProductPages()), ...pathsFor(categories, prev.category || [])]);
                 return res.status(200).json({ ok: true, refreshFailed: failed });
             }
 

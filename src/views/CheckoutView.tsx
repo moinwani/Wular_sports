@@ -1,6 +1,7 @@
 import { FC, useState, useEffect, useRef } from 'react';
 import { REVIEW_OPTIN_KEY } from '../services/googleCustomerReviews';
 import { useRouter } from 'next/router';
+import Link from 'next/link';
 import { CartItem } from '../types';
 import { normalizeIndianPhone, validateFormData } from '../utils/inputValidation';
 import { buildCheckoutSchema } from '../utils/checkoutSchema';
@@ -15,6 +16,9 @@ import { CheckoutAuth } from '../components/checkout/CheckoutAuth';
 import { useCart } from '../context/CartContext';
 import { useCatalog } from '../context/CatalogContext';
 import { oaiCheckoutStarted, oaiOrderCreated } from '../services/openaiPixel';
+import {
+    PendingPayment, clearPending, fetchOrderStatus, loadPending, loadRazorpayScript, orderToken, savePending, verifyPayment,
+} from '../services/payment';
 
 /** Google Ads conversion action "Purchase" (account AW-18597608223) */
 const GOOGLE_ADS_PURCHASE = 'AW-18597608223/oZd5CKnq38AdEJ_2g6RF';
@@ -203,98 +207,6 @@ const COUNTRY_CODES = [
 
 const COD_BOOKING_PER_BAT = 500;
 const COD_FEE_PERCENT = 0.05;
-
-function loadRazorpayScript(): Promise<boolean> {
-    return new Promise((resolve) => {
-        if ((window as any).Razorpay) return resolve(true);
-        const script = document.createElement('script');
-        script.src = 'https://checkout.razorpay.com/v1/checkout.js';
-        script.onload = () => resolve(true);
-        script.onerror = () => resolve(false);
-        document.body.appendChild(script);
-    });
-}
-
-/*
- * Unfinished payments. Before the Razorpay window opens, the order it pays for
- * is remembered in this browser. If the window is closed, the page reloads
- * (e.g. Android closed the tab while the buyer was in their UPI app) or the
- * payment check doesn't get through, the checkout asks the server whether that
- * order was paid before letting the buyer pay again — and a retry reuses the
- * same Razorpay order, which Razorpay never lets anyone pay twice.
- */
-const PENDING_KEY = 'ws_pending_payment';
-const PENDING_MAX_AGE_MS = 45 * 60 * 1000;
-
-interface PendingPayment {
-    firestoreOrderId: string;
-    razorpayOrderId: string;
-    chargeAmount: number;
-    isCOD: boolean;
-    description: string;
-    /** what was being bought, so a changed cart or address gets a new order */
-    key: string;
-    createdAt: number;
-}
-
-const loadPending = (): PendingPayment | null => {
-    try {
-        const p = JSON.parse(localStorage.getItem(PENDING_KEY) || 'null');
-        return p && p.firestoreOrderId && Date.now() - p.createdAt < PENDING_MAX_AGE_MS ? p : null;
-    } catch {
-        return null;
-    }
-};
-const savePending = (p: PendingPayment) => { try { localStorage.setItem(PENDING_KEY, JSON.stringify(p)); } catch { /* private mode */ } };
-const clearPending = () => { try { localStorage.removeItem(PENDING_KEY); } catch { /* private mode */ } };
-
-/** Firebase sign-in token for the order APIs; `fresh` forces a new one (after a 401) */
-async function orderToken(fresh = false): Promise<string> {
-    const { ensureAuthenticated, getCurrentUser } = await import('../services/auth');
-    await ensureAuthenticated();
-    const user = getCurrentUser();
-    return user ? user.getIdToken(fresh) : '';
-}
-
-/** Ask the server whether an order has been paid (null = couldn't find out) */
-async function fetchOrderStatus(firestoreOrderId: string): Promise<{ paid: boolean; processing?: boolean } | null> {
-    try {
-        const res = await fetch('/api/order-status', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${await orderToken()}` },
-            body: JSON.stringify({ firestoreOrderId }),
-        });
-        return res.ok ? await res.json() : null;
-    } catch {
-        return null;
-    }
-}
-
-const wait = (ms: number) => new Promise(r => setTimeout(r, ms));
-
-/**
- * Confirm a payment with the server, retrying through weak signal, an expired
- * sign-in or a busy server. 'invalid' = Razorpay's signature didn't match.
- * The sign-in token is only refreshed when the server says it expired — a
- * dropped connection just retries with the token already in hand.
- */
-async function verifyPayment(body: Record<string, string>): Promise<'ok' | 'invalid' | 'unreachable'> {
-    let token = await orderToken().catch(() => '');
-    for (let attempt = 0; attempt < 4; attempt++) {
-        if (attempt) await wait([0, 1500, 3000, 5000][attempt]);
-        try {
-            const res = await fetch('/api/verify-razorpay-payment', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-                body: JSON.stringify(body),
-            });
-            if (res.ok) return 'ok';
-            if (res.status === 400) return 'invalid';
-            if (res.status === 401) token = await orderToken(true).catch(() => token);
-        } catch { /* network — try again */ }
-    }
-    return 'unreachable';
-}
 
 interface CheckoutViewProps {
     cart: CartItem[];
@@ -1402,6 +1314,9 @@ export const CheckoutView: FC<CheckoutViewProps> = ({ cart, total, onPlaceOrder 
                                                 <div>
                                                     <strong>International Order</strong>
                                                     <p>Cash on Delivery is only available within India. For international orders, full payment is required. Delivery charges will be communicated to you via WhatsApp or email after your order is placed.</p>
+                                                    {formData.country === 'United States' && (
+                                                        <p>Ordering to the USA? <Link href="/usa">See our US page</Link> for prices in dollars and $25 delivery.</p>
+                                                    )}
                                                 </div>
                                             </div>
                                         )}

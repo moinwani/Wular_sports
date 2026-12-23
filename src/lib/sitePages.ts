@@ -15,7 +15,7 @@ export async function allPagePaths(): Promise<string[]> {
     return [...new Set([
         ...STATIC_PAGES,
         ...catalog.categories.map(c => c.path),
-        ...visibleProducts(catalog.products).map(p => `/product/${p.id}`),
+        ...visibleProducts(catalog.products).flatMap(p => [`/product/${p.id}`, `/usa/${p.id}`]),
         ...livePosts(blog.posts).map(p => `/blog/${p.id}`),
     ])];
 }

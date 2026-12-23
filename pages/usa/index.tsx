@@ -1,6 +1,6 @@
 import { GetStaticProps } from 'next';
-import { UsaView } from '../src/views/UsaView';
-import { catalogPageProps, PAGE_REVALIDATE_SECONDS } from '../src/lib/catalogServer';
+import { UsaView } from '../../src/views/UsaView';
+import { catalogPageProps, PAGE_REVALIDATE_SECONDS } from '../../src/lib/catalogServer';
 
 /** For buyers in the USA: dollar prices, delivery charge and how to order */
 export default function UsaPage() {

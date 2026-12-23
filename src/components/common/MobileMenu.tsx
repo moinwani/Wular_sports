@@ -2,7 +2,9 @@ import { FC, useEffect } from 'react';
 import Link from 'next/link';
 import { WHATSAPP_NUMBER, INSTAGRAM_LINK } from '../../data/constants';
 import { Icon } from './Icon';
+import { useRouter } from 'next/router';
 import { useCatalog } from '../../context/CatalogContext';
+import { USA_NAV, isUsaPath } from '../../lib/usaRegion';
 
 interface MobileMenuProps {
     isOpen: boolean;
@@ -11,6 +13,8 @@ interface MobileMenuProps {
 
 export const MobileMenu: FC<MobileMenuProps> = ({ isOpen, onClose }) => {
     const { categories } = useCatalog();
+    const usa = isUsaPath(useRouter().pathname);
+    const shopLinks = usa ? USA_NAV : categories.filter(c => c.showInNav).map(c => ({ href: c.path, label: c.navLabel }));
     useEffect(() => {
         document.body.style.overflow = isOpen ? 'hidden' : '';
         return () => { document.body.style.overflow = ''; };
@@ -29,13 +33,13 @@ export const MobileMenu: FC<MobileMenuProps> = ({ isOpen, onClose }) => {
                     </button>
                 </div>
                 <nav className="mobile-menu-nav">
-                    <Link prefetch={false} href="/collection" className="mobile-menu-link" onClick={onClose}>
+                    <Link prefetch={false} href={usa ? '/usa' : '/collection'} className="mobile-menu-link" onClick={onClose}>
                         <Icon name="fa-shopping-bag" />
-                        <span>Shop Collection</span>
+                        <span>{usa ? 'Shop USA' : 'Shop Collection'}</span>
                     </Link>
                     <div className="mobile-menu-sublinks" style={{ paddingLeft: '3rem', display: 'flex', flexDirection: 'column', gap: '0.8rem', paddingBottom: '1rem' }}>
-                        {categories.filter(c => c.showInNav).map(c => (
-                            <Link prefetch={false} key={c.id} href={c.path} onClick={onClose} style={{ color: '#ccc', textDecoration: 'none', fontSize: '0.95rem' }}>{c.navLabel}</Link>
+                        {shopLinks.map(l => (
+                            <Link prefetch={false} key={l.href} href={l.href} onClick={onClose} style={{ color: '#ccc', textDecoration: 'none', fontSize: '0.95rem' }}>{l.label}</Link>
                         ))}
                     </div>
                     <Link prefetch={false} href="/blog" className="mobile-menu-link" onClick={onClose}>

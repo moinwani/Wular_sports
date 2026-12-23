@@ -6,11 +6,14 @@ import { INSTAGRAM_LINK, YOUTUBE_LINK } from '../../data/constants';
 import { subscribe } from '../../services/subscribe';
 import { useToast } from '../../context/ToastContext';
 import { Icon } from './Icon';
+import { useRouter } from 'next/router';
 import { useCatalog } from '../../context/CatalogContext';
+import { USA_NAV, isUsaPath } from '../../lib/usaRegion';
 
 export const Footer: FC = memo(() => {
     const visitorRef = useVisitorRef();
     const { categories } = useCatalog();
+    const usa = isUsaPath(useRouter().pathname);
     const { showToast } = useToast();
     const [email, setEmail] = useState('');
     const [submitting, setSubmitting] = useState(false);
@@ -67,13 +70,19 @@ export const Footer: FC = memo(() => {
                 <div className="container container-flex">
                     <div className="footer-legal">
                     <div className="footer-seo-links" style={{ marginBottom: '1.5rem', display: 'flex', gap: '1.5rem', flexWrap: 'wrap' }}>
-                        {categories.map(c => (
-                            <Link key={c.id} href={c.path} className="legal-link">{c.title}</Link>
-                        ))}
-                        <Link href="/tennis-cricket-bats" className="legal-link">Tennis Cricket Bats</Link>
+                        {usa ? USA_NAV.map(l => <Link key={l.href} href={l.href} className="legal-link">{l.label} Bats</Link>) : (
+                            <>
+                                {categories.map(c => (
+                                    <Link key={c.id} href={c.path} className="legal-link">{c.title}</Link>
+                                ))}
+                                <Link href="/tennis-cricket-bats" className="legal-link">Tennis Cricket Bats</Link>
+                            </>
+                        )}
                         <Link href="/about" className="legal-link">About Us</Link>
                         <Link href="/blog" className="legal-link">Wular Insights</Link>
-                        <Link href="/comparison" className="legal-link">Bat Comparison</Link>
+                        {usa
+                            ? <Link href="/" className="legal-link">Indian Shop (₹)</Link>
+                            : <Link href="/comparison" className="legal-link">Bat Comparison</Link>}
                     </div>
                     <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', marginBottom: '0.75rem' }}>
                         <Link href="/privacy-policy" className="legal-link">Privacy Policy</Link>

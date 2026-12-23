@@ -3,7 +3,7 @@ import { db, FieldValue, Timestamp } from './firebaseAdmin';
 import { ADMIN_EMAIL } from '../data/constants';
 import { metaConfigured, purchaseFromOrder, sendPurchase } from './metaCapi';
 import { openaiConfigured, sendOpenAiOrder } from './openaiCapi';
-import { orderProblem } from './orderIntegrity';
+import { isUsdOrder, orderProblem } from './orderIntegrity';
 
 /**
  * Server-side order emails (admin notification + customer confirmation),
@@ -36,13 +36,17 @@ const formatDate = (v: any): string => {
 
 const itemsList = (order: any): string =>
     (order.items || []).map((item: any) =>
-        `${item.productName || item.name}${item.size ? ` (${item.size})` : ''} (x${item.quantity}) — ${inr(item.price * item.quantity)}`
-    ).join('\n') + (order.discount > 0 ? `\nCoupon ${order.couponCode}: −${inr(order.discount)}` : '');
+        `${item.productName || item.name}${item.size ? ` (${item.size})` : ''} (x${item.quantity}) — ${isUsdOrder(order) ? `$${item.priceUsd * item.quantity}` : inr(item.price * item.quantity)}`
+    ).join('\n') + (isUsdOrder(order) ? `\nDelivery to the USA — $${order.usdDelivery}\nUS import duty is not included. We confirm the amount before the order is shipped.` : '') + (order.discount > 0 ? `\nCoupon ${order.couponCode}: −${inr(order.discount)}` : '');
 
 const shippingAddress = (order: any): string => {
     const a = order.customerAddress || {};
     return `${a.street}, ${a.city}, ${a.state} - ${a.pincode}, ${a.country || 'India'}`;
 };
+
+const paymentLabel = (order: any): string =>
+    isUsdOrder(order) ? 'Paid in US dollars (Razorpay)'
+        : order.paymentMethod === 'cod' ? 'Cash on Delivery (COD)' : 'Full Payment (Razorpay)';
 
 export async function postToBridge(payload: Record<string, any>): Promise<EmailResult> {
     if (!BRIDGE_URL) return 'failed: email bridge URL is not configured on the server';
@@ -78,10 +82,10 @@ export function buildAdminPayload(orderId: string, order: any) {
         customer_email: order.customerEmail || 'Not provided',
         customer_phone: order.customerPhone,
         order_id: orderId,
-        order_total: inr(order.total),
+        order_total: isUsdOrder(order) ? `$${order.usdTotal} (about ${inr(order.total)})` : inr(order.total),
         order_items: itemsList(order),
         shipping_address: shippingAddress(order),
-        payment_method: isCOD ? 'Cash on Delivery (COD)' : 'Full Payment (Razorpay)',
+        payment_method: paymentLabel(order),
         cod_breakdown: isCOD
             ? `Booking paid via Razorpay: ${inr(order.bookingAmount)} | Remaining: ${inr(order.remaining)} | COD fee (5%): ${inr(order.codFee)} | Due at door: ${inr(order.totalAtDoor)}`
             : 'Full payment — no COD charges',
@@ -98,10 +102,10 @@ export function buildCustomerPayload(orderId: string, order: any) {
         to_email: order.customerEmail,
         from_name: 'Wular Sports',
         order_id: orderId,
-        order_total: inr(order.total),
+        order_total: isUsdOrder(order) ? `$${order.usdTotal}` : inr(order.total),
         order_items: itemsList(order),
         shipping_address: shippingAddress(order),
-        payment_method: isCOD ? 'Cash on Delivery (COD)' : 'Full Payment (Razorpay)',
+        payment_method: paymentLabel(order),
         cod_breakdown: isCOD
             ? `\nBooking paid via Razorpay: ${inr(order.bookingAmount)}\nRemaining at delivery: ${inr(order.remaining)}\nCOD convenience fee (5%): ${inr(order.codFee)}\nAmount due at delivery: ${inr(order.totalAtDoor)}`
             : '',

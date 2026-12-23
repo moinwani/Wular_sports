@@ -17,6 +17,8 @@ interface SEOHeadProps {
     robots?: string;
     /** Open Graph language_COUNTRY; Indian English unless a page is for another country */
     locale?: string;
+    /** The same page for other countries */
+    alternates?: { hrefLang: string; href: string }[];
     /** Article dates/section for blog posts (Open Graph article tags) */
     article?: { publishedTime?: string; modifiedTime?: string; section?: string; author?: string };
 }
@@ -31,6 +33,7 @@ export const SEOHead: FC<SEOHeadProps> = ({
     structuredData,
     robots = 'index, follow',
     locale = 'en_IN',
+    alternates,
     article,
 }) => {
     // Share previews (WhatsApp, Facebook, X) need a full https:// address —
@@ -62,6 +65,7 @@ export const SEOHead: FC<SEOHeadProps> = ({
         <meta name="twitter:image" content={image} />
 
         {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+        {alternates?.map(a => <link key={a.hrefLang} rel="alternate" hrefLang={a.hrefLang} href={a.href} />)}
 
         {structuredData && (
             <script

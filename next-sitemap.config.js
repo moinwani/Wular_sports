@@ -14,7 +14,7 @@ module.exports = {
     changefreq: 'weekly',
     priority: 0.7,
     // Products, new categories and blog posts are listed live in /server-sitemap.xml
-    exclude: ['/admin', '/checkout', '/order-success', '/review', '/404', '/server-sitemap.xml', '/llms.txt', '/feeds/*', '/category/*'],
+    exclude: ['/admin', '/checkout', '/usa/checkout', '/usa/thank-you', '/order-success', '/review', '/404', '/server-sitemap.xml', '/llms.txt', '/feeds/*', '/category/*'],
     robotsTxtOptions: {
         policies: [
             // /api/photo/ serves product photos, which Google Images and link previews need

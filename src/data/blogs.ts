@@ -827,7 +827,7 @@ export const blogs: BlogPost[] = [
         category: 'Guides',
         author: 'Wular Sports Team',
         date: 'Apr 21, 2026',
-        modifiedAt: '2026-11-10',
+        modifiedAt: '2026-12-23',
         readTime: '5 min read',
         image: 'https://cdn.jsdelivr.net/gh/moinwani/Wular_sports@main/assets/images/products/legacy-2.0/photo_6078080698049826305_w.jpg',
         content: `
@@ -870,8 +870,8 @@ export const blogs: BlogPost[] = [
                 </tr>
                 <tr>
                     <td style="padding: 12px; border: 1px solid rgba(255,255,255,0.2);">Best For</td>
-                    <td style="padding: 12px; border: 1px solid rgba(255,255,255,0.2);">Soft tennis, tape ball</td>
-                    <td style="padding: 12px; border: 1px solid rgba(255,255,255,0.2);">Hard tennis, leather ball</td>
+                    <td style="padding: 12px; border: 1px solid rgba(255,255,255,0.2);">Soft tennis, tape ball, and hard tennis (with a shallower scoop)</td>
+                    <td style="padding: 12px; border: 1px solid rgba(255,255,255,0.2);">Leather ball</td>
                 </tr>
                 <tr>
                     <td style="padding: 12px; border: 1px solid rgba(255,255,255,0.2);">Feel</td>
@@ -903,11 +903,12 @@ export const blogs: BlogPost[] = [
             <h3>Choose a Non-Scoop if:</h3>
             <ul>
                 <li>You play <strong>leather ball cricket</strong></li>
-                <li>You play <strong>hard tennis</strong> and want maximum power</li>
+                <li>You want the most wood behind the ball and can carry the extra weight</li>
                 <li>You prefer the traditional solid feel of a bat</li>
                 <li>You're a strong player who can generate swing speed naturally</li>
             </ul>
-            <p>→ <strong>Best options:</strong> <a href="/product/legacy-edition">Legacy Edition 1.0</a>, <a href="/product/bahubali-edition">Bahubali Edition</a>, <a href="/product/standard-leather-bat">Leather Bat</a></p>
+            <p>→ <strong>Best option:</strong> <a href="/product/standard-leather-bat">Leather Bat</a>, our only non-scoop bat</p>
+            <p>Every Wular Sports tennis bat is scooped. If you play hard tennis and want a heavier, more powerful feel, look at the <a href="/product/bahubali-edition">Bahubali Edition</a> (scooped back, 950–1100 g) or the <a href="/product/legacy-edition">Legacy Edition 1.0</a> (scoop with drilled shoulders, 950–1050 g).</p>
 
             <h2>Does a Scoop Make a Cricket Bat Weaker?</h2>
             <p>Not when it is done properly. A scoop removes wood from the back of the blade, away from the edges and the hitting face, so the parts that take the impact stay full thickness. What changes is the mass behind the ball: a deeply scooped bat has less of it, which is why deep scoops belong on soft tennis bats and not on bats for heavy balls. Problems come from using a bat for the wrong ball, such as a light honeycomb scoop bat against a 130–140 gram hard tennis ball.</p>
@@ -917,7 +918,8 @@ export const blogs: BlogPost[] = [
             <ul>
                 <li><strong>Minimal (ramp) scoop:</strong> a slightly lighter pickup with most of the power kept. The <a href="/product/legacy-edition-2.0">Legacy Edition 2.0</a> uses this profile.</li>
                 <li><strong>Arch scoop:</strong> wood is taken from the centre of the back while the edges stay very thick. The <a href="/product/knight-edition-kashmiri-willow-hard-tennis-bat">Knight Edition</a> has an arch scoop with edges of about 50 mm.</li>
-                <li><strong>Non-scoop:</strong> the most wood behind the ball and the most solid feel, at the cost of a heavier pickup.</li>
+                <li><strong>Scoop with drilled shoulders:</strong> a scooped back with a little extra wood taken out near the shoulders for a quicker pickup, as on the <a href="/product/legacy-edition">Legacy Edition 1.0</a>.</li>
+                <li><strong>Non-scoop:</strong> the most wood behind the ball and the most solid feel, at the cost of a heavier pickup. We do not make a non-scoop tennis bat; only our leather ball bat is non-scoop.</li>
             </ul>
             <p>If you are choosing between them, our guide on <a href="/blog/how-to-choose-hard-tennis-bat-weight-scoop-edge">hard tennis bat weight, scoop and edges</a> walks through the decision.</p>
 
@@ -930,11 +932,11 @@ export const blogs: BlogPost[] = [
             </ul>
 
             <h2>Conclusion</h2>
-            <p>The right scoop profile depends entirely on your format and playing style. For soft ball formats, go scoop. For leather ball and power hitting in hard tennis, go non-scoop or ramp scoop. When in doubt, check the spec sheet of your bat — all Wular Sports bats clearly state their scoop profile.</p>
+            <p>The right scoop profile depends entirely on your format and playing style. For soft ball formats, go for a deeper scoop. For hard tennis, go for a shallower scoop with thick edges. For leather ball, go non-scoop. When in doubt, check the spec sheet of your bat — all Wular Sports bats clearly state their scoop profile.</p>
 
             <div class="blog-cta-final">
                 <h3>Find Your Perfect Bat</h3>
-                <p>Browse our full range of scoop and non-scoop Kashmiri willow bats — handcrafted in Srinagar, Kashmir.</p>
+                <p>Browse our scooped tennis bats and our non-scoop leather ball bat, all Kashmir willow and handcrafted in Srinagar.</p>
                 <div class="cta-btns">
                     <a href="/collection" class="btn">Shop All Bats</a>
                     <a href="/hard-tennis-bats" class="btn btn-secondary">Hard Tennis Bats</a>
@@ -948,7 +950,7 @@ export const blogs: BlogPost[] = [
             },
             {
                 question: "Is scoop bat better for tennis ball cricket?",
-                answer: "Yes. For soft tennis ball and tape ball cricket, a honeycomb scoop bat is better because it is significantly lighter (820–950g), swings faster, and helps you clear boundaries more easily. For hard tennis ball cricket, a ramp scoop or non-scoop bat is more suitable."
+                answer: "Yes. For soft tennis ball and tape ball cricket, a honeycomb scoop bat is better because it is significantly lighter (820–950g), swings faster, and helps you clear boundaries more easily. For hard tennis ball cricket, a shallower scoop with thick edges, such as a ramp scoop, is more suitable."
             },
             {
                 question: "Which is better for leather ball cricket — scoop or non-scoop?",

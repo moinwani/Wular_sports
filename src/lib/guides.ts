@@ -17,3 +17,13 @@ export async function guidesFor(pattern: RegExp, max = 4, pinned: string[] = [])
         .slice(0, Math.max(max, first.length))
         .map(p => ({ id: p.id, title: p.title }));
 }
+
+/** Exactly these posts, in this order (a retired post is simply left out) */
+export async function guidesByIds(ids: string[]): Promise<Guide[]> {
+    const { posts } = await blogForPage();
+    const live = livePosts(posts);
+    return ids
+        .map(id => live.find(p => p.id === id))
+        .filter((p): p is NonNullable<typeof p> => !!p)
+        .map(p => ({ id: p.id, title: p.title }));
+}

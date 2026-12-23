@@ -5,10 +5,12 @@ import { useCart } from '../../src/context/CartContext';
 import { useToast } from '../../src/context/ToastContext';
 import { catalogForPage, catalogPageProps, PAGE_REVALIDATE_SECONDS } from '../../src/lib/catalogServer';
 import { visibleProducts } from '../../src/lib/catalog';
+import { guidesByIds } from '../../src/lib/guides';
+import { Guide, productGuideIds } from '../../src/lib/seoContent';
 
-interface Props { product: ProductFull; }
+interface Props { product: ProductFull; guides: Guide[]; }
 
-export default function ProductPage({ product }: Props) {
+export default function ProductPage({ product, guides }: Props) {
     const { addToCart } = useCart();
     const { showToast } = useToast();
 
@@ -18,6 +20,7 @@ export default function ProductPage({ product }: Props) {
             // "More to Explore" kept the last bat's quantity, size and photo
             key={product.id}
             product={product}
+            guides={guides}
             onAddToCart={(p, s, q) => {
                 addToCart(p, s, q);
                 showToast(`${p.name} added to cart!`);
@@ -39,5 +42,5 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
     const props = await catalogPageProps();
     const product = props.catalog.products.find(p => p.id === params?.id);
     if (!product) return { notFound: true, revalidate: 60 };
-    return { props: { ...props, product }, revalidate: PAGE_REVALIDATE_SECONDS };
+    return { props: { ...props, product, guides: await guidesByIds(productGuideIds(product.id)) }, revalidate: PAGE_REVALIDATE_SECONDS };
 };

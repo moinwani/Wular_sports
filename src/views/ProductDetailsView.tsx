@@ -1,11 +1,13 @@
 import { FC, useState, useEffect, useRef, useCallback } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { ProductFull } from '../types';
 import { whatsAppLinkWithRef } from '../utils/helpers';
 import { useVisitorRef } from '../hooks/useVisitorRef';
 import { getYouTubeId, testimonialsFor } from '../data/testimonials';
 import { useCatalog, categoryPathFor } from '../context/CatalogContext';
 import { productHighlights, productSizes, productsIn, splitProductName } from '../lib/catalog';
+import type { Guide } from '../lib/seoContent';
 import { useRouter } from 'next/router';
 import { useCart } from '../context/CartContext';
 import { Lightbox } from '../components/common/Lightbox';
@@ -23,6 +25,8 @@ import { oaiProductViewed, oaiItemsAdded } from '../services/openaiPixel';
 export interface ProductDetailsViewProps {
     product: ProductFull;
     onAddToCart: (product: ProductFull, size: string, quantity?: number) => void;
+    /** Buying guides for this bat */
+    guides?: Guide[];
 }
 
 type ScrollPhase = 'images' | 'content' | 'normal';
@@ -36,7 +40,7 @@ const metaDescription = (product: ProductFull): string => {
     return clipped + suffix;
 };
 
-export const ProductDetailsView: FC<ProductDetailsViewProps> = ({ product, onAddToCart }) => {
+export const ProductDetailsView: FC<ProductDetailsViewProps> = ({ product, onAddToCart, guides }) => {
     const { products, categories } = useCatalog();
     const categoryPath = categoryPathFor(categories, product?.category[0]);
     const router = useRouter();
@@ -887,6 +891,17 @@ export const ProductDetailsView: FC<ProductDetailsViewProps> = ({ product, onAdd
             <div className="container">
                 <ProductReviews key={product.id} productId={product.id} />
             </div>
+
+            {guides && guides.length > 0 && (
+                <section className="category-extra category-guides">
+                    <div className="container">
+                        <h2>Guides for this bat</h2>
+                        <ul>
+                            {guides.map(g => <li key={g.id}><Link href={`/blog/${g.id}`}>{g.title}</Link></li>)}
+                        </ul>
+                    </div>
+                </section>
+            )}
 
             {/* RELATED PRODUCTS Section */}
             <div className="related-products-section">

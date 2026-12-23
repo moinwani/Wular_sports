@@ -1,4 +1,5 @@
 import { FC, useRef, RefObject } from 'react';
+import Link from 'next/link';
 import { Hero } from '../components/home/Hero';
 import { Catalog } from '../components/product/Catalog';
 import { VideoTestimonials } from '../components/home/VideoTestimonials';
@@ -8,16 +9,18 @@ import { SEOHead } from '../components/common/SEOHead';
 import { organizationSchema, localBusinessSchema, navigationSchema, webSiteSchema } from '../data/schemas';
 import { ProductFull } from '../types';
 import { useCatalog } from '../context/CatalogContext';
-import { faqSchema, homeFaq } from '../lib/seoContent';
+import { faqSchema, Guide, homeFaq } from '../lib/seoContent';
 
 interface HomeViewProps {
     onShopCollectionClick: () => void;
     onAddToCart: (product: ProductFull, size: string | null) => void;
     onImageClick: (images: string[], startIndex: number) => void;
     onWatchVideo: (url: string, ref: RefObject<HTMLButtonElement>) => void;
+    /** Buying guides linked near the foot of the page */
+    guides?: Guide[];
 }
 
-export const HomeView: FC<HomeViewProps> = ({ onShopCollectionClick, onAddToCart, onImageClick, onWatchVideo }) => {
+export const HomeView: FC<HomeViewProps> = ({ onShopCollectionClick, onAddToCart, onImageClick, onWatchVideo, guides }) => {
     const catalogRef = useRef<HTMLElement>(null);
 
     // Kashmir willow questions, answered with live prices — shown at the foot of
@@ -62,6 +65,16 @@ export const HomeView: FC<HomeViewProps> = ({ onShopCollectionClick, onAddToCart
                     ))}
                 </div>
             </section>
+            {guides && guides.length > 0 && (
+                <section className="category-extra category-guides">
+                    <div className="container">
+                        <h2>Cricket bat buying guides</h2>
+                        <ul>
+                            {guides.map(g => <li key={g.id}><Link href={`/blog/${g.id}`}>{g.title}</Link></li>)}
+                        </ul>
+                    </div>
+                </section>
+            )}
         </div>
     );
 };

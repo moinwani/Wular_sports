@@ -5,8 +5,10 @@ import { HomeView } from '../src/views/HomeView';
 import { GetStaticProps } from 'next';
 import { ProductFull } from '../src/types';
 import { catalogPageProps, PAGE_REVALIDATE_SECONDS } from '../src/lib/catalogServer';
+import { guidesByIds } from '../src/lib/guides';
+import { Guide, HOME_GUIDES } from '../src/lib/seoContent';
 
-export default function HomePage() {
+export default function HomePage({ guides }: { guides: Guide[] }) {
     const router = useRouter();
     const { addToCart } = useCart();
     const { showToast } = useToast();
@@ -22,11 +24,12 @@ export default function HomePage() {
             onAddToCart={handleAddToCart}
             onImageClick={() => {}}
             onWatchVideo={() => {}}
+            guides={guides}
         />
     );
 }
 
 export const getStaticProps: GetStaticProps = async () => ({
-    props: await catalogPageProps(),
+    props: { ...(await catalogPageProps()), guides: await guidesByIds(HOME_GUIDES) },
     revalidate: PAGE_REVALIDATE_SECONDS,
 });

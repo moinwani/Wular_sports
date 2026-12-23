@@ -165,7 +165,7 @@ export const ComparisonView: FC = () => {
                     <li><strong>Hard-pressed blades</strong> — compressed for density, durability, and power on the hard tennis ball.</li>
                     <li><strong>1–3 years natural seasoning</strong> — air-dried in the Srinagar workshop, never rushed.</li>
                     <li><strong>Singapore cane handles</strong> — superior shock absorption on mishits.</li>
-                    <li><strong>Scooped and flat options</strong> — so you can choose a quicker pickup or raw power.</li>
+                    <li><strong>Three scoop shapes</strong> — drilled shoulders, ramp scoop or scooped back, so you can choose a quicker pickup or more power.</li>
                     <li><strong>Ready to play out of the box</strong> — every bat ships fully knocked and oiled with a toe guard, bat bag, and extra grip.</li>
                     <li><strong>6-month handle warranty, free India-wide delivery, 3-day returns on defective bats, and COD</strong> — so buying online carries little risk.</li>
                 </ul>

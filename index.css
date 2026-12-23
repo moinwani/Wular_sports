@@ -6838,6 +6838,25 @@ button.nav-cart { background: none; border: 0; font: inherit; line-height: inher
 .blog-content-body thead th { background: #161616; color: var(--golden); font-weight: 600; white-space: nowrap; }
 .blog-content-body tbody tr:nth-child(even) td { background: rgba(255, 255, 255, 0.02); }
 
+/* Links inside blog articles: gold on black (the browser's default dark blue was unreadable) */
+.blog-content-body a:not(.btn) { color: var(--golden); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.blog-content-body a:not(.btn):hover { color: #f0cf62; }
+/* Comparison and policy pages: same gold links (:where keeps buttons and breadcrumbs as they are) */
+:where(.comparison-page a:not(.btn), .policy-view a:not(.btn)) { color: var(--golden); text-underline-offset: 3px; }
+.blog-content-body ul, .blog-content-body ol { margin: 0 0 1.5rem; padding-left: 1.4rem; }
+.blog-content-body li { margin-bottom: 0.5rem; }
+
+@media (max-width: 860px) {
+    /* Keep the text off the edge of the screen */
+    .blog-post-page .container,
+    .comparison-page > .container,
+    .policy-view .container { padding-left: 1.15rem; padding-right: 1.15rem; }
+}
+
+/* Checkout with nothing in the cart */
+.checkout-empty { padding: 5rem 1.15rem; text-align: center; }
+.checkout-empty h2 { margin-bottom: 1.5rem; }
+
 /* About page: founder and workshop videos */
 .about-founder-grid {
     display: grid;

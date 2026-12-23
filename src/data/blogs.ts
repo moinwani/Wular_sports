@@ -698,9 +698,9 @@ export const blogs: BlogPost[] = [
     },
     {
         id: 'best-kashmiri-willow-cricket-bat-under-3000',
-        title: 'Best Kashmiri Willow Cricket Bat Under ₹3000 in 2027',
-        seoTitle: 'Best Kashmiri Willow Bat Under ₹3000 (2027)',
-        description: 'The best Kashmiri willow cricket bats under ₹3000 for hard tennis, soft tennis and leather ball cricket, compared for value, build and pickup.',
+        title: 'Best Cricket Bat Under ₹3000 in India (Kashmir Willow, 2027)',
+        seoTitle: 'Best Cricket Bat Under ₹3000 (Kashmir Willow)',
+        description: 'Best cricket bat under ₹3000 in India: three Kashmir willow bats for hard tennis and soft tennis cricket compared on price, weight, edges and scoop.',
         category: 'Buying Guides',
         author: 'Wular Sports Team',
         date: 'Apr 21, 2026',
@@ -708,7 +708,18 @@ export const blogs: BlogPost[] = [
         readTime: '6 min read',
         image: 'https://cdn.jsdelivr.net/gh/moinwani/Wular_sports@main/assets/images/products/legacy-1.0/photo_6078080698049826395_w.jpg',
         content: `
-            <p>If you're looking for the <strong>best cricket bat under ₹3000</strong> in India, you've come to the right place. The ₹2,000–₹3,000 price range is where Kashmiri willow cricket bats shine — offering genuine professional craftsmanship without the English willow price tag. In this guide, we break down the top options for every format.</p>
+            <p>The <strong>best cricket bat under ₹3000</strong> for most hard tennis players is our <a href="/product/legacy-edition">Legacy Edition 1.0</a> at ₹2,799. Pick the <a href="/product/bahubali-edition">Bahubali Edition</a> (₹2,999) if you want a heavier bat for power, or the <a href="/product/ak-47-honeycomb">AK-47 Edition</a> (₹1,999) if you play with a soft tennis or tape ball. All three are Kashmir willow, made in our own Srinagar workshop.</p>
+
+            <h2>Best Bats Under ₹3000 Compared</h2>
+            <table>
+                <thead><tr><th>Bat</th><th>Price</th><th>Best for</th><th>Weight</th><th>Edges</th><th>Scoop</th></tr></thead>
+                <tbody>
+                    <tr><td><a href="/product/legacy-edition">Legacy Edition 1.0</a></td><td>₹2,799</td><td>All-round hard tennis</td><td>950–1050 g</td><td>48–52 mm</td><td>Scoop, drilled shoulders</td></tr>
+                    <tr><td><a href="/product/bahubali-edition">Bahubali Edition</a></td><td>₹2,999</td><td>Power hitting, hard tennis</td><td>950–1100 g</td><td>46–52 mm</td><td>Scooped back</td></tr>
+                    <tr><td><a href="/product/ak-47-honeycomb">AK-47 Edition</a></td><td>₹1,999</td><td>Soft tennis and tape ball</td><td>820–950 g</td><td>40–45 mm</td><td>Honeycomb scoop</td></tr>
+                </tbody>
+            </table>
+            <p>Prices are at the time of writing, December 2026. Delivery is free across India, and each bat has a 6-month handle warranty.</p>
 
             <h2>Why Kashmiri Willow is the Best Choice Under ₹3000</h2>
             <p>In this price range, English willow options are either very low grade or suspiciously priced. Kashmiri willow at ₹2,000–₹3,000 delivers:</p>
@@ -787,7 +798,7 @@ export const blogs: BlogPost[] = [
             <p>Above ₹3,000 you are paying for more select clefts, longer seasoning and more work on the profile. The <a href="/product/legacy-edition-2.0">Legacy Edition 2.0</a> uses willow seasoned for three years with a ramp scoop, and the <a href="/product/knight-edition-kashmiri-willow-hard-tennis-bat">Knight Edition</a> is made from the top 3% of our clefts and hard-pressed five times. They are worth it for players in regular tournaments; for weekend cricket, a well-made bat under ₹3,000 is all you need. See how budgets compare in our <a href="/blog/kashmir-willow-bat-price-india">Kashmir willow bat price guide</a>.</p>
 
             <h2>Conclusion</h2>
-            <p>The ₹2,000–₹3,000 range is the sweet spot for Kashmiri willow cricket bats in India. You get professional-grade wood, proper craftsmanship, and a bat that will last multiple seasons — all without breaking the bank. Whether you play hard tennis, soft tennis, or are stepping up to leather ball, Wular Sports has a bat built for you.</p>
+            <p>The ₹2,000–₹3,000 range is the sweet spot for Kashmiri willow cricket bats in India. You get professional-grade wood, proper craftsmanship, and a bat that will last multiple seasons — all without breaking the bank. Match the bat to your ball: Legacy 1.0 or Bahubali for a hard tennis ball, AK-47 for a soft tennis or tape ball.</p>
         `,
         faq: [
             {
@@ -800,7 +811,11 @@ export const blogs: BlogPost[] = [
             },
             {
                 question: "Which is better for tennis ball cricket: scoop or non-scoop bat?",
-                answer: "For soft tennis ball cricket, a honeycomb scoop bat is better — it's lighter and swings faster. For hard tennis ball cricket, a non-scoop or ramp scoop bat is better as it has more mass for power hitting."
+                answer: "For soft tennis ball cricket, a honeycomb scoop bat is better — it's lighter and swings faster. For hard tennis ball cricket, choose a scooped bat that keeps thick edges of about 46–52 mm and weighs 950–1100 grams. All our hard tennis bats are scooped; only our leather ball bat is not."
+            },
+            {
+                question: "Can I get a leather ball bat under ₹3000?",
+                answer: "We do not make one under ₹3,000. Our Kashmir willow leather ball bat costs ₹4,799 at the time of writing. Do not use a tennis bat against a leather ball: it is not made for that impact and can crack."
             }
         ]
     },

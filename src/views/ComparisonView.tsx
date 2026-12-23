@@ -143,13 +143,13 @@ export const ComparisonView: FC = () => {
                 </div>
 
                 <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', margin: '1.5rem 0' }}>
-                    <Link href="/product/legacy-edition-2.0" className="btn-primary" style={{ padding: '0.75rem 1.25rem', borderRadius: 8, textDecoration: 'none' }}>
+                    <Link href="/product/legacy-edition-2.0" className="btn">
                         <Icon name="fa-shopping-bag" /> Shop Legacy 2.0 — ₹3,499
                     </Link>
-                    <Link href="/product/legacy-edition" className="btn-primary" style={{ padding: '0.75rem 1.25rem', borderRadius: 8, textDecoration: 'none' }}>
+                    <Link href="/product/legacy-edition" className="btn">
                         <Icon name="fa-shopping-bag" /> Shop Legacy 1.0 — ₹2,799
                     </Link>
-                    <Link href="/product/bahubali-edition" className="btn-primary" style={{ padding: '0.75rem 1.25rem', borderRadius: 8, textDecoration: 'none' }}>
+                    <Link href="/product/bahubali-edition" className="btn">
                         <Icon name="fa-shopping-bag" /> Shop Bahubali — ₹2,999
                     </Link>
                 </div>

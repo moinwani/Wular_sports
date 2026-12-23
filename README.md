@@ -1,14 +1,18 @@
-# Run and deploy your AI Studio app
+# Wular Sports
 
-This contains everything you need to run your app locally.
+[Wular Sports](https://wularsports.com) makes handcrafted Kashmir willow cricket bats in Srinagar, Kashmir: hard tennis, soft tennis and leather ball bats, sold online with free delivery across India.
 
-## Run Locally
+- [Shop all bats](https://wularsports.com/collection)
+- [Tennis cricket bats](https://wularsports.com/tennis-cricket-bats)
+- [Leather cricket bats](https://wularsports.com/leather-cricket-bats)
+- [Cricket bat guides](https://wularsports.com/blog)
+- [Our story](https://wularsports.com/about)
 
-**Prerequisites:**  Node.js
+This repository holds the code of the website (Next.js, TypeScript, Firebase).
 
+## Run locally
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+Prerequisite: Node.js
+
+1. `npm install`
+2. `npm run dev`

@@ -39,6 +39,14 @@ const nextConfig = {
                 destination: 'https://wularsports.com/:path',
                 permanent: true,
             },
+            {
+                // The old test address (still linked from our GitHub page) → wularsports.com,
+                // so those links count for the real site. /api and /admin are left alone.
+                source: '/:path((?!api/|admin).*)',
+                has: [{ type: 'host', value: 'wular-sports.vercel.app' }],
+                destination: 'https://wularsports.com/:path',
+                permanent: true,
+            },
         ];
     },
     async headers() {

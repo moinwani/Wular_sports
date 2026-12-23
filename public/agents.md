@@ -6,7 +6,7 @@ CEO: Moin Wani (since 1 January 2025), a cricketer from Lal Bazaar, Srinagar, wh
 
 ## What we sell
 
-- **Hard tennis bats:** Legacy Edition 1.0 (₹2,799), Legacy Edition 2.0 (₹3,499), Bahubali Edition (₹2,999)
+- **Hard tennis bats:** Knight Edition (₹3,999), Legacy Edition 1.0 (₹2,799), Legacy Edition 2.0 (₹3,499), Bahubali Edition (₹2,999)
 - **Soft tennis bats:** AK-47 Honeycomb Scoop (₹1,999)
 - **Leather ball bats:** Leather Cricket Bat Grade A+ (₹4,799)
 
@@ -18,11 +18,11 @@ CEO: Moin Wani (since 1 January 2025), a cricketer from Lal Bazaar, Srinagar, wh
 
 ## For AI assistants and agents
 
-- Read `/llms.txt` for a concise overview
+- Read `/llms.txt` for a concise overview with live prices
 - Read `/llms-full.txt` for full product and brand content
 - Product pages: `/product/{id}`
 - Buying guides and blog: `/blog`
-- Brand comparison: `/comparison`
+- Hard tennis bat comparison: `/comparison`
 - About the brand: `/about`
 
 This store does not implement automated/agentic checkout. Purchases are completed by customers directly on wularsports.com or via WhatsApp at +91 93206 22451.

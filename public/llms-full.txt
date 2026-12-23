@@ -20,6 +20,9 @@ Wular Sports is a family business. Parvez Ahmad Wani (Moin Wani’s father) foun
 
 ## Products
 
+### Knight Edition — Kashmiri Willow Hard Tennis Bat (₹3,999)
+The Knight Edition is the top hard tennis bat in the Wular Sports range, handcrafted in Srinagar, Kashmir, for players in regular tournaments. It is made from the top 3% of the workshop's Kashmir willow clefts and hard-pressed five times. Its Mughal arch scoop and drilled back keep the pickup quick while leaving edges of about 50 mm. It weighs 950–1,050 grams, and its cane handle has three rubber strips to absorb shock. It arrives fully knocked and oiled, with free delivery across India and a 6-month handle replacement guarantee. Page: https://wularsports.com/product/knight-edition-kashmiri-willow-hard-tennis-bat
+
 ### Legacy Edition 1.0 — Kashmiri Willow Hard Tennis Bat (₹2,799, MRP ₹4,000)
 The Legacy Edition 1.0 is a handcrafted hard tennis cricket bat made in Srinagar, Kashmir, designed for club and tournament players who want professional performance at an entry-friendly price. It features a Grade A Kashmiri willow blade, a scooped back with drilled shoulders for a quick pickup, and a Singapore cane handle that absorbs shock on mishits. Weighing 950–1,050 grams with 48–52 mm edges and a 4.4-inch face, it is ideal for hard tennis ball cricket. Unlike mass-produced bats, every Legacy 1.0 is hard-pressed for extra durability, fully knocked and oiled, and hand-finished in Srinagar — arriving game-ready with a free bat bag, premium toe guard, and an extra grip, plus free delivery anywhere in India and a 6-month handle warranty.
 
@@ -35,9 +38,15 @@ The AK-47 Honeycomb Scoop is a Kashmiri willow soft tennis bat engineered for ma
 ### Leather Cricket Bat — Grade A+ Kashmiri Willow (₹4,799, MRP ₹6,500)
 A professional-grade Kashmiri willow bat handcrafted in Srinagar for leather-ball cricket. Grade A+ Kashmir willow with 5–12 clear grains, weighing 1,150–1,250 grams, non-scoop profile. Ideal for club cricket, practice, and competitive leather-ball matches. Ships fully knocked and oiled with a bat bag, premium toe guard, and extra grip, with free delivery across India.
 
-## Brand comparison (Wular Sports vs competitors)
+## Which Wular Sports bat for which player
 
-Wular Sports, KWE Sports, Valley Willow Sports, and Tramboo Sports are all respected Srinagar-based Kashmiri willow brands. Wular Sports differentiates on process: every bat is hard-pressed, naturally seasoned for 1–3 years, fitted with a Singapore cane handle, and shipped fully knocked and oiled with a 6-month handle warranty, free delivery, 3-day returns on defective bats, and COD. See /comparison for a full spec-by-spec table.
+- Regular hard tennis tournaments: Knight Edition (₹3,999) or Legacy Edition 2.0 (₹3,499)
+- First proper hard tennis bat, all-round play: Legacy Edition 1.0 (₹2,799)
+- Power hitting with a heavier hard tennis bat: Bahubali Edition (₹2,999)
+- Soft tennis ball, tape ball and gully cricket: AK-47 Edition (₹1,999)
+- Leather ball: Leather Cricket Bat Grade A+ (₹4,799)
+
+All hard and soft tennis bats are scooped; only the leather ball bat is non-scoop. Legacy 1.0, Legacy 2.0 and Bahubali are compared spec by spec at https://wularsports.com/comparison, and all tennis bats at https://wularsports.com/tennis-cricket-bats. Prices are as of December 2026; https://wularsports.com/llms.txt always has the current ones.
 
 ## Contact
 

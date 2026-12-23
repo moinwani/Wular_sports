@@ -1,5 +1,7 @@
 import { FC } from 'react';
+import Link from 'next/link';
 import { SEOHead } from '../components/common/SEOHead';
+import { USA_DELIVERY_USD } from '../lib/usa';
 
 export const PrivacyPolicyView: FC = () => (
     <div className="view policy-view">
@@ -86,6 +88,44 @@ export const ReturnPolicyView: FC = () => (
     </div>
 );
 
+export const ShippingPolicyView: FC = () => (
+    <div className="view policy-view">
+        <SEOHead
+            title="Shipping Policy | Wular Sports"
+            description="Wular Sports shipping policy: free delivery across India, delivery charges for the USA and other countries, dispatch times, tracking and import duty."
+            canonicalUrl="https://wularsports.com/shipping-policy"
+        />
+        <div className="container">
+            <h1 className="section-title">Shipping Policy</h1>
+            <div className="policy-content">
+                <p><strong>Effective Date:</strong> 24/12/2026</p>
+                <p>Every bat is sent from our workshop in Srinagar, Kashmir.</p>
+                <h3>Delivery Within India:</h3>
+                <ul>
+                    <li>Delivery is <strong>free</strong> to every address in India.</li>
+                    <li>We dispatch orders within 24 hours by India Post. Delivery usually takes 6–7 business days.</li>
+                    <li>Cash on delivery is available. You pay ₹500 per bat online to book the order. The rest is paid at the door, with a 5% cash on delivery fee on that amount.</li>
+                </ul>
+                <h3>Delivery to the USA:</h3>
+                <ul>
+                    <li>Delivery is <strong>${USA_DELIVERY_USD} per bat</strong> to any US state. You can order in dollars from our <Link href="/usa">US shop</Link>.</li>
+                    <li>Teams ordering several bats to one address can ask us for one delivery price for the whole box.</li>
+                </ul>
+                <h3>Delivery to Other Countries:</h3>
+                <p>The charge depends on your address. Ask us on WhatsApp or by email and we will confirm it. Orders from outside India are paid in full online.</p>
+                <h3>Import Duty and Taxes:</h3>
+                <p>Duties and taxes charged by the country the bat is sent to are not part of our price or our delivery charge. For orders to the USA, we tell you the amount before we ship your bat.</p>
+                <h3>Tracking:</h3>
+                <p>We send you a tracking number when your order is dispatched. Delivery times outside India depend on the postal service and on customs. If you need a bat by a certain date, ask us before you order.</p>
+                <h3>Damaged in Delivery:</h3>
+                <p>If your bat arrives damaged, contact us within 3 days of delivery with photos or a video. Our <Link href="/return-policy">return policy</Link> explains what happens next.</p>
+                <h3>Contact:</h3>
+                <p>WhatsApp: <a href="https://wa.me/919320622451">+91 93206 22451</a><br />Email: <a href="mailto:wularsports@gmail.com">wularsports@gmail.com</a></p>
+            </div>
+        </div>
+    </div>
+);
+
 export const TermsAndConditionsView: FC = () => (
     <div className="view policy-view">
         <SEOHead
@@ -103,7 +143,7 @@ export const TermsAndConditionsView: FC = () => (
                 <h3>2. Product Accuracy:</h3>
                 <p>We strive to display accurate descriptions and images. However, natural wood variations may cause slight differences in actual bats.</p>
                 <h3>3. Pricing:</h3>
-                <p>All prices are listed in INR. We reserve the right to change prices without prior notice.</p>
+                <p>Prices are listed in Indian rupees (INR), and in US dollars (USD) on our pages for the USA. We reserve the right to change prices without prior notice.</p>
                 <h3>4. Orders & Payment:</h3>
                 <p>Orders are confirmed only after full or partial payment is made. We reserve the right to cancel any order due to unforeseen issues like stock unavailability or payment problems.</p>
                 <h3>5. Intellectual Property:</h3>

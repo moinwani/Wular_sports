@@ -346,7 +346,7 @@ export const UsaCheckoutView: FC = () => {
                         <p>Card not working? <UsaWhatsApp message={orderMessage} source="usa_checkout_order" className="">Send this order on WhatsApp</UsaWhatsApp></p>
                     )}
                     {!cardsOff && <p className="usa-secure"><Icon name="fa-lock" /> Card payment in US dollars through Razorpay. We never see your card number.</p>}
-                    <p>By paying, you agree to our <Link href="/return-policy">return policy</Link> and <Link href="/terms-conditions">terms</Link>.</p>
+                    <p>By paying, you agree to our <Link href="/shipping-policy">shipping policy</Link>, <Link href="/return-policy">return policy</Link> and <Link href="/terms-conditions">terms</Link>.</p>
                 </aside>
             </form>
         </div>

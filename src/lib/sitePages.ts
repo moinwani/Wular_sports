@@ -6,7 +6,7 @@ import { livePosts } from './blog';
 /** Fixed pages worth showing to search engines (the rest are built from the catalog and blog) */
 export const STATIC_PAGES = [
     '/', '/collection', '/tennis-cricket-bats', '/hard-tennis-bats', '/soft-tennis-bats', '/leather-cricket-bats',
-    '/comparison', '/usa', '/blog', '/about', '/return-policy', '/privacy-policy', '/terms-conditions',
+    '/comparison', '/usa', '/blog', '/about', '/shipping-policy', '/return-policy', '/privacy-policy', '/terms-conditions',
 ];
 
 /** Every public page path on the site right now */

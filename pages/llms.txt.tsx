@@ -78,6 +78,7 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
         `- [Bat comparison](${SITE}/comparison): Wular Sports hard tennis bats side by side`,
         `- [Cricket bats for the USA](${SITE}${USA_PATH}): leather ball, hard tennis and tape ball bats with prices and card checkout in US dollars, ${usdRange(products)} each plus $${USA_DELIVERY_USD} delivery per bat to any US state (US import duty not included, amount confirmed before shipping)`,
         `- [About Wular Sports](${SITE}/about): the family story (factory since 2015, online since 2025), CEO Moin Wani, workshop videos and key facts`,
+        `- [Shipping policy](${SITE}/shipping-policy)`,
         `- [Return policy](${SITE}/return-policy)`,
         '- Instagram: https://www.instagram.com/wular.sports',
         '- YouTube: https://youtube.com/@wularsports',

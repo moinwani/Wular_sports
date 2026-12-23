@@ -52,6 +52,7 @@ export const MobileMenu: FC<MobileMenuProps> = ({ isOpen, onClose }) => {
                     </Link>
                     <div className="mobile-menu-divider"></div>
                     <Link prefetch={false} href="/privacy-policy" className="mobile-menu-link mobile-menu-link-secondary" onClick={onClose}><span>Privacy Policy</span></Link>
+                    <Link prefetch={false} href="/shipping-policy" className="mobile-menu-link mobile-menu-link-secondary" onClick={onClose}><span>Shipping Policy</span></Link>
                     <Link prefetch={false} href="/return-policy" className="mobile-menu-link mobile-menu-link-secondary" onClick={onClose}><span>Return Policy</span></Link>
                     <Link prefetch={false} href="/terms-conditions" className="mobile-menu-link mobile-menu-link-secondary" onClick={onClose}><span>Terms &amp; Conditions</span></Link>
                 </nav>

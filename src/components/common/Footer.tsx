@@ -86,6 +86,7 @@ export const Footer: FC = memo(() => {
                     </div>
                     <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', marginBottom: '0.75rem' }}>
                         <Link href="/privacy-policy" className="legal-link">Privacy Policy</Link>
+                        <Link href="/shipping-policy" className="legal-link">Shipping Policy</Link>
                         <Link href="/return-policy" className="legal-link">Return Policy</Link>
                         <Link href="/terms-conditions" className="legal-link">Terms &amp; Conditions</Link>
                     </div>

@@ -93,7 +93,7 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
             },
             {
                 question: 'Scoop or non-scoop: which is better for hard tennis cricket?',
-                answer: 'A scoop bat has wood removed from the back, which lightens the pickup while keeping thick edges, so it suits fast swings and lofted shots. A non-scoop (flat, full-profile) bat keeps more wood behind the ball, so it feels more solid and powerful but picks up heavier. Choose a scoop for bat speed and a non-scoop for raw power.',
+                answer: 'A scoop bat has wood removed from the back, which lightens the pickup while keeping thick edges, so it suits fast swings and lofted shots. A non-scoop (flat, full-profile) bat keeps more wood behind the ball, so it feels more solid but picks up heavier. All Wular Sports hard tennis bats are scooped and keep thick edges; for more power, choose a heavier one, up to 1100 grams.',
             },
             {
                 question: 'Is Kashmir willow good for hard tennis ball cricket?',

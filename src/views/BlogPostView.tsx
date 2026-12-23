@@ -13,7 +13,8 @@ import { useToast } from '../context/ToastContext';
 /** "Best …" buying guides linked from every post (general search phrases bring buyers) */
 const BUYING_GUIDES: { id: string; label: string }[] = [
     { id: 'best-cricket-bat-2027', label: 'Best cricket bat for 2027' },
-    { id: 'best-hard-tennis-bat', label: 'Best hard tennis bat' },
+    { id: 'best-hard-tennis-bat', label: 'Best hard tennis cricket bat' },
+    { id: 'best-kashmiri-willow-cricket-bat-under-3000', label: 'Best cricket bat under ₹3,000' },
     { id: 'best-tennis-cricket-bat-2027', label: 'Best tennis cricket bat' },
     { id: 'best-soft-tennis-bat-2027', label: 'Best soft tennis bat' },
     { id: 'best-leather-cricket-bat-2027', label: 'Best leather cricket bat' },

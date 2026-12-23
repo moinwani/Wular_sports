@@ -17,7 +17,14 @@ const nextConfig = {
         // Repo photos are served from the site itself (not jsDelivr), so the GitHub
         // repo can be private: /assets/images/<file> → a 1200px copy made at build
         // time (see /api/photo/repo and scripts/resize-images.mjs)
-        return [{ source: '/assets/images/:path*', destination: '/api/photo/repo/assets/images/:path*' }];
+        const photos = [{ source: '/assets/images/:path*', destination: '/api/photo/repo/assets/images/:path*' }];
+        return {
+            // /sitemap.xml is the address submitted in Search Console: serve the live list
+            // of every page there, ahead of the build's own file (12 fixed pages only)
+            beforeFiles: [{ source: '/sitemap.xml', destination: '/server-sitemap.xml' }],
+            afterFiles: photos,
+            fallback: [],
+        };
     },
     async redirects() {
         // Blog posts taken off the site → the post that replaced each one

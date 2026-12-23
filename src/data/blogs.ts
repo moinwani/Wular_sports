@@ -704,7 +704,7 @@ export const blogs: BlogPost[] = [
         category: 'Buying Guides',
         author: 'Wular Sports Team',
         date: 'Apr 21, 2026',
-        modifiedAt: '2026-11-28',
+        modifiedAt: '2026-12-23',
         readTime: '6 min read',
         image: 'https://cdn.jsdelivr.net/gh/moinwani/Wular_sports@main/assets/images/products/legacy-1.0/photo_6078080698049826395_w.jpg',
         content: `
@@ -769,7 +769,7 @@ export const blogs: BlogPost[] = [
             </table>
 
             <h2>Best Power-Hitting Bat Under ₹3000: Bahubali Edition</h2>
-            <p>If you hit hard and straight, look at the <a href="/product/bahubali-edition">Bahubali Edition</a>, which was also priced under ₹3,000 at the time of writing. It is a scooped hard tennis bat weighing 950–1100 grams, with thick 46–52 mm edges and a 4.4-inch face. All of its wood sits behind the ball, so it feels heavier and more solid than a scooped bat and rewards full swings. Choose it over the Legacy 1.0 if raw power matters more to you than a lighter pickup.</p>
+            <p>If you hit hard and straight, look at the <a href="/product/bahubali-edition">Bahubali Edition</a>, which was also priced under ₹3,000 at the time of writing. It is a scooped hard tennis bat weighing 950–1100 grams, with thick 46–52 mm edges and a 4.4-inch face. It goes up to 1100 grams, 50 grams more than the Legacy 1.0, so it feels heavier and more solid in the hands and rewards full swings. Choose it over the Legacy 1.0 if raw power matters more to you than a lighter pickup.</p>
 
             <h2>Hard Tennis or Soft Tennis: Which Bat Under ₹3000 Should You Buy?</h2>
             <p>Buy for the ball you actually play with. A heavy tennis ball of about 130–140 grams needs a hard tennis bat of 950–1100 grams with thick edges; a light tennis ball or tape ball needs a lighter bat of 820–950 grams.</p>

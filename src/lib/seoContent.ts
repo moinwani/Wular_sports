@@ -201,11 +201,11 @@ export const TENNIS_HUB = {
 export const HOME_GUIDES = [
     'best-cricket-bat-2027',
     'best-hard-tennis-bat',
+    'best-kashmiri-willow-cricket-bat-under-3000',
     'best-tennis-cricket-bat-2027',
     'best-soft-tennis-bat-2027',
     'best-leather-cricket-bat-2027',
     'best-kashmir-willow-bat',
-    'best-hard-tennis-bat-under-3000',
     'kashmir-willow-bat-price-india',
 ];
 
@@ -213,8 +213,8 @@ export const HOME_GUIDES = [
 const PRODUCT_GUIDES: Record<string, string[]> = {
     'knight-edition-kashmiri-willow-hard-tennis-bat': ['knight-edition-kashmir-willow-hard-tennis-bat-guide', 'knight-edition-vs-legacy-2-0', 'best-hard-tennis-bat-under-4000', 'best-hard-tennis-bat', 'best-kashmir-willow-bat'],
     'legacy-edition-2.0': ['legacy-edition-2-0-review-best-hard-tennis-bat-under-3500', 'legacy-1-0-vs-legacy-2-0-hard-tennis-bat', 'knight-edition-vs-legacy-2-0', 'best-hard-tennis-bat', 'best-kashmir-willow-bat'],
-    'legacy-edition': ['legacy-1-0-vs-legacy-2-0-hard-tennis-bat', 'best-hard-tennis-bat-under-3000', 'best-hard-tennis-bat', 'best-kashmir-willow-bat', 'how-to-choose-hard-tennis-bat-weight-scoop-edge'],
-    'bahubali-edition': ['bahubali-edition-hard-tennis-bat-guide', 'heavy-hard-tennis-bat-guide', 'best-bat-for-hitting-sixes-tennis-cricket', 'best-hard-tennis-bat-under-3000', 'best-hard-tennis-bat'],
+    'legacy-edition': ['legacy-1-0-vs-legacy-2-0-hard-tennis-bat', 'best-kashmiri-willow-cricket-bat-under-3000', 'best-hard-tennis-bat-under-3000', 'best-hard-tennis-bat', 'best-kashmir-willow-bat', 'how-to-choose-hard-tennis-bat-weight-scoop-edge'],
+    'bahubali-edition': ['bahubali-edition-hard-tennis-bat-guide', 'heavy-hard-tennis-bat-guide', 'best-kashmiri-willow-cricket-bat-under-3000', 'best-bat-for-hitting-sixes-tennis-cricket', 'best-hard-tennis-bat-under-3000', 'best-hard-tennis-bat'],
     'ak-47-honeycomb': ['ak-47-edition-honeycomb-scoop-soft-tennis-bat-guide', 'best-soft-tennis-bat-2027', 'soft-tennis-bat-guide-tape-ball-cricket', 'best-cricket-bat-under-2000', 'best-tennis-cricket-bat-2027'],
     'standard-leather-bat': ['best-leather-cricket-bat-2027', 'kashmir-willow-leather-bat-buying-guide', 'best-leather-cricket-bat-under-5000-india', 'kashmir-willow-grades-explained', 'best-cricket-bat-2027'],
 };

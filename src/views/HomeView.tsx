@@ -75,6 +75,7 @@ export const HomeView: FC<HomeViewProps> = ({ onShopCollectionClick, onAddToCart
                     </div>
                 </section>
             )}
+            <p className="home-usa-link"><Link href="/usa">Buying from the USA?</Link></p>
         </div>
     );
 };

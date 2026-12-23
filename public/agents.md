@@ -23,6 +23,7 @@ CEO: Moin Wani (since 1 January 2025), a cricketer from Lal Bazaar, Srinagar, wh
 - Product pages: `/product/{id}`
 - Buying guides and blog: `/blog`
 - Hard tennis bat comparison: `/comparison`
+- Buyers in the USA (dollar prices, $25 delivery per bat, team orders): `/usa`
 - About the brand: `/about`
 
 This store does not implement automated/agentic checkout. Purchases are completed by customers directly on wularsports.com or via WhatsApp at +91 93206 22451.

@@ -15,6 +15,8 @@ interface SEOHeadProps {
     canonicalUrl?: string;
     structuredData?: object;
     robots?: string;
+    /** Open Graph language_COUNTRY; Indian English unless a page is for another country */
+    locale?: string;
     /** Article dates/section for blog posts (Open Graph article tags) */
     article?: { publishedTime?: string; modifiedTime?: string; section?: string; author?: string };
 }
@@ -28,6 +30,7 @@ export const SEOHead: FC<SEOHeadProps> = ({
     canonicalUrl,
     structuredData,
     robots = 'index, follow',
+    locale = 'en_IN',
     article,
 }) => {
     // Share previews (WhatsApp, Facebook, X) need a full https:// address —
@@ -46,7 +49,7 @@ export const SEOHead: FC<SEOHeadProps> = ({
         <meta property="og:description" content={description} />
         <meta property="og:image" content={image} />
         <meta property="og:site_name" content="Wular Sports" />
-        <meta property="og:locale" content="en_IN" />
+        <meta property="og:locale" content={locale} />
         {article?.publishedTime && <meta property="article:published_time" content={article.publishedTime} />}
         {article?.modifiedTime && <meta property="article:modified_time" content={article.modifiedTime} />}
         {article?.section && <meta property="article:section" content={article.section} />}

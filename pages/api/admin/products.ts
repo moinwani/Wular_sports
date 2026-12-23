@@ -62,7 +62,7 @@ async function refreshPages(res: NextApiResponse, paths: string[]): Promise<stri
     });
 }
 
-const LIST_PAGES = ['/', '/collection', '/tennis-cricket-bats', '/review'];
+const LIST_PAGES = ['/', '/collection', '/tennis-cricket-bats', '/usa', '/review'];
 
 /** Every product page shows other products ("More to explore") and feeds the cart its prices */
 async function allProductPages(): Promise<string[]> {

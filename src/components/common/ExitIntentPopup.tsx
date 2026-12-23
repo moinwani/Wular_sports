@@ -4,7 +4,7 @@ import { Icon } from './Icon';
 
 const STORAGE_KEY = 'ws_exit_popup_shown';
 const COUPON_CODE = 'WELCOME100';
-const EXCLUDED_PATHS = ['/checkout', '/admin', '/order-success', '/review'];
+const EXCLUDED_PATHS = ['/checkout', '/admin', '/order-success', '/review', '/usa'];
 
 interface LiveCoupon { code: string; type: 'per_bat' | 'percent'; value: number; label: string }
 

@@ -4,6 +4,7 @@ import { getBlog } from '../src/lib/blogServer';
 import { sortCategories, visibleProducts, productsIn } from '../src/lib/catalog';
 import { livePosts } from '../src/lib/blog';
 import { TENNIS_HUB, homeFaq, priceRange, shortName, specOf } from '../src/lib/seoContent';
+import { USA_DELIVERY_USD, USA_PATH, usdRange } from '../src/lib/usa';
 
 /**
  * /llms.txt — a plain-text summary of the shop for AI assistants (ChatGPT,
@@ -75,6 +76,7 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
         '## More',
         '',
         `- [Bat comparison](${SITE}/comparison): Wular Sports hard tennis bats side by side`,
+        `- [Cricket bats for the USA](${SITE}${USA_PATH}): leather ball, hard tennis and tape ball bats shipped to every US state, about ${usdRange(products)} each plus $${USA_DELIVERY_USD} delivery per bat (US import duty extra, confirmed before payment)`,
         `- [About Wular Sports](${SITE}/about): the family story (factory since 2015, online since 2025), CEO Moin Wani, workshop videos and key facts`,
         `- [Return policy](${SITE}/return-policy)`,
         '- Instagram: https://www.instagram.com/wular.sports',

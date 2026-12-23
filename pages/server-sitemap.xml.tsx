@@ -23,7 +23,7 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
     const [catalog, blog] = await Promise.all([getCatalog(), getBlog()]);
     const urls: { loc: string; lastmod?: string }[] = [
         ...STATIC_PAGES.map(path => ({ loc: path === '/' ? '' : path })),
-        ...visibleProducts(catalog.products).map(p => ({ loc: `/product/${p.id}` })),
+        ...visibleProducts(catalog.products).flatMap(p => [{ loc: `/product/${p.id}` }, { loc: `/usa/${p.id}` }]),
         ...catalog.categories.filter(c => !c.builtIn).map(c => ({ loc: c.path })),
         ...livePosts(blog.posts).map(p => ({ loc: `/blog/${p.id}`, lastmod: p.modifiedAt || isoDateOf(p) || undefined })),
     ];

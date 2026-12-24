@@ -4,7 +4,10 @@ import { getBlog } from '../src/lib/blogServer';
 import { sortCategories, visibleProducts, productsIn } from '../src/lib/catalog';
 import { livePosts } from '../src/lib/blog';
 import { TENNIS_HUB, homeFaq, priceRange, shortName, specOf } from '../src/lib/seoContent';
-import { USA_DELIVERY_USD, USA_PATH, usdRange } from '../src/lib/usa';
+import { USA_DELIVERY_USD, USA_PATH, deliveredUsd, sizeText, toUsd, usWeight, usdRange } from '../src/lib/usa';
+import { USA_CATEGORIES } from '../src/lib/usaCategories';
+import { guideGroups, guidePath } from '../src/lib/usaGuides';
+import { USA_GUIDES_PATH } from '../src/lib/usaRegion';
 
 /**
  * /llms.txt — a plain-text summary of the shop for AI assistants (ChatGPT,
@@ -36,7 +39,7 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
     const text = [
         '# Wular Sports',
         '',
-        '> Handcrafted Kashmir willow cricket bats — hard tennis, soft tennis and leather ball — made in Srinagar, Kashmir, India and sold online with free delivery across India.',
+        '> Handcrafted Kashmir willow cricket bats — hard tennis, soft tennis and leather ball — made in Srinagar, Kashmir, India and sold online with free delivery across India and $25 delivery to any US state.',
         '',
         'Wular Sports is a cricket bat maker based in Srinagar, Jammu and Kashmir, India, specialising in Kashmir willow bats for tennis ball cricket (hard tennis and soft tennis / tape ball) and for leather ball cricket. A family business: the bat factory was founded in 2015 by Parvez Ahmad Wani (Moin Wani’s father), and Moin Wani has been CEO since 1 January 2025, when the brand went online. Every bat is made from naturally seasoned Kashmir willow, hard-pressed, fitted with a cane handle, and shipped knocked-in and oiled with a bat cover, toe guard and extra grip.',
         '',
@@ -70,13 +73,28 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
         '',
         ...posts.slice(0, 40).map(p => `- [${p.title}](${SITE}/blog/${p.id}): ${p.description}`),
         '',
+        '## Cricket bats for the USA',
+        '',
+        `Wular Sports has a separate shop for players in the United States: ${SITE}${USA_PATH}. Prices are in US dollars. The bats cost ${usdRange(products)}, and delivery is $${USA_DELIVERY_USD} per bat to any US state. There are two ways to buy: pay by credit or debit card on the site, or order in a WhatsApp chat (+91 93206 22451). UPI and cash on delivery are only for orders inside India. Teams can ask for one delivery price for a whole box.`,
+        '',
+        ...USA_CATEGORIES.map(c => `- [${c.h1}](${SITE}${c.path}): ${c.lead(products.filter(p => p.category.includes(c.name)))}`),
+        '',
+        '### US prices, bat by bat',
+        '',
+        ...products.map(p => `- [${shortName(p)}](${SITE}${USA_PATH}/${p.id}): ${[usWeight([p])?.imperial, sizeText(p), `$${deliveredUsd(p.price)} with delivery ($${toUsd(p.price)} bat + $${USA_DELIVERY_USD} delivery)`].filter(Boolean).join(', ')}`),
+        '',
+        '### Guides for US players',
+        '',
+        `All guides: ${SITE}${USA_GUIDES_PATH}`,
+        '',
+        ...guideGroups(products).flatMap(g => g.guides).map(g => `- [${g.title}](${SITE}${guidePath(g.slug)}): ${g.description}`),
+        '',
         '## Common questions',
         '',
         ...homeFaq(products).flatMap(f => [`### ${f.question}`, f.answer, '']),
         '## More',
         '',
         `- [Bat comparison](${SITE}/comparison): Wular Sports hard tennis bats side by side`,
-        `- [Cricket bats for the USA](${SITE}${USA_PATH}): leather ball, hard tennis and tape ball bats with prices and card checkout in US dollars, ${usdRange(products)} each plus $${USA_DELIVERY_USD} delivery per bat to any US state (US import duty not included, amount confirmed before shipping)`,
         `- [About Wular Sports](${SITE}/about): the family story (factory since 2015, online since 2025), CEO Moin Wani, workshop videos and key facts`,
         `- [Shipping policy](${SITE}/shipping-policy)`,
         `- [Return policy](${SITE}/return-policy)`,

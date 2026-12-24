@@ -4,6 +4,7 @@ import { getBlog } from '../src/lib/blogServer';
 import { visibleProducts } from '../src/lib/catalog';
 import { isoDateOf, livePosts } from '../src/lib/blog';
 import { STATIC_PAGES } from '../src/lib/sitePages';
+import { USA_GUIDES, guidePath } from '../src/lib/usaGuides';
 
 /**
  * The live sitemap: every public page, including products, new categories and
@@ -12,7 +13,7 @@ import { STATIC_PAGES } from '../src/lib/sitePages';
  * /sitemap.xml serves this too (rewrite in next.config.mjs). That address is the
  * one submitted in Search Console, and it used to list only the 12 fixed pages.
  *
- * lastmod is given only where we know the real date (blog posts): Google ignores
+ * lastmod is given only where we know the real date (articles): Google ignores
  * the field on sites where it changes every day for no reason.
  */
 
@@ -25,6 +26,7 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
         ...STATIC_PAGES.map(path => ({ loc: path === '/' ? '' : path })),
         ...visibleProducts(catalog.products).flatMap(p => [{ loc: `/product/${p.id}` }, { loc: `/usa/${p.id}` }]),
         ...catalog.categories.filter(c => !c.builtIn).map(c => ({ loc: c.path })),
+        ...USA_GUIDES.map(g => ({ loc: guidePath(g.slug), lastmod: g.updated || g.published })),
         ...livePosts(blog.posts).map(p => ({ loc: `/blog/${p.id}`, lastmod: p.modifiedAt || isoDateOf(p) || undefined })),
     ];
     const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls

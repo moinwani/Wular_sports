@@ -8,7 +8,7 @@ import { useToast } from '../../context/ToastContext';
 import { Icon } from './Icon';
 import { useRouter } from 'next/router';
 import { useCatalog } from '../../context/CatalogContext';
-import { USA_NAV, isUsaPath } from '../../lib/usaRegion';
+import { USA_GUIDES_PATH, USA_NAV, isUsaPath } from '../../lib/usaRegion';
 
 export const Footer: FC = memo(() => {
     const visitorRef = useVisitorRef();
@@ -79,10 +79,18 @@ export const Footer: FC = memo(() => {
                             </>
                         )}
                         <Link href="/about" className="legal-link">About Us</Link>
-                        <Link href="/blog" className="legal-link">Wular Insights</Link>
-                        {usa
-                            ? <Link href="/" className="legal-link">Indian Shop (₹)</Link>
-                            : <Link href="/comparison" className="legal-link">Bat Comparison</Link>}
+                        {usa ? (
+                            <>
+                                <Link href={USA_GUIDES_PATH} className="legal-link">Guides for US Players</Link>
+                                <Link href="/" className="legal-link">Indian Shop (₹)</Link>
+                            </>
+                        ) : (
+                            <>
+                                <Link href="/blog" className="legal-link">Wular Insights</Link>
+                                <Link href="/comparison" className="legal-link">Bat Comparison</Link>
+                                <Link href="/usa" className="legal-link">USA Shop ($)</Link>
+                            </>
+                        )}
                     </div>
                     <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', marginBottom: '0.75rem' }}>
                         <Link href="/privacy-policy" className="legal-link">Privacy Policy</Link>

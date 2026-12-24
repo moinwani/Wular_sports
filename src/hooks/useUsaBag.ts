@@ -42,6 +42,8 @@ export const usaBag = {
         write(read().map((l, i) => (i === index ? { ...l, ...change } : l))),
     remove: (index: number) => write(read().filter((_, i) => i !== index)),
     clear: () => write([]),
+    /** Empties only the saved copy, so the page on screen keeps its bag until the next page is up */
+    clearSaved: () => { try { localStorage.setItem(KEY, '[]'); } catch { /* private mode */ } },
 };
 
 export const useUsaBag = () => useSyncExternalStore(subscribe, read, () => EMPTY);

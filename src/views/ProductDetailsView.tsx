@@ -8,7 +8,7 @@ import { getYouTubeId, testimonialsFor } from '../data/testimonials';
 import { useCatalog, categoryPathFor } from '../context/CatalogContext';
 import { productHighlights, productSizes, productsIn, splitProductName } from '../lib/catalog';
 import type { Guide } from '../lib/seoContent';
-import { usaAlternates } from '../lib/usaRegion';
+import { countryAlternates } from '../lib/usaRegion';
 import { useRouter } from 'next/router';
 import { useCart } from '../context/CartContext';
 import { Lightbox } from '../components/common/Lightbox';
@@ -315,7 +315,7 @@ export const ProductDetailsView: FC<ProductDetailsViewProps> = ({ product, onAdd
                 ogImage={productImage}
                 ogType="product"
                 canonicalUrl={`https://wularsports.com/product/${product.id}`}
-                alternates={usaAlternates(product.id)}
+                alternates={countryAlternates(`/product/${product.id}`)}
                 structuredData={structuredData}
             />
             <div className="container">

@@ -303,7 +303,7 @@ export const blogsMarket: BlogPost[] = [
         description: 'Playing tennis ball or tape ball cricket abroad? How to choose a Kashmir willow tennis bat and order it from Srinagar to the USA, UK, Canada or UAE.',
         category: 'Buying Guides',
         ...WHEN,
-        modifiedAt: '2026-12-23',
+        modifiedAt: '2026-12-24',
         readTime: '6 min read',
         image: `${IMG}/bahubali/photo_6078080698049826383_w.jpg`,
         content: `<p>If you play tennis ball or tape ball cricket in the USA, UK, Canada, the UAE or anywhere else outside India, a Kashmir willow bat made for that ball is still the right choice: it is tough enough for heavy tennis balls and taped balls, and far cheaper than English willow. You can order one directly from our workshop in Srinagar. International orders are paid in full online, and we confirm the delivery charge for your address on WhatsApp or email. In the USA? Order from our <a href="/usa">US shop</a>, with prices and payment in dollars and $25 delivery.</p>
@@ -343,7 +343,7 @@ export const blogsMarket: BlogPost[] = [
 <li><strong>Add the bat to your cart</strong> and, at checkout, choose your country and enter your address. International postal codes are accepted.</li>
 <li><strong>Payment is in full, online.</strong> Cash on delivery is only available within India.</li>
 <li><strong>Delivery charge.</strong> To the USA it is $25 per bat. For other countries it depends on the address and is confirmed on WhatsApp or email. If you want to know it before paying, tap <strong>Ask Delivery Charges on WhatsApp</strong> at checkout and we will reply with the cost for your address.</li>
-<li><strong>Import duties and taxes,</strong> if your country charges any, are set by your country's customs and are not part of our price. The USA now charges import duty on goods from India, including small parcels that used to be duty-free (as of December 2026). Ask us for the amount before you pay, because some countries want it paid when the parcel is posted and others on arrival.</li>
+<li><strong>Import duties and taxes,</strong> if your country charges any, are set by your country's customs and are not part of our price. Ask us for the amount before you pay, because some countries want it paid when the parcel is posted and others on arrival.</li>
 </ol>
 <p>Each bat is knocked-in and oiled before dispatch and packed with a cover, toe guard and extra grip, so it is ready to play when it arrives.</p>
 <h2>Which size to order</h2>
@@ -363,7 +363,7 @@ export const blogsMarket: BlogPost[] = [
         faq: [
             { question: 'Can I order a Wular Sports bat from outside India?', answer: 'Yes. From the USA, order at wularsports.com/usa, where prices and payment are in dollars and delivery is $25 per bat. From other countries, choose your country at checkout and pay in full online. For those the delivery charge is confirmed on WhatsApp or email, and you can ask for it before paying with the Ask Delivery Charges on WhatsApp button at checkout.' },
             { question: 'Is cash on delivery available for international orders?', answer: 'No. Cash on delivery is only available within India. International orders are paid in full online.' },
-            { question: 'Do I have to pay import duty on a cricket bat?', answer: 'That depends on your country. In the USA, usually yes: as of December 2026 it charges import duty on goods from India, including small parcels. Duty is not part of our bat price or delivery charge, so ask us for the amount before you pay.' },
+            { question: 'Do I have to pay import duty on a cricket bat?', answer: 'That depends on your country. Import duty and taxes are set by your country’s customs. They are not part of our bat price or delivery charge, so ask us for the amount before you pay.' },
             { question: 'Which bat is best for tape ball cricket in the USA or Canada?', answer: 'For a lightly taped ball, a scooped soft tennis bat of 820–950 grams. For a heavily taped or heavy tennis ball, a hard-pressed Kashmir willow bat of 950–1100 grams.' },
         ],
     },

@@ -5,6 +5,7 @@ import { isAdminRequest } from '../../../src/lib/adminAuth';
 import { BUILT_IN_CATALOG, getCatalog, invalidateCatalog } from '../../../src/lib/catalogServer';
 import { Category, CatalogError, cleanCategory, cleanProduct, productImages, productSizes } from '../../../src/lib/catalog';
 import { deleteUnusedPhotos, photosReady } from '../../../src/lib/productPhotos';
+import { USA_NAV } from '../../../src/lib/usaRegion';
 import type { ProductFull } from '../../../src/types';
 
 /**
@@ -62,7 +63,7 @@ async function refreshPages(res: NextApiResponse, paths: string[]): Promise<stri
     });
 }
 
-const LIST_PAGES = ['/', '/collection', '/tennis-cricket-bats', '/usa', '/review'];
+const LIST_PAGES = ['/', '/collection', '/tennis-cricket-bats', '/usa', ...USA_NAV.map(l => l.href), '/review'];
 
 /** Every product page shows other products ("More to explore") and feeds the cart its prices */
 async function allProductPages(): Promise<string[]> {

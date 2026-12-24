@@ -10,6 +10,7 @@ import { organizationSchema, localBusinessSchema, navigationSchema, webSiteSchem
 import { ProductFull } from '../types';
 import { useCatalog } from '../context/CatalogContext';
 import { faqSchema, Guide, homeFaq } from '../lib/seoContent';
+import { countryAlternates } from '../lib/usaRegion';
 
 interface HomeViewProps {
     onShopCollectionClick: () => void;
@@ -47,6 +48,7 @@ export const HomeView: FC<HomeViewProps> = ({ onShopCollectionClick, onAddToCart
                 keywords="kashmiri willow cricket bat, hard tennis bat Kashmir, soft tennis bat buy online, leather cricket bat Kashmir, scoop bat, non-scoop bat, buy cricket bat India, Wular Sports"
                 ogType="website"
                 canonicalUrl="https://wularsports.com"
+                alternates={countryAlternates('/')}
                 structuredData={structuredData}
             />
             <Hero onShopCollectionClick={onShopCollectionClick} />

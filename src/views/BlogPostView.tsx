@@ -9,6 +9,7 @@ import { getCDNUrl } from '../services/githubService';
 import { Breadcrumb } from '../components/common/Breadcrumb';
 import { Icon } from '../components/common/Icon';
 import { useToast } from '../context/ToastContext';
+import { countryAlternates } from '../lib/usaRegion';
 
 /** "Best …" buying guides linked from every post (general search phrases bring buyers) */
 const BUYING_GUIDES: { id: string; label: string }[] = [
@@ -64,6 +65,7 @@ export const BlogPostView: FC<BlogPostViewProps> = ({ post, relatedPosts, articl
                 title={pageTitleFor(post as ManagedPost)}
                 description={post.description}
                 canonicalUrl={`https://wularsports.com/blog/${post.id}`}
+                alternates={countryAlternates(`/blog/${post.id}`)}
                 ogImage={post.image}
                 ogType="article"
                 keywords={`${post.category}, ${post.title}, kashmir willow cricket bat, Wular Sports`}

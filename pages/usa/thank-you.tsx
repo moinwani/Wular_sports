@@ -10,7 +10,7 @@ export default function UsaThankYouPage() {
         <div className="view usa-page usa-message">
             <SEOHead title="Order placed | Wular Sports USA" robots="noindex, nofollow" canonicalUrl="https://wularsports.com/usa/thank-you" locale="en_US" />
             <h1>Thank you, your order is placed</h1>
-            <p>Your payment went through and a confirmation is on its way to your email. Next, we will tell you the US import duty, if any, and then ship your order from Srinagar.</p>
+            <p>Your payment went through and a confirmation is on its way to your email. We ship your order from Srinagar and send you a tracking number.</p>
             {id && <p>Order ID: <strong>{id}</strong></p>}
             <div className="usa-actions">
                 <Link href="/usa" className="btn usa-btn">Back to the bats</Link>

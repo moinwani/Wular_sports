@@ -8,7 +8,7 @@ import { getCDNUrl } from '../../services/githubService';
 import { Icon } from './Icon';
 import { useCatalog } from '../../context/CatalogContext';
 import { useUsaBag } from '../../hooks/useUsaBag';
-import { USA_NAV, isUsaPath } from '../../lib/usaRegion';
+import { USA_GUIDES_PATH, USA_NAV, isUsaPath } from '../../lib/usaRegion';
 
 const LOGO_URL = getCDNUrl('assets/images/brand/logo.png');
 
@@ -111,7 +111,7 @@ export const Header: FC = memo(() => {
                     </Link>
 
                     <div className="nav-section-right">
-                        <Link href="/blog" className="nav-link">Blog</Link>
+                        <Link href={usa ? USA_GUIDES_PATH : '/blog'} className="nav-link">{usa ? 'Guides' : 'Blog'}</Link>
                         <Link href="/about" className="nav-link">About</Link>
                         {usa ? (
                             <Link href="/usa/checkout" className="nav-cart" aria-label={`Your bag (${usaBagCount})`}>

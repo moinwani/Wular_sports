@@ -53,6 +53,8 @@ export const SEOHead: FC<SEOHeadProps> = ({
         <meta property="og:image" content={image} />
         <meta property="og:site_name" content="Wular Sports" />
         <meta property="og:locale" content={locale} />
+        {/* Bing reads the country of a page from this tag */}
+        {locale === 'en_US' && <meta httpEquiv="content-language" content="en-us" />}
         {article?.publishedTime && <meta property="article:published_time" content={article.publishedTime} />}
         {article?.modifiedTime && <meta property="article:modified_time" content={article.modifiedTime} />}
         {article?.section && <meta property="article:section" content={article.section} />}

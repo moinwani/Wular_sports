@@ -4,7 +4,7 @@ import { WHATSAPP_NUMBER, INSTAGRAM_LINK } from '../../data/constants';
 import { Icon } from './Icon';
 import { useRouter } from 'next/router';
 import { useCatalog } from '../../context/CatalogContext';
-import { USA_NAV, isUsaPath } from '../../lib/usaRegion';
+import { USA_GUIDES_PATH, USA_NAV, isUsaPath } from '../../lib/usaRegion';
 
 interface MobileMenuProps {
     isOpen: boolean;
@@ -42,9 +42,9 @@ export const MobileMenu: FC<MobileMenuProps> = ({ isOpen, onClose }) => {
                             <Link prefetch={false} key={l.href} href={l.href} onClick={onClose} style={{ color: '#ccc', textDecoration: 'none', fontSize: '0.95rem' }}>{l.label}</Link>
                         ))}
                     </div>
-                    <Link prefetch={false} href="/blog" className="mobile-menu-link" onClick={onClose}>
+                    <Link prefetch={false} href={usa ? USA_GUIDES_PATH : '/blog'} className="mobile-menu-link" onClick={onClose}>
                         <Icon name="fa-newspaper" />
-                        <span>Wular Insights (Blog)</span>
+                        <span>{usa ? 'Guides for US Players' : 'Wular Insights (Blog)'}</span>
                     </Link>
                     <Link prefetch={false} href="/about" className="mobile-menu-link" onClick={onClose}>
                         <Icon name="fa-info-circle" />

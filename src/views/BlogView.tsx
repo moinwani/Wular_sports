@@ -8,6 +8,7 @@ import { subscribe } from '../services/subscribe';
 import { useToast } from '../context/ToastContext';
 import { getCDNUrl } from '../services/githubService';
 import { Icon } from '../components/common/Icon';
+import { countryAlternates } from '../lib/usaRegion';
 
 interface BlogViewProps {
     blogs: BlogPost[];
@@ -36,6 +37,7 @@ export const BlogView: FC<BlogViewProps> = ({ blogs }) => {
                 description="Expert guides on Kashmiri willow cricket bats — how to choose the right bat, scoop vs non-scoop, bat maintenance, and insider tips from Wular Sports craftsmen."
                 keywords="kashmiri willow cricket bat guide, cricket bat buying guide, scoop bat guide, hard tennis bat tips, soft tennis bat, cricket bat maintenance"
                 canonicalUrl="https://wularsports.com/blog"
+                alternates={countryAlternates('/blog')}
             />
             <section className="blog-hero">
                 <div className="container">

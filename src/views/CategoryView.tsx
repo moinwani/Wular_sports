@@ -6,6 +6,7 @@ import { ProductCard } from '../components/product/ProductCard';
 import { SEOHead } from '../components/common/SEOHead';
 import { Breadcrumb } from '../components/common/Breadcrumb';
 import { Icon } from '../components/common/Icon';
+import { countryAlternates } from '../lib/usaRegion';
 
 type SortOption = 'default' | 'price-asc' | 'price-desc' | 'name-asc';
 type ScoopFilter = 'all' | 'scoop' | 'non-scoop';
@@ -134,6 +135,7 @@ export const CategoryView: FC<CategoryViewProps> = ({
                 keywords={keywords}
                 ogType="website"
                 canonicalUrl={canonicalUrl}
+                alternates={countryAlternates(new URL(canonicalUrl).pathname)}
                 structuredData={structuredData}
             />
 

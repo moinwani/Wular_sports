@@ -114,7 +114,7 @@ export const ShippingPolicyView: FC = () => (
                 <h3>Delivery to Other Countries:</h3>
                 <p>The charge depends on your address. Ask us on WhatsApp or by email and we will confirm it. Orders from outside India are paid in full online.</p>
                 <h3>Import Duty and Taxes:</h3>
-                <p>Duties and taxes charged by the country the bat is sent to are not part of our price or our delivery charge. For orders to the USA, we tell you the amount before we ship your bat.</p>
+                <p>Duties and taxes charged by the country the bat is sent to are paid by the buyer. They are not part of our price or our delivery charge. Where they have to be paid before posting, we tell you the amount before we ship your bat.</p>
                 <h3>Tracking:</h3>
                 <p>We send you a tracking number when your order is dispatched. Delivery times outside India depend on the postal service and on customs. If you need a bat by a certain date, ask us before you order.</p>
                 <h3>Damaged in Delivery:</h3>

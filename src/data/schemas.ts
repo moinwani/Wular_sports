@@ -14,6 +14,7 @@ export const organizationSchema = {
     "founder": { "@type": "Person", "@id": "https://wularsports.com/about#founder", "name": "Parvez Ahmad Wani", "jobTitle": "Founder", "url": "https://wularsports.com/about#story" },
     "employee": { "@type": "Person", "@id": "https://wularsports.com/about#ceo", "name": "Moin Wani", "jobTitle": "CEO", "url": "https://wularsports.com/about#ceo", "image": "https://wularsports.com/images/moin-wani-ceo-wular-sports.jpg", "sameAs": ["https://www.linkedin.com/in/moin-wani"] },
     "address": { "@type": "PostalAddress", "addressLocality": "Srinagar", "addressRegion": "Jammu and Kashmir", "addressCountry": "IN" },
+    "areaServed": [{ "@type": "Country", "name": "India" }, { "@type": "Country", "name": "United States" }],
     "vatID": "01AHZPW4306K1ZU",
     "contactPoint": { "@type": "ContactPoint", "telephone": "+91-9320622451", "contactType": "customer service", "availableLanguage": ["English", "Hindi", "Urdu"] },
     "sameAs": ["https://www.instagram.com/wular.sports", "https://youtube.com/@wularsports", "https://www.wikidata.org/wiki/Q141623106"],

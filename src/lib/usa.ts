@@ -186,6 +186,14 @@ export const USA_FIELD_HELP: Record<string, string> = {
 export const usaQuestionMessage = (p?: ProductFull) =>
     `Hi Wular Sports, I'm in the USA and have a question about ${p ? `the ${shortName(p)}` : 'your cricket bats'}:\n\n`;
 
+/** "Buy on WhatsApp": the bat, the size if one is chosen, and the dollar total, ready to send */
+export const usaBuyMessage = (p: ProductFull, size = '') => [
+    "Hi Wular Sports, I'm in the USA and I'd like to buy this bat:", '',
+    `${shortName(p)}${size ? `, ${size}` : productSizes(p).length > 1 ? ` (please help me choose: ${sizeText(p)})` : ''}`,
+    `$${deliveredUsd(p.price)} with delivery ($${toUsd(p.price)} bat + $${USA_DELIVERY_USD} delivery)`, '',
+    'My ZIP code: ',
+].join('\n');
+
 export const USA_TEAM_MESSAGE =
     "Hi Wular Sports, I'm ordering bats for a team in the USA.\n\n" +
     'Bats and sizes:\nZIP code:\nNeeded by:\n\nPlease send me one delivery price for the whole box.';
@@ -193,9 +201,9 @@ export const USA_TEAM_MESSAGE =
 /** "Legacy 1.0, Bahubali or Knight" */
 const orList = (products: ProductFull[]) => products.map(shortName).join(', ').replace(/, ([^,]*)$/, ' or $1');
 
-const DUTY_FAQ: Faq = {
-    question: 'Will I pay US import duty on a cricket bat from India?',
-    answer: 'Usually, yes. The USA charges import duty on goods from India, including small parcels. It is not part of our price. We tell you the amount before we ship your bat. If you want to know it before you pay, ask us on WhatsApp.',
+const PAY_FAQ: Faq = {
+    question: 'How do I pay from the USA?',
+    answer: 'There are two ways. Tap Buy now to pay in US dollars with a credit or debit card. The payment goes through Razorpay, a secure payment company, so we never see your card number. Or tap Buy on WhatsApp and we take your order in a chat. UPI and cash on delivery are only for orders inside India.',
 };
 const DAMAGE_FAQ: Faq = {
     question: 'What if the bat arrives damaged?',
@@ -207,18 +215,14 @@ const SIZE_FAQ: Faq = {
 };
 
 /** Shown on each bat's own page */
-export const USA_BAT_FAQ: Faq[] = [DUTY_FAQ, SIZE_FAQ, DAMAGE_FAQ];
+export const USA_BAT_FAQ: Faq[] = [SIZE_FAQ, PAY_FAQ, DAMAGE_FAQ];
 
 export const usaFaq = (leather: ProductFull[], hard: ProductFull[], soft: ProductFull[]): Faq[] => [
     {
         question: 'Do you ship cricket bats to the USA?',
         answer: `Yes. Wular Sports ships leather ball, hard tennis ball and tape ball bats from Srinagar, Kashmir to every US state. Delivery is $${USA_DELIVERY_USD} per bat.`,
     },
-    {
-        question: 'How do I pay from the USA?',
-        answer: 'In US dollars, with a credit or debit card. The payment goes through Razorpay, a secure payment company, so we never see your card number. UPI and cash on delivery are only for orders inside India.',
-    },
-    DUTY_FAQ,
+    PAY_FAQ,
     ...(leather.length ? [{
         question: 'Is a Kashmir willow bat good enough for leather ball cricket in the USA?',
         answer: `For club, school and college cricket and for nets, yes. Our leather ball bat is Grade A+ Kashmir willow, ${usWeight(leather)?.imperial}, with no scoop, and arrives knocked in and oiled. English willow is lighter and has more rebound, so players in top leagues usually prefer it, but it costs several times more.`,

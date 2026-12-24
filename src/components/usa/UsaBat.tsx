@@ -1,5 +1,6 @@
 import { FC, ReactNode, useRef, useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { Icon } from '../common/Icon';
 import { Lightbox } from '../common/Lightbox';
@@ -10,7 +11,7 @@ import { productSizes } from '../../lib/catalog';
 import { shortName } from '../../lib/seoContent';
 import { oaiItemsAdded } from '../../services/openaiPixel';
 import type { ProductFull } from '../../types';
-import { USA_DELIVERY_USD, deliveredUsd, toUsd, usaPhotos, usaSpecs } from '../../lib/usa';
+import { USA_DELIVERY_USD, USA_PATH, deliveredUsd, toUsd, usaBuyMessage, usaPhotos, usaSpecs } from '../../lib/usa';
 
 /** Opens WhatsApp with the message already started; counted like every other WhatsApp button */
 export const UsaWhatsApp: FC<{ message: string; source: string; product?: ProductFull; className?: string; children: ReactNode }> = ({ message, source, product, className = 'usa-more', children }) => {
@@ -35,7 +36,7 @@ export const UsaWhatsApp: FC<{ message: string; source: string; product?: Produc
 export const UsaPrice: FC<{ product: ProductFull }> = ({ product }) => (
     <p className="usa-price">
         <strong>${deliveredUsd(product.price)}</strong> with delivery
-        <span>${toUsd(product.price)} bat + ${USA_DELIVERY_USD} delivery. US duty extra.</span>
+        <span>${toUsd(product.price)} bat + ${USA_DELIVERY_USD} delivery</span>
     </p>
 );
 
@@ -106,7 +107,7 @@ export const UsaPhotos: FC<{ product: ProductFull; sizes: string; priority?: boo
     );
 };
 
-/** Pick a size, then straight to the dollar checkout */
+/** Two ways to buy: pick a size and pay by card, or send the bat on WhatsApp (no size needed) */
 export const UsaBuy: FC<{ product: ProductFull }> = ({ product }) => {
     const router = useRouter();
     const sizes = productSizes(product);
@@ -139,7 +140,58 @@ export const UsaBuy: FC<{ product: ProductFull }> = ({ product }) => {
                 </fieldset>
             )}
             {missing && <p className="usa-error" role="alert">Choose a size first</p>}
-            <button type="button" className="btn usa-btn" onClick={buy}>Buy now</button>
+            <div className="usa-buy-ways">
+                <button type="button" className="btn usa-btn" onClick={buy}>Buy now</button>
+                <UsaWhatsApp message={usaBuyMessage(product, size)} source="usa_buy" product={product} className="usa-btn usa-btn-wa">Buy on WhatsApp</UsaWhatsApp>
+            </div>
         </div>
+    );
+};
+
+const Details: FC<{ product: ProductFull }> = ({ product }) => (
+    <>
+        <h3><Link href={`${USA_PATH}/${product.id}`}>{shortName(product)}</Link></h3>
+        <UsaPrice product={product} />
+        <UsaSpecs product={product} />
+        <UsaBuy product={product} />
+        <Link href={`${USA_PATH}/${product.id}`} className="usa-more">More about this bat</Link>
+    </>
+);
+
+/** One bat: large photos beside its details. Several bats: a grid. */
+export const UsaBats: FC<{ products: ProductFull[]; flip?: boolean; priority?: boolean }> = ({ products, flip, priority }) => (
+    products.length === 1 ? (
+        <div className={`usa-feature${flip ? ' usa-feature-flip' : ''}`}>
+            <UsaPhotos product={products[0]} sizes="(max-width: 860px) 100vw, 520px" priority={priority} />
+            <div><Details product={products[0]} /></div>
+        </div>
+    ) : (
+        <div className="usa-grid">
+            {products.map((p, i) => (
+                <article key={p.id} className="usa-card">
+                    <UsaPhotos product={p} sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 280px" priority={priority && i === 0} />
+                    <Details product={p} />
+                </article>
+            ))}
+        </div>
+    )
+);
+
+/** A bat inside an article: photo, name, price and both ways to buy */
+export const UsaPick: FC<{ product: ProductFull; note?: string }> = ({ product, note }) => {
+    const href = `${USA_PATH}/${product.id}`;
+    return (
+        <li className="usa-pick">
+            <Link href={href} tabIndex={-1} aria-hidden="true"><Image src={usaPhotos(product)[0]} alt="" width={256} height={320} sizes="112px" /></Link>
+            <div>
+                <h3><Link href={href}>{shortName(product)}</Link></h3>
+                {note && <p>{note}</p>}
+                <p className="usa-pick-price"><strong>${deliveredUsd(product.price)}</strong> with delivery</p>
+                <div className="usa-pick-buy">
+                    <Link href={href}>See this bat</Link>
+                    <UsaWhatsApp message={usaBuyMessage(product)} source="usa_guide" product={product}>Buy on WhatsApp</UsaWhatsApp>
+                </div>
+            </div>
+        </li>
     );
 };

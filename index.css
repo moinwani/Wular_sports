@@ -7190,6 +7190,9 @@ button.nav-cart { background: none; border: 0; font: inherit; line-height: inher
 
 /* Size and "Buy now" */
 .usa-buy { margin-bottom: 0.35rem; }
+/* Side by side where they fit, otherwise one under the other */
+.usa-buy-ways { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.usa-buy-ways .usa-btn { flex: 1 1 190px; }
 .usa-buy fieldset { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 0.75rem; padding: 0; border: 0; }
 .usa-buy legend { margin-bottom: 0.35rem; padding: 0; font-size: 0.87rem; color: #a5a5a5; }
 .usa-buy label { position: relative; cursor: pointer; }
@@ -7199,6 +7202,11 @@ button.nav-cart { background: none; border: 0; font: inherit; line-height: inher
 .usa-buy input:checked + span { border-color: var(--golden); background: rgba(212, 175, 55, 0.14); }
 .usa-buy input:focus-visible + span { outline: 2px solid var(--golden); outline-offset: 2px; }
 .usa-page .usa-error { margin: 0.35rem 0 0.6rem; color: #ff9a8a; font-size: 0.9rem; line-height: 1.45; }
+
+/* "Buy on WhatsApp", beside or under the gold card button */
+.usa-page a.usa-btn-wa { border: 1px solid #25D366; border-radius: 5px; color: #fff; font-family: 'Oswald', sans-serif; font-weight: 500; text-decoration: none; text-transform: uppercase; }
+.usa-btn-wa svg { color: #25D366; font-size: 1.15em; }
+.usa-page a.usa-btn-wa:hover { background: rgba(37, 211, 102, 0.14); }
 
 a.nav-cart { text-decoration: none; }
 
@@ -7211,9 +7219,71 @@ a.nav-cart { text-decoration: none; }
 .usa-page .usa-text { margin-top: 1rem; }
 .usa-bat .usa-specs { margin-top: 1.25rem; }
 .usa-others { max-width: 820px; margin: 0; padding: 0; list-style: none; }
-.usa-others li { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr) auto; gap: 1rem; align-items: center; padding: 0.85rem 0; border-top: 1px solid #262626; }
+.usa-others li { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.8fr) minmax(0, 1fr); gap: 1rem; align-items: center; padding: 0.85rem 0; border-top: 1px solid #262626; }
 .usa-others span { color: #a5a5a5; font-size: 0.93rem; }
-.usa-others span:last-child { color: #fff; font-variant-numeric: tabular-nums; }
+.usa-others span:last-child { color: #fff; font-variant-numeric: tabular-nums; text-align: right; }
+
+/* US category pages */
+.usa-category { margin: 1rem 0 2.75rem; max-width: 760px; }
+.usa-category h1, .usa-guide-head h1 { font-size: clamp(1.9rem, 4.2vw, 2.9rem); line-height: 1.15; text-wrap: balance; }
+.usa-category p { margin-top: 1rem; font-size: 1.1rem; }
+
+/* Reading text: guides and the advice on category pages */
+.usa-prose { max-width: 720px; }
+.usa-section.usa-prose { margin-top: 3.5rem; }
+.usa-prose h2 { margin: 2.75rem 0 0.9rem; font-size: 1.65rem; line-height: 1.25; text-wrap: balance; }
+.usa-section.usa-prose > h2 { margin-top: 0; }
+.usa-prose h3 { margin: 1.75rem 0 0.5rem; font-size: 1.2rem; line-height: 1.35; }
+.usa-prose p, .usa-prose ul, .usa-prose ol { margin: 0 0 1.1rem; font-size: 1.05rem; }
+.usa-prose ul, .usa-prose ol { padding-left: 1.3rem; }
+.usa-prose li { margin-bottom: 0.55rem; color: rgba(255, 255, 255, 0.82); line-height: 1.65; }
+.usa-prose li::marker { color: var(--golden); }
+.usa-prose strong { color: #fff; }
+.usa-prose .usa-table { margin: 1.5rem 0; font-size: 0.97rem; }
+.usa-scroll { margin: 1.5rem 0; overflow-x: auto; }
+.usa-scroll table { width: 100%; border-collapse: collapse; font-size: 0.97rem; }
+.usa-scroll th, .usa-scroll td { padding: 0.75rem 1rem 0.75rem 0; border-bottom: 1px solid #2a2a2a; color: #ddd; line-height: 1.45; text-align: left; vertical-align: top; }
+.usa-scroll thead th { padding-top: 0; color: #a5a5a5; font-size: 0.85rem; font-weight: 400; }
+.usa-scroll tbody th { color: #fff; font-weight: 700; }
+.usa-scroll td:last-child, .usa-scroll th:last-child { padding-right: 0; }
+
+/* US guides */
+.usa-guide-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 3.5rem; align-items: center; margin: 1rem 0 0.5rem; }
+.usa-guide-head img { height: 425px; }
+.usa-page .usa-guide-answer { margin-top: 1.25rem; color: #fff; font-size: 1.15rem; }
+.usa-page .usa-guide-by { margin-top: 1.1rem; color: #a5a5a5; font-size: 0.9rem; }
+.usa-guides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3rem; margin: 0; padding: 0; list-style: none; }
+.usa-prose .usa-guides { margin: 0; padding: 0; font-size: inherit; }
+.usa-guides li, .usa-prose .usa-guides li { margin: 0; padding: 0.95rem 0; border-top: 1px solid #262626; }
+.usa-page .usa-guides a { color: #fff; font-weight: 700; line-height: 1.45; text-decoration: none; }
+.usa-page .usa-guides a:hover { color: var(--golden); text-decoration: underline; }
+.usa-page .usa-guides p { margin: 0.35rem 0 0; color: #a5a5a5; font-size: 0.93rem; line-height: 1.55; }
+.usa-page .usa-sources li, .usa-sources ul { font-size: 0.93rem; }
+.usa-sources a { overflow-wrap: anywhere; }
+
+/* Bats inside a guide */
+.usa-prose .usa-picks { margin: 1.75rem 0; padding: 0; list-style: none; }
+.usa-prose .usa-pick { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 1.25rem; align-items: center; margin: 0; padding: 1.1rem 0; border-top: 1px solid #262626; }
+.usa-pick:last-child { border-bottom: 1px solid #262626; }
+.usa-pick img { height: 140px; }
+.usa-prose .usa-pick h3 { margin: 0 0 0.25rem; font-size: 1.15rem; }
+.usa-prose .usa-pick p { margin: 0 0 0.35rem; font-size: 0.97rem; line-height: 1.55; }
+.usa-page .usa-pick-price strong { color: var(--golden); font-family: 'Oswald', sans-serif; font-size: 1.25rem; font-weight: 500; }
+.usa-pick-buy { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.usa-pick-buy a { padding: 0.35rem 0; font-size: 0.97rem; }
+
+/* Who makes the bat */
+.usa-maker { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 3.5rem; align-items: center; }
+.usa-maker img { height: 360px; object-position: 50% 20%; }
+.usa-maker p { max-width: 38em; margin-bottom: 1rem; }
+
+/* Indian pages: a line for visitors whose clock is on US time */
+.usa-bar { position: fixed; z-index: 998; bottom: 2rem; left: 2rem; display: flex; align-items: center; max-width: calc(100vw - 8rem); border: 1px solid rgba(212, 175, 55, 0.5); border-radius: 6px; background: #141414; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5); }
+.usa-bar a { padding: 0.8rem 0 0.8rem 1rem; color: #ddd; font-size: 0.95rem; line-height: 1.4; text-decoration: none; }
+.usa-bar strong { color: var(--golden); text-decoration: underline; text-underline-offset: 3px; }
+.usa-bar button { flex: 0 0 44px; height: 44px; border: 0; background: none; color: #a5a5a5; cursor: pointer; }
+.app:has(.usa-bar) .fab-call { display: none; }
+body.has-buy-bar .usa-bar { bottom: calc(84px + env(safe-area-inset-bottom)); }
 
 /* US checkout */
 .usa-checkout h1, .usa-message h1 { font-size: clamp(1.9rem, 4vw, 2.7rem); line-height: 1.15; }
@@ -7277,7 +7347,13 @@ a.nav-cart { text-decoration: none; }
 }
 @media (max-width: 860px) {
     .usa-page { padding: 1.5rem 1.15rem 3rem; }
-    .usa-hero, .usa-feature, .usa-split { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+    .usa-hero, .usa-feature, .usa-split, .usa-maker, .usa-guide-head { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+    .usa-guide-head { gap: 1.5rem; margin-bottom: 1.75rem; }
+    .usa-guide-head img { height: auto; aspect-ratio: 1; }
+    .usa-maker img { height: auto; aspect-ratio: 1; }
+    .usa-category { margin-bottom: 2rem; }
+    .usa-category p, .usa-page .usa-guide-answer { font-size: 1.08rem; }
+    .usa-prose h2 { font-size: 1.45rem; }
     .usa-hero-text > p { font-size: 1.05rem; }
     .usa-hero-photos img:first-child { height: 330px; }
     .usa-hero-photos img:last-child { height: 230px; }
@@ -7289,8 +7365,19 @@ a.nav-cart { text-decoration: none; }
     .usa-total { position: static; }
     .usa-team { padding: 1.5rem; }
 }
+@media (max-width: 768px) {
+    .usa-bar { left: 1rem; max-width: calc(100vw - 6rem); }
+}
 @media (max-width: 600px) {
     .usa-grid { grid-template-columns: minmax(0, 1fr); gap: 2.75rem; }
+    .usa-guides { grid-template-columns: minmax(0, 1fr); }
+    .usa-guides li:last-child, .usa-prose .usa-guides li:last-child { border-bottom: 1px solid #262626; }
+    .usa-feature .usa-more { display: block; text-align: center; }
+    .usa-scroll table { font-size: 0.92rem; }
+    .usa-scroll th, .usa-scroll td { padding-right: 0.75rem; }
+    .usa-prose .usa-pick { grid-template-columns: 92px minmax(0, 1fr); gap: 1rem; align-items: start; }
+    .usa-pick img { height: 115px; }
+    .usa-compare td::before { content: attr(data-label); display: block; color: #a5a5a5; font-size: 0.82rem; }
     .usa-photo { aspect-ratio: 4 / 5; }
     .usa-others li { grid-template-columns: minmax(0, 1fr) auto; gap: 0.15rem 1rem; }
     .usa-others li span:nth-child(2) { grid-row: 2; }

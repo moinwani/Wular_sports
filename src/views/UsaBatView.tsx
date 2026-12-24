@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { SEOHead } from '../components/common/SEOHead';
 import { Breadcrumb } from '../components/common/Breadcrumb';
 import { UsaBuy, UsaPhotos, UsaPrice, UsaSpecs, UsaWhatsApp } from '../components/usa/UsaBat';
-import { UsaFaq } from './UsaView';
+import { UsaFaq, UsaGuideLinks } from '../components/usa/UsaBlocks';
 import { useCatalog } from '../context/CatalogContext';
 import { sitePhotoUrl } from '../services/githubService';
 import { visibleProducts } from '../lib/catalog';
@@ -11,20 +11,23 @@ import { faqSchema, shortName } from '../lib/seoContent';
 import { oaiProductViewed } from '../services/openaiPixel';
 import type { ProductFull } from '../types';
 import { USA_BAT_FAQ, USA_DELIVERY_USD, USA_PATH, deliveredUsd, toUsd, usaPhotos, usaQuestionMessage, usaText, usWeight } from '../lib/usa';
-import { usaAlternates } from '../lib/usaRegion';
+import type { GuideLink } from '../lib/usaGuides';
+import { usaCategoryOf } from '../lib/usaCategories';
+import { countryAlternates } from '../lib/usaRegion';
 
 const SITE = 'https://wularsports.com';
 const KIND: Record<string, string> = { 'Leather Ball': 'leather ball', 'Hard Tennis': 'hard tennis ball', 'Soft Tennis': 'tape ball' };
 
 /** One bat for US buyers: all its photos, a dollar price and "Buy now" */
-export const UsaBatView: FC<{ product: ProductFull }> = ({ product }) => {
+export const UsaBatView: FC<{ product: ProductFull; guides: GuideLink[] }> = ({ product, guides }) => {
     const { products } = useCatalog();
     const name = shortName(product);
     const kind = KIND[product.category[0]] || 'cricket';
+    const category = usaCategoryOf(product);
     const url = `${SITE}${USA_PATH}/${product.id}`;
     const text = usaText(product);
     const weight = usWeight([product]);
-    const description = `${name}: Kashmir willow ${kind} bat${weight ? `, ${weight.imperial}` : ''}. $${toUsd(product.price)} plus $${USA_DELIVERY_USD} delivery to any US state. Pay in dollars.`;
+    const description = `${name}: Kashmir willow ${kind} bat${weight ? `, ${weight.imperial}` : ''}. $${toUsd(product.price)} plus $${USA_DELIVERY_USD} delivery to any US state. Pay by card or order on WhatsApp.`;
     const others = visibleProducts(products).filter(p => p.id !== product.id);
 
     useEffect(() => {
@@ -75,7 +78,8 @@ export const UsaBatView: FC<{ product: ProductFull }> = ({ product }) => {
                 '@type': 'BreadcrumbList',
                 itemListElement: [
                     { '@type': 'ListItem', position: 1, name: 'Cricket Bats USA', item: `${SITE}${USA_PATH}` },
-                    { '@type': 'ListItem', position: 2, name, item: url },
+                    ...(category ? [{ '@type': 'ListItem', position: 2, name: category.crumb, item: `${SITE}${category.path}` }] : []),
+                    { '@type': 'ListItem', position: category ? 3 : 2, name, item: url },
                 ],
             },
             faqSchema(USA_BAT_FAQ),
@@ -92,10 +96,10 @@ export const UsaBatView: FC<{ product: ProductFull }> = ({ product }) => {
                 ogType="product"
                 locale="en_US"
                 canonicalUrl={url}
-                alternates={usaAlternates(product.id)}
+                alternates={countryAlternates(`/product/${product.id}`)}
                 structuredData={structuredData}
             />
-            <Breadcrumb items={[{ name: 'Cricket bats USA', url: USA_PATH }, { name }]} />
+            <Breadcrumb items={[{ name: 'Cricket bats USA', url: USA_PATH }, ...(category ? [{ name: category.crumb, url: category.path }] : []), { name }]} />
             <div className="usa-feature usa-bat">
                 <UsaPhotos key={product.id} product={product} sizes="(max-width: 860px) 100vw, 540px" priority />
                 <div>
@@ -113,6 +117,13 @@ export const UsaBatView: FC<{ product: ProductFull }> = ({ product }) => {
                 <h2>Before you order</h2>
                 <UsaFaq faq={USA_BAT_FAQ} />
             </section>
+
+            {guides.length > 0 && (
+                <section className="usa-section">
+                    <h2>Guides that help</h2>
+                    <UsaGuideLinks guides={guides} />
+                </section>
+            )}
 
             <section className="usa-section">
                 <h2>Other bats we ship to the USA</h2>

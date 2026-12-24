@@ -127,6 +127,7 @@ export const UsaCheckoutView: FC = () => {
             (window as any).gtag?.('event', 'conversion', { send_to: GOOGLE_ADS_PURCHASE, value: paidOrder.total, currency: 'INR', transaction_id: orderId });
             oaiOrderCreated(orderId, adItems(paidOrder), paidOrder.total);
         }
+        usaBag.clearSaved();
         await router.replace(`/usa/thank-you?id=${orderId}`);
         usaBag.clear();
     };
@@ -253,12 +254,17 @@ export const UsaCheckoutView: FC = () => {
         );
     }
 
+    // The whole order for WhatsApp, with whatever has been typed so far
+    const sendTo = [
+        `${form.firstName} ${form.lastName}`, [form.address, form.apartment].filter(Boolean).join(', '),
+        [form.city, `${form.state} ${form.zip}`.trim()].filter(Boolean).join(', '), form.email, form.phone,
+    ].map(l => l.trim()).filter(Boolean);
     const orderMessage = order ? [
-        "Hi Wular Sports, I'm in the USA and want to order:", '',
+        "Hi Wular Sports, I'm in the USA and I'd like to order:", '',
         ...order.items.map(i => `${i.quantity} x ${i.productName} (${i.size}): $${i.priceUsd * i.quantity}`),
         `Delivery: $${order.usdDelivery}`, `Total: $${order.usdTotal}`, '',
-        `${form.firstName} ${form.lastName}`.trim(), [form.address, form.apartment].filter(Boolean).join(', '), `${form.city}, ${form.state} ${form.zip}`, form.email, form.phone,
-        '', 'Please tell me how to pay.',
+        ...(sendTo.length ? ['Send it to:', ...sendTo] : ['My ZIP code: ']),
+        '', 'How can I pay?',
     ].join('\n') : '';
 
     return (
@@ -301,7 +307,7 @@ export const UsaCheckoutView: FC = () => {
 
                     <section className="usa-section" aria-label="Delivery address">
                         <h2>Where should we send it?</h2>
-                        <p className="usa-note">We save these details as you type, so we can help if something goes wrong with your order.</p>
+                        <p className="usa-note">We save these details as you type, so we can help if something goes wrong with your order. Ordering on WhatsApp? You can skip this and tell us in the chat.</p>
                         <div className="usa-fields">
                             {FIELDS.map(f => {
                                 const common = {
@@ -334,18 +340,14 @@ export const UsaCheckoutView: FC = () => {
                             <div><dt>You pay now</dt><dd>${order.usdTotal}</dd></div>
                         </dl>
                     )}
-                    <p>US import duty is not included. We tell you the amount before we ship your bat.</p>
                     {order && order.bats >= 3 && (
                         <p>Ordering for a team? <UsaWhatsApp message={USA_TEAM_MESSAGE} source="usa_checkout_team" className="">Ask for one delivery price</UsaWhatsApp> for the whole box.</p>
                     )}
                     {message && <p className="usa-error" role="alert">{message}</p>}
-                    {cardsOff
-                        ? <UsaWhatsApp message={orderMessage} source="usa_checkout_order" className="btn usa-btn">Send order on WhatsApp</UsaWhatsApp>
-                        : <button type="submit" className="btn usa-btn" disabled={busy || !order}>{busy ? 'Please wait…' : `Pay $${order?.usdTotal ?? ''}`}</button>}
-                    {message && !cardsOff && order && !busy && (
-                        <p>Card not working? <UsaWhatsApp message={orderMessage} source="usa_checkout_order" className="">Send this order on WhatsApp</UsaWhatsApp></p>
-                    )}
+                    {!cardsOff && <button type="submit" className="btn usa-btn" disabled={busy || !order}>{busy ? 'Please wait…' : `Pay $${order?.usdTotal ?? ''} by card`}</button>}
+                    {order && !busy && <UsaWhatsApp message={orderMessage} source="usa_checkout_order" className={cardsOff ? 'btn usa-btn' : 'usa-btn usa-btn-wa'}>Order on WhatsApp</UsaWhatsApp>}
                     {!cardsOff && <p className="usa-secure"><Icon name="fa-lock" /> Card payment in US dollars through Razorpay. We never see your card number.</p>}
+                    <p>On WhatsApp, we confirm your order and help you pay in the chat.</p>
                     <p>By paying, you agree to our <Link href="/shipping-policy">shipping policy</Link>, <Link href="/return-policy">return policy</Link> and <Link href="/terms-conditions">terms</Link>.</p>
                 </aside>
             </form>

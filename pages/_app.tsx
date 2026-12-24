@@ -24,6 +24,7 @@ declare global {
 const CartSidebar = dynamic(() => import('../src/components/checkout/CartSidebar').then(m => ({ default: m.CartSidebar })), { ssr: false });
 const FloatingButtons = dynamic(() => import('../src/components/common/FloatingButtons').then(m => ({ default: m.FloatingButtons })), { ssr: false });
 const FloatingCallButton = dynamic(() => import('../src/components/common/FloatingButtons').then(m => ({ default: m.FloatingCallButton })), { ssr: false });
+const UsaBar = dynamic(() => import('../src/components/usa/UsaBar').then(m => ({ default: m.UsaBar })), { ssr: false });
 const ExitIntentPopup = dynamic(() => import('../src/components/common/ExitIntentPopup').then(m => ({ default: m.ExitIntentPopup })), { ssr: false });
 
 function AppShell({ Component, pageProps }: AppProps) {
@@ -31,6 +32,10 @@ function AppShell({ Component, pageProps }: AppProps) {
     const { cart, cartTotal, isCartOpen, openCart, closeCart, addToCart, removeFromCart, updateQuantity } = useCart();
     const { toast, showToast, clearToast } = useToast();
     const atCheckout = router.pathname === '/checkout' || router.pathname === '/usa/checkout';
+    const usa = isUsaPath(router.pathname);
+
+    // _document sets this for the first page; moving between the two shops changes it
+    useEffect(() => { document.documentElement.lang = usa ? 'en-US' : 'en'; }, [usa]);
 
     // Google One Tap ("Continue as …") — 4 seconds after the page has loaded, so
     // it never competes with the page itself. Not on checkout (it would cover the
@@ -89,18 +94,21 @@ function AppShell({ Component, pageProps }: AppProps) {
             {/* A focused checkout: no footer links pulling shoppers away */}
             {!atCheckout && <Footer />}
 
-            <CartSidebar
-                isOpen={isCartOpen}
-                onClose={closeCart}
-                cart={cart}
-                onUpdateQuantity={updateQuantity}
-                onRemoveItem={removeFromCart}
-                onCheckout={() => {
-                    closeCart();
-                    router.push('/checkout');
-                }}
-                total={cartTotal}
-            />
+            {/* The US shop has its own bag, in dollars */}
+            {!usa && (
+                <CartSidebar
+                    isOpen={isCartOpen}
+                    onClose={closeCart}
+                    cart={cart}
+                    onUpdateQuantity={updateQuantity}
+                    onRemoveItem={removeFromCart}
+                    onCheckout={() => {
+                        closeCart();
+                        router.push('/checkout');
+                    }}
+                    total={cartTotal}
+                />
+            )}
 
             <Toast
                 message={toast?.message || ''}
@@ -114,7 +122,7 @@ function AppShell({ Component, pageProps }: AppProps) {
                 <>
                     <FloatingButtons />
                     {/* A call to India from the USA is expensive, and the button covers the price on phones */}
-                    {!isUsaPath(router.pathname) && <FloatingCallButton />}
+                    {!usa && <><FloatingCallButton /><UsaBar /></>}
                 </>
             )}
             <ExitIntentPopup />

@@ -1,5 +1,6 @@
 
-import { Html, Head, Main, NextScript } from 'next/document';
+import { Html, Head, Main, NextScript, type DocumentProps } from 'next/document';
+import { isUsaPath } from '../src/lib/usaRegion';
 
 /**
  * Not on the admin panel: Clarity records sessions, and the admin screens show
@@ -47,9 +48,9 @@ const OPENAI_PIXEL = `(function(w){if(w.location.pathname.indexOf('/admin')===0)
 oaiq("init",{pixelId:"9PvsxTZQb7RNGwGkdNNxgH",debug:false});
 })(window);`;
 
-export default function Document() {
+export default function Document({ __NEXT_DATA__ }: DocumentProps) {
     return (
-        <Html lang="en">
+        <Html lang={isUsaPath(__NEXT_DATA__.page) ? 'en-US' : 'en'}>
             <Head>
                 <meta charSet="UTF-8" />
                 <script dangerouslySetInnerHTML={{ __html: OPENAI_PIXEL }} />

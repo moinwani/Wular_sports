@@ -37,7 +37,7 @@ const formatDate = (v: any): string => {
 const itemsList = (order: any): string =>
     (order.items || []).map((item: any) =>
         `${item.productName || item.name}${item.size ? ` (${item.size})` : ''} (x${item.quantity}) — ${isUsdOrder(order) ? `$${item.priceUsd * item.quantity}` : inr(item.price * item.quantity)}`
-    ).join('\n') + (isUsdOrder(order) ? `\nDelivery to the USA — $${order.usdDelivery}\nUS import duty is not included. We confirm the amount before the order is shipped.` : '') + (order.discount > 0 ? `\nCoupon ${order.couponCode}: −${inr(order.discount)}` : '');
+    ).join('\n') + (isUsdOrder(order) ? `\nDelivery to the USA — $${order.usdDelivery}` : '') + (order.discount > 0 ? `\nCoupon ${order.couponCode}: −${inr(order.discount)}` : '');
 
 const shippingAddress = (order: any): string => {
     const a = order.customerAddress || {};
@@ -83,7 +83,8 @@ export function buildAdminPayload(orderId: string, order: any) {
         customer_phone: order.customerPhone,
         order_id: orderId,
         order_total: isUsdOrder(order) ? `$${order.usdTotal} (about ${inr(order.total)})` : inr(order.total),
-        order_items: itemsList(order),
+        // A note to ourselves: the buyer has not paid for this
+        order_items: itemsList(order) + (isUsdOrder(order) ? '\nReminder: US import duty is not part of this payment. The post office may ask for it when you send the bat.' : ''),
         shipping_address: shippingAddress(order),
         payment_method: paymentLabel(order),
         cod_breakdown: isCOD

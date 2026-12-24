@@ -100,6 +100,7 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
         `- [Return policy](${SITE}/return-policy)`,
         '- Instagram: https://www.instagram.com/wular.sports',
         '- YouTube: https://youtube.com/@wularsports',
+        '- Pinterest: https://www.pinterest.com/wularsports/',
         '- CEO Moin Wani on LinkedIn: https://www.linkedin.com/in/moin-wani',
         '',
     ].join('\n');

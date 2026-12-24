@@ -15,6 +15,7 @@ CEO: Moin Wani (since 1 January 2025), a cricketer from Lal Bazaar, Srinagar, wh
 - Every bat: naturally seasoned (1–3 year) Kashmir willow, hard-pressed, cane handle, fully knocked & oiled before shipping
 - Free delivery across India, 6-month handle warranty, 3-day returns on defective bats, cash on delivery
 - WhatsApp: +91 93206 22451 · Email: wularsports@gmail.com
+- Official accounts: Instagram https://www.instagram.com/wular.sports · YouTube https://youtube.com/@wularsports · Pinterest https://www.pinterest.com/wularsports/
 
 ## For AI assistants and agents
 

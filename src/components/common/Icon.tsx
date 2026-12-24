@@ -7,7 +7,7 @@ import '@fortawesome/fontawesome-svg-core/styles.css';
 config.autoAddCss = false;
 
 import { faArrowLeft, faArrowRight, faBars, faBoxOpen, faBullhorn, faChartLine, faCopy, faCheck, faCheckCircle, faChevronDown, faChevronLeft, faChevronRight, faChevronUp, faDownload, faEnvelope, faExclamationCircle, faExternalLinkAlt, faEye, faGlobe, faInbox, faInfoCircle, faLightbulb, faLink, faLock, faMapMarkerAlt, faMoneyBillWave, faNewspaper, faPhone, faPlay, faPlus, faRedoAlt, faRupeeSign, faSearch, faShieldAlt, faShippingFast, faShoppingBag, faShoppingCart, faSignOutAlt, faSpinner, faStar, faTimes, faTrashAlt, faTruckFast, faUndoAlt, faUserCircle, faUsers, faVideo } from '@fortawesome/free-solid-svg-icons';
-import { faInstagram, faLinkedin, faWhatsapp, faYoutube } from '@fortawesome/free-brands-svg-icons';
+import { faInstagram, faLinkedin, faPinterest, faWhatsapp, faYoutube } from '@fortawesome/free-brands-svg-icons';
 import { faCalendar, faClock } from '@fortawesome/free-regular-svg-icons';
 
 const iconMap: Record<string, IconDefinition> = {
@@ -60,6 +60,7 @@ const iconMap: Record<string, IconDefinition> = {
     'fa-video': faVideo,
     'fa-instagram': faInstagram,
     'fa-linkedin': faLinkedin,
+    'fa-pinterest': faPinterest,
     'fa-whatsapp': faWhatsapp,
     'fa-youtube': faYoutube,
     'fa-calendar': faCalendar,

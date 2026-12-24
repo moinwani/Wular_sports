@@ -1,6 +1,6 @@
 import { FC, useEffect } from 'react';
 import Link from 'next/link';
-import { WHATSAPP_NUMBER, INSTAGRAM_LINK } from '../../data/constants';
+import { WHATSAPP_NUMBER, INSTAGRAM_LINK, PINTEREST_LINK } from '../../data/constants';
 import { Icon } from './Icon';
 import { useRouter } from 'next/router';
 import { useCatalog } from '../../context/CatalogContext';
@@ -59,6 +59,7 @@ export const MobileMenu: FC<MobileMenuProps> = ({ isOpen, onClose }) => {
                 <div className="mobile-menu-footer">
                     <div className="mobile-menu-social">
                         <a href={INSTAGRAM_LINK} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><Icon name="fa-instagram" /></a>
+                        <a href={PINTEREST_LINK} target="_blank" rel="noopener noreferrer" aria-label="Pinterest"><Icon name="fa-pinterest" /></a>
                         <a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" onClick={() => {
                             import('../../services/leads').then(({ trackWhatsAppClick }) =>
                                 trackWhatsAppClick('mobile_menu')

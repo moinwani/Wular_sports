@@ -82,7 +82,8 @@ export const resolveTrail = (a: Attribution | null | undefined, idx: CampaignInd
             source: s,
             campaignKey: c ? c.id : t?.campaign ? `utm:${norm(t.campaign)}` : null,
             campaignName: c ? c.name : t?.campaign || null,
-            basis: t?.source || t?.campaign ? 'ad link' : t?.fbclid ? 'untagged link' : `from ${hostOf(t?.referrer)}`,
+            // Free links carry tags too (Pinterest and ChatGPT add their own), so only paid sources are "ad link"
+            basis: t?.source || t?.campaign ? (isPaidSource(s) ? 'ad link' : 'tagged link') : t?.fbclid ? 'untagged link' : `from ${hostOf(t?.referrer)}`,
         };
     }
     return null;

@@ -5283,6 +5283,14 @@ img[loading="lazy"] {
     transform: translateY(-3px);
 }
 
+/* Tablets and laptops: in the middle, as on phones, so the call button doesn't cover them */
+@media (min-width: 769px) and (max-width: 1439px) {
+    .footer-social-group {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
 @media (max-width: 768px) {
     .container-flex {
         flex-direction: column;

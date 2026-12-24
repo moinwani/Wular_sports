@@ -11,6 +11,7 @@ export const CATEGORY_SLUGS: Record<string, string> = {
 };
 export const INSTAGRAM_LINK = "https://www.instagram.com/wular.sports?igsh=MXV5MjNyZGplYXh6aQ%3D%3D&utm_source=qr";
 export const YOUTUBE_LINK = "https://youtube.com/@wularsports?si=56ACjfcWinQRjcVg";
+export const PINTEREST_LINK = "https://www.pinterest.com/wularsports/";
 
 export const INDIAN_STATES = [
     "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh", "Goa",

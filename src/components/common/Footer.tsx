@@ -2,7 +2,7 @@ import { FC, memo, useState } from 'react';
 import Link from 'next/link';
 import { whatsAppLinkWithRef } from '../../utils/helpers';
 import { useVisitorRef } from '../../hooks/useVisitorRef';
-import { INSTAGRAM_LINK, YOUTUBE_LINK } from '../../data/constants';
+import { INSTAGRAM_LINK, PINTEREST_LINK, YOUTUBE_LINK } from '../../data/constants';
 import { subscribe } from '../../services/subscribe';
 import { useToast } from '../../context/ToastContext';
 import { Icon } from './Icon';
@@ -103,6 +103,7 @@ export const Footer: FC = memo(() => {
                     <div className="footer-social-group">
                         <a href={INSTAGRAM_LINK} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><Icon name="fa-instagram" /></a>
                         <a href={YOUTUBE_LINK} target="_blank" rel="noopener noreferrer" aria-label="YouTube"><Icon name="fa-youtube" /></a>
+                        <a href={PINTEREST_LINK} target="_blank" rel="noopener noreferrer" aria-label="Pinterest"><Icon name="fa-pinterest" /></a>
                     </div>
                 </div>
             </div>

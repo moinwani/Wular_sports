@@ -9,7 +9,7 @@
 
 export type SourceId =
     | 'meta_ads' | 'google_ads' | 'influencer'
-    | 'instagram' | 'facebook' | 'meta_untagged' | 'youtube' | 'search' | 'ai_chat'
+    | 'instagram' | 'facebook' | 'meta_untagged' | 'youtube' | 'pinterest' | 'search' | 'ai_chat'
     | 'referral' | 'repeat' | 'direct' | 'other' | 'unknown' | 'legacy';
 
 export interface SourceDef {
@@ -29,6 +29,7 @@ export const SOURCES: SourceDef[] = [
     { id: 'facebook', label: 'Facebook post or page (free)', paid: false, pickable: true },
     { id: 'meta_untagged', label: 'Instagram/Facebook link (untagged)', paid: false, pickable: false },
     { id: 'youtube', label: 'YouTube', paid: false, pickable: true },
+    { id: 'pinterest', label: 'Pinterest', paid: false, pickable: true },
     { id: 'search', label: 'Google search', paid: false, pickable: true },
     { id: 'ai_chat', label: 'AI assistant (ChatGPT, Gemini, Perplexity, Claude, Copilot)', paid: false, pickable: true },
     { id: 'referral', label: 'Friend / word of mouth', paid: false, pickable: true },
@@ -104,6 +105,8 @@ export const classifyReferrer = (ref?: string): SourceId | null => {
     if (/(^|\.)instagram\.com$/.test(host)) return 'instagram';
     if (/(^|\.)(facebook|messenger)\.com$/.test(host) || host === 'fb.me' || host === 'fb.com') return 'facebook';
     if (/(^|\.)youtube\.com$/.test(host) || host === 'youtu.be') return 'youtube';
+    // in.pinterest.com, pinterest.co.uk…, the short share link, and the Android app
+    if (/(^|\.)pinterest\.[a-z.]+$/.test(host) || host === 'pin.it' || host === 'com.pinterest') return 'pinterest';
     if (AI_HOST.test(host)) return 'ai_chat';
     if (/(^|\.)google\.[a-z.]+$/.test(host) || /(^|\.)(bing|duckduckgo|yahoo)\.com$/.test(host)) return 'search';
     return 'other';
@@ -125,6 +128,8 @@ export const classifyTouch = (t?: Touch | null): SourceId | null => {
         }
         if (/google|adwords/.test(s)) return paid || t.gclid || t.gbraid || t.wbraid ? 'google_ads' : 'search';
         if (/youtube|^yt$/.test(s)) return paid ? 'google_ads' : 'youtube';
+        // Pinterest tags a business account's pins itself: utm_source=Pinterest&utm_medium=organic
+        if (/pinterest/.test(s)) return paid ? 'other' : 'pinterest';
         return 'other';
     }
     if (t.gclid || t.gbraid || t.wbraid) return 'google_ads';

@@ -20,6 +20,7 @@ const PHOTO = '/images/moin-wani-ceo-wular-sports.jpg';
 const LINKEDIN = 'https://www.linkedin.com/in/moin-wani';
 const YOUTUBE = 'https://youtube.com/@wularsports';
 const INSTAGRAM = 'https://www.instagram.com/wular.sports';
+const PINTEREST = 'https://www.pinterest.com/wularsports/';
 const WHATSAPP = 'https://wa.me/919320622451';
 
 /** Workshop videos on our YouTube channel (Shorts) */
@@ -41,6 +42,7 @@ const FACTS: [string, React.ReactNode][] = [
     ['Payment', 'UPI, cards, net banking, or cash on delivery with a ₹500 booking per bat (5% COD fee on the balance)'],
     ['Warranty and returns', '6-month handle warranty; returns for defective bats reported within 3 days of delivery'],
     ['Contact', <><a href={WHATSAPP} target="_blank" rel="noopener noreferrer">WhatsApp +91 93206 22451</a> · <a href="mailto:wularsports@gmail.com">wularsports@gmail.com</a></>],
+    ['Official accounts', <>Instagram <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer">@wular.sports</a> · YouTube <a href={YOUTUBE} target="_blank" rel="noopener noreferrer">@wularsports</a> · Pinterest <a href={PINTEREST} target="_blank" rel="noopener noreferrer">@wularsports</a></>],
     ['GSTIN', '01AHZPW4306K1ZU'],
 ];
 
@@ -142,7 +144,7 @@ const structuredData = {
             "vatID": "01AHZPW4306K1ZU",
             "email": "wularsports@gmail.com",
             "contactPoint": { "@type": "ContactPoint", "telephone": "+91-9320622451", "contactType": "customer service", "availableLanguage": ["English", "Hindi", "Urdu"] },
-            "sameAs": [INSTAGRAM, YOUTUBE, "https://www.wikidata.org/wiki/Q141623106"],
+            "sameAs": [INSTAGRAM, YOUTUBE, PINTEREST, "https://www.wikidata.org/wiki/Q141623106"],
         },
         {
             "@type": "FAQPage",
@@ -253,6 +255,7 @@ export const AboutView: FC = () => (
                             <a href={LINKEDIN} target="_blank" rel="noopener noreferrer"><Icon name="fa-linkedin" /> LinkedIn</a>
                             <a href={YOUTUBE} target="_blank" rel="noopener noreferrer"><Icon name="fa-youtube" /> YouTube</a>
                             <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer"><Icon name="fa-instagram" /> Instagram</a>
+                            <a href={PINTEREST} target="_blank" rel="noopener noreferrer"><Icon name="fa-pinterest" /> Pinterest</a>
                             <a href={WHATSAPP} target="_blank" rel="noopener noreferrer"><Icon name="fa-whatsapp" /> WhatsApp</a>
                         </p>
                     </div>
@@ -426,6 +429,13 @@ export const AboutView: FC = () => (
                         <div>
                             <strong>YouTube</strong>
                             <a href={YOUTUBE} target="_blank" rel="noopener noreferrer">@wularsports</a>
+                        </div>
+                    </div>
+                    <div className="about-contact-item">
+                        <Icon name="fa-pinterest" />
+                        <div>
+                            <strong>Pinterest</strong>
+                            <a href={PINTEREST} target="_blank" rel="noopener noreferrer">@wularsports</a>
                         </div>
                     </div>
                     <div className="about-contact-item">

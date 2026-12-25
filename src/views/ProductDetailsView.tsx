@@ -4,10 +4,10 @@ import Link from 'next/link';
 import { ProductFull } from '../types';
 import { whatsAppLinkWithRef } from '../utils/helpers';
 import { useVisitorRef } from '../hooks/useVisitorRef';
-import { getYouTubeId, testimonialsFor } from '../data/testimonials';
 import { useCatalog, categoryPathFor } from '../context/CatalogContext';
 import { productHighlights, productSizes, productsIn, sizeHelp, splitProductName } from '../lib/catalog';
 import { type Guide, PRODUCT_BENEFIT, faqSchema, productDescription, productFaq, shortName } from '../lib/seoContent';
+import { reviewSchema, type PlayerReview } from '../lib/reviews';
 import { photoAlt } from '../data/photoAlts';
 import { countryAlternates } from '../lib/usaRegion';
 import { useRouter } from 'next/router';
@@ -21,7 +21,7 @@ import { SEOHead } from '../components/common/SEOHead';
 import { Breadcrumb } from '../components/common/Breadcrumb';
 import { Icon } from '../components/common/Icon';
 import { WatchBuyVideo } from '../components/product/WatchBuyVideo';
-import { ProductReviews } from '../components/product/ProductReviews';
+import { PlayerReviews, Stars } from '../components/product/PlayerReviews';
 import { ProductCard } from '../components/product/ProductCard';
 import { getCDNUrl, sitePhotoUrl } from '../services/githubService';
 import { oaiProductViewed, oaiItemsAdded } from '../services/openaiPixel';
@@ -29,6 +29,8 @@ import { oaiProductViewed, oaiItemsAdded } from '../services/openaiPixel';
 export interface ProductDetailsViewProps {
     product: ProductFull;
     onAddToCart: (product: ProductFull, size: string, quantity?: number) => void;
+    /** What players say about this bat: videos and approved written reviews */
+    reviews: PlayerReview[];
     /** Buying guides for this bat */
     guides?: Guide[];
 }
@@ -43,7 +45,7 @@ const TABS: [string, string][] = [
     ['contact', 'CONTACT'],
 ];
 
-export const ProductDetailsView: FC<ProductDetailsViewProps> = ({ product, onAddToCart, guides }) => {
+export const ProductDetailsView: FC<ProductDetailsViewProps> = ({ product, onAddToCart, reviews, guides }) => {
     const { products, categories } = useCatalog();
     const categoryPath = categoryPathFor(categories, product?.category[0]);
     const router = useRouter();
@@ -145,11 +147,7 @@ export const ProductDetailsView: FC<ProductDetailsViewProps> = ({ product, onAdd
     // One size (e.g. AK-47 is only 35 inch) is added automatically; several → customer picks
     const sizes = productSizes(product);
     const [titleMain, titleSub] = splitProductName(product.name);
-    // Star rating = the customer video reviews shown on this page (Google only
-    // allows ratings that the page itself shows); a rating typed into the admin
-    // panel is only used for the line under the name when there are none
-    const videoReviews = testimonialsFor(product.id);
-    const rating = videoReviews.rating || product.aggregateRating;
+    const rating = product.aggregateRating;
     const highlights = productHighlights(product);
     const singleSize = sizes.length === 1 ? sizes[0] : null;
     const hasSizes = sizes.length > 1;
@@ -250,19 +248,7 @@ export const ProductDetailsView: FC<ProductDetailsViewProps> = ({ product, onAdd
                 // Full https:// addresses (admin-uploaded photos are stored as /api/photo/… paths)
                 "image": (Array.isArray(product.image) ? product.image : [product.image]).map(img => sitePhotoUrl(img)),
                 "description": product.description,
-                "aggregateRating": videoReviews.rating ? {
-                    "@type": "AggregateRating",
-                    "ratingValue": videoReviews.rating.ratingValue,
-                    "reviewCount": videoReviews.rating.reviewCount,
-                    "bestRating": 5,
-                    "worstRating": 1,
-                } : undefined,
-                "review": videoReviews.reviews.length ? videoReviews.reviews.map(t => ({
-                    "@type": "Review",
-                    "author": { "@type": "Person", "name": t.name },
-                    "reviewRating": { "@type": "Rating", "ratingValue": t.rating, "bestRating": 5, "worstRating": 1 },
-                    "reviewBody": t.comment,
-                })) : undefined,
+                ...reviewSchema(reviews),
                 "brand": {
                     "@type": "Brand",
                     "name": "Wular Sports"
@@ -416,10 +402,10 @@ export const ProductDetailsView: FC<ProductDetailsViewProps> = ({ product, onAdd
                                 <button
                                     type="button"
                                     className="product-rating-line"
-                                    onClick={() => (document.getElementById('video-reviews') || document.getElementById('product-reviews'))?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+                                    onClick={() => document.getElementById('reviews')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
                                     aria-label={`${rating.ratingValue} · ${rating.reviewCount} review${rating.reviewCount === 1 ? '' : 's'} — rated ${rating.ratingValue} out of 5, read reviews`}
                                 >
-                                    <span className="product-rating-stars" aria-hidden="true">★★★★★</span>
+                                    <Stars value={Number(rating.ratingValue)} />
                                     <strong>{rating.ratingValue}</strong>
                                     <span>· {rating.reviewCount} review{rating.reviewCount === 1 ? '' : 's'}</span>
                                 </button>
@@ -853,44 +839,16 @@ export const ProductDetailsView: FC<ProductDetailsViewProps> = ({ product, onAdd
                 </div>
             </div>
 
-            {/* Customer video reviews of this bat (also what the star rating is based on) */}
-            {videoReviews.reviews.length > 0 && (
-                <div className="container">
-                    <section className="product-reviews pdp-video-reviews" id="video-reviews">
-                        <h2 className="section-title">What Players Say</h2>
-                        <div className="reviews-summary">
-                            <span className="reviews-avg">{videoReviews.rating!.ratingValue}</span>
-                            <div>
-                                <span className="review-stars" aria-label={`${videoReviews.rating!.ratingValue} out of 5 stars`}>{[1, 2, 3, 4, 5].map(n => <span key={n} className={n <= Math.round(Number(videoReviews.rating!.ratingValue)) ? 'star-on' : 'star-off'}>★</span>)}</span>
-                                <p className="reviews-count">{videoReviews.rating!.reviewCount} video review{videoReviews.rating!.reviewCount === 1 ? '' : 's'} from players</p>
-                            </div>
-                        </div>
-                        <div className="reviews-list">
-                            {videoReviews.reviews.map(t => (
-                                <div key={t.id} className="review-item">
-                                    <div className="review-item__head">
-                                        <span className="review-stars" aria-label={`${t.rating} out of 5 stars`}>{[1, 2, 3, 4, 5].map(n => <span key={n} className={n <= t.rating ? 'star-on' : 'star-off'}>★</span>)}</span>
-                                        <span className="review-item__meta">{t.name}{t.isRepeatCustomer ? ' · Repeat customer' : ''}</span>
-                                    </div>
-                                    <p className="review-item__text">{t.comment}</p>
-                                    <a
-                                        href={`https://www.youtube.com/shorts/${getYouTubeId(t.url)}`}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="pdp-video-review-link"
-                                    >
-                                        <Icon name="fa-play" /> Watch {t.name.split(' ')[0]}&apos;s video
-                                    </a>
-                                </div>
-                            ))}
-                        </div>
-                    </section>
-                </div>
-            )}
-
-            {/* Customer Reviews */}
+            {/* What players say about this bat (the stars by the price count exactly these) */}
             <div className="container">
-                <ProductReviews key={product.id} productId={product.id} />
+                <section className="product-reviews" id="reviews">
+                    {reviews.length > 0 && <h2 className="section-title">What Players Say</h2>}
+                    <PlayerReviews reviews={reviews} />
+                    <p className="reviews-invite">
+                        Bought this bat?{' '}
+                        <Link href={`/review?product=${product.id}`}>{reviews.length ? 'Rate it in 30 seconds' : 'Be the first to review it'}</Link>
+                    </p>
+                </section>
             </div>
 
             {faq.length > 0 && (

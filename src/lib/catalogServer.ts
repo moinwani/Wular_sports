@@ -1,5 +1,7 @@
 import { products as BUILT_IN_PRODUCTS } from '../data/products';
+import { TESTIMONIALS, getYouTubeId } from '../data/testimonials';
 import { Catalog, DEFAULT_CATEGORIES, PublicCatalog, sortCategories, toPublicCatalog } from './catalog';
+import { starsOf, type PlayerReview } from './reviews';
 import type { ProductFull } from '../types';
 
 /**
@@ -62,7 +64,40 @@ export const PAGE_REVALIDATE_SECONDS = 600;
 
 export const invalidateCatalog = () => { cache = null; };
 
+const videosOf = (productId: string) => TESTIMONIALS.filter(t => t.productId === productId);
+
+/** The website's copy of the catalog. A bat's stars = its video reviews + the written ones approved in Admin → Reviews */
+export function publicCatalog(c: Catalog): PublicCatalog {
+    const { products, categories } = toPublicCatalog(c);
+    return {
+        categories,
+        products: products.map(({ written, ...p }) => {
+            const stars = starsOf(videosOf(p.id), written);
+            return stars ? { ...p, aggregateRating: stars } : p;
+        }),
+    };
+}
+
 /** getStaticProps helper: { catalog } for the page, plus how often to refresh it */
 export async function catalogPageProps(): Promise<{ catalog: PublicCatalog }> {
-    return { catalog: toPublicCatalog(await catalogForPage()) };
+    return { catalog: publicCatalog(await catalogForPage()) };
+}
+
+/** Everything players said about one bat: videos first, then approved written reviews (newest first) */
+export async function reviewsOf(productId: string): Promise<PlayerReview[]> {
+    const videos = videosOf(productId).map(t => ({
+        id: `video-${t.id}`, name: t.name, city: '', text: t.comment, rating: t.rating,
+        repeat: !!t.isRepeatCustomer, video: `https://www.youtube.com/shorts/${getYouTubeId(t.url)}`,
+    }));
+    try {
+        const { db } = await import('./firebaseAdmin');
+        const snap = await db.collection('reviews').where('productId', '==', productId).where('status', '==', 'approved').limit(50).get();
+        const written = snap.docs
+            .sort((a, b) => (b.get('createdAt')?.toMillis?.() || 0) - (a.get('createdAt')?.toMillis?.() || 0))
+            .map(d => ({ id: d.id, name: d.get('name') || '', city: d.get('city') || '', text: d.get('text') || '', rating: d.get('rating'), repeat: false, video: '' }));
+        return [...videos, ...written];
+    } catch (err: any) {
+        console.error('Reviews: showing the videos only —', err?.message);
+        return videos;
+    }
 }

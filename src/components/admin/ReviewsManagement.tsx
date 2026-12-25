@@ -1,5 +1,6 @@
 import { FC, useState, useEffect, useMemo } from 'react';
-import { getAllReviews, approveReview, deleteReview, Review } from '../../services/reviews';
+import { getAllReviews, Review } from '../../services/reviews';
+import { productAction } from '../../services/admin';
 import { useCatalog } from '../../context/CatalogContext';
 import { Icon } from '../common/Icon';
 
@@ -33,23 +34,18 @@ export const ReviewsManagement: FC = () => {
     const productName = (id: string) =>
         products.find(p => p.id === id)?.name || id;
 
-    const handleApprove = async (id: string) => {
-        try {
-            await approveReview(id);
-            setReviews(prev => prev.map(r => r.id === id ? { ...r, status: 'approved' } : r));
-        } catch {
-            alert('Failed to approve review');
-        }
+    // The review being saved: the bat's pages are rebuilt too, which takes a few seconds
+    const [busy, setBusy] = useState('');
+    const save = async (action: 'approveReview' | 'deleteReview', id: string) => {
+        setBusy(id);
+        const res = await productAction(action, { id }).catch(() => ({ error: 'Could not reach the server. Try again.' }));
+        setBusy('');
+        if (res.error) { alert(res.error); return; }
+        setReviews(prev => action === 'deleteReview' ? prev.filter(r => r.id !== id) : prev.map(r => r.id === id ? { ...r, status: 'approved' } : r));
     };
 
-    const handleDelete = async (id: string) => {
-        if (!confirm('Delete this review permanently?')) return;
-        try {
-            await deleteReview(id);
-            setReviews(prev => prev.filter(r => r.id !== id));
-        } catch {
-            alert('Failed to delete review');
-        }
+    const handleDelete = (id: string) => {
+        if (confirm('Delete this review permanently?')) save('deleteReview', id);
     };
 
     if (loading) {
@@ -78,7 +74,7 @@ export const ReviewsManagement: FC = () => {
             </div>
 
             <p className="dashboard-hint">
-                ⭐ Reviews only appear on the website after you approve them here. Approve the genuine ones — they're your strongest sales tool.
+                ⭐ Reviews only appear on the website after you approve them here. An approved one shows on the bat's page and counts in its stars, beside the price and in every list. The first five on a bat matter most.
             </p>
 
             <div className="orders-filters">
@@ -123,16 +119,18 @@ export const ReviewsManagement: FC = () => {
                                 {review.status !== 'approved' && (
                                     <button
                                         className="btn-view"
-                                        onClick={() => handleApprove(review.id)}
+                                        onClick={() => save('approveReview', review.id)}
+                                        disabled={!!busy}
                                         title="Approve — goes live on the product page"
                                         style={{ backgroundColor: '#388e3c' }}
                                     >
-                                        <Icon name="fa-check" /> Approve
+                                        <Icon name="fa-check" /> {busy === review.id ? 'Saving…' : 'Approve'}
                                     </button>
                                 )}
                                 <button
                                     className="btn-view"
                                     onClick={() => handleDelete(review.id)}
+                                    disabled={!!busy}
                                     title="Delete review"
                                     style={{ backgroundColor: '#8b0000' }}
                                 >

@@ -299,7 +299,7 @@ export const fetchAdminCatalog = async (): Promise<AdminCatalog> => {
     return data;
 };
 
-/** Save / delete / reorder products and categories; returns { error } on failure. */
+/** Save / delete / reorder products and categories, approve / delete reviews; returns { error } on failure. */
 export const productAction = (action: string, payload: Record<string, unknown>): Promise<any> =>
     adminApi('/api/admin/products', 'POST', { action, ...payload });
 

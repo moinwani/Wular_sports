@@ -2,9 +2,9 @@ import type { Testimonial } from '../types';
 
 /**
  * Customer video reviews (YouTube Shorts). Shown on the homepage reel and on
- * each bat's own page — the star ratings Google reads for a bat are worked out
- * from the reviews shown on that bat's page (Google only allows ratings that
- * the page itself shows).
+ * each bat's own page. A bat's stars are worked out from these plus the written
+ * reviews approved in Admin → Reviews (publicCatalog in src/lib/catalogServer.ts),
+ * so a new entry here needs no other change.
  */
 export const TESTIMONIALS: Testimonial[] = [
     {
@@ -79,12 +79,4 @@ export const TESTIMONIALS: Testimonial[] = [
 export function getYouTubeId(url: string) {
     if (url.includes('/shorts/')) return url.split('/shorts/')[1].split(/[?#]/)[0];
     return url.split('v=')[1]?.split('&')[0] || url.split('/').pop()?.split('?')[0];
-}
-
-/** Reviews of one bat, and their average (null when it has none) */
-export function testimonialsFor(productId: string): { reviews: Testimonial[]; rating: { ratingValue: string; reviewCount: number } | null } {
-    const reviews = TESTIMONIALS.filter(t => t.productId === productId);
-    if (!reviews.length) return { reviews, rating: null };
-    const avg = reviews.reduce((sum, t) => sum + t.rating, 0) / reviews.length;
-    return { reviews, rating: { ratingValue: avg.toFixed(1), reviewCount: reviews.length } };
 }

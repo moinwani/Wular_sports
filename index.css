@@ -6401,19 +6401,20 @@ img[loading="lazy"] {
 
 /* ─── Product page reviews ────────────────────────────── */
 .product-reviews {
-    padding: 2.5rem 0;
+    padding: 1rem 0 2.5rem;
     border-top: 1px solid #222;
     margin-top: 2rem;
 }
 
-.reviews-empty { color: #999; }
-.reviews-empty a { color: var(--golden); text-decoration: underline; }
+.reviews-invite { color: #999; }
+.reviews-invite a { color: var(--golden); text-decoration: underline; }
 
 .reviews-summary {
     display: flex;
     align-items: center;
     gap: 1rem;
     margin-bottom: 1.5rem;
+    text-align: left;
 }
 
 .reviews-avg {
@@ -6441,6 +6442,7 @@ img[loading="lazy"] {
     border: 1px solid #2a2a2a;
     border-radius: 8px;
     padding: 1rem 1.1rem;
+    text-align: left;
 }
 
 .review-item__head {
@@ -6455,14 +6457,6 @@ img[loading="lazy"] {
 .review-item__meta { color: #999; font-size: 0.85rem; }
 .review-item__text { color: #ddd; font-size: 0.95rem; line-height: 1.6; }
 
-.reviews-write-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    color: var(--golden);
-    text-decoration: underline;
-    font-size: 0.92rem;
-}
 @media (prefers-reduced-motion: no-preference) {
     @keyframes crm-slide { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
 }
@@ -6503,8 +6497,9 @@ img[loading="lazy"] {
     color: #ccc; font-size: 0.88rem; cursor: pointer;
 }
 .product-rating-line strong { color: #fff; }
-.product-rating-stars { color: var(--golden); letter-spacing: 1px; }
+.product-rating-line .review-stars { font-size: inherit; gap: 1px; }
 .product-rating-line:hover span:last-child { text-decoration: underline; }
+.usa-page a.product-rating-line { color: #ccc; text-decoration: none; }
 
 .product-highlights {
     list-style: none; margin: 0.75rem 0 1rem; padding: 0;
@@ -6712,8 +6707,7 @@ body.has-buy-bar .product-details-page { padding-bottom: 6rem; }
 .blog-faq__item[open] summary::after { content: '−'; }
 .blog-faq__item p { margin: 0; padding: 0 1rem 1rem; color: #bbb; line-height: 1.7; text-align: left; }
 
-/* Product page: customer video reviews of this bat */
-.pdp-video-reviews { padding-top: 1rem; }
+/* Player reviews: link to the video */
 .pdp-video-review-link { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.5rem; color: var(--golden); font-size: 0.88rem; text-decoration: none; }
 .pdp-video-review-link:hover { text-decoration: underline; }
 

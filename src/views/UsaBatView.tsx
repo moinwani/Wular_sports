@@ -5,9 +5,11 @@ import { Breadcrumb } from '../components/common/Breadcrumb';
 import { Icon } from '../components/common/Icon';
 import { UsaBuy, UsaPhotos, UsaPrice, UsaSpecs, UsaWhatsApp } from '../components/usa/UsaBat';
 import { UsaFaq, UsaGuideLinks } from '../components/usa/UsaBlocks';
+import { PlayerReviews, Stars } from '../components/product/PlayerReviews';
 import { useCatalog } from '../context/CatalogContext';
 import { sitePhotoUrl } from '../services/githubService';
 import { visibleProducts } from '../lib/catalog';
+import { reviewSchema, starsOf, type PlayerReview } from '../lib/reviews';
 import { faqSchema, shortName } from '../lib/seoContent';
 import { oaiProductViewed } from '../services/openaiPixel';
 import type { ProductFull } from '../types';
@@ -22,7 +24,7 @@ const MAKER = { '@type': 'Organization', '@id': `${SITE}/#organization`, name: '
 const KIND: Record<string, string> = { 'Leather Ball': 'leather ball', 'Hard Tennis': 'hard tennis ball', 'Soft Tennis': 'tape ball' };
 
 /** One bat for US buyers: all its photos, a dollar price and "Buy now" */
-export const UsaBatView: FC<{ product: ProductFull; guides: GuideLink[] }> = ({ product, guides }) => {
+export const UsaBatView: FC<{ product: ProductFull; reviews: PlayerReview[]; guides: GuideLink[] }> = ({ product, reviews, guides }) => {
     const { products } = useCatalog();
     const name = shortName(product);
     const kind = KIND[product.category[0]] || 'cricket';
@@ -30,6 +32,7 @@ export const UsaBatView: FC<{ product: ProductFull; guides: GuideLink[] }> = ({ 
     const url = `${SITE}${USA_PATH}/${product.id}`;
     const text = usaText(product);
     const weight = usWeight([product]);
+    const stars = starsOf(reviews);
     const description = `${name}: Kashmir willow ${kind} bat${weight ? `, ${weight.imperial}` : ''}. $${toUsd(product.price)} plus $${USA_DELIVERY_USD} delivery to any US state. Pay by card or order on WhatsApp.`;
     const others = visibleProducts(products).filter(p => p.id !== product.id);
 
@@ -51,6 +54,7 @@ export const UsaBatView: FC<{ product: ProductFull; guides: GuideLink[] }> = ({ 
                 countryOfOrigin: 'IN',
                 image: usaPhotos(product).map(sitePhotoUrl),
                 description: text.join(' '),
+                ...reviewSchema(reviews),
                 brand: { '@type': 'Brand', name: 'Wular Sports' },
                 manufacturer: MAKER,
                 additionalProperty: usaSpecs(product).map(([key, value]) => ({ '@type': 'PropertyValue', name: key, value })),
@@ -113,6 +117,13 @@ export const UsaBatView: FC<{ product: ProductFull; guides: GuideLink[] }> = ({ 
                 <UsaPhotos key={product.id} product={product} sizes="(max-width: 860px) 100vw, 540px" priority />
                 <div>
                     <h1>{name}</h1>
+                    {stars && (
+                        <a href="#reviews" className="product-rating-line" aria-label={`Rated ${stars.ratingValue} out of 5, read the reviews`}>
+                            <Stars value={Number(stars.ratingValue)} />
+                            <strong>{stars.ratingValue}</strong>
+                            <span>· {stars.reviewCount} review{stars.reviewCount > 1 && 's'}</span>
+                        </a>
+                    )}
                     <UsaPrice product={product} />
                     <UsaBuy key={product.id} product={product} />
                     <ul className="checkout-promises">
@@ -126,6 +137,13 @@ export const UsaBatView: FC<{ product: ProductFull; guides: GuideLink[] }> = ({ 
                     <p className="usa-text">Arrives knocked in and oiled, with a bat cover, toe guard and extra grip.</p>
                 </div>
             </div>
+
+            {stars && (
+                <section className="usa-section" id="reviews">
+                    <h2>What players say</h2>
+                    <PlayerReviews reviews={reviews} />
+                </section>
+            )}
 
             <section className="usa-section">
                 <h2>Before you order</h2>

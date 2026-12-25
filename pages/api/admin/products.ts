@@ -9,17 +9,18 @@ import { USA_NAV } from '../../../src/lib/usaRegion';
 import type { ProductFull } from '../../../src/types';
 
 /**
- * Admin-only product & category management (Admin SDK — the `products` and
- * `categories` collections stay closed to browsers; the website reads them
+ * Admin-only product, category & review management (Admin SDK — the `products`
+ * and `categories` collections stay closed to browsers; the website reads them
  * on the server). After every change the affected pages are rebuilt so the
  * website shows it within seconds.
  *
  *  GET → { products, categories, managed, photosReady }
- *  POST { action: 'saveProduct' | 'deleteProduct' | 'reorder' | 'saveCategory' | 'deleteCategory', … }
+ *  POST { action: 'saveProduct' | 'deleteProduct' | 'reorder' | 'saveCategory' | 'deleteCategory' | 'approveReview' | 'deleteReview', … }
  */
 
 const PRODUCTS = 'products';
 const CATEGORIES = 'categories';
+const REVIEWS = 'reviews';
 
 const fail = (msg: string): never => { throw new CatalogError(msg); };
 const plain = ({ updatedAt: _u, createdAt: _c, ...rest }: Record<string, any>) => rest;
@@ -108,6 +109,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
                 // Ratings come from reviews, never from the form
                 if (prev?.aggregateRating) product.aggregateRating = prev.aggregateRating;
                 else delete product.aggregateRating;
+                if (prev?.written) product.written = prev.written;
                 if (isNew && (b.product?.order == null)) {
                     const all = await db.collection(PRODUCTS).get();
                     product.order = all.docs.reduce((m, d) => Math.max(m, d.get('order') || 0), 0) + 1;
@@ -191,6 +193,25 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
                 if (!used.empty) fail('Move or delete the products in this category first');
                 await db.collection(CATEGORIES).doc(cat.id).delete();
                 const failed = await refreshPages(res, [...LIST_PAGES, cat.path]);
+                return res.status(200).json({ ok: true, refreshFailed: failed });
+            }
+
+            // Either way the bat's approved reviews are counted again, for the stars on its page and in every list
+            case 'approveReview':
+            case 'deleteReview': {
+                const ref = db.collection(REVIEWS).doc(String(b.id || fail('Missing review')));
+                const review = await ref.get();
+                if (!review.exists) fail('This review no longer exists');
+                const approve = b.action === 'approveReview';
+                if (approve) await ref.update({ status: 'approved' });
+                else await ref.delete();
+
+                const id = String(review.get('productId'));
+                const bat = await db.collection(PRODUCTS).doc(id).get();
+                if (!bat.exists || !(approve || review.get('status') === 'approved')) return res.status(200).json({ ok: true, refreshFailed: [] });
+                const approved = await db.collection(REVIEWS).where('productId', '==', id).where('status', '==', 'approved').select('rating').get();
+                await bat.ref.update({ written: { count: approved.size, total: approved.docs.reduce((sum, d) => sum + d.get('rating'), 0) } });
+                const failed = await refreshPages(res, [...LIST_PAGES, `/product/${id}`, `/usa/${id}`, ...pathsFor(await loadCategories(), bat.get('category') || [])]);
                 return res.status(200).json({ ok: true, refreshFailed: failed });
             }
 

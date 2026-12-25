@@ -1,7 +1,4 @@
-import {
-    collection, doc, addDoc, getDocs, updateDoc, deleteDoc,
-    query, where, orderBy, limit, serverTimestamp
-} from 'firebase/firestore';
+import { collection, addDoc, getDocs, query, orderBy, limit, serverTimestamp } from 'firebase/firestore';
 import { getFirestoreDb } from './firebase-firestore';
 
 export interface Review {
@@ -47,23 +44,6 @@ export const submitReview = async (input: {
 };
 
 /**
- * Approved reviews for a product (public).
- * Equality-only filters so no composite index is needed; sorted client-side.
- */
-export const getApprovedReviews = async (productId: string): Promise<Review[]> => {
-    const q = query(
-        collection(getFirestoreDb(), REVIEWS_COLLECTION),
-        where('productId', '==', productId),
-        where('status', '==', 'approved'),
-        limit(50)
-    );
-    const snap = await getDocs(q);
-    return snap.docs
-        .map(d => ({ id: d.id, ...d.data(), createdAt: d.data().createdAt?.toDate() } as Review))
-        .sort((a, b) => (b.createdAt?.getTime() || 0) - (a.createdAt?.getTime() || 0));
-};
-
-/**
  * All reviews for moderation (admin only).
  */
 export const getAllReviews = async (): Promise<Review[]> => {
@@ -74,12 +54,4 @@ export const getAllReviews = async (): Promise<Review[]> => {
     );
     const snap = await getDocs(q);
     return snap.docs.map(d => ({ id: d.id, ...d.data(), createdAt: d.data().createdAt?.toDate() } as Review));
-};
-
-export const approveReview = async (id: string): Promise<void> => {
-    await updateDoc(doc(getFirestoreDb(), REVIEWS_COLLECTION, id), { status: 'approved' });
-};
-
-export const deleteReview = async (id: string): Promise<void> => {
-    await deleteDoc(doc(getFirestoreDb(), REVIEWS_COLLECTION, id));
 };

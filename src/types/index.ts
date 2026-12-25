@@ -36,6 +36,8 @@ export interface ProductFull {
         bestRating: number;
         worstRating: number;
     };
+    /** Written reviews approved in Admin → Reviews: how many, and all their stars added up */
+    written?: { count: number; total: number };
     reviewLink?: string;
     videoUrl?: string;
     /** Sizes the customer picks from; one size = added automatically, empty = no size */

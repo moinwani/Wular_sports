@@ -4,7 +4,7 @@ import { BlogPost } from '../../src/types';
 import { blogForPage, BLOG_REVALIDATE_SECONDS } from '../../src/lib/blogServer';
 import { sitePhotoUrl } from '../../src/services/githubService';
 import { cleanArticleHtml } from '../../src/lib/articleHtml';
-import { isLive, isoDateOf, livePosts, relatedTo, toSummary } from '../../src/lib/blog';
+import { isLive, isoDateOf, isTeamPost, livePosts, relatedTo, toSummary } from '../../src/lib/blog';
 
 interface Props {
     post: BlogPost;
@@ -35,13 +35,15 @@ export const getStaticProps: GetStaticProps<Props> = async ({ params }) => {
     const relatedPosts = relatedTo(post, posts).map(p => ({ ...toSummary(p), content: '' })) as BlogPost[];
 
     const published = isoDateOf(post);
-    const isTeam = /team|wular sports/i.test(post.author);
+    const url = `https://wularsports.com/blog/${post.id}`;
     const words = post.content.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
     const articleSchema = {
         "@context": "https://schema.org",
         "@graph": [
             {
                 "@type": "BlogPosting",
+                "@id": `${url}#article`,
+                "url": url,
                 "headline": post.title.slice(0, 110),
                 "description": post.description,
                 "image": [sitePhotoUrl(post.image)],
@@ -51,11 +53,18 @@ export const getStaticProps: GetStaticProps<Props> = async ({ params }) => {
                 "articleSection": post.category,
                 "wordCount": words,
                 // "Wular Sports Team" is the business, not a person
-                "author": isTeam
-                    ? { "@type": "Organization", "name": "Wular Sports", "url": "https://wularsports.com" }
-                    : { "@type": "Person", "name": post.author },
+                "author": isTeamPost(post)
+                    ? { "@type": "Organization", "@id": "https://wularsports.com/#organization", "name": "Wular Sports", "url": "https://wularsports.com" }
+                    : {
+                        "@type": "Person", "name": post.author,
+                        ...(post.author === 'Moin Wani' ? {
+                            "@id": "https://wularsports.com/about#ceo", "jobTitle": "CEO, Wular Sports",
+                            "url": "https://wularsports.com/about#ceo", "sameAs": ["https://www.linkedin.com/in/moin-wani"],
+                        } : {}),
+                    },
                 "publisher": {
                     "@type": "Organization",
+                    "@id": "https://wularsports.com/#organization",
                     "name": "Wular Sports",
                     "logo": {
                         "@type": "ImageObject",
@@ -64,7 +73,7 @@ export const getStaticProps: GetStaticProps<Props> = async ({ params }) => {
                 },
                 "mainEntityOfPage": {
                     "@type": "WebPage",
-                    "@id": `https://wularsports.com/blog/${post.id}`,
+                    "@id": url,
                 },
             },
             ...(post.faq?.length ? [{

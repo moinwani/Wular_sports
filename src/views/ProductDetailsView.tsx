@@ -7,7 +7,8 @@ import { useVisitorRef } from '../hooks/useVisitorRef';
 import { getYouTubeId, testimonialsFor } from '../data/testimonials';
 import { useCatalog, categoryPathFor } from '../context/CatalogContext';
 import { productHighlights, productSizes, productsIn, splitProductName } from '../lib/catalog';
-import type { Guide } from '../lib/seoContent';
+import { type Guide, faqSchema, productDescription, productFaq, shortName } from '../lib/seoContent';
+import { photoAlt } from '../data/photoAlts';
 import { countryAlternates } from '../lib/usaRegion';
 import { useRouter } from 'next/router';
 import { useCart } from '../context/CartContext';
@@ -32,14 +33,13 @@ export interface ProductDetailsViewProps {
 
 type ScrollPhase = 'images' | 'content' | 'normal';
 
-/** Search snippets show ~155 characters: lead sentence of the description, then price and perks. */
-const metaDescription = (product: ProductFull): string => {
-    const suffix = ` ₹${product.price.toLocaleString('en-IN')}, free delivery across India.`;
-    const lead = (product.description || '').replace(/\s+/g, ' ').trim().split(/(?<=\.)\s/)[0] || product.name;
-    const room = 158 - suffix.length;
-    const clipped = lead.length <= room ? lead : `${lead.slice(0, lead.lastIndexOf(' ', room - 1))}…`;
-    return clipped + suffix;
-};
+const TABS: [string, string][] = [
+    ['description', 'DESCRIPTION'],
+    ['included', "WHAT'S INCLUDED"],
+    ['shipping', 'SHIPPING'],
+    ['returns', 'RETURNS'],
+    ['contact', 'CONTACT'],
+];
 
 export const ProductDetailsView: FC<ProductDetailsViewProps> = ({ product, onAddToCart, guides }) => {
     const { products, categories } = useCatalog();
@@ -123,6 +123,9 @@ export const ProductDetailsView: FC<ProductDetailsViewProps> = ({ product, onAdd
     const toggleSection = (section: string) => {
         setOpenSection(openSection === section ? null : section);
     };
+    // Every tab is in the page and CSS shows the open one: AI tools read the page
+    // without tapping, so delivery and returns used to be missing for them
+    const panel = (section: string) => ({ id: `tab-${section}`, className: `tab-panel${openSection === section ? ' active' : ''}` });
 
     if (!product) return null;
 
@@ -224,11 +227,16 @@ export const ProductDetailsView: FC<ProductDetailsViewProps> = ({ product, onAdd
 
     // Product structured data for SEO
     const productImage = Array.isArray(product.image) ? product.image[0] : product.image;
+    const url = `https://wularsports.com/product/${product.id}`;
+    const maker = { "@type": "Organization", "@id": "https://wularsports.com/#organization", "name": "Wular Sports" };
+    const faq = productFaq(product, products);
     const structuredData = {
         "@context": "https://schema.org",
         "@graph": [
             {
                 "@type": "Product",
+                "@id": `${url}#product`,
+                "url": url,
                 "name": product.name,
                 "sku": product.sku,
                 "category": product.category.join(", "),
@@ -254,9 +262,19 @@ export const ProductDetailsView: FC<ProductDetailsViewProps> = ({ product, onAdd
                     "@type": "Brand",
                     "name": "Wular Sports"
                 },
+                // We make every bat ourselves: assistants look for "the maker" when they list sellers
+                "manufacturer": maker,
+                "additionalProperty": [
+                    ...product.specs.filter(spec => spec.includes(':')).map(spec => ({
+                        "@type": "PropertyValue",
+                        "name": spec.slice(0, spec.indexOf(':')).trim(),
+                        "value": spec.slice(spec.indexOf(':') + 1).trim(),
+                    })),
+                    ...(sizes.length ? [{ "@type": "PropertyValue", "name": "Sizes", "value": sizes.join(', ') }] : []),
+                ],
                 "offers": {
                     "@type": "Offer",
-                    "url": `https://wularsports.com/product/${product.id}`,
+                    "url": url,
                     "priceCurrency": "INR",
                     "price": product.price,
                     // Rolls forward on its own (pages are rebuilt every few minutes) — a fixed
@@ -264,10 +282,7 @@ export const ProductDetailsView: FC<ProductDetailsViewProps> = ({ product, onAdd
                     "priceValidUntil": `${new Date().getFullYear() + 1}-12-31`,
                     "availability": "https://schema.org/InStock",
                     "itemCondition": "https://schema.org/NewCondition",
-                    "seller": {
-                        "@type": "Organization",
-                        "name": "Wular Sports"
-                    },
+                    "seller": maker,
                     // Free delivery across India: dispatched within 24 hours, 6–7 business days by India Post
                     "shippingDetails": {
                         "@type": "OfferShippingDetails",
@@ -301,7 +316,8 @@ export const ProductDetailsView: FC<ProductDetailsViewProps> = ({ product, onAdd
                     { "@type": "ListItem", "position": 3, "name": product.category.join(" & "), "item": `https://wularsports.com${categoryPath}` },
                     { "@type": "ListItem", "position": 4, "name": product.name },
                 ]
-            }
+            },
+            ...(faq.length ? [faqSchema(faq)] : []),
         ]
     };
 
@@ -310,11 +326,13 @@ export const ProductDetailsView: FC<ProductDetailsViewProps> = ({ product, onAdd
         <div className="product-details-page" ref={productPageRef}>
             <SEOHead
                 title={`${product.name} | Wular Sports`}
-                description={metaDescription(product)}
+                description={productDescription(product)}
                 keywords={`${product.name}, buy ${product.name}, ${product.category.join(', ')}, cricket bat price, Kashmir willow bat`}
                 ogImage={productImage}
+                imageAlt={photoAlt(productImage, product.name)}
                 ogType="product"
-                canonicalUrl={`https://wularsports.com/product/${product.id}`}
+                price={{ amount: product.price, currency: 'INR' }}
+                canonicalUrl={url}
                 alternates={countryAlternates(`/product/${product.id}`)}
                 structuredData={structuredData}
             />
@@ -365,7 +383,7 @@ export const ProductDetailsView: FC<ProductDetailsViewProps> = ({ product, onAdd
                                 >
                                     <Image
                                         src={product.image}
-                                        alt={product.name}
+                                        alt={photoAlt(product.image, product.name)}
                                         className={isMobile ? "horizontal-gallery-image" : "vertical-gallery-image"}
                                         width={600}
                                         height={600}
@@ -560,294 +578,266 @@ export const ProductDetailsView: FC<ProductDetailsViewProps> = ({ product, onAdd
                         {/* Tabs Section */}
                         <div className="product-tabs-container">
                             <div className="product-tabs">
-                                <button
-                                    className={`product-tab ${openSection === 'description' ? 'active' : ''}`}
-                                    onClick={() => toggleSection('description')}
-                                >
-                                    DESCRIPTION
-                                </button>
-                                <button
-                                    className={`product-tab ${openSection === 'included' ? 'active' : ''}`}
-                                    onClick={() => toggleSection('included')}
-                                >
-                                    WHAT'S INCLUDED
-                                </button>
-                                <button
-                                    className={`product-tab ${openSection === 'shipping' ? 'active' : ''}`}
-                                    onClick={() => toggleSection('shipping')}
-                                >
-                                    SHIPPING
-                                </button>
-                                <button
-                                    className={`product-tab ${openSection === 'returns' ? 'active' : ''}`}
-                                    onClick={() => toggleSection('returns')}
-                                >
-                                    RETURNS
-                                </button>
-                                <button
-                                    className={`product-tab ${openSection === 'contact' ? 'active' : ''}`}
-                                    onClick={() => toggleSection('contact')}
-                                >
-                                    CONTACT
-                                </button>
+                                {TABS.map(([section, label]) => (
+                                    <button
+                                        key={section}
+                                        type="button"
+                                        className={`product-tab ${openSection === section ? 'active' : ''}`}
+                                        onClick={() => toggleSection(section)}
+                                        aria-expanded={openSection === section}
+                                        aria-controls={`tab-${section}`}
+                                    >
+                                        {label}
+                                    </button>
+                                ))}
                             </div>
 
                             {/* Tab Content */}
                             <div className="product-tab-content">
                                 {/* DESCRIPTION Tab */}
-                                {openSection === 'description' && (
-                                    <div className="tab-panel active">
-                                        <div className="product-specs-clean">
-                                            <h2 className="specs-title">Product Details</h2>
-                                            <ul className="specs-list-clean">
-                                                {product.specs
-                                                    .filter(spec =>
-                                                        !spec.toLowerCase().includes('free') &&
-                                                        !spec.toLowerCase().includes('delivery') &&
-                                                        !spec.toLowerCase().includes('included')
-                                                    )
-                                                    .map((spec, index) => (
-                                                        <li key={index}>
-                                                            <Icon name="fa-check" />
-                                                            <span>{spec}</span>
-                                                        </li>
-                                                    ))
-                                                }
-                                            </ul>
-                                            <div className="description-text-clean">
-                                                <p>{product.description}</p>
-                                            </div>
+                                <div {...panel('description')}>
+                                    <div className="product-specs-clean">
+                                        <h2 className="specs-title">Product Details</h2>
+                                        <ul className="specs-list-clean">
+                                            {product.specs
+                                                .filter(spec =>
+                                                    !spec.toLowerCase().includes('free') &&
+                                                    !spec.toLowerCase().includes('delivery') &&
+                                                    !spec.toLowerCase().includes('included')
+                                                )
+                                                .map((spec, index) => (
+                                                    <li key={index}>
+                                                        <Icon name="fa-check" />
+                                                        <span>{spec}</span>
+                                                    </li>
+                                                ))
+                                            }
+                                        </ul>
+                                        <div className="description-text-clean">
+                                            <p>{product.description}</p>
                                         </div>
                                     </div>
-                                )}
+                                </div>
 
                                 {/* WHAT'S INCLUDED Tab */}
-                                {openSection === 'included' && (
-                                    <div className="tab-panel active">
-                                        <div className="included-section-clean">
-                                            <h2 className="included-title">What Comes With Your Bat</h2>
-                                            <ul className="included-list-clean">
-                                                <li>
-                                                    <div className="included-item-left">
-                                                        <Icon name="fa-check-circle" />
-                                                        <span>Free Bat Cover</span>
-                                                    </div>
-                                                    <span className="included-item-value">₹300</span>
-                                                </li>
-                                                <li>
-                                                    <div className="included-item-left">
-                                                        <Icon name="fa-check-circle" />
-                                                        <span>Premium Toe Guard</span>
-                                                    </div>
-                                                    <span className="included-item-value">₹100</span>
-                                                </li>
-                                                <li>
-                                                    <div className="included-item-left">
-                                                        <Icon name="fa-check-circle" />
-                                                        <span>Extra Grip</span>
-                                                    </div>
-                                                    <span className="included-item-value">₹100</span>
-                                                </li>
-                                                <li>
-                                                    <div className="included-item-left">
-                                                        <Icon name="fa-check-circle" />
-                                                        <span>Fully Knocked & Oiled (Ready to Play)</span>
-                                                    </div>
-                                                    <span className="included-item-value">₹100</span>
-                                                </li>
-                                                <li>
-                                                    <div className="included-item-left">
-                                                        <Icon name="fa-check-circle" />
-                                                        <span>Free Shipping</span>
-                                                    </div>
-                                                    <span className="included-item-value">₹200</span>
-                                                </li>
-                                            </ul>
-                                            <div className="value-highlight">
-                                                <strong>Total Value: ₹{(product.price + 800).toLocaleString('en-IN')}</strong>
-                                                <span className="you-save">You Save: ₹800 (All Free)</span>
-                                            </div>
+                                <div {...panel('included')}>
+                                    <div className="included-section-clean">
+                                        <h2 className="included-title">What Comes With Your Bat</h2>
+                                        <ul className="included-list-clean">
+                                            <li>
+                                                <div className="included-item-left">
+                                                    <Icon name="fa-check-circle" />
+                                                    <span>Free Bat Cover</span>
+                                                </div>
+                                                <span className="included-item-value">₹300</span>
+                                            </li>
+                                            <li>
+                                                <div className="included-item-left">
+                                                    <Icon name="fa-check-circle" />
+                                                    <span>Premium Toe Guard</span>
+                                                </div>
+                                                <span className="included-item-value">₹100</span>
+                                            </li>
+                                            <li>
+                                                <div className="included-item-left">
+                                                    <Icon name="fa-check-circle" />
+                                                    <span>Extra Grip</span>
+                                                </div>
+                                                <span className="included-item-value">₹100</span>
+                                            </li>
+                                            <li>
+                                                <div className="included-item-left">
+                                                    <Icon name="fa-check-circle" />
+                                                    <span>Fully Knocked & Oiled (Ready to Play)</span>
+                                                </div>
+                                                <span className="included-item-value">₹100</span>
+                                            </li>
+                                            <li>
+                                                <div className="included-item-left">
+                                                    <Icon name="fa-check-circle" />
+                                                    <span>Free Shipping</span>
+                                                </div>
+                                                <span className="included-item-value">₹200</span>
+                                            </li>
+                                        </ul>
+                                        <div className="value-highlight">
+                                            <strong>Total Value: ₹{(product.price + 800).toLocaleString('en-IN')}</strong>
+                                            <span className="you-save">You Save: ₹800 (All Free)</span>
                                         </div>
                                     </div>
-                                )}
+                                </div>
 
                                 {/* SHIPPING Tab */}
-                                {openSection === 'shipping' && (
-                                    <div className="tab-panel active">
-                                        <div className="shipping-section-clean">
-                                            <h2 className="shipping-title">When Will I Get My Order?</h2>
+                                <div {...panel('shipping')}>
+                                    <div className="shipping-section-clean">
+                                        <h2 className="shipping-title">When Will I Get My Order?</h2>
 
-                                            <div className="shipping-steps">
-                                                <div className="shipping-step">
-                                                    <div className="step-icon">
-                                                        <Icon name="fa-box-open" />
-                                                    </div>
-                                                    <div className="step-content">
-                                                        <h4>1. Fast Dispatch</h4>
-                                                        <p>We dispatch your bat within <strong>24 hours</strong> of placing the order.</p>
-                                                    </div>
+                                        <div className="shipping-steps">
+                                            <div className="shipping-step">
+                                                <div className="step-icon">
+                                                    <Icon name="fa-box-open" />
                                                 </div>
-
-                                                <div className="shipping-step">
-                                                    <div className="step-icon">
-                                                        <Icon name="fa-shipping-fast" />
-                                                    </div>
-                                                    <div className="step-content">
-                                                        <h4>2. Reliable Delivery</h4>
-                                                        <p>Shipped via <strong>India Post</strong> for secure and reliable handling. Expected delivery in <strong>6-7 business days</strong>.</p>
-                                                    </div>
-                                                </div>
-
-                                                <div className="shipping-step">
-                                                    <div className="step-icon">
-                                                        <Icon name="fa-map-marker-alt" />
-                                                    </div>
-                                                    <div className="step-content">
-                                                        <h4>3. Live Tracking</h4>
-                                                        <p>You will receive a <strong>Tracking ID</strong> within 24 hours. You can track your package daily on the India Post website.</p>
-                                                        <a
-                                                            href="https://www.indiapost.gov.in/home"
-                                                            target="_blank"
-                                                            rel="noopener noreferrer"
-                                                            className="track-btn-india-post"
-                                                            style={{
-                                                                display: 'inline-flex',
-                                                                alignItems: 'center',
-                                                                gap: '0.5rem',
-                                                                marginTop: '0.8rem',
-                                                                padding: '0.6rem 1rem',
-                                                                backgroundColor: '#fff',
-                                                                color: '#d00202', /* India Post Red */
-                                                                border: '1px solid #d00202',
-                                                                borderRadius: '5px',
-                                                                textDecoration: 'none',
-                                                                fontWeight: 'bold',
-                                                                fontSize: '0.9rem',
-                                                                transition: 'all 0.2s'
-                                                            }}
-                                                        >
-                                                            Track on India Post <Icon name="fa-external-link-alt" />
-                                                        </a>
-                                                    </div>
+                                                <div className="step-content">
+                                                    <h4>1. Fast Dispatch</h4>
+                                                    <p>We dispatch your bat within <strong>24 hours</strong> of placing the order.</p>
                                                 </div>
                                             </div>
 
-                                            <div className="shipping-note-box">
-                                                <p><Icon name="fa-shield-alt" /> <strong>Safe & Secure:</strong> We ensure premium packaging so your bat reaches you in perfect condition.</p>
+                                            <div className="shipping-step">
+                                                <div className="step-icon">
+                                                    <Icon name="fa-shipping-fast" />
+                                                </div>
+                                                <div className="step-content">
+                                                    <h4>2. Reliable Delivery</h4>
+                                                    <p>Shipped via <strong>India Post</strong> for secure and reliable handling. Expected delivery in <strong>6-7 business days</strong>.</p>
+                                                </div>
+                                            </div>
+
+                                            <div className="shipping-step">
+                                                <div className="step-icon">
+                                                    <Icon name="fa-map-marker-alt" />
+                                                </div>
+                                                <div className="step-content">
+                                                    <h4>3. Live Tracking</h4>
+                                                    <p>You will receive a <strong>Tracking ID</strong> within 24 hours. You can track your package daily on the India Post website.</p>
+                                                    <a
+                                                        href="https://www.indiapost.gov.in/home"
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        className="track-btn-india-post"
+                                                        style={{
+                                                            display: 'inline-flex',
+                                                            alignItems: 'center',
+                                                            gap: '0.5rem',
+                                                            marginTop: '0.8rem',
+                                                            padding: '0.6rem 1rem',
+                                                            backgroundColor: '#fff',
+                                                            color: '#d00202', /* India Post Red */
+                                                            border: '1px solid #d00202',
+                                                            borderRadius: '5px',
+                                                            textDecoration: 'none',
+                                                            fontWeight: 'bold',
+                                                            fontSize: '0.9rem',
+                                                            transition: 'all 0.2s'
+                                                        }}
+                                                    >
+                                                        Track on India Post <Icon name="fa-external-link-alt" />
+                                                    </a>
+                                                </div>
                                             </div>
                                         </div>
+
+                                        <div className="shipping-note-box">
+                                            <p><Icon name="fa-shield-alt" /> <strong>Safe & Secure:</strong> We ensure premium packaging so your bat reaches you in perfect condition.</p>
+                                        </div>
                                     </div>
-                                )}
+                                </div>
 
                                 {/* RETURNS Tab */}
-                                {openSection === 'returns' && (
-                                    <div className="tab-panel active">
-                                        <div className="returns-section-clean">
-                                            <h2 className="returns-title">Returns for Defective Bats</h2>
+                                <div {...panel('returns')}>
+                                    <div className="returns-section-clean">
+                                        <h2 className="returns-title">Returns for Defective Bats</h2>
 
-                                            <div className="returns-info">
-                                                <div className="policy-note">
-                                                    <Icon name="fa-undo-alt" />
-                                                    <p>If your bat arrives <strong>defective</strong>, report it within <strong>3 days of delivery</strong> and we will replace it or refund you.</p>
-                                                </div>
-
-                                                <div className="return-conditions">
-                                                    <h4>Return Conditions</h4>
-                                                    <ul>
-                                                        <li>Only <strong>defective</strong> bats can be returned: a manufacturing defect, or damage in delivery.</li>
-                                                        <li>Bats that are not defective cannot be returned, so ask us on WhatsApp before ordering if you are unsure.</li>
-                                                        <li>Wear from playing is not a defect. You post the bat back and pay the return shipping.</li>
-                                                    </ul>
-                                                </div>
-
-                                                <div className="return-process">
-                                                    <h4>How to Initiate a Return</h4>
-                                                    <p>Contact us on <strong>WhatsApp</strong> within 3 days of delivery. Please provide:</p>
-                                                    <ol>
-                                                        <li>Your Order ID.</li>
-                                                        <li>Clear photos or a video of the defect.</li>
-                                                    </ol>
-                                                </div>
+                                        <div className="returns-info">
+                                            <div className="policy-note">
+                                                <Icon name="fa-undo-alt" />
+                                                <p>If your bat arrives <strong>defective</strong>, report it within <strong>3 days of delivery</strong> and we will replace it or refund you.</p>
                                             </div>
 
-                                            <div className="returns-note-box">
-                                                <p><Icon name="fa-info-circle" /> Our team will review your request and guide you through the next steps within 24-48 hours.</p>
+                                            <div className="return-conditions">
+                                                <h4>Return Conditions</h4>
+                                                <ul>
+                                                    <li>Only <strong>defective</strong> bats can be returned: a manufacturing defect, or damage in delivery.</li>
+                                                    <li>Bats that are not defective cannot be returned, so ask us on WhatsApp before ordering if you are unsure.</li>
+                                                    <li>Wear from playing is not a defect. You post the bat back and pay the return shipping.</li>
+                                                </ul>
+                                            </div>
+
+                                            <div className="return-process">
+                                                <h4>How to Initiate a Return</h4>
+                                                <p>Contact us on <strong>WhatsApp</strong> within 3 days of delivery. Please provide:</p>
+                                                <ol>
+                                                    <li>Your Order ID.</li>
+                                                    <li>Clear photos or a video of the defect.</li>
+                                                </ol>
                                             </div>
                                         </div>
+
+                                        <div className="returns-note-box">
+                                            <p><Icon name="fa-info-circle" /> Our team will review your request and guide you through the next steps within 24-48 hours.</p>
+                                        </div>
                                     </div>
-                                )}
+                                </div>
 
                                 {/* CONTACT Tab */}
-                                {openSection === 'contact' && (
-                                    <div className="tab-panel active">
-                                        <div className="contact-section-clean">
-                                            <h2 className="contact-title">Need Help Choosing?</h2>
-                                            <p className="contact-subtitle">Contact us for personalized assistance</p>
+                                <div {...panel('contact')}>
+                                    <div className="contact-section-clean">
+                                        <h2 className="contact-title">Need Help Choosing?</h2>
+                                        <p className="contact-subtitle">Contact us for personalized assistance</p>
 
-                                            <div className="contact-options-clean">
+                                        <div className="contact-options-clean">
+                                        <a
+                                            href={whatsAppLinkWithRef(`Hi, I'm interested in ${product.name}`, visitorRef)}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="contact-option-btn whatsapp"
+                                            onClick={() => {
+                                                import('../services/leads').then(({ trackWhatsAppClick }) =>
+                                                    trackWhatsAppClick('contact_tab_chat', product.name, {
+                                                        type: 'product_inquiry',
+                                                        product_id: product.id,
+                                                    })
+                                                ).catch(() => { /* best-effort */ });
+                                            }}
+                                        >
+                                            <Icon name="fa-whatsapp" />
+                                            <div>
+                                                <strong>Chat on WhatsApp</strong>
+                                                <span>Typically replies within 5 minutes</span>
+                                            </div>
+                                        </a>
+
+                                        <a
+                                            href={whatsAppLinkWithRef(`Hi, I want to see ${product.name} on Video Call`, visitorRef)}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="contact-option-btn video"
+                                            onClick={() => {
+                                                import('../services/leads').then(({ trackWhatsAppClick }) =>
+                                                    trackWhatsAppClick('contact_tab_video', product.name, {
+                                                        type: 'video_call',
+                                                        product_id: product.id,
+                                                    })
+                                                ).catch(() => { /* best-effort */ });
+                                            }}
+                                        >
+                                            <Icon name="fa-video" />
+                                            <div>
+                                                <strong>Video Call</strong>
+                                                <span>See the bat live before buying</span>
+                                            </div>
+                                        </a>
+
                                             <a
-                                                href={whatsAppLinkWithRef(`Hi, I'm interested in ${product.name}`, visitorRef)}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="contact-option-btn whatsapp"
-                                                onClick={() => {
-                                                    import('../services/leads').then(({ trackWhatsAppClick }) =>
-                                                        trackWhatsAppClick('contact_tab_chat', product.name, {
-                                                            type: 'product_inquiry',
-                                                            product_id: product.id,
-                                                        })
-                                                    ).catch(() => { /* best-effort */ });
-                                                }}
+                                                href="tel:+919320622451"
+                                                className="contact-option-btn call"
                                             >
-                                                <Icon name="fa-whatsapp" />
+                                                <Icon name="fa-phone" />
                                                 <div>
-                                                    <strong>Chat on WhatsApp</strong>
-                                                    <span>Typically replies within 5 minutes</span>
+                                                    <strong>Call Us</strong>
+                                                    <span>+91 9320622451</span>
                                                 </div>
                                             </a>
+                                        </div>
 
-                                            <a
-                                                href={whatsAppLinkWithRef(`Hi, I want to see ${product.name} on Video Call`, visitorRef)}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="contact-option-btn video"
-                                                onClick={() => {
-                                                    import('../services/leads').then(({ trackWhatsAppClick }) =>
-                                                        trackWhatsAppClick('contact_tab_video', product.name, {
-                                                            type: 'video_call',
-                                                            product_id: product.id,
-                                                        })
-                                                    ).catch(() => { /* best-effort */ });
-                                                }}
-                                            >
-                                                <Icon name="fa-video" />
-                                                <div>
-                                                    <strong>Video Call</strong>
-                                                    <span>See the bat live before buying</span>
-                                                </div>
-                                            </a>
-
-                                                <a
-                                                    href="tel:+919320622451"
-                                                    className="contact-option-btn call"
-                                                >
-                                                    <Icon name="fa-phone" />
-                                                    <div>
-                                                        <strong>Call Us</strong>
-                                                        <span>+91 9320622451</span>
-                                                    </div>
-                                                </a>
-                                            </div>
-
-                                            <div className="shipping-info-clean">
-                                                <p className="shipping-note-clean">
-                                                    <Icon name="fa-info-circle" />
-                                                    <strong>Note:</strong> Orders are dispatched within 24 hours by India Post and usually arrive in 6–7 business days.
-                                                </p>
-                                            </div>
+                                        <div className="shipping-info-clean">
+                                            <p className="shipping-note-clean">
+                                                <Icon name="fa-info-circle" />
+                                                <strong>Note:</strong> Orders are dispatched within 24 hours by India Post and usually arrive in 6–7 business days.
+                                            </p>
                                         </div>
                                     </div>
-                                )}
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -893,6 +883,20 @@ export const ProductDetailsView: FC<ProductDetailsViewProps> = ({ product, onAdd
             <div className="container">
                 <ProductReviews key={product.id} productId={product.id} />
             </div>
+
+            {faq.length > 0 && (
+                <section className="category-extra category-faq pdp-questions">
+                    <div className="container">
+                        <h2>Questions about the {shortName(product)}</h2>
+                        {faq.map(f => (
+                            <details key={f.question} className="blog-faq__item">
+                                <summary>{f.question}</summary>
+                                <p>{f.answer}</p>
+                            </details>
+                        ))}
+                    </div>
+                </section>
+            )}
 
             {guides && guides.length > 0 && (
                 <section className="category-extra category-guides">

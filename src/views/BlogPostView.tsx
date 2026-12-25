@@ -4,7 +4,8 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { BlogPost } from '../types';
 import { SEOHead } from '../components/common/SEOHead';
-import { isoDateOf, ManagedPost, pageTitleFor } from '../lib/blog';
+import { isoDateOf, isTeamPost, ManagedPost, pageTitleFor } from '../lib/blog';
+import { photoAlt } from '../data/photoAlts';
 import { getCDNUrl } from '../services/githubService';
 import { Breadcrumb } from '../components/common/Breadcrumb';
 import { Icon } from '../components/common/Icon';
@@ -67,6 +68,7 @@ export const BlogPostView: FC<BlogPostViewProps> = ({ post, relatedPosts, articl
                 canonicalUrl={`https://wularsports.com/blog/${post.id}`}
                 alternates={countryAlternates(`/blog/${post.id}`)}
                 ogImage={post.image}
+                imageAlt={photoAlt(post.image, post.title)}
                 ogType="article"
                 keywords={`${post.category}, ${post.title}, kashmir willow cricket bat, Wular Sports`}
                 structuredData={articleSchema}
@@ -100,7 +102,10 @@ export const BlogPostView: FC<BlogPostViewProps> = ({ post, relatedPosts, articl
                         <div className="blog-post-author-row">
                             <div className="author-avatar"><Icon name="fa-user-circle" /></div>
                             <div className="author-info">
-                                <span className="author-name">{post.author}</span>
+                                {/* Who wrote it, with a way to check: Google and AI tools weigh an article by its author */}
+                                <Link href={post.author === 'Moin Wani' ? '/about#ceo' : '/about'} className="author-name">{post.author}</Link>
+                                {post.author === 'Moin Wani' && <span className="post-date">CEO of Wular Sports, a family bat maker in Srinagar</span>}
+                                {isTeamPost(post) && <span className="post-date">Family bat makers in Srinagar, Kashmir</span>}
                                 <span className="post-date">{post.date}</span>
                                 {(() => {
                                     // Show "Updated" when the post was revised after it was published
@@ -118,7 +123,7 @@ export const BlogPostView: FC<BlogPostViewProps> = ({ post, relatedPosts, articl
 
                 <div className="blog-post-main-image">
                     <div className="container">
-                        <Image src={getCDNUrl(post.image)} alt={post.title} width={800} height={450} sizes="(max-width: 768px) 100vw, 800px" priority />
+                        <Image src={getCDNUrl(post.image)} alt={photoAlt(post.image, post.title)} width={800} height={450} sizes="(max-width: 768px) 100vw, 800px" priority />
                     </div>
                 </div>
 
@@ -169,15 +174,17 @@ export const BlogPostView: FC<BlogPostViewProps> = ({ post, relatedPosts, articl
             {relatedPosts.length > 0 && (
                 <section className="more-articles">
                     <div className="container">
-                        <h3 className="more-articles-title">Continue Reading</h3>
+                        <h2 className="more-articles-title">Continue Reading</h2>
                         <div className="blog-grid">
                             {relatedPosts.map(p => (
                                 <article key={p.id} className="blog-card" onClick={() => router.push(`/blog/${p.id}`)} style={{ cursor: 'pointer' }}>
                                     <div className="blog-card-image">
-                                        <Image src={getCDNUrl(p.image)} alt={p.title} width={400} height={250} sizes="(max-width: 768px) 100vw, 400px" />
+                                        <Image src={getCDNUrl(p.image)} alt={photoAlt(p.image, p.title)} width={400} height={250} sizes="(max-width: 768px) 100vw, 400px" />
                                     </div>
                                     <div className="blog-card-content">
-                                        <h4 className="blog-card-title">{p.title}</h4>
+                                        <h3 className="blog-card-title">
+                                            <Link href={`/blog/${p.id}`} onClick={e => e.stopPropagation()} style={{ color: 'inherit', textDecoration: 'none' }}>{p.title}</Link>
+                                        </h3>
                                         <button className="blog-read-more">Read Article</button>
                                     </div>
                                 </article>

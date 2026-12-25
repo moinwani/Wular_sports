@@ -30,8 +30,10 @@ export const organizationSchema = {
 export const webSiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": "https://wularsports.com/#website",
     "name": "Wular Sports",
     "url": "https://wularsports.com/",
+    "publisher": { "@id": "https://wularsports.com/#organization" },
     "description": "Premium handcrafted Kashmiri willow cricket bats — hard tennis, soft tennis, and leather ball bats. Proudly made in Srinagar, Kashmir.",
     // (No SearchAction: the site has no search results page for Google to send people to)
 };
@@ -39,7 +41,9 @@ export const webSiteSchema = {
 export const localBusinessSchema = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
+    "@id": "https://wularsports.com/#localbusiness",
     "name": "Wular Sports",
+    "parentOrganization": { "@id": "https://wularsports.com/#organization" },
     "url": "https://wularsports.com/",
     "logo": "https://wularsports.com/api/photo/repo/assets/images/brand/logo-badge.png",
     "image": OG_IMAGE,
@@ -50,7 +54,7 @@ export const localBusinessSchema = {
     "geo": { "@type": "GeoCoordinates", "latitude": "34.0837", "longitude": "74.7973" },
     "priceRange": "₹₹",
     "currenciesAccepted": "INR",
-    "paymentAccepted": "Cash, UPI, Bank Transfer",
+    "paymentAccepted": "UPI, credit and debit cards, net banking, cash on delivery",
     "areaServed": "India",
     "sameAs": ["https://www.instagram.com/wular.sports", "https://youtube.com/@wularsports", "https://www.pinterest.com/wularsports/", "https://www.wikidata.org/wiki/Q141623106"],
 };

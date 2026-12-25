@@ -9,6 +9,7 @@ import { useToast } from '../context/ToastContext';
 import { getCDNUrl } from '../services/githubService';
 import { Icon } from '../components/common/Icon';
 import { countryAlternates } from '../lib/usaRegion';
+import { photoAlt } from '../data/photoAlts';
 
 interface BlogViewProps {
     blogs: BlogPost[];
@@ -42,7 +43,7 @@ export const BlogView: FC<BlogViewProps> = ({ blogs }) => {
             <section className="blog-hero">
                 <div className="container">
                     <h1 className="blog-main-title">Wular <span>Insights</span></h1>
-                    <p className="blog-hero-desc">Expert advice, craftsmanship stories, and guides for the modern cricketer.</p>
+                    <p className="blog-hero-desc">Cricket bat buying guides, bat care and tennis ball cricket tips from Wular Sports, a family that has made Kashmir willow bats in Srinagar since 2015.</p>
                 </div>
             </section>
             <section className="blog-grid-section">
@@ -51,7 +52,7 @@ export const BlogView: FC<BlogViewProps> = ({ blogs }) => {
                         {blogs.map(post => (
                             <article key={post.id} className="blog-card" onClick={() => router.push(`/blog/${post.id}`)} style={{ cursor: 'pointer' }}>
                                 <div className="blog-card-image">
-                                    <Image src={getCDNUrl(post.image)} alt={post.title} width={400} height={250} sizes="(max-width: 768px) 100vw, 400px" />
+                                    <Image src={getCDNUrl(post.image)} alt={photoAlt(post.image, post.title)} width={400} height={250} sizes="(max-width: 768px) 100vw, 400px" />
                                     <span className="blog-category-tag">{post.category}</span>
                                 </div>
                                 <div className="blog-card-content">

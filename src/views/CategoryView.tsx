@@ -1,7 +1,8 @@
 import React, { FC, useState, useMemo } from 'react';
 import Link from 'next/link';
 import { ProductFull } from '../types';
-import { Faq, Guide, categoryPageTitle, faqSchema, shortName, specOf } from '../lib/seoContent';
+import { Faq, Guide, categoryPageTitle, faqSchema, shortName } from '../lib/seoContent';
+import { BatTable } from '../components/product/BatTable';
 import { ProductCard } from '../components/product/ProductCard';
 import { SEOHead } from '../components/common/SEOHead';
 import { Breadcrumb } from '../components/common/Breadcrumb';
@@ -15,6 +16,8 @@ interface CategoryViewProps {
     title: string;
     h1Title: string;
     description: string;
+    /** First lines of the page, when they say more than the search description */
+    lead?: string;
     bodyText: string;
     keywords: string;
     canonicalUrl: string;
@@ -46,6 +49,7 @@ export const CategoryView: FC<CategoryViewProps> = ({
     title,
     h1Title,
     description,
+    lead = description,
     bodyText,
     keywords,
     canonicalUrl,
@@ -86,7 +90,7 @@ export const CategoryView: FC<CategoryViewProps> = ({
             {
                 "@type": "CollectionPage",
                 "name": title,
-                "description": description,
+                "description": lead,
                 "url": canonicalUrl,
                 "numberOfItems": products.length,
                 "mainEntity": {
@@ -94,6 +98,7 @@ export const CategoryView: FC<CategoryViewProps> = ({
                     "itemListElement": products.map((product, index) => ({
                         "@type": "ListItem",
                         "position": index + 1,
+                        "name": shortName(product),
                         "url": `https://wularsports.com/product/${product.id}`
                     }))
                 }
@@ -151,7 +156,7 @@ export const CategoryView: FC<CategoryViewProps> = ({
             <section className="category-hero">
                 <div className="container">
                     <h1 className="section-title category-h1">{h1Title}</h1>
-                    <p className="category-lede">{description}</p>
+                    <p className="category-lede">{lead}</p>
                     <ul className="category-perks">
                         <li>Handcrafted in Kashmir</li>
                         <li>Free delivery</li>
@@ -225,37 +230,11 @@ export const CategoryView: FC<CategoryViewProps> = ({
                 </div>
             </section>
 
-            {/* Side-by-side specs: easy for shoppers to scan, and for Google / AI tools to quote */}
-            {products.length > 1 && (
+            {products.length > 0 && (
                 <section className="category-extra category-compare">
                     <div className="container">
-                        <h2>Compare our {title.toLowerCase()}</h2>
-                        <div className="category-compare__scroll">
-                            <table>
-                                <thead>
-                                    <tr>
-                                        <th scope="col">Bat</th>
-                                        {showCategory && <th scope="col">For</th>}
-                                        <th scope="col">Weight</th>
-                                        <th scope="col">Edges</th>
-                                        <th scope="col">Profile</th>
-                                        <th scope="col">Price</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {products.map(p => (
-                                        <tr key={p.id}>
-                                            <th scope="row"><Link href={`/product/${p.id}`}>{shortName(p)}</Link></th>
-                                            {showCategory && <td>{p.category.join(', ')}</td>}
-                                            <td>{specOf(p, 'weight') || '—'}</td>
-                                            <td>{specOf(p, 'edge') || '—'}</td>
-                                            <td>{specOf(p, 'scoop profile') || '—'}</td>
-                                            <td>₹{p.price.toLocaleString('en-IN')}</td>
-                                        </tr>
-                                    ))}
-                                </tbody>
-                            </table>
-                        </div>
+                        <h2>{products.length > 1 ? `Compare our ${title.toLowerCase()}` : `${title}: weight, size and price`}</h2>
+                        <BatTable products={products} showCategory={showCategory} />
                     </div>
                 </section>
             )}

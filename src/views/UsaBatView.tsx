@@ -10,12 +10,14 @@ import { visibleProducts } from '../lib/catalog';
 import { faqSchema, shortName } from '../lib/seoContent';
 import { oaiProductViewed } from '../services/openaiPixel';
 import type { ProductFull } from '../types';
-import { USA_BAT_FAQ, USA_DELIVERY_USD, USA_PATH, deliveredUsd, toUsd, usaPhotos, usaQuestionMessage, usaText, usWeight } from '../lib/usa';
+import { photoAlt } from '../data/photoAlts';
+import { USA_BAT_FAQ, USA_DELIVERY_USD, USA_PATH, deliveredUsd, toUsd, usaPhotos, usaQuestionMessage, usaSpecs, usaText, usWeight } from '../lib/usa';
 import type { GuideLink } from '../lib/usaGuides';
 import { usaCategoryOf } from '../lib/usaCategories';
 import { countryAlternates } from '../lib/usaRegion';
 
 const SITE = 'https://wularsports.com';
+const MAKER = { '@type': 'Organization', '@id': `${SITE}/#organization`, name: 'Wular Sports' };
 const KIND: Record<string, string> = { 'Leather Ball': 'leather ball', 'Hard Tennis': 'hard tennis ball', 'Soft Tennis': 'tape ball' };
 
 /** One bat for US buyers: all its photos, a dollar price and "Buy now" */
@@ -40,6 +42,8 @@ export const UsaBatView: FC<{ product: ProductFull; guides: GuideLink[] }> = ({ 
         '@graph': [
             {
                 '@type': 'Product',
+                '@id': `${url}#product`,
+                url,
                 name: product.name,
                 sku: product.sku,
                 material: 'Kashmir willow',
@@ -47,6 +51,8 @@ export const UsaBatView: FC<{ product: ProductFull; guides: GuideLink[] }> = ({ 
                 image: usaPhotos(product).map(sitePhotoUrl),
                 description: text.join(' '),
                 brand: { '@type': 'Brand', name: 'Wular Sports' },
+                manufacturer: MAKER,
+                additionalProperty: usaSpecs(product).map(([key, value]) => ({ '@type': 'PropertyValue', name: key, value })),
                 offers: {
                     '@type': 'Offer',
                     url,
@@ -56,7 +62,7 @@ export const UsaBatView: FC<{ product: ProductFull; guides: GuideLink[] }> = ({ 
                     availability: 'https://schema.org/InStock',
                     itemCondition: 'https://schema.org/NewCondition',
                     eligibleRegion: { '@type': 'Country', name: 'US' },
-                    seller: { '@type': 'Organization', name: 'Wular Sports' },
+                    seller: MAKER,
                     shippingDetails: {
                         '@type': 'OfferShippingDetails',
                         shippingRate: { '@type': 'MonetaryAmount', value: USA_DELIVERY_USD, currency: 'USD' },
@@ -93,7 +99,9 @@ export const UsaBatView: FC<{ product: ProductFull; guides: GuideLink[] }> = ({ 
                 description={description}
                 keywords={`${name} USA, ${kind} cricket bat USA, Kashmir willow bat USA`}
                 ogImage={usaPhotos(product)[0]}
+                imageAlt={photoAlt(usaPhotos(product)[0], `${name} by Wular Sports`)}
                 ogType="product"
+                price={{ amount: toUsd(product.price), currency: 'USD' }}
                 locale="en_US"
                 canonicalUrl={url}
                 alternates={countryAlternates(`/product/${product.id}`)}

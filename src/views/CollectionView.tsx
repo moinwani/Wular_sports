@@ -1,10 +1,14 @@
 import React, { FC, useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import Image from 'next/image';
+import Link from 'next/link';
 import { SEOHead } from '../components/common/SEOHead';
+import { BatTable } from '../components/product/BatTable';
 import { getCDNUrl } from '../services/githubService';
 import { useCatalog } from '../context/CatalogContext';
 import { productImages, productsIn } from '../lib/catalog';
+import { priceRange, shortName } from '../lib/seoContent';
+import { photoAlt } from '../data/photoAlts';
 
 /** Short taglines for the original categories; new ones use their description */
 const TAGLINES: Record<string, string> = {
@@ -44,12 +48,22 @@ export const CollectionView: FC = () => {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [categories, products]);
 
+    const intro = `Kashmir willow cricket bats, handmade in our family factory in Srinagar. Pick the ball you play with: hard tennis, soft tennis or tape ball, or leather. Bats cost ${priceRange(products)} with free delivery across India.`;
     const structuredData = {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
-        "name": "Cricket Bats Collection Hub",
-        "description": "Select a category to browse our handcrafted cricket bats",
-        "url": "https://wularsports.com/collection"
+        "name": "All Wular Sports cricket bats",
+        "description": intro,
+        "url": "https://wularsports.com/collection",
+        "mainEntity": {
+            "@type": "ItemList",
+            "itemListElement": products.map((p, i) => ({
+                "@type": "ListItem",
+                "position": i + 1,
+                "name": shortName(p),
+                "url": `https://wularsports.com/product/${p.id}`,
+            })),
+        },
     };
 
     return (
@@ -65,7 +79,7 @@ export const CollectionView: FC = () => {
             <section className="collection-hub">
                 <div className="container">
                     <h1 className="section-title">Shop by Category</h1>
-                    <p style={{ marginBottom: '3rem', color: '#ccc' }}>Professional equipment for every type of game</p>
+                    <p className="category-lede">{intro}</p>
                     <div className="hub-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem', marginTop: '2rem' }}>
                         {hubCategories.map((cat, catIdx) => (
                             <div key={cat.id} className="hub-card" onClick={() => router.push(cat.path)}
@@ -80,7 +94,7 @@ export const CollectionView: FC = () => {
                                             <div key={idx} style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', opacity: active === idx ? 1 : 0, transition: 'opacity 1s ease-in-out', zIndex: 1 }}>
                                                 <Image
                                                     src={getCDNUrl(img)}
-                                                    alt={idx === 0 ? `${cat.title} — Wular Sports Kashmiri willow bats` : ''}
+                                                    alt={photoAlt(img, `${cat.title} by Wular Sports`)}
                                                     fill
                                                     sizes="(max-width: 700px) 100vw, 400px"
                                                     style={{ objectFit: 'cover' }}
@@ -92,7 +106,9 @@ export const CollectionView: FC = () => {
                                     <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: '60%', background: 'linear-gradient(transparent, rgba(0,0,0,0.95))', zIndex: 2 }} />
                                 </div>
                                 <div className="hub-card-overlay" style={{ position: 'absolute', bottom: 0, left: 0, right: 0, padding: '2rem 1.5rem', textAlign: 'left', zIndex: 3 }}>
-                                    <h2 style={{ color: 'var(--golden)', marginBottom: '0.5rem', fontSize: '1.17rem' }}>{cat.title}</h2>
+                                    <h2 style={{ color: 'var(--golden)', marginBottom: '0.5rem', fontSize: '1.17rem' }}>
+                                        <Link href={cat.path} onClick={e => e.stopPropagation()} style={{ color: 'inherit', textDecoration: 'none' }}>{cat.title}</Link>
+                                    </h2>
                                     <p style={{ color: '#fff', fontSize: '0.9rem' }}>{cat.description}</p>
                                     <button className="btn" style={{ marginTop: '1rem', padding: '0.5rem 1.5rem', fontSize: '0.9rem' }}>Browse</button>
                                     <div style={{ display: 'flex', gap: '5px', marginTop: '1rem' }}>
@@ -104,6 +120,13 @@ export const CollectionView: FC = () => {
                             </div>
                         ))}
                     </div>
+                </div>
+            </section>
+
+            <section className="category-extra category-compare is-wide">
+                <div className="container">
+                    <h2>All our bats side by side</h2>
+                    <BatTable products={products} showCategory />
                 </div>
             </section>
         </div>

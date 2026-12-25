@@ -1,5 +1,6 @@
 import { FC, useState, useRef, useEffect, TouchEvent } from 'react';
 import Image from 'next/image';
+import { photoAlt } from '../../data/photoAlts';
 
 export interface HorizontalImageGalleryProps {
     images: string[];
@@ -66,7 +67,7 @@ export const HorizontalImageGallery: FC<HorizontalImageGalleryProps> = ({ images
                         >
                             {(index === 0 || showAll) && <Image 
                                 src={src} 
-                                alt={`${altText} - View ${index + 1}`} 
+                                alt={photoAlt(src, `${altText}, photo ${index + 1}`)} 
                                 className="horizontal-gallery-image"
                                 width={800}
                                 height={800}

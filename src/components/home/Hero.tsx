@@ -18,6 +18,8 @@ const MOBILE_SLIDES = assetFiles('assets/images/hero/mobile').filter(f => IMAGE.
 const DESKTOP_IMAGE = getCDNUrl(assetFiles('assets/images/hero/desktop').find(f => IMAGE.test(f.name))?.path || 'assets/images/hero/desktop/hero-1.png');
 const ALT = 'Handcrafted Kashmiri Willow Cricket Bats — Wular Sports';
 
+const TICKER = 'Free Delivery Across India ★ Fully Knocked & Oiled ★ Premium Accessories Included\u00a0\u00a0\u00a0★\u00a0\u00a0\u00a0';
+
 const optimised = (src: string) => getImageProps({ src, alt: '', fill: true, sizes: '100vw', quality: 75 }).props;
 
 export const Hero: FC<HeroProps> = memo(({ onShopCollectionClick }) => {
@@ -53,9 +55,10 @@ export const Hero: FC<HeroProps> = memo(({ onShopCollectionClick }) => {
             {/* Announcement Bar - Separate from header, homepage only */}
             <div className="announcement-bar">
                 <div className="ticker-track">
-                    {Array.from({ length: 12 }, (_, i) => (
-                        <span key={i}>Free Delivery Across India ★ Fully Knocked &amp; Oiled ★ Premium Accessories Included&nbsp;&nbsp;&nbsp;★&nbsp;&nbsp;&nbsp;</span>
-                    ))}
+                    <span>{TICKER}</span>
+                    {/* The repeats that keep the line moving are drawn by CSS, so search
+                        engines, AI tools and screen readers get the sentence once */}
+                    {Array.from({ length: 11 }, (_, i) => <span key={i} data-text={TICKER} aria-hidden="true" />)}
                 </div>
             </div>
 

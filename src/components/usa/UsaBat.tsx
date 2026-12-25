@@ -9,6 +9,7 @@ import { usaBag } from '../../hooks/useUsaBag';
 import { whatsAppLinkWithRef } from '../../utils/helpers';
 import { productSizes } from '../../lib/catalog';
 import { shortName } from '../../lib/seoContent';
+import { photoAlt } from '../../data/photoAlts';
 import { oaiItemsAdded } from '../../services/openaiPixel';
 import type { ProductFull } from '../../types';
 import { USA_DELIVERY_USD, USA_PATH, deliveredUsd, toUsd, usaBuyMessage, usaPhotos, usaSpecs } from '../../lib/usa';
@@ -80,7 +81,7 @@ export const UsaPhotos: FC<{ product: ProductFull; sizes: string; priority?: boo
                     {photos.map((src, i) => (
                         <button type="button" key={src} className="usa-photo" onClick={() => setZoom({ images: photos, startIndex: i })} aria-label={`${name}, photo ${i + 1}: view full screen`} tabIndex={i === at ? 0 : -1}>
                             {i <= loadTo && (
-                                <Image src={src} alt={`${name} by Wular Sports, photo ${i + 1}`} width={828} height={1104} sizes={sizes} priority={priority && i === 0} loading={i > 0 ? 'eager' : priority ? undefined : 'lazy'} />
+                                <Image src={src} alt={photoAlt(src, `${name} by Wular Sports, photo ${i + 1}`)} width={828} height={1104} sizes={sizes} priority={priority && i === 0} loading={i > 0 ? 'eager' : priority ? undefined : 'lazy'} />
                             )}
                         </button>
                     ))}

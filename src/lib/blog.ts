@@ -49,6 +49,9 @@ export const readTimeFor = (html: string) => `${Math.max(1, Math.round(textOf(ht
 
 export const isLive = (p: ManagedPost) => p.published !== false;
 
+/** Signed "Wular Sports Team": written by the business, not by one person */
+export const isTeamPost = (p: Pick<BlogPost, 'author'>) => /team|wular sports/i.test(p.author);
+
 export const SITE_URL = 'https://wularsports.com';
 /** Full https link for an image or page path (Google and link previews need absolute URLs) */
 export const absoluteUrl = (src: string) => (/^https?:\/\//.test(src) ? src : `${SITE_URL}${src.startsWith('/') ? '' : '/'}${src}`);
@@ -85,10 +88,33 @@ export const livePosts = (posts: ManagedPost[]) =>
 
 export const toSummary = ({ content: _c, faq: _f, ...rest }: ManagedPost): PostSummary => rest;
 
-/** Up to `n` other posts to suggest under an article — same category first, then newest */
-export const relatedTo = (post: ManagedPost, posts: ManagedPost[], n = 2) => {
-    const others = livePosts(posts).filter(p => p.id !== post.id);
-    return [...others.filter(p => p.category === post.category), ...others.filter(p => p.category !== post.category)].slice(0, n);
+const topicWords = (p: Pick<ManagedPost, 'title' | 'description'>) =>
+    new Set(`${p.title} ${p.description}`.toLowerCase().match(/[a-z]{3,}/g) || []);
+
+/**
+ * Up to `n` other posts to suggest under an article: those whose title and
+ * summary share the most telling words with it ("scoop" counts for a lot,
+ * "cricket" for nothing, because nearly every post has it). The last place goes
+ * to the next post in the same category, so every article is linked from
+ * another one and search engines and AI tools can reach it.
+ */
+export const relatedTo = (post: ManagedPost, posts: ManagedPost[], n = 3): ManagedPost[] => {
+    const all = livePosts(posts).sort((a, b) => a.category.localeCompare(b.category));
+    if (all.length <= n) return all.filter(p => p.id !== post.id);
+    const words = new Map(all.map(p => [p.id, topicWords(p)]));
+    const usedBy = new Map<string, number>();
+    words.forEach(set => set.forEach(w => usedBy.set(w, (usedBy.get(w) || 0) + 1)));
+    const closeness = (p: ManagedPost) => {
+        const theirs = words.get(p.id)!;
+        const common = [...topicWords(post)].filter(w => theirs.has(w));
+        return common.reduce((sum, w) => sum + Math.log(all.length / usedBy.get(w)!), 0) / Math.sqrt(theirs.size);
+    };
+    const next = all[(all.findIndex(p => p.id === post.id) + 1) % all.length];
+    const closest = all.filter(p => p.id !== post.id && p.id !== next.id)
+        .map(p => ({ p, score: closeness(p) }))
+        .sort((a, b) => b.score - a.score)
+        .slice(0, n - 1);
+    return [...closest.map(c => c.p), next];
 };
 
 /* ───────────── Validation (the API stores only clean data) ───────────── */

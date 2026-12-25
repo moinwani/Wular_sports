@@ -3,6 +3,7 @@ import { ProductFull } from '../../types';
 import { ProductCard } from './ProductCard';
 import { useCatalog } from '../../context/CatalogContext';
 import { productsIn } from '../../lib/catalog';
+import { homeIntro } from '../../lib/seoContent';
 
 export interface CatalogProps {
     onAddToCart: (product: ProductFull, size: string | null) => void;
@@ -21,6 +22,7 @@ export const Catalog = memo(forwardRef<HTMLElement, CatalogProps>(({ onAddToCart
         <section id="catalog" ref={ref}>
             <div className="container">
                 <h1 className="section-title">Kashmir Willow Cricket Bats</h1>
+                <p className="category-lede home-intro">{homeIntro(products, cats)}</p>
 
                 <div className="catalog-categories">
                     {Object.entries(categories).map(([title, productsInCategory]) => (

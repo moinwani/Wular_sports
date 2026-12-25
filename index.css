@@ -430,6 +430,8 @@ main {
     text-transform: uppercase;
 }
 
+.ticker-track span[data-text]::before { content: attr(data-text); }
+
 @keyframes ticker-scroll {
     0% {
         transform: translateX(0);
@@ -6801,11 +6803,11 @@ body.has-buy-bar .product-details-page { padding-bottom: 6rem; }
 .blog-faq { margin: 2.5rem 0 1rem; }
 .blog-faq h2 { font-size: 1.4rem; color: var(--golden); margin-bottom: 0.9rem; }
 .blog-faq__item { border: 1px solid #2a2a2a; border-radius: 8px; background: #141414; margin-bottom: 0.6rem; }
-.blog-faq__item summary { cursor: pointer; padding: 0.85rem 1rem; font-weight: 600; color: #eee; list-style: none; }
+.blog-faq__item summary { display: flex; justify-content: space-between; gap: 0.8rem; text-align: left; cursor: pointer; padding: 0.85rem 1rem; font-weight: 600; color: #eee; list-style: none; }
 .blog-faq__item summary::-webkit-details-marker { display: none; }
-.blog-faq__item summary::after { content: '+'; float: right; color: var(--golden); }
+.blog-faq__item summary::after { content: '+'; color: var(--golden); }
 .blog-faq__item[open] summary::after { content: '−'; }
-.blog-faq__item p { margin: 0; padding: 0 1rem 1rem; color: #bbb; line-height: 1.7; }
+.blog-faq__item p { margin: 0; padding: 0 1rem 1rem; color: #bbb; line-height: 1.7; text-align: left; }
 
 /* Product page: customer video reviews of this bat */
 .pdp-video-reviews { padding-top: 1rem; }
@@ -6827,13 +6829,16 @@ button.nav-cart { background: none; border: 0; font: inherit; line-height: inher
 .category-compare tbody th { font-weight: 600; white-space: nowrap; }
 .category-compare tbody th a { color: var(--golden); text-decoration: none; }
 .category-compare tbody th a:hover { text-decoration: underline; }
-.category-compare td:last-child { color: #fff; font-weight: 600; white-space: nowrap; }
+.category-compare td.is-price { color: #fff; font-weight: 600; white-space: nowrap; }
+.category-compare td.is-short { white-space: nowrap; }
+.category-compare.is-wide .container { max-width: 1000px; }
 .category-guides ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
 .category-guides a { display: block; padding: 0.75rem 1rem; border: 1px solid #2a2a2a; border-radius: 8px; background: #141414; color: #eee; text-decoration: none; font-size: 0.95rem; }
 .category-guides a:hover { border-color: var(--golden); color: var(--golden); }
 .category-sublinks { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin: 1rem 0 0; }
 .category-sublinks a { color: var(--golden); font-size: 0.9rem; text-decoration: underline; text-underline-offset: 3px; }
-.home-faq { padding-top: 2.5rem; }
+.home-faq, .pdp-questions { padding-top: 2.5rem; }
+.home-intro { margin-bottom: 2.2rem; }
 @media (max-width: 600px) {
     .category-compare table { font-size: 0.82rem; min-width: 480px; }
     .category-compare th, .category-compare td { padding: 0.55rem 0.6rem; }
@@ -6857,6 +6862,7 @@ button.nav-cart { background: none; border: 0; font: inherit; line-height: inher
 @media (max-width: 860px) {
     /* Keep the text off the edge of the screen */
     .blog-post-page .container,
+    .blog-hero .container,
     .comparison-page > .container,
     .policy-view .container { padding-left: 1.15rem; padding-right: 1.15rem; }
 }
@@ -7403,4 +7409,4 @@ body.has-buy-bar .usa-bar { bottom: calc(84px + env(safe-area-inset-bottom)); }
 
 /* Homepage: one quiet link for US visitors, under the buying guides */
 .home-usa-link { text-align: center; padding: 0 1.25rem 2.5rem; font-size: 0.95rem; }
-.home-usa-link a { color: var(--golden); text-underline-offset: 3px; }
+.home-usa-link a, .about-content-text p a { color: var(--golden); text-underline-offset: 3px; }

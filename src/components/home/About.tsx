@@ -1,4 +1,5 @@
 import { memo, useState, useEffect } from 'react';
+import Link from 'next/link';
 import { Icon } from '../common/Icon';
 
 const factoryVideoUrl = "https://youtube.com/shorts/IZ9Vv-cAVGY?feature=share";
@@ -35,18 +36,25 @@ export const About = memo(() => {
                 <div className="about-grid">
                     <div className="about-content-text">
                         <h2 className="section-title">About Wular Sports</h2>
-                        <p>Wular Sports is committed to crafting high-performance cricket bats for every game – whether you're playing with a leather ball or smashing shots with a tennis ball. Proudly made in Kashmir, our bats are a symbol of quality and power, designed for champions.</p>
+                        <p>Wular Sports is a family bat maker in Srinagar. Parvez Ahmad Wani founded the factory in 2015, and his son Moin Wani became CEO in 2025 and took it online. We make hard tennis, soft tennis and leather ball bats from Kashmir willow, and we knock in and oil every bat before it leaves. <Link href="/about">Read our story</Link></p>
                         <div className="location-box">
                             <Icon name="fa-map-marker-alt" aria-hidden="true" />
                             <span>Srinagar, Jammu and Kashmir, India</span>
                         </div>
                     </div>
 
-                    <div className="factory-tour-card" onClick={toggleModal}>
+                    <div
+                        className="factory-tour-card"
+                        role="button"
+                        tabIndex={0}
+                        aria-label="Play the video of how we make bats in our Srinagar factory"
+                        onClick={toggleModal}
+                        onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleModal(); } }}
+                    >
                         {videoId ? (
                             <img
                                 src={`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`}
-                                alt="Factory tour preview"
+                                alt="Inside the Wular Sports bat factory in Srinagar, Kashmir (video)"
                                 className="factory-tour-thumb"
                                 loading="lazy"
                             />

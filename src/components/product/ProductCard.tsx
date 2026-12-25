@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ProductFull } from '../../types';
 import { getCDNUrl } from '../../services/githubService';
 import { productSizes, splitProductName } from '../../lib/catalog';
+import { photoAlt } from '../../data/photoAlts';
 import { oaiItemsAdded } from '../../services/openaiPixel';
 
 export interface ProductCardProps {
@@ -58,35 +59,20 @@ export const ProductCard: FC<ProductCardProps> = memo(({ product, onAddToCart })
 
     const discountAmount = product.originalPrice ? product.originalPrice - product.price : 0;
 
-    let imageElement;
-    if (Array.isArray(product.image) && product.image.length > 0) {
-        imageElement = (
-            <Image
-                src={getCDNUrl(product.image[0])}
-                alt={product.name}
-                width={300}
-                height={300}
-                className="product-image"
-                sizes="(max-width: 768px) 50vw, 300px"
-            />
-        );
-    } else if (typeof product.image === 'string') {
-        const imageUrl = getCDNUrl(product.image);
-        imageElement = (
-            <Image
-                src={imageUrl}
-                alt={product.name}
-                width={300}
-                height={300}
-                className="product-image"
-                sizes="(max-width: 768px) 50vw, 300px"
-            />
-        );
-    }
+    const photo = Array.isArray(product.image) ? product.image[0] : product.image;
 
     return (
         <div className="product-card compact" onClick={handleCardClick}>
-            {imageElement}
+            {photo && (
+                <Image
+                    src={getCDNUrl(photo)}
+                    alt={photoAlt(photo, product.name)}
+                    width={300}
+                    height={300}
+                    className="product-image"
+                    sizes="(max-width: 768px) 50vw, 300px"
+                />
+            )}
 
             <div className="product-info-compact">
                 <h3 className="product-name">

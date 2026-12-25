@@ -3,7 +3,7 @@ import { getCatalog } from '../src/lib/catalogServer';
 import { getBlog } from '../src/lib/blogServer';
 import { sortCategories, visibleProducts, productsIn } from '../src/lib/catalog';
 import { livePosts } from '../src/lib/blog';
-import { TENNIS_HUB, homeFaq, priceRange, shortName, specOf } from '../src/lib/seoContent';
+import { HOME_GUIDES, TENNIS_HUB, categoryText, homeFaq, priceRange, shortName, specOf } from '../src/lib/seoContent';
 import { USA_DELIVERY_USD, USA_PATH, deliveredUsd, sizeText, toUsd, usWeight, usdRange } from '../src/lib/usa';
 import { USA_CATEGORIES } from '../src/lib/usaCategories';
 import { guideGroups, guidePath } from '../src/lib/usaGuides';
@@ -22,7 +22,9 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
     const [catalog, blog] = await Promise.all([getCatalog(), getBlog()]);
     const products = visibleProducts(catalog.products);
     const categories = sortCategories(catalog.categories);
-    const posts = livePosts(blog.posts);
+    // The main buying guides first, then the newest articles
+    const live = livePosts(blog.posts);
+    const posts = [...HOME_GUIDES.flatMap(id => live.filter(p => p.id === id)), ...live.filter(p => !HOME_GUIDES.includes(p.id))];
 
     const productLine = (p: (typeof products)[number]) => {
         const bits = [
@@ -62,7 +64,8 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
         `- [${TENNIS_HUB.title}](${SITE}${TENNIS_HUB.path}): every tennis ball bat, hard and soft, with a comparison table`,
         ...categories.map(c => {
             const inCat = productsIn(products, c);
-            return `- [${c.title}](${SITE}${c.path}): ${c.description}${inCat.length ? ` Price: ${priceRange(inCat)}.` : ''}`;
+            const { lead } = categoryText(c, inCat);
+            return `- [${c.title}](${SITE}${c.path}): ${lead}${inCat.length && !lead.includes('₹') ? ` Price: ${priceRange(inCat)}.` : ''}`;
         }),
         '',
         '## Bats',
@@ -72,6 +75,7 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
         '## Buying guides',
         '',
         ...posts.slice(0, 40).map(p => `- [${p.title}](${SITE}/blog/${p.id}): ${p.description}`),
+        `- [All ${posts.length} articles](${SITE}/blog)`,
         '',
         '## Cricket bats for the USA',
         '',

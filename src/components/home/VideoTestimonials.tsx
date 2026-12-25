@@ -4,6 +4,8 @@ import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { Testimonial } from '../../types';
 import { TESTIMONIALS, getYouTubeId } from '../../data/testimonials';
+import { useCatalog } from '../../context/CatalogContext';
+import { shortName } from '../../lib/seoContent';
 import { Icon } from '../common/Icon';
 
 const VideoModal = dynamic(() => import('../common/VideoModal').then(m => ({ default: m.VideoModal })));
@@ -23,6 +25,12 @@ function playerLabel(t: Testimonial) {
 }
 
 export const VideoTestimonials: FC = () => {
+    const { products } = useCatalog();
+    /** What the video thumbnail shows, in words */
+    const videoAlt = (t: Testimonial) => {
+        const bat = products.find(p => p.id === t.productId);
+        return `Video review of the ${bat ? shortName(bat) : 'Wular Sports cricket bat'} by ${t.name}`;
+    };
     const [isReelOpen, setIsReelOpen] = useState(false);
     const [startIndex, setStartIndex] = useState(0);
 
@@ -56,7 +64,7 @@ export const VideoTestimonials: FC = () => {
                     {featuredThumb ? (
                         <Image
                             src={featuredThumb}
-                            alt={featured.name}
+                            alt={videoAlt(featured)}
                             className="featured-hero-thumb"
                             fill
                             sizes="(max-width: 768px) 100vw, 800px"
@@ -101,7 +109,7 @@ export const VideoTestimonials: FC = () => {
                             >
                                 <div className="story-thumb-wrap">
                                     {thumb ? (
-                                        <Image src={thumb} alt={t.name} className="story-thumb" fill sizes="(max-width: 768px) 140px, 200px" />
+                                        <Image src={thumb} alt={videoAlt(t)} className="story-thumb" fill sizes="(max-width: 768px) 140px, 200px" />
                                     ) : (
                                         <div className="story-thumb-fallback" />
                                     )}

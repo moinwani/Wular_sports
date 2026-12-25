@@ -1,5 +1,5 @@
 import type { ProductFull } from '../types';
-import { splitProductName } from './catalog';
+import { Category, DEFAULT_CATEGORIES, splitProductName } from './catalog';
 
 /**
  * Search content shared by the category pages, the tennis-bat hub, the
@@ -46,6 +46,21 @@ const nameList = (products: Pick<ProductFull, 'name'>[]): string => {
     return names.length <= 1 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
 };
 
+/** Lowest to highest number in one spec across some bats: "950–1100 g", "46–52 mm" */
+const specRange = (products: Pick<ProductFull, 'specs'>[], label: string, unit: string): string => {
+    const all = products.flatMap(p => (specOf(p, label).replace(/,/g, '').match(/\d+(?:\.\d+)?/g) || []).map(Number));
+    if (!all.length) return '';
+    const min = Math.min(...all), max = Math.max(...all);
+    return min === max ? `about ${min} ${unit}` : `${min}–${max} ${unit}`;
+};
+export const weights = (products: Pick<ProductFull, 'specs'>[]) => specRange(products, 'weight', 'g');
+export const edges = (products: Pick<ProductFull, 'specs'>[]) => specRange(products, 'edge', 'mm');
+/** A spec that is the same on every bat in the list, or '' */
+const shared = (products: ProductFull[], label: string): string => {
+    const [first, ...rest] = products.map(p => specOf(p, label));
+    return first && rest.every(v => v === first) ? first : '';
+};
+
 /** Page <title> for a category: keyword first, live starting price, brand last */
 export const categoryPageTitle = (seoTitle: string, products: Pick<ProductFull, 'price'>[]) =>
     `${seoTitle}${products.length ? ` from ${inr(minPrice(products))}` : ''} | Wular Sports`;
@@ -68,6 +83,10 @@ const priceFaq = (what: string, products: ProductFull[]): Faq[] => products.leng
 interface CategorySeo {
     /** Leads the <title>; the starting price and brand are added after it */
     seoTitle: string;
+    /** First lines of the page: what these bats are, their numbers and prices */
+    lead: (products: ProductFull[]) => string;
+    /** The same in one line for Google's results */
+    description: (products: ProductFull[]) => string;
     /** Blog posts whose title matches are linked as "Buying guides" */
     guides: RegExp;
     /** "Best …" buying guides always listed first (general search phrases) */
@@ -76,9 +95,15 @@ interface CategorySeo {
     faq: (products: ProductFull[]) => Faq[];
 }
 
+/** "Grade A+ Kashmir willow with 5–12 clear grains", as long as every leather bat matches */
+const leatherWood = (products: ProductFull[]) =>
+    `${shared(products, 'wood').replace('Kashmiri', 'Kashmir') || 'Kashmir willow'}${shared(products, 'grains') ? ` with ${shared(products, 'grains')}` : ''}`;
+
 export const CATEGORY_SEO: Record<string, CategorySeo> = {
     'hard-tennis': {
         seoTitle: 'Hard Tennis Cricket Bats (Kashmir Willow)',
+        lead: products => `Our hard tennis cricket bats are handmade in Srinagar from Kashmir willow, for heavy tennis balls of about 130–140 g. They weigh ${weights(products)}, have ${edges(products)} edges and cost ${priceRange(products)} with free delivery across India.`,
+        description: products => `Kashmir willow hard tennis cricket bats handmade in Srinagar: ${weights(products)}, ${edges(products)} edges, scooped backs. ${priceRange(products)} with free delivery across India.`,
         guides: /hard tennis|scoop|tennis (ball )?cricket bat/i,
         pinned: ['best-hard-tennis-bat', 'best-kashmir-willow-bat', 'best-hard-tennis-bat-under-3000', 'best-hard-tennis-bat-under-4000', 'heavy-hard-tennis-bat-guide'],
         faqHeading: 'Hard tennis cricket bats: common questions',
@@ -106,6 +131,8 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
     },
     'soft-tennis': {
         seoTitle: 'Soft Tennis & Tape Ball Cricket Bats (Kashmir Willow)',
+        lead: products => `Our soft tennis and tape ball cricket bats are handmade in Srinagar from Kashmir willow. They weigh ${weights(products)}, have a ${shared(products, 'scoop profile').toLowerCase() || 'scooped back'} for a faster swing and cost ${priceRange(products)} with free delivery across India.`,
+        description: products => `Kashmir willow soft tennis and tape ball cricket bats handmade in Srinagar: ${weights(products)}, ${shared(products, 'scoop profile').toLowerCase() || 'scooped back'}. ${priceRange(products)} with free delivery across India.`,
         pinned: ['best-soft-tennis-bat-2027', 'best-tennis-cricket-bat-2027', 'best-cricket-bat-under-2000'],
         guides: /soft tennis|tape ball|tennis (ball )?cricket bat/i,
         faqHeading: 'Soft tennis cricket bats: common questions',
@@ -133,6 +160,8 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
     },
     'leather-ball': {
         seoTitle: 'Leather Ball Cricket Bats (Kashmir Willow)',
+        lead: products => `Our leather ball cricket bats are handmade in Srinagar from ${leatherWood(products)}. They weigh ${weights(products)}, keep a full profile with no scoop and cost ${priceRange(products)} with free delivery across India.`,
+        description: products => `Leather ball cricket bats handmade in Srinagar from ${leatherWood(products)}. ${weights(products)}. ${priceRange(products)} with free delivery across India.`,
         pinned: ['best-leather-cricket-bat-2027', 'kashmir-willow-leather-bat-buying-guide', 'best-leather-cricket-bat-under-5000-india', 'best-cricket-bat-2027'],
         guides: /leather|english willow|grade|care|maintenance|knock/i,
         faqHeading: 'Leather ball cricket bats: common questions',
@@ -159,13 +188,33 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
     },
 };
 
+/** Category descriptions this site came with. The live facts above replace them, but never a text written in Admin */
+const STOCK_DESCRIPTIONS = new Set([
+    ...DEFAULT_CATEGORIES.map(c => c.description),
+    'Discover premium handcrafted hard tennis cricket bats made from Kashmiri willow. Optimized for power play and tournament performance.',
+]);
+
+/** What a category page says first, and its description for Google and /llms.txt */
+export const categoryText = (category: Category, products: ProductFull[]): { lead: string; description: string } => {
+    const seo = CATEGORY_SEO[category.id];
+    return seo && products.length && STOCK_DESCRIPTIONS.has(category.description)
+        ? { lead: seo.lead(products), description: seo.description(products) }
+        : { lead: category.description, description: category.description };
+};
+
 /** The /tennis-cricket-bats hub: every tennis-ball bat, hard and soft */
 export const TENNIS_HUB = {
     path: '/tennis-cricket-bats',
     title: 'Tennis Cricket Bats',
     seoTitle: 'Tennis Ball Cricket Bats (Hard & Soft)',
     h1: 'Tennis Cricket Bats for Hard & Soft Tennis Ball',
-    description: 'Kashmir willow tennis cricket bats handcrafted in Srinagar: heavier bats for hard tennis ball, lighter scoop bats for soft tennis and tape ball. Free delivery across India.',
+    description: 'Kashmir willow tennis cricket bats made in Srinagar: heavier bats for hard tennis ball, lighter bats for soft tennis and tape ball. Free delivery in India.',
+    lead: (products: ProductFull[]): string => {
+        const hard = products.filter(p => p.category.includes('Hard Tennis'));
+        const soft = products.filter(p => p.category.includes('Soft Tennis'));
+        if (!hard.length || !soft.length) return TENNIS_HUB.description;
+        return `Our tennis ball cricket bats are handmade in Srinagar from Kashmir willow. For a heavy (hard) tennis ball, choose a hard tennis bat: ${weights(hard)}, from ${inr(minPrice(hard))}. For a light tennis ball or tape ball, choose a soft tennis bat: ${weights(soft)}, from ${inr(minPrice(soft))}.`;
+    },
     keywords: 'tennis cricket bat, tennis ball cricket bat, tennis bat for cricket, hard tennis bat, soft tennis bat, tape ball bat, kashmir willow tennis bat',
     bodyText: 'Tennis ball cricket is the most played form of the game in India, and the right bat depends on the ball. Hard tennis ball cricket uses a heavy ball of about 130–140 grams, so it needs a dense Kashmir willow bat of roughly 950–1100 grams with thick edges that will not crack. Soft tennis and tape ball cricket use a much lighter ball, where a lighter bat of 820–950 grams with a scooped back gives the bat speed that matters most. Every Wular Sports tennis bat is handcrafted in Srinagar, Kashmir from seasoned Kashmir willow, hard-pressed for durability, fitted with a cane handle, and shipped knocked-in and oiled with a bat cover, toe guard and extra grip. Use the comparison table to match weight, edge thickness and profile to the ball you play with.',
     guides: /tennis|scoop|tape ball/i,
@@ -221,6 +270,159 @@ const PRODUCT_GUIDES: Record<string, string[]> = {
 
 /** Bats added later in Admin have no list of their own yet, so they get the general guides */
 export const productGuideIds = (productId: string): string[] => PRODUCT_GUIDES[productId] ?? HOME_GUIDES.slice(0, 5);
+
+/** What kind of bat each category sells, in the words people search with */
+const KIND: Record<string, string> = {
+    'Hard Tennis': 'hard tennis',
+    'Soft Tennis': 'soft tennis and tape ball',
+    'Leather Ball': 'leather ball',
+};
+
+/** Google shows about 155 characters: what the bat is, its numbers and its price, never cut off half-way */
+export const productDescription = (p: ProductFull): string => {
+    const price = `${inr(p.price)} with free delivery across India.`;
+    const kind = KIND[p.category[0]];
+    if (!kind) {
+        // Something new added in Admin: the first sentence of its own description
+        const first = (p.description || '').replace(/\s+/g, ' ').trim().split(/(?<=\.)\s/)[0];
+        return first && first.length < 120 ? `${first} ${price}` : `${p.name} by Wular Sports. ${price}`;
+    }
+    const facts = [weights([p]), edges([p]) && `${edges([p])} edges`, specOf(p, 'grains'), specOf(p, 'scoop profile').replace(/\s*\(.*?\)/g, '').toLowerCase()].filter(Boolean);
+    const text = () => `${shortName(p)}: Kashmir willow ${kind} bat handmade in Srinagar.${facts.length ? ` ${facts.join(', ')}.` : ''} ${price}`;
+    while (facts.length && text().length > 160) facts.pop();
+    return text();
+};
+
+/**
+ * Each bat's page: what buyers ask about that bat. {price:id}, {weight:id} and
+ * {edge:id} are filled in from the live catalog. A question that needs a bat we
+ * no longer sell is left out.
+ */
+const PRODUCT_FAQ: Record<string, Faq[]> = {
+    'legacy-edition': [
+        {
+            question: 'Who is the Legacy Edition 1.0 for?',
+            answer: 'Players who want a quick bat for hard tennis ball cricket: weekend leagues, colony matches and local tournaments. The scooped back and drilled shoulders take wood out of the blade, so it picks up easily at {weight:legacy-edition}, while the edges stay thick at {edge:legacy-edition}.',
+        },
+        {
+            question: 'Should I buy Legacy 1.0 or Legacy 2.0?',
+            answer: 'Legacy 1.0 ({price:legacy-edition}) is the lighter and quicker one: {weight:legacy-edition}, with a scooped back, drilled shoulders and a 4.4 inch face. Legacy 2.0 ({price:legacy-edition-2.0}) gives you more power: {weight:legacy-edition-2.0}, willow seasoned for three years, a shallow ramp scoop that leaves more wood in the blade, and a 4.5 inch face.',
+        },
+        {
+            question: 'Can I use the Legacy Edition 1.0 with a tape ball or a leather ball?',
+            answer: 'It is made for hard (heavy) tennis balls of about 130–140 g. For light tennis balls and tape balls, the AK-47 Edition ({weight:ak-47-honeycomb}) is quicker to swing. For a leather ball you need a full-profile leather ball bat, because a scoop takes out wood that a leather ball needs behind it.',
+        },
+    ],
+    'legacy-edition-2.0': [
+        {
+            question: 'Who is the Legacy Edition 2.0 for?',
+            answer: 'Regular tournament players who want more power from a hard tennis bat. At {weight:legacy-edition-2.0}, with {edge:legacy-edition-2.0} edges and a 4.5 inch face, it puts plenty of wood behind a heavy tennis ball of about 130–140 g.',
+        },
+        {
+            question: 'What is a ramp scoop?',
+            answer: 'A shallow scoop cut into the back of the blade. It takes out less wood than a full scoop, so more weight stays behind the ball, and the bat still picks up more easily than one with a flat back.',
+        },
+        {
+            question: 'Should I buy Legacy 2.0 or the Knight Edition?',
+            answer: 'Legacy 2.0 ({price:legacy-edition-2.0}) is the heavier bat at {weight:legacy-edition-2.0}, made from willow seasoned for three years. The Knight Edition ({price:knight-edition-kashmiri-willow-hard-tennis-bat}) is our top model: {weight:knight-edition-kashmiri-willow-hard-tennis-bat}, made from the best 3% of the willow we source, pressed five times, with a drilled back and three rubber strips in the handle.',
+        },
+    ],
+    'bahubali-edition': [
+        {
+            question: 'Who is the Bahubali Edition for?',
+            answer: 'Players who go for the boundary in hard tennis ball cricket. It weighs {weight:bahubali-edition} and has a 4.4 inch face, thick {edge:bahubali-edition} edges for a larger sweet spot and a scooped back for a quicker pickup.',
+        },
+        {
+            question: 'Should I buy the Bahubali Edition or Legacy 1.0?',
+            answer: 'Choose the Bahubali Edition ({price:bahubali-edition}) for big hitting: its range goes heavier, {weight:bahubali-edition}. Choose Legacy 1.0 ({price:legacy-edition}) for a quicker pickup: it weighs {weight:legacy-edition}, has drilled shoulders and is made from Grade A Kashmir willow.',
+        },
+        {
+            question: 'Can I use the Bahubali Edition with a tape ball or a leather ball?',
+            answer: 'It is made for hard (heavy) tennis balls, and it also suits a heavily taped ball. For a light tennis ball or a lightly taped one, the AK-47 Edition ({weight:ak-47-honeycomb}) is quicker. Do not use it with a leather ball: a scooped bat has less wood behind the ball than a leather ball needs.',
+        },
+    ],
+    'knight-edition-kashmiri-willow-hard-tennis-bat': [
+        {
+            question: 'Who is the Knight Edition for?',
+            answer: 'Players who compete seriously in hard tennis ball cricket and want our best bat. It is made only from the top 3% of the willow clefts we source, pressed five times, and weighs {weight:knight-edition-kashmiri-willow-hard-tennis-bat} with edges of {edge:knight-edition-kashmiri-willow-hard-tennis-bat}.',
+        },
+        {
+            question: 'What does the 6-month handle guarantee cover?',
+            answer: 'If the handle breaks or comes loose in normal play within 6 months, we replace the bat with a brand-new one.',
+        },
+        {
+            question: 'What is an arch scoop?',
+            answer: 'The back of the Knight Edition is carved in the shape of a Mughal arch, with holes drilled near the shoulders. Both take weight out of the back, so the bat picks up quickly while the edges stay thick.',
+        },
+        {
+            question: 'Is the Knight Edition better than Legacy 2.0?',
+            answer: 'It uses better willow and is pressed more: the top 3% of our clefts, pressed five times, for {price:knight-edition-kashmiri-willow-hard-tennis-bat}. Legacy 2.0 ({price:legacy-edition-2.0}) is the one to pick if you like a heavier bat: it weighs {weight:legacy-edition-2.0} and has a shallower scoop.',
+        },
+    ],
+    'ak-47-honeycomb': [
+        {
+            question: 'Who is the AK-47 Edition for?',
+            answer: 'Players who use a light ball: tape ball, soft tennis ball or rubber ball cricket. It weighs only {weight:ak-47-honeycomb}, so you can swing it faster than a hard tennis bat.',
+        },
+        {
+            question: 'Can I use the AK-47 Edition with a hard tennis ball?',
+            answer: 'We do not recommend it. A hard tennis ball weighs about 130–140 g and can crack a bat this light. For hard tennis balls, choose a hard tennis bat such as the Legacy Edition 1.0 ({weight:legacy-edition}, {price:legacy-edition}).',
+        },
+        {
+            question: 'What does the honeycomb scoop do?',
+            answer: 'It takes wood out of the back of the blade, which keeps the bat down to {weight:ak-47-honeycomb}. The face is still 4.3 inches wide and the edges are {edge:ak-47-honeycomb} thick.',
+        },
+        {
+            question: 'What size is the AK-47 Edition?',
+            answer: 'It comes in 35 inch only. If you need a 36 inch bat for tape ball cricket, ask us on WhatsApp about a custom one.',
+        },
+    ],
+    'standard-leather-bat': [
+        {
+            question: 'What level of cricket is this leather bat for?',
+            answer: 'Club, school, college and academy cricket, and long net sessions. Kashmir willow is harder than English willow and lasts well on rough pitches. English willow is lighter with more rebound, which is why professionals use it, but it costs several times more.',
+        },
+        {
+            question: 'Does it need knocking in?',
+            answer: 'No, it arrives knocked in and oiled. It is still wise to play one or two net sessions with an older, softer ball before you use it against a new leather ball in a match.',
+        },
+        {
+            question: 'Does this leather bat have a scoop?',
+            answer: 'No. It keeps its full profile, so all of the wood stays behind the ball. It weighs {weight:standard-leather-bat} and shows 5 to 12 clear grains on the face.',
+        },
+        {
+            question: 'Can I use it for tennis ball cricket?',
+            answer: 'You can, but at {weight:standard-leather-bat} it feels slow against a tennis ball. For hard tennis balls a bat of {weight:legacy-edition} is quicker, and for tape ball cricket one of {weight:ak-47-honeycomb}.',
+        },
+    ],
+};
+
+const FACT = /\{(price|weight|edge):([\w.-]+)\}/g;
+const FACTS: Record<string, (p: ProductFull) => string> = { price: p => inr(p.price), weight: p => weights([p]), edge: p => edges([p]) };
+
+export const productFaq = (product: ProductFull, products: ProductFull[]): Faq[] => {
+    if (!KIND[product.category[0]]) return [];
+    const bat = (id: string) => products.find(p => p.id === id);
+    const own = (PRODUCT_FAQ[product.id] || [])
+        .filter(f => [...f.answer.matchAll(FACT)].every(m => bat(m[2])))
+        .map(f => ({ question: f.question, answer: f.answer.replace(FACT, (_, fact, id) => FACTS[fact](bat(id)!)) }));
+    const ball = product.specs.some(s => /^free hard tennis ball/i.test(s));
+    return [...own, {
+        question: `What does the ${shortName(product)} cost, and what comes with it?`,
+        answer: `It costs ${inr(product.price)}, including free delivery anywhere in India. It arrives knocked in and oiled, with a bat cover, a toe guard${ball ? ', an extra grip and a hard tennis ball' : ' and an extra grip'}.`,
+    }];
+};
+
+/** Homepage, under the heading: who we are, what we make and what it costs */
+export const homeIntro = (products: ProductFull[], categories: Category[]): string => {
+    const names: Record<string, string> = { 'hard-tennis': 'hard tennis bats', 'soft-tennis': 'soft tennis and tape ball bats', 'leather-ball': 'leather ball bats' };
+    const kinds = categories.flatMap(c => {
+        const inCat = products.filter(p => p.category.includes(c.name));
+        return inCat.length ? [`${names[c.id] || c.title.toLowerCase()} from ${inr(minPrice(inCat))}`] : [];
+    });
+    const list = kinds.length > 1 ? `${kinds.slice(0, -1).join(', ')} and ${kinds[kinds.length - 1]}` : kinds.join('');
+    return `Wular Sports makes Kashmir willow cricket bats by hand in its family factory in Srinagar, Kashmir${list ? `: ${list}` : ''}. Delivery is free across India.`;
+};
 
 /** Homepage: the questions people ask about Kashmir willow bats in general */
 export const homeFaq = (products: ProductFull[]): Faq[] => [

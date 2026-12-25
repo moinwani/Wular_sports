@@ -27,6 +27,7 @@ export const TennisBatsPage: FC<{ guides?: Guide[] }> = ({ guides }) => {
             seoTitle={TENNIS_HUB.seoTitle}
             h1Title={TENNIS_HUB.h1}
             description={TENNIS_HUB.description}
+            lead={TENNIS_HUB.lead(bats)}
             keywords={TENNIS_HUB.keywords}
             bodyText={TENNIS_HUB.bodyText}
             canonicalUrl={`https://wularsports.com${TENNIS_HUB.path}`}

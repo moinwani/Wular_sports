@@ -2,10 +2,11 @@ import { createContext, FC, ReactNode, useCallback, useContext, useEffect, useMe
 import { collection, getDocs, limit, orderBy, query } from 'firebase/firestore';
 import { getFirestoreDb } from '../services/firebase-firestore';
 import { useAllOrders } from './useOrders';
+import { useCatalog } from '../context/CatalogContext';
 import { getAllSubscribers, fetchCustomerProfiles, saveCustomerProfile, fetchMarketing, MarketingData } from '../services/admin';
 import { getAllReviews } from '../services/reviews';
 import { buildCustomers, Customer, CustomerProfileData, whatsappLink } from '../services/customers';
-import { templateById, setTemplateOffer } from '../services/whatsappTemplates';
+import { templateById, setTemplateBats, setTemplateOffer } from '../services/whatsappTemplates';
 import { couponLabel, couponLive } from '../lib/marketing';
 import { attributeOrders, AttributedOrder } from '../services/marketing';
 import { RecordSaleModal, SaleDraft } from '../components/admin/RecordSaleModal';
@@ -98,6 +99,10 @@ export const AdminDataProvider: FC<{ children: ReactNode }> = ({ children }) => 
         const w = marketing.coupons.find(c => c.code === 'WELCOME100');
         setTemplateOffer(w && couponLive(w) ? { code: w.code, text: couponLabel(w) } : null);
     }, [marketing.coupons]);
+
+    // "Finish your order" messages link to a checkout with the same bats in it
+    const { products } = useCatalog();
+    useEffect(() => { setTemplateBats(products); }, [products]);
 
     const setMarketing = useCallback((update: (m: MarketingData) => MarketingData) => setMarketingState(update), []);
     const openRecordSale = useCallback((draft?: SaleDraft) => setSaleDraft(draft || {}), []);

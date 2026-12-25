@@ -6,12 +6,14 @@ import { whatsAppLinkWithRef } from '../utils/helpers';
 import { useVisitorRef } from '../hooks/useVisitorRef';
 import { getYouTubeId, testimonialsFor } from '../data/testimonials';
 import { useCatalog, categoryPathFor } from '../context/CatalogContext';
-import { productHighlights, productSizes, productsIn, splitProductName } from '../lib/catalog';
-import { type Guide, faqSchema, productDescription, productFaq, shortName } from '../lib/seoContent';
+import { productHighlights, productSizes, productsIn, sizeHelp, splitProductName } from '../lib/catalog';
+import { type Guide, PRODUCT_BENEFIT, faqSchema, productDescription, productFaq, shortName } from '../lib/seoContent';
 import { photoAlt } from '../data/photoAlts';
 import { countryAlternates } from '../lib/usaRegion';
 import { useRouter } from 'next/router';
 import { useCart } from '../context/CartContext';
+import { useDeliveryBy } from '../hooks/useDeliveryBy';
+import { useDetailsSaved } from '../hooks/useSavedForm';
 import { Lightbox } from '../components/common/Lightbox';
 import { VerticalImageGallery } from '../components/product/VerticalImageGallery';
 import { HorizontalImageGallery } from '../components/product/HorizontalImageGallery';
@@ -45,7 +47,9 @@ export const ProductDetailsView: FC<ProductDetailsViewProps> = ({ product, onAdd
     const { products, categories } = useCatalog();
     const categoryPath = categoryPathFor(categories, product?.category[0]);
     const router = useRouter();
-    const { closeCart } = useCart();
+    const { cart, ready: cartReady, buyNow } = useCart();
+    const arrivesBy = useDeliveryBy();
+    const detailsSaved = useDetailsSaved();
 
     // Phones: a buy bar slides up once the main "Buy now" button scrolls out of view
     const ctaRef = useRef<HTMLDivElement>(null);
@@ -59,6 +63,15 @@ export const ProductDetailsView: FC<ProductDetailsViewProps> = ({ product, onAdd
     }, []);
     const [selectedSize, setSelectedSize] = useState<string>('');
     const [quantity, setQuantity] = useState(1);
+    // Back from the checkout: the size and number picked before are still picked
+    useEffect(() => {
+        const inCart = cartReady ? cart.filter(item => item.id === product?.id) : [];
+        const line = inCart.find(item => item.buyNow) || inCart[0];
+        if (!line) return;
+        if (line.size && productSizes(product).includes(line.size)) setSelectedSize(line.size);
+        if (line.buyNow) setQuantity(line.quantity);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [cartReady]);
     const [sizeError, setSizeError] = useState(false);
     const [openSection, setOpenSection] = useState<string | null>('description');
     const [isLightboxOpen, setIsLightboxOpen] = useState(false);
@@ -145,12 +158,7 @@ export const ProductDetailsView: FC<ProductDetailsViewProps> = ({ product, onAdd
         : 0;
 
     const handleAddToCartClick = (goToCheckout = false) => {
-        let itemData: { size?: string; quantity?: number } = {};
-
-        if (singleSize) {
-            onAddToCart(product, singleSize, quantity);
-            itemData = { size: singleSize, quantity };
-        } else if (hasSizes && !selectedSize) {
+        if (hasSizes && !selectedSize) {
             setSizeError(true);
             setTimeout(() => {
                 const sizeSelector = document.querySelector('.size-selector-premium');
@@ -159,11 +167,12 @@ export const ProductDetailsView: FC<ProductDetailsViewProps> = ({ product, onAdd
                 }
             }, 100);
             return;
-        } else {
-            setSizeError(false);
-            onAddToCart(product, selectedSize, quantity);
-            itemData = { size: selectedSize, quantity };
         }
+        setSizeError(false);
+        const size = singleSize || selectedSize;
+        // "Buy now" skips the cart drawer
+        if (goToCheckout) buyNow(product, size, quantity);
+        else onAddToCart(product, size, quantity);
 
         // GA4 / GTM: track add_to_cart
         if (typeof window !== 'undefined' && window.dataLayer) {
@@ -171,25 +180,21 @@ export const ProductDetailsView: FC<ProductDetailsViewProps> = ({ product, onAdd
                 event: 'add_to_cart',
                 ecommerce: {
                     currency: 'INR',
-                    value: product.price * (itemData.quantity || 1),
+                    value: product.price * quantity,
                     items: [{
                         item_id: product.id,
                         item_name: product.name,
                         price: product.price,
-                        quantity: itemData.quantity || 1,
-                        item_variant: itemData.size || '',
+                        quantity,
+                        item_variant: size,
                         item_category: product.category?.[0] || '',
                     }]
                 }
             });
         }
-        oaiItemsAdded([{ id: product.id, name: product.name, price: product.price, quantity: itemData.quantity || 1 }]);
+        oaiItemsAdded([{ id: product.id, name: product.name, price: product.price, quantity }]);
 
-        // "Buy now" skips the cart drawer and goes straight to checkout
-        if (goToCheckout) {
-            closeCart();
-            router.push('/checkout');
-        }
+        if (goToCheckout) router.push('/checkout');
     };
 
     /** Bottom bar on phones: pick a size first if needed, otherwise buy */
@@ -435,6 +440,8 @@ export const ProductDetailsView: FC<ProductDetailsViewProps> = ({ product, onAdd
                                 )}
                             </div>
 
+                            {PRODUCT_BENEFIT[product.id] && <p className="product-benefit">{PRODUCT_BENEFIT[product.id]}</p>}
+
                             {highlights.length > 0 && (
                                 <ul className="product-highlights">
                                     {highlights.map(h => (
@@ -463,6 +470,7 @@ export const ProductDetailsView: FC<ProductDetailsViewProps> = ({ product, onAdd
                                             </label>
                                         ))}
                                     </div>
+                                    {sizeHelp(product) && <p className="size-help">{sizeHelp(product)}</p>}
                                     {sizeError && (
                                         <p className="size-error-premium">
                                             <Icon name="fa-exclamation-circle" /> Please select a size
@@ -472,7 +480,7 @@ export const ProductDetailsView: FC<ProductDetailsViewProps> = ({ product, onAdd
                             )}
 
                             <ul className="trust-strip-pdp">
-                                <li><Icon name="fa-truck-fast" /> Free delivery across India</li>
+                                <li><Icon name="fa-truck-fast" /> Free delivery across India{arrivesBy && `, usually by ${arrivesBy}`}</li>
                                 <li><Icon name="fa-money-bill-wave" /> Cash on delivery (₹500/bat booking)</li>
                                 <li><Icon name="fa-undo-alt" /> Defective bats returnable within 3 days</li>
                                 <li><Icon name="fa-shield-alt" /> 6-month handle warranty</li>
@@ -532,6 +540,7 @@ export const ProductDetailsView: FC<ProductDetailsViewProps> = ({ product, onAdd
                                     BUY NOW - ₹{(product.price * quantity).toLocaleString('en-IN')}
                                 </button>
                             </div>
+                            {detailsSaved && <p className="pdp-details-saved"><Icon name="fa-check-circle" /> Your delivery details are saved. Only the payment is left.</p>}
                             <button type="button" className="pdp-add-link" onClick={() => handleAddToCartClick(false)}>
                                 or add to cart and keep shopping
                             </button>
@@ -963,7 +972,7 @@ export const ProductDetailsView: FC<ProductDetailsViewProps> = ({ product, onAdd
                     <div className="pdp-buy-bar__price">
                         <strong>₹{(product.price * quantity).toLocaleString('en-IN')}</strong>
                         {product.originalPrice > product.price && <s>₹{(product.originalPrice * quantity).toLocaleString('en-IN')}</s>}
-                        <span>{hasSizes && selectedSize ? selectedSize : 'Free delivery · COD'}</span>
+                        <span>{hasSizes && selectedSize ? `${selectedSize}, free delivery` : 'Free delivery · COD'}</span>
                     </div>
                     <button className="pdp-buy-bar__btn" tabIndex={showBuyBar ? 0 : -1} onClick={buyFromBar}>
                         {hasSizes && !selectedSize ? 'Choose size' : 'Buy now'}

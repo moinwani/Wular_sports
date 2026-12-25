@@ -294,6 +294,20 @@ export const productDescription = (p: ProductFull): string => {
 };
 
 /**
+ * Each bat's page, under the price: what the bat does for the player, in one
+ * line. The numbers are in the tiles below it. Beginners go by what a bat does,
+ * experienced players by its specs, so the page shows both.
+ */
+export const PRODUCT_BENEFIT: Record<string, string> = {
+    'legacy-edition': 'Quick to swing, with thick edges behind your shots. Made for weekend leagues and local hard tennis tournaments.',
+    'legacy-edition-2.0': 'More wood behind the ball for bigger hits. Made for regular hard tennis tournament players.',
+    'bahubali-edition': 'Made for players who go for the boundary: thick edges and a larger sweet spot.',
+    'knight-edition-kashmiri-willow-hard-tennis-bat': 'Our best hard tennis bat, for players who compete seriously: quick to pick up, with thick edges.',
+    'ak-47-honeycomb': 'So light that you swing it faster. Made for tape ball, soft tennis ball and rubber ball cricket.',
+    'standard-leather-bat': 'All of the wood stays behind the ball. Made for club, school and college matches and long net sessions.',
+};
+
+/**
  * Each bat's page: what buyers ask about that bat. {price:id}, {weight:id} and
  * {edge:id} are filled in from the live catalog. A question that needs a bat we
  * no longer sell is left out.

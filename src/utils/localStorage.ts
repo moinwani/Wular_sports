@@ -14,7 +14,8 @@ export const cartStorage = {
     load: (): CartItem[] => {
         try {
             const stored = localStorage.getItem(CART_STORAGE_KEY);
-            return stored ? JSON.parse(stored) : [];
+            const cart = JSON.parse(stored || '[]');
+            return Array.isArray(cart) ? cart : [];
         } catch (error) {
             console.error('Failed to load cart from localStorage:', error);
             return [];

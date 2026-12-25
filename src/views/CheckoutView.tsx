@@ -1,10 +1,13 @@
-import { FC, useState, useEffect, useRef } from 'react';
+import { FC, useCallback, useState, useEffect, useRef } from 'react';
 import { REVIEW_OPTIN_KEY } from '../services/googleCustomerReviews';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
 import { CartItem } from '../types';
-import { normalizeIndianPhone, validateFormData } from '../utils/inputValidation';
-import { buildCheckoutSchema } from '../utils/checkoutSchema';
+import { CHECKOUT_BOXES, CheckoutForm, EMPTY_CHECKOUT_FORM, checkDetails, formProblems, isReadyToPay, toDetails } from '../lib/checkoutForm';
+import { CHECKOUT_FORM_KEY, clearSavedForm, useSavedForm } from '../hooks/useSavedForm';
+import { useDeliveryBy } from '../hooks/useDeliveryBy';
+import { rememberOrder } from '../utils/lastOrder';
+import { readBagLink } from '../lib/bagLink';
 import { getVisitorRef } from '../utils/helpers';
 import { normalizeCouponCode } from '../data/coupons';
 import { couponDiscount, CouponType } from '../lib/marketing';
@@ -13,6 +16,8 @@ import { WHATSAPP_NUMBER } from '../data/constants';
 import { SEOHead } from '../components/common/SEOHead';
 import { Icon } from '../components/common/Icon';
 import { CheckoutAuth } from '../components/checkout/CheckoutAuth';
+import { CheckoutFields, boxId } from '../components/checkout/CheckoutFields';
+import { OrderItems } from '../components/checkout/OrderItems';
 import { useCart } from '../context/CartContext';
 import { useCatalog } from '../context/CatalogContext';
 import { oaiCheckoutStarted, oaiOrderCreated } from '../services/openaiPixel';
@@ -208,6 +213,10 @@ const COUNTRY_CODES = [
 const COD_BOOKING_PER_BAT = 500;
 const COD_FEE_PERCENT = 0.05;
 
+const rupees = (n: number) => `₹${n.toLocaleString('en-IN')}`;
+
+type Details = ReturnType<typeof toDetails>;
+
 interface CheckoutViewProps {
     cart: CartItem[];
     total: number;
@@ -222,27 +231,34 @@ export const CheckoutView: FC<CheckoutViewProps> = ({ cart, total, onPlaceOrder 
     const [isSummaryExpanded, setIsSummaryExpanded] = useState(true);
 
     // Pull the newest prices so the cart shows exactly what Razorpay will charge
-    const { refresh: refreshCatalog } = useCatalog();
+    const { products, loaded: catalogLoaded, refresh: refreshCatalog } = useCatalog();
     useEffect(() => { refreshCatalog(); }, [refreshCatalog]);
 
-    const [formData, setFormData] = useState({
-        firstName: '',
-        lastName: '',
-        email: '',
-        phone: '',
-        countryCode: '+91',
-        address: '',
-        city: '',
-        state: '',
-        zip: '',
-        country: 'India',
-        paymentMethod: 'full'
-    });
-    const [formError, setFormError] = useState('');
-    const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
-    const [pendingWhatsApp, setPendingWhatsApp] = useState<{ whatsappUrl: string } | null>(null);
+    const [form, setForm] = useState<CheckoutForm>(EMPTY_CHECKOUT_FORM);
+    const update = useCallback(
+        (change: (form: CheckoutForm) => Partial<CheckoutForm>) => setForm(prev => ({ ...prev, ...change(prev) })),
+        []
+    );
+    // Someone who went back to look at the bat, or reloaded, finds their details still here
+    const saved = useSavedForm(CHECKOUT_FORM_KEY, EMPTY_CHECKOUT_FORM, form, setForm);
+    const [isEditing, setIsEditing] = useState(false);
+
+    const problems = formProblems(form);
+    const isComplete = Object.keys(problems).length === 0;
+    // Back with everything filled in: show the address as a card, so only paying is left
+    const showCard = !isEditing && isComplete && isReadyToPay(saved.restored);
+    const [showProblems, setShowProblems] = useState(false);
+
+    /** What happened with the payment, shown right above the Pay button (help: also offer WhatsApp) */
+    const [notice, setNotice] = useState<{ kind: 'error' | 'cancelled' | 'info'; text: string; help?: boolean } | null>(null);
+    const noticeRef = useRef<HTMLDivElement>(null);
+    useEffect(() => { if (notice) noticeRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, [notice]);
+    const showError = (text: string, help = false) => setNotice({ kind: 'error', text, help });
+    /** Bats, coupon or way to pay changed: the message was about the order before that */
+    const clearNotice = () => setNotice(null);
+
+    const [pendingWhatsApp, setPendingWhatsApp] = useState<{ whatsappUrl: string; dueAtDoor: number } | null>(null);
     const [whatsAppReminderVisible, setWhatsAppReminderVisible] = useState(false);
-    const whatsAppUrlRef = useRef<string>('');
     const savedOrderIdRef = useRef<string>('');
     const submitLockRef = useRef(false);
     // Payment flow: the success callback has fired / the order has been shown as placed
@@ -250,47 +266,71 @@ export const CheckoutView: FC<CheckoutViewProps> = ({ cart, total, onPlaceOrder 
     const finishedRef = useRef(false);
     // Razorpay reported a payment whose signature didn't check out (payment id)
     const [paymentProblem, setPaymentProblem] = useState<string | null>(null);
-    const [isEmailFromAuth, setIsEmailFromAuth] = useState(false);
     const [authedEmail, setAuthedEmail] = useState<string | null>(null);
-    const { clearCart, unavailable, dismissUnavailable } = useCart();
+    const { ready: cartReady, buyNow, clearCart, unavailable, dismissUnavailable } = useCart();
+    const arrivesBy = useDeliveryBy();
 
     // Release the synchronous double-submit lock whenever processing ends
     useEffect(() => {
         if (!isProcessing) submitLockRef.current = false;
     }, [isProcessing]);
 
+    // A "finish your order" link from us (see lib/bagLink) fills an empty bag. A bag the
+    // buyer already has in this browser is left as it is.
+    const [bagFromLink, setBagFromLink] = useState('');
+    useEffect(() => {
+        const bag = new URLSearchParams(window.location.search).get('bag');
+        if (!bag) return;
+        setBagFromLink(bag);
+        // The bat list didn't arrive (weak signal): don't keep the buyer waiting on it
+        const timer = setTimeout(() => setBagFromLink(''), 12000);
+        return () => clearTimeout(timer);
+    }, []);
+    useEffect(() => {
+        if (!bagFromLink || !cartReady || !(cart.length || catalogLoaded)) return;
+        if (!cart.length) readBagLink(bagFromLink, products).forEach(l => buyNow(l.product, l.size, l.quantity));
+        setBagFromLink('');
+        router.replace('/checkout', undefined, { shallow: true });
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [bagFromLink, cartReady, catalogLoaded]);
+
     // Back on the checkout with a payment that wasn't finished here (e.g. Android
     // closed the tab while the buyer was in their UPI app): if it went through,
     // show the order instead of asking them to pay again
+    // (once the cart and details are back, so the sale is counted with its real value)
+    const isLoaded = cartReady && !saved.loading && !(bagFromLink && !cart.length);
     useEffect(() => {
-        const pending = loadPending();
+        const pending = isLoaded && loadPending();
         if (!pending) return;
         let cancelled = false;
         fetchOrderStatus(pending.firestoreOrderId).then(status => {
-            if (!cancelled && status?.paid) finishPaidOrder(pending.firestoreOrderId, pending.isCOD, '');
+            if (cancelled || !status?.paid) return;
+            finishPaidOrder(pending.firestoreOrderId, pending.isCOD, '', (checkDetails(form).sanitized || undefined) as Details | undefined);
         });
         return () => { cancelled = true; };
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, []);
+    }, [isLoaded]);
+
+    // Get the payment window ready while the buyer is still typing, so it opens at once on Pay
+    const hasStarted = !!(form.name || form.phone || form.email || form.zip);
+    useEffect(() => { if (hasStarted) loadRazorpayScript(); }, [hasStarted]);
 
     // Lead capture: once the visitor has entered a reachable contact detail
     // (phone or email), save the partial form (debounced) so we can follow up
     // even if they never complete the order.
     useEffect(() => {
-        if (isProcessing || pendingWhatsApp) return;
-        const hasContact =
-            formData.phone.replace(/\D/g, '').length >= 7 ||
-            formData.email.includes('@');
+        if (isProcessing || pendingWhatsApp || !cart.length) return;
+        const hasContact = form.phone.replace(/\D/g, '').length >= 7 || form.email.includes('@');
         if (!hasContact) return;
 
         const timer = setTimeout(() => {
             import('../services/leads')
-                .then(({ saveCheckoutLead }) => saveCheckoutLead(formData, cart, total))
+                .then(({ saveCheckoutLead }) => saveCheckoutLead(toDetails(form), cart, total))
                 .catch(() => { /* best-effort */ });
         }, 2500);
         return () => clearTimeout(timer);
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [formData, isProcessing, pendingWhatsApp]);
+    }, [form, cart, isProcessing, pendingWhatsApp]);
 
     // When WhatsApp is open and the user returns to this tab, remind them to send the message
     useEffect(() => {
@@ -303,6 +343,13 @@ export const CheckoutView: FC<CheckoutViewProps> = ({ cart, total, onPlaceOrder 
         document.addEventListener('visibilitychange', handleVisibilityChange);
         return () => document.removeEventListener('visibilitychange', handleVisibilityChange);
     }, [pendingWhatsApp]);
+
+    const tagItems = () => cart.map(item => ({
+        item_id: item.id,
+        item_name: item.name,
+        price: item.price,
+        quantity: item.quantity,
+    }));
 
     // GA4 / GTM: track begin_checkout when page loads with items in cart
     useEffect(() => {
@@ -319,16 +366,7 @@ export const CheckoutView: FC<CheckoutViewProps> = ({ cart, total, onPlaceOrder 
 
             const payload: Record<string, any> = {
                 event: 'begin_checkout',
-                ecommerce: {
-                    currency: 'INR',
-                    value: total,
-                    items: cart.map(item => ({
-                        item_id: item.id,
-                        item_name: item.name,
-                        price: item.price,
-                        quantity: item.quantity,
-                    }))
-                }
+                ecommerce: { currency: 'INR', value: total, items: tagItems() }
             };
             if (Object.keys(userData).length > 0) {
                 payload.user_data = userData;
@@ -336,30 +374,37 @@ export const CheckoutView: FC<CheckoutViewProps> = ({ cart, total, onPlaceOrder 
             window.dataLayer.push(payload);
         })();
         oaiCheckoutStarted(cart.map(item => ({ id: item.id, name: item.name, price: item.price, quantity: item.quantity })), total);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
+
+    // The next two steps of the same report: address filled in, then Pay tapped
+    const shippingReported = useRef(false);
+    useEffect(() => {
+        if (!isComplete || !cart.length || shippingReported.current) return;
+        shippingReported.current = true;
+        window.dataLayer?.push({ event: 'add_shipping_info', ecommerce: { currency: 'INR', value: total, items: tagItems() } });
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [isComplete, cart.length]);
 
     // Live auth state — optional convenience: prefill email when signed in.
     // Guests can always type their email and check out without an account.
-    const emailFromAuthRef = useRef(false);
     useEffect(() => {
         let unsubscribe: (() => void) | undefined;
+        let accountEmail = '';
         (async () => {
             try {
                 const { subscribeToAuthChanges } = await import('../services/auth');
                 unsubscribe = subscribeToAuthChanges((user) => {
                     if (user && user.email && !user.isAnonymous) {
-                        setAuthedEmail(user.email);
-                        setFormData(prev => (prev.email ? prev : { ...prev, email: user.email! }));
-                        setIsEmailFromAuth(true);
-                        emailFromAuthRef.current = true;
+                        accountEmail = user.email;
+                        setAuthedEmail(accountEmail);
+                        setForm(prev => (prev.email ? prev : { ...prev, email: user.email! }));
                     } else {
                         setAuthedEmail(null);
-                        // Only clear the email if we auto-filled it from the account
-                        if (emailFromAuthRef.current) {
-                            setFormData(prev => ({ ...prev, email: '' }));
-                            emailFromAuthRef.current = false;
-                        }
-                        setIsEmailFromAuth(false);
+                        // Signed out: take the account's email out again, but never one the buyer typed
+                        const old = accountEmail;
+                        accountEmail = '';
+                        if (old) setForm(prev => (prev.email === old ? { ...prev, email: '' } : prev));
                     }
                 });
             } catch {
@@ -369,10 +414,11 @@ export const CheckoutView: FC<CheckoutViewProps> = ({ cart, total, onPlaceOrder 
         return () => { if (unsubscribe) unsubscribe(); };
     }, []);
 
-    const isIndiaOrder = formData.country === 'India';
-    const isIndianPhone = formData.countryCode === '+91';
+    const isIndiaOrder = form.country === 'India';
+    const isCOD = form.paymentMethod === 'cod' && isIndiaOrder;
 
     // Coupon state — server revalidates and recomputes the discount
+    const [couponOpen, setCouponOpen] = useState(false);
     const [couponInput, setCouponInput] = useState('');
     const [activeCoupon, setActiveCoupon] = useState<{ code: string; type: CouponType; value: number } | null>(null);
     const [couponError, setCouponError] = useState('');
@@ -381,6 +427,11 @@ export const CheckoutView: FC<CheckoutViewProps> = ({ cart, total, onPlaceOrder 
     const cartBats = cart.reduce((acc, item) => acc + item.quantity, 0);
     const discount = activeCoupon ? couponDiscount(activeCoupon, total, cartBats) : 0;
     const payable = total - discount;
+    // Cash on delivery: a booking amount now, the rest plus the courier's fee at the door
+    const booking = cartBats * COD_BOOKING_PER_BAT;
+    const remaining = payable - booking;
+    const codFee = Math.round(remaining * COD_FEE_PERCENT);
+    const dueAtDoor = remaining + codFee;
 
     const handleApplyCoupon = async () => {
         const code = normalizeCouponCode(couponInput);
@@ -394,6 +445,7 @@ export const CheckoutView: FC<CheckoutViewProps> = ({ cart, total, onPlaceOrder 
                 return;
             }
             setActiveCoupon({ code: data.code, type: data.type, value: data.value });
+            clearNotice();
             setCouponError('');
             setCouponInput('');
             if (typeof window !== 'undefined' && window.dataLayer) {
@@ -406,127 +458,74 @@ export const CheckoutView: FC<CheckoutViewProps> = ({ cart, total, onPlaceOrder 
         }
     };
 
-    const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
-        const { name, value } = e.target;
+    // WhatsApp messages: plain \n newlines — the whole message is URL-encoded
+    // at the end so &, #, + in addresses can't truncate it
+    const whatsApp = (lines: string[]) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+    const itemLines = () => cart.map((item, idx) =>
+        `${idx + 1}. ${item.name} (${item.size || 'N/A'}) x${item.quantity} - ${rupees(item.price * item.quantity)}`
+    );
+    const couponLines = () => (discount > 0 ? [`*Coupon (${appliedCoupon}):* −${rupees(discount)}`] : []);
+    const fullName = (d: Details) => `${d.firstName} ${d.lastName || ''}`.trim();
+    const addressLine = (d: Details) => `${d.address}, ${d.city}, ${d.state} - ${d.zip}, ${d.country || 'India'}`;
 
-        // Clear field error when user starts typing
-        if (fieldErrors[name]) {
-            setFieldErrors(prev => {
-                const newErrors = { ...prev };
-                delete newErrors[name];
-                return newErrors;
-            });
-        }
+    /** Cash on delivery: the booking is paid, the buyer sends us the order to confirm */
+    const buildWhatsAppUrl = (orderId: string, details: Details): string => whatsApp([
+        `*New Order Request (COD)! 🏏*`, '',
+        `*Order ID:* ${orderId}`,
+        `*Customer:* ${fullName(details)}`,
+        `*Phone:* ${details.countryCode || '+91'}${details.phone}`,
+        `*Address:* ${addressLine(details)}`, '',
+        `*Items:*`, ...itemLines(), '',
+        `*Payment Method:* Cash on Delivery (COD)`,
+        ...couponLines(),
+        `*Booking Amount (Pre-paid):* ${rupees(booking)} (₹${COD_BOOKING_PER_BAT}/bat)`,
+        `*Remaining:* ${rupees(remaining)}`,
+        `*COD Convenience Fee (5%):* ${rupees(codFee)} (charged by courier)`,
+        `*Amount Due at Delivery:* ${rupees(dueAtDoor)}`, '',
+        'I have paid the booking amount. Please confirm my order.',
+    ]);
 
-        let filteredValue = value;
-        if (name === 'firstName' || name === 'lastName') {
-            // Only letters, spaces, hyphens, apostrophes, and dots
-            filteredValue = value.replace(/[^\p{L}\p{M}\s\-'\.]/gu, '');
-        } else if (name === 'phone') {
-            // Digits only. India: room for a pasted/autofilled "+91 98765 43210" or
-            // "098765 43210" — tidied to the 10 digits when the field is left
-            const maxDigits = formData.countryCode === '+91' ? 14 : 15;
-            filteredValue = value.replace(/\D/g, '').substring(0, maxDigits);
-        } else if (name === 'zip') {
-            if (formData.country === 'India') {
-                // Indian pincode: digits only, max 6
-                filteredValue = value.replace(/\D/g, '').substring(0, 6);
-            } else {
-                // International postal codes can be alphanumeric
-                filteredValue = value.replace(/[^A-Za-z0-9\s\-]/g, '').substring(0, 10);
-            }
-        }
-
-        if (name === 'email') {
-            // User is typing their own email — stop treating it as auth-sourced
-            emailFromAuthRef.current = false;
-        }
-
-        setFormData(prev => {
-            const next = { ...prev, [name]: filteredValue };
-            // International orders cannot use COD
-            if (name === 'country' && filteredValue !== 'India' && prev.paymentMethod === 'cod') {
-                next.paymentMethod = 'full';
-            }
-            return next;
-        });
+    /** The payment didn't work out: the same order in a chat instead */
+    const buildPaymentHelpUrl = (): string => {
+        const d = toDetails(form);
+        return whatsApp([
+            "Hi Wular Sports, I'd like to order this, but the payment on the website didn't go through.", '',
+            '*Items:*', ...itemLines(), ...couponLines(), `*Total:* ${rupees(payable)}`, '',
+            '*Send it to:*', fullName(d), `${d.countryCode}${d.phone}`, addressLine(d), '',
+            'How can I pay?',
+            ...(getVisitorRef() ? ['', `(Ref: ${getVisitorRef()})`] : []),
+        ]);
     };
 
-    const buildWhatsAppUrl = (orderId: string, sanitizedData: typeof formData): string => {
-        const totalQty = cart.reduce((acc, item) => acc + item.quantity, 0);
-        const bookingAmount = totalQty * COD_BOOKING_PER_BAT;
-        const remaining = payable - bookingAmount;
-        const codFee = Math.round(remaining * COD_FEE_PERCENT);
-        const balanceAtDoor = remaining + codFee;
-        const isCOD = sanitizedData.paymentMethod === 'cod';
+    const buildDeliveryInquiryUrl = (details: Details): string => whatsApp([
+        `*International Delivery Inquiry 🌍*`, '',
+        `Hi Wular Sports, I'd like to know the delivery charges for shipping to my address before placing my order.`, '',
+        `*Name:* ${fullName(details)}`,
+        `*Email:* ${details.email}`,
+        `*Phone:* ${details.countryCode || '+91'}${details.phone}`,
+        `*Shipping Address:*`, addressLine(details), '',
+        `*Items I want to order:*`, ...itemLines(), '',
+        `*Order Subtotal:* ${rupees(total)}`, '',
+        `Please confirm the delivery charges for this address. Thank you!`,
+        ...(getVisitorRef() ? ['', `(Ref: ${getVisitorRef()})`] : []),
+    ]);
 
-        // Construct WhatsApp message (plain \n newlines — the whole message is
-        // URL-encoded at the end so &, #, + in addresses can't truncate it)
-        const itemsList = cart.map((item, idx) =>
-            `${idx + 1}. ${item.name} (${item.size || 'N/A'}) x${item.quantity} - ₹${(item.price * item.quantity).toLocaleString('en-IN')}`
-        ).join('\n');
-
-        let paymentDetail = '';
-        if (isCOD) {
-            paymentDetail = `*Payment Method:* Cash on Delivery (COD)\n` +
-                `*Booking Amount (Pre-paid):* ₹${bookingAmount.toLocaleString('en-IN')} (₹${COD_BOOKING_PER_BAT}/bat)\n` +
-                `*Remaining:* ₹${remaining.toLocaleString('en-IN')}\n` +
-                `*COD Convenience Fee (5%):* ₹${codFee.toLocaleString('en-IN')} (charged by courier)\n` +
-                `*Amount Due at Delivery:* ₹${balanceAtDoor.toLocaleString('en-IN')}`;
-        } else {
-            paymentDetail = `*Payment Method:* Full Payment (Pre-paid)\n` +
-                (discount > 0 ? `*Coupon (${appliedCoupon}):* −₹${discount.toLocaleString('en-IN')}\n` : '') +
-                `*Total Amount:* ₹${payable.toLocaleString('en-IN')}`;
-        }
-
-        const isIndia = (sanitizedData.country || 'India') === 'India';
-        const deliveryNote = isIndia
-            ? ''
-            : `\n⚠️ *International Order* — Delivery charges will be communicated via WhatsApp / email.`;
-
-        const message = `*New Order Request (${isCOD ? 'COD' : 'Full Payment'})! 🏏*\n\n` +
-            `*Order ID:* ${orderId}\n` +
-            `*Customer:* ${sanitizedData.firstName} ${sanitizedData.lastName || ''}\n` +
-            `*Phone:* ${sanitizedData.countryCode || '+91'}${sanitizedData.phone}\n` +
-            `*Address:* ${sanitizedData.address}, ${sanitizedData.city}, ${sanitizedData.state} - ${sanitizedData.zip}, ${sanitizedData.country || 'India'}\n\n` +
-            `*Items:*\n${itemsList}\n\n` +
-            `${paymentDetail}${deliveryNote}\n\n` +
-            `Please share payment details to confirm my order!`;
-
-        return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-    };
-
-    const buildDeliveryInquiryUrl = (sanitizedData: typeof formData): string => {
-        const itemsList = cart.map((item, idx) =>
-            `${idx + 1}. ${item.name} (${item.size || 'N/A'}) x${item.quantity}`
-        ).join('\n');
-
-        const message = `*International Delivery Inquiry 🌍*\n\n` +
-            `Hi Wular Sports, I'd like to know the delivery charges for shipping to my address before placing my order.\n\n` +
-            `*Name:* ${sanitizedData.firstName} ${sanitizedData.lastName || ''}\n` +
-            `*Email:* ${sanitizedData.email}\n` +
-            `*Phone:* ${sanitizedData.countryCode || '+91'}${sanitizedData.phone}\n` +
-            `*Shipping Address:*\n${sanitizedData.address}, ${sanitizedData.city}, ${sanitizedData.state} - ${sanitizedData.zip}, ${sanitizedData.country}\n\n` +
-            `*Items I want to order:*\n${itemsList}\n\n` +
-            `*Order Subtotal:* ₹${total.toLocaleString('en-IN')}\n\n` +
-            `Please confirm the delivery charges for this address. Thank you!` +
-            (getVisitorRef() ? `\n\n(Ref: ${getVisitorRef()})` : '');
-
-        return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    /** Marks every box that needs attention and takes the buyer to the first one */
+    const goToFirstProblem = () => {
+        setNotice(null);
+        setShowProblems(true);
+        const first = CHECKOUT_BOXES.find(([name]) => problems[name]);
+        const box = first && document.getElementById(boxId(first[0]));
+        box?.focus({ preventScroll: true });
+        box?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     };
 
     const handleDeliveryInquiry = () => {
-        const validation = validateFormData(formData, buildCheckoutSchema(isIndianPhone, isIndiaOrder));
-        if (!validation.valid) {
-            setFieldErrors(validation.errors);
-            setFormError('Please fill in all your details before checking delivery charges.');
-            return;
-        }
-        setFormError('');
-        setFieldErrors({});
-        const url = buildDeliveryInquiryUrl(validation.sanitized! as typeof formData);
+        const checked = checkDetails(form);
+        if (!checked.valid) { goToFirstProblem(); return; }
+        const url = buildDeliveryInquiryUrl(checked.sanitized! as Details);
         import('../services/leads').then(({ trackWhatsAppClick }) =>
-            trackWhatsAppClick('delivery_inquiry', formData.country, { type: 'delivery_inquiry', total })
+            trackWhatsAppClick('delivery_inquiry', form.country, { type: 'delivery_inquiry', total })
         ).catch(() => { /* best-effort */ });
         window.open(url, '_blank', 'noopener,noreferrer');
     };
@@ -535,7 +534,7 @@ export const CheckoutView: FC<CheckoutViewProps> = ({ cart, total, onPlaceOrder 
         razorpayOrderId: string,
         amountPaise: number,
         description: string,
-        sanitizedData: typeof formData,
+        details: Details,
         onSuccess: (paymentId: string, rzpOrderId: string, signature: string) => void,
         onDismiss: () => void
     ) => {
@@ -550,9 +549,9 @@ export const CheckoutView: FC<CheckoutViewProps> = ({ cart, total, onPlaceOrder 
                 onSuccess(response.razorpay_payment_id, response.razorpay_order_id, response.razorpay_signature);
             },
             prefill: {
-                name: `${sanitizedData.firstName} ${sanitizedData.lastName || ''}`.trim(),
-                contact: `${sanitizedData.countryCode || '+91'}${sanitizedData.phone}`,
-                email: sanitizedData.email || '',
+                name: fullName(details),
+                contact: `${details.countryCode || '+91'}${details.phone}`,
+                email: details.email || '',
             },
             config: {
                 display: {
@@ -568,16 +567,25 @@ export const CheckoutView: FC<CheckoutViewProps> = ({ cart, total, onPlaceOrder 
     };
 
     /** The order is paid: thank the buyer, track the purchase once, empty the cart */
-    const finishPaidOrder = async (firestoreOrderId: string, isCOD: boolean, paymentId: string, sanitizedData?: typeof formData) => {
+    const finishPaidOrder = async (firestoreOrderId: string, isCOD: boolean, paymentId: string, details?: Details) => {
         if (finishedRef.current) return;
         finishedRef.current = true;
+        // No second tap on Pay while the thank-you page loads
+        setIsProcessing(true);
+        setNotice({ kind: 'info', text: 'Payment received. Confirming your order…' });
         clearPending();
+        clearSavedForm(CHECKOUT_FORM_KEY);
+
+        // What the thank-you page tells the buyer about this order
+        if (details) {
+            rememberOrder({ id: firestoreOrderId, bats: cartBats, dueAtDoor: isCOD ? dueAtDoor : 0, country: details.country });
+        }
 
         // Google Customer Reviews: the confirmation page offers the buyer a
         // Google survey after delivery (India orders, where we know the
         // delivery time). Session only, read once, never stored elsewhere.
-        if (sanitizedData?.email && (sanitizedData.country || 'India') === 'India') {
-            try { sessionStorage.setItem(REVIEW_OPTIN_KEY, JSON.stringify({ id: firestoreOrderId, email: sanitizedData.email })); } catch { /* private mode */ }
+        if (details?.email && (details.country || 'India') === 'India') {
+            try { sessionStorage.setItem(REVIEW_OPTIN_KEY, JSON.stringify({ id: firestoreOrderId, email: details.email })); } catch { /* private mode */ }
         }
 
         // This visitor is now a customer — stop showing them as a lead
@@ -592,12 +600,12 @@ export const CheckoutView: FC<CheckoutViewProps> = ({ cart, total, onPlaceOrder 
         const eventId = `purchase_${firestoreOrderId}`;
         if (typeof window !== 'undefined' && window.dataLayer) {
             const userData: Record<string, string> = {};
-            if (sanitizedData?.email) {
-                try { userData.em = await hashData(sanitizedData.email); } catch { /* silent */ }
+            if (details?.email) {
+                try { userData.em = await hashData(details.email); } catch { /* silent */ }
             }
-            if (sanitizedData?.phone) {
+            if (details?.phone) {
                 try {
-                    const phone = `${sanitizedData.countryCode || '+91'}${sanitizedData.phone}`.replace(/\D/g, '');
+                    const phone = `${details.countryCode || '+91'}${details.phone}`.replace(/\D/g, '');
                     userData.ph = await hashData(phone);
                 } catch { /* silent */ }
             }
@@ -610,12 +618,7 @@ export const CheckoutView: FC<CheckoutViewProps> = ({ cart, total, onPlaceOrder 
                     currency: 'INR',
                     coupon: appliedCoupon || undefined,
                     payment_type: isCOD ? 'cod' : 'full',
-                    items: cart.map(item => ({
-                        item_id: item.id,
-                        item_name: item.name,
-                        price: item.price,
-                        quantity: item.quantity,
-                    }))
+                    items: tagItems(),
                 }
             };
             if (Object.keys(userData).length > 0) payload.user_data = userData;
@@ -635,7 +638,7 @@ export const CheckoutView: FC<CheckoutViewProps> = ({ cart, total, onPlaceOrder 
             });
         }
 
-        if (isCOD && sanitizedData) {
+        if (isCOD && details) {
             window.dataLayer?.push({
                 event: 'whatsapp_order_confirm',
                 source: 'checkout_cod',
@@ -643,37 +646,41 @@ export const CheckoutView: FC<CheckoutViewProps> = ({ cart, total, onPlaceOrder 
                 order_id: firestoreOrderId,
                 total: payable,
             });
-            const whatsappUrl = buildWhatsAppUrl(firestoreOrderId, sanitizedData);
-            whatsAppUrlRef.current = whatsappUrl;
+            const whatsappUrl = buildWhatsAppUrl(firestoreOrderId, details);
             savedOrderIdRef.current = firestoreOrderId;
             // Booking is paid and the order is saved — clear the cart now
             clearCart();
-            setPendingWhatsApp({ whatsappUrl });
+            setPendingWhatsApp({ whatsappUrl, dueAtDoor });
             setIsProcessing(false);
+            window.scrollTo(0, 0);
         } else {
             onPlaceOrder({ id: firestoreOrderId, items: cart, total: payable, paymentId });
         }
     };
 
     /** Razorpay's window was closed without a success callback */
-    const handleDismiss = async (pending: PendingPayment, sanitizedData: typeof formData) => {
+    const handleDismiss = async (pending: PendingPayment, details: Details) => {
         if (paidRef.current) return; // the success callback is already handling it
         // A UPI payment can complete after the window is closed — check first
         const status = await fetchOrderStatus(pending.firestoreOrderId);
         if (status?.paid) {
-            await finishPaidOrder(pending.firestoreOrderId, pending.isCOD, '', sanitizedData);
+            await finishPaidOrder(pending.firestoreOrderId, pending.isCOD, '', details);
             return;
         }
         setIsProcessing(false);
-        setFormError(status?.processing
-            ? 'Your bank is still confirming the payment. Please wait a minute, then tap Pay again — you won\'t be charged twice.'
-            : 'Payment not completed. Tap Pay to try again — you won\'t be charged twice.');
+        if (status?.processing) {
+            showError('Your bank is still confirming the payment. Please wait a minute, then tap Pay again. You won’t be charged twice.');
+            return;
+        }
+        window.dataLayer?.push({ event: 'payment_closed', payment_type: pending.isCOD ? 'cod' : 'full' });
+        setNotice({ kind: 'cancelled', text: `Payment not finished. Your ${cartBats === 1 ? 'bat' : 'bats'} and your details are saved here, and you won’t be charged twice.` });
     };
 
     /** Razorpay says the payment went through */
-    const handlePaid = async (pending: PendingPayment, sanitizedData: typeof formData, paymentId: string, rzpOrderId: string, signature: string) => {
+    const handlePaid = async (pending: PendingPayment, details: Details, paymentId: string, rzpOrderId: string, signature: string) => {
         paidRef.current = true;
         setIsProcessing(true);
+        setNotice({ kind: 'info', text: 'Payment received. Confirming your order…' });
         const result = await verifyPayment({
             razorpay_order_id: rzpOrderId,
             razorpay_payment_id: paymentId,
@@ -688,30 +695,26 @@ export const CheckoutView: FC<CheckoutViewProps> = ({ cart, total, onPlaceOrder 
         // Verified — or the check couldn't get through on a weak signal. Either way the
         // money has been taken and the server confirms the order itself (Razorpay
         // webhook), so never offer to pay again: show the order as placed.
-        await finishPaidOrder(pending.firestoreOrderId, pending.isCOD, paymentId, sanitizedData);
+        await finishPaidOrder(pending.firestoreOrderId, pending.isCOD, paymentId, details);
     };
 
-    const startPayment = (pending: PendingPayment, sanitizedData: typeof formData) => {
+    const startPayment = (pending: PendingPayment, details: Details) => {
         paidRef.current = false;
         openRazorpay(
             pending.razorpayOrderId,
             pending.chargeAmount * 100,
             pending.description,
-            sanitizedData,
-            (paymentId, rzpOrderId, signature) => { handlePaid(pending, sanitizedData, paymentId, rzpOrderId, signature); },
-            () => { handleDismiss(pending, sanitizedData); }
+            details,
+            (paymentId, rzpOrderId, signature) => { handlePaid(pending, details, paymentId, rzpOrderId, signature); },
+            () => { handleDismiss(pending, details); }
         );
     };
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
 
-        const validation = validateFormData(formData, buildCheckoutSchema(isIndianPhone, isIndiaOrder));
-        if (!validation.valid) {
-            setFieldErrors(validation.errors);
-            setFormError("Please correct the errors in the form.");
-            return;
-        }
+        const checked = checkDetails(form);
+        if (!checked.valid) { goToFirstProblem(); return; }
 
         // Synchronous lock: the isProcessing state alone can't stop two submits
         // landing in the same tick (double-click / Enter + click), which would
@@ -719,51 +722,55 @@ export const CheckoutView: FC<CheckoutViewProps> = ({ cart, total, onPlaceOrder 
         if (submitLockRef.current) return;
         submitLockRef.current = true;
 
-        const sanitizedData = validation.sanitized! as typeof formData;
-        setFormError('');
-        setFieldErrors({});
+        const details = checked.sanitized! as Details;
+        setNotice(null);
+        setShowProblems(false);
         setIsProcessing(true);
+        window.dataLayer?.push({ event: 'add_payment_info', ecommerce: { currency: 'INR', value: payable, payment_type: isCOD ? 'cod' : 'full', items: tagItems() } });
 
         try {
             const scriptLoaded = await loadRazorpayScript();
             if (!scriptLoaded) {
-                setFormError('Payment gateway failed to load. Please check your connection and try again.');
+                showError('The payment window did not load. Please check your connection and tap Pay again.', true);
                 setIsProcessing(false);
                 return;
             }
 
-            const isCOD = sanitizedData.paymentMethod === 'cod';
-            const totalBats = cart.reduce((acc, item) => acc + item.quantity, 0);
             const items = cart.map(item => ({ id: item.id, quantity: item.quantity, size: item.size }));
             const customer = {
-                firstName: sanitizedData.firstName,
-                lastName: sanitizedData.lastName,
-                email: sanitizedData.email,
-                phone: sanitizedData.phone,
-                countryCode: sanitizedData.countryCode,
-                address: sanitizedData.address,
-                city: sanitizedData.city,
-                state: sanitizedData.state,
-                zip: sanitizedData.zip,
-                country: sanitizedData.country,
+                firstName: details.firstName,
+                lastName: details.lastName,
+                email: details.email,
+                phone: details.phone,
+                countryCode: details.countryCode,
+                address: details.address,
+                city: details.city,
+                state: details.state,
+                zip: details.zip,
+                country: details.country,
             };
-            const key = JSON.stringify({ items, method: sanitizedData.paymentMethod, coupon: appliedCoupon || '', customer });
+            const key = JSON.stringify({ items, method: details.paymentMethod, coupon: appliedCoupon || '', customer });
 
-            // Same cart and details as a payment that wasn't finished: was it paid
-            // after all? If not, retry it with the same Razorpay order (which can
-            // never be paid twice) instead of starting a second one.
+            // A payment that wasn't finished: was it paid after all? If not, and nothing
+            // changed since, retry it with the same Razorpay order (which can never be
+            // paid twice) instead of starting a second one.
             const pending = loadPending();
-            if (pending && pending.key === key) {
+            if (pending) {
                 const status = await fetchOrderStatus(pending.firestoreOrderId);
                 if (status?.paid) {
-                    await finishPaidOrder(pending.firestoreOrderId, pending.isCOD, '', sanitizedData);
+                    await finishPaidOrder(pending.firestoreOrderId, pending.isCOD, '', details);
                     return;
                 }
-                if (status) {
-                    startPayment(pending, sanitizedData);
+                if (status && pending.key === key) {
+                    startPayment(pending, details);
                     return;
                 }
-                // Couldn't check — start a new order below
+                if (status?.processing) {
+                    showError('Your bank is still confirming your last payment. Please wait a minute, then tap Pay again. You won’t be charged twice.');
+                    setIsProcessing(false);
+                    return;
+                }
+                // Something changed (e.g. cash on delivery instead), or we couldn't check — a new order, below
             }
 
             // Create the Razorpay order on the server — the amount is computed there.
@@ -777,7 +784,7 @@ export const CheckoutView: FC<CheckoutViewProps> = ({ cart, total, onPlaceOrder 
                 },
                 body: JSON.stringify({
                     items,
-                    paymentMethod: sanitizedData.paymentMethod,
+                    paymentMethod: details.paymentMethod,
                     coupon: appliedCoupon || undefined,
                     // Which ad / post brought this buyer (for the Marketing tab and Meta)
                     attribution: getAttribution(),
@@ -787,9 +794,9 @@ export const CheckoutView: FC<CheckoutViewProps> = ({ cart, total, onPlaceOrder 
             const data = await res.json().catch(() => ({}));
             if (!res.ok) {
                 // The server's message says what to fix (a size, a bat no longer sold, a coupon…)
-                setFormError(res.status === 401
+                showError(res.status === 401
                     ? 'Your session expired. Please tap Pay again.'
-                    : data.error || 'Something went wrong. Please try again or contact us on WhatsApp.');
+                    : data.error || 'Something went wrong. Please try again or order on WhatsApp.', res.status !== 401);
                 setIsProcessing(false);
                 return;
             }
@@ -798,7 +805,7 @@ export const CheckoutView: FC<CheckoutViewProps> = ({ cart, total, onPlaceOrder 
             // since this page loaded, show the new total before taking any money.
             if (Number(data.orderTotal) !== payable) {
                 refreshCatalog();
-                setFormError(`A price was just updated — your total is now ₹${Number(data.orderTotal).toLocaleString('en-IN')}. Please check it and tap Pay again.`);
+                showError(`A price was just updated — your total is now ₹${Number(data.orderTotal).toLocaleString('en-IN')}. Please check it and tap Pay again.`);
                 setIsProcessing(false);
                 return;
             }
@@ -809,22 +816,30 @@ export const CheckoutView: FC<CheckoutViewProps> = ({ cart, total, onPlaceOrder 
                 chargeAmount: Number(data.chargeAmount),
                 isCOD,
                 description: isCOD
-                    ? `COD Booking — ₹${COD_BOOKING_PER_BAT} × ${totalBats} bat(s)`
+                    ? `COD Booking — ₹${COD_BOOKING_PER_BAT} × ${cartBats} bat(s)`
                     : `Full Payment — Wular Sports Order`,
                 key,
                 createdAt: Date.now(),
             };
             savePending(next);
-            startPayment(next, sanitizedData);
+            startPayment(next, details);
         } catch (error: any) {
             console.error('Order process failed:', error);
-            setFormError(/authenticat|Unable to process/i.test(error?.message || '')
+            showError(/authenticat|Unable to process/i.test(error?.message || '')
                 ? 'Unable to start your order. Please refresh the page and try again.'
-                : 'Something went wrong. Please check your connection and try again, or contact us on WhatsApp.'
-            );
+                : 'Something went wrong. Please check your connection and tap Pay again.', true);
             setIsProcessing(false);
         }
     };
+
+    const seo = (
+        <SEOHead
+            title="Checkout | Wular Sports — Kashmiri Willow Cricket Bats"
+            description="Complete your order for premium Kashmiri willow cricket bats from Wular Sports. Free delivery across India. Secure checkout via WhatsApp."
+            canonicalUrl="https://wularsports.com/checkout"
+            robots="noindex, nofollow"
+        />
+    );
 
     // WhatsApp confirmation step — shown after order is submitted and WhatsApp
     // is opened. Must be checked BEFORE the empty-cart screen because the cart
@@ -832,6 +847,7 @@ export const CheckoutView: FC<CheckoutViewProps> = ({ cart, total, onPlaceOrder 
     if (pendingWhatsApp) {
         return (
             <div className="checkout-page">
+                {seo}
                 <div className="container">
                     <div className="whatsapp-confirm-step">
                         <div className="whatsapp-confirm-icon">
@@ -877,7 +893,7 @@ export const CheckoutView: FC<CheckoutViewProps> = ({ cart, total, onPlaceOrder 
                             <Icon name="fa-check-circle" /> Done — I've Sent It
                         </button>
                         </div>
-                        <p className="whatsapp-confirm-note">Once we receive your message, we'll process and ship your order within 24 hours.</p>
+                        <p className="whatsapp-confirm-note">Once we receive your message, we'll process and ship your order within 24 hours.{arrivesBy && ` It usually arrives by ${arrivesBy}.`} Please keep <strong>{rupees(pendingWhatsApp.dueAtDoor)}</strong> ready to pay when it does.</p>
                     </div>
                 </div>
             </div>
@@ -885,10 +901,10 @@ export const CheckoutView: FC<CheckoutViewProps> = ({ cart, total, onPlaceOrder 
     }
 
     if (paymentProblem) {
-        const help = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hi Wular Sports, I paid for my order but the website couldn't confirm it. Payment ID: ${paymentProblem}`)}`;
+        const help = whatsApp([`Hi Wular Sports, I paid for my order but the website couldn't confirm it. Payment ID: ${paymentProblem}`]);
         return (
             <div className="container checkout-empty">
-                <SEOHead title="Checkout | Wular Sports" robots="noindex, nofollow" canonicalUrl="https://wularsports.com/checkout" />
+                {seo}
                 <h2>We've received a payment but couldn't confirm it automatically</h2>
                 <p style={{ color: '#bbb', margin: '1rem 0' }}>Please don't pay again. Send us your payment ID on WhatsApp and we'll confirm your order right away.</p>
                 <p style={{ margin: '0 0 1.5rem' }}>Payment ID: <strong>{paymentProblem}</strong></p>
@@ -897,10 +913,20 @@ export const CheckoutView: FC<CheckoutViewProps> = ({ cart, total, onPlaceOrder 
         );
     }
 
+    // The cart and the saved details live in the buyer's browser, so the stored page can't know them yet
+    if (!isLoaded) {
+        return (
+            <div className="container checkout-empty" role="status">
+                {seo}
+                <p><Icon name="fa-spinner" spin /> Opening your checkout…</p>
+            </div>
+        );
+    }
+
     if (cart.length === 0) {
         return (
             <div className="container checkout-empty">
-                <SEOHead title="Checkout | Wular Sports" robots="noindex, nofollow" canonicalUrl="https://wularsports.com/checkout" />
+                {seo}
                 {unavailable.length > 0 && (
                     <p className="checkout-unavailable" role="status">
                         {unavailable.join(', ')} {unavailable.length === 1 ? 'is' : 'are'} no longer available and {unavailable.length === 1 ? 'was' : 'were'} removed from your cart.
@@ -912,21 +938,26 @@ export const CheckoutView: FC<CheckoutViewProps> = ({ cart, total, onPlaceOrder 
         );
     }
 
+    const delivery = isIndiaOrder ? `Free${arrivesBy ? `, usually by ${arrivesBy}` : ''}` : 'Quoted on WhatsApp';
+    const included = `Includes a bat cover, toe guard and extra grip${cartBats > 1 ? ' with every bat' : ''}. Knocked in and oiled.`;
+    const toCheck = CHECKOUT_BOXES.filter(([name]) => problems[name]).map(([, label]) => label);
+
     return (
         <div className="checkout-page">
-            <SEOHead
-                title="Checkout | Wular Sports — Kashmiri Willow Cricket Bats"
-                description="Complete your order for premium Kashmiri willow cricket bats from Wular Sports. Free delivery across India. Secure checkout via WhatsApp."
-                canonicalUrl="https://wularsports.com/checkout"
-                robots="noindex, nofollow"
-            />
+            {seo}
             <div className="container">
                 <div className="checkout-header-mobile">
-                    <button className="back-btn-simple" onClick={() => router.back()}>
+                    <button className="back-btn-simple" onClick={() => router.back()} aria-label="Back">
                         <Icon name="fa-arrow-left" />
                     </button>
                     <h1 className="page-title">Checkout</h1>
                 </div>
+
+                <ol className="checkout-steps">
+                    <li className="is-done"><Icon name="fa-check" /> Bag</li>
+                    <li className={isComplete ? 'is-done' : 'is-now'} aria-current={isComplete ? undefined : 'step'}>{isComplete ? <Icon name="fa-check" /> : '2'} Address</li>
+                    <li className={isComplete ? 'is-now' : ''} aria-current={isComplete ? 'step' : undefined}>3 Payment</li>
+                </ol>
 
                 {/* Mobile Order Summary (Collapsible) */}
                 <div className={`checkout-summary-mobile ${isSummaryExpanded ? 'expanded' : ''}`}>
@@ -940,28 +971,22 @@ export const CheckoutView: FC<CheckoutViewProps> = ({ cart, total, onPlaceOrder 
                             <span>{isSummaryExpanded ? 'Hide' : 'Show'} Order Summary</span>
                             <Icon name={isSummaryExpanded ? 'fa-chevron-up' : 'fa-chevron-down'} />
                         </div>
-                        <span className="toggle-total">₹{payable.toLocaleString('en-IN')}</span>
+                        <span className="toggle-total">{rupees(payable)}</span>
                     </button>
 
                     <div className="summary-collapsible-content">
-                        <div className="summary-items-mini">
-                            {cart.map((item, idx) => (
-                                <div key={idx} className="summary-item-mini">
-                                    <span className="item-name-mini">{item.name} {item.size ? `(${item.size})` : ''} x{item.quantity}</span>
-                                    <span className="item-price-mini">₹{(item.price * item.quantity).toLocaleString('en-IN')}</span>
-                                </div>
-                            ))}
-                        </div>
+                        <OrderItems cart={cart} disabled={isProcessing} onChange={clearNotice} />
                         {discount > 0 && (
                             <div className="summary-row-mini" style={{ color: '#4ade80' }}>
                                 <span>Coupon {appliedCoupon}</span>
-                                <span>−₹{discount.toLocaleString('en-IN')}</span>
+                                <span>−{rupees(discount)}</span>
                             </div>
                         )}
                         <div className="summary-row-mini">
-                            <span>Shipping</span>
-                            <span>Free</span>
+                            <span>Delivery</span>
+                            <span className="summary-delivery">{delivery}</span>
                         </div>
+                        <p className="summary-included">{included}</p>
                     </div>
                 </div>
                 {unavailable.length > 0 && (
@@ -970,436 +995,242 @@ export const CheckoutView: FC<CheckoutViewProps> = ({ cart, total, onPlaceOrder 
                         <button type="button" onClick={dismissUnavailable} aria-label="Dismiss">×</button>
                     </div>
                 )}
-                {formError && (
-                    <div className="alert-error" role="alert" aria-live="assertive" style={{
-                        backgroundColor: '#d32f2f',
-                        color: 'white',
-                        padding: '1rem',
-                        borderRadius: '5px',
-                        marginBottom: '1rem',
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '0.5rem'
-                    }}>
-                        <Icon name="fa-exclamation-circle" />
-                        <strong>{formError}</strong>
-                        <button
-                            onClick={() => setFormError('')}
-                            style={{
-                                marginLeft: 'auto',
-                                background: 'transparent',
-                                border: 'none',
-                                color: 'white',
-                                cursor: 'pointer',
-                                fontSize: '1.2rem'
-                            }}
-                            aria-label="Close error"
-                        >
-                            ×
-                        </button>
-                    </div>
-                )}
 
                 <div className="checkout-grid">
                     {/* Left Column: Shipping Details */}
                     <div className="checkout-form-section">
-                        <h2 className="section-title-compact">Shipping Information</h2>
-                        <p className="checkout-privacy-note">
-                            <Icon name="fa-lock" /> Your details are saved securely as you type, so we can assist you with your order.
-                        </p>
-
-                        <CheckoutAuth authedEmail={authedEmail} disabled={isProcessing} />
-
-                        <form id="checkout-form" onSubmit={handleSubmit}>
-                            <div className="form-row compact">
-                                <div className="form-group">
-                                    <label>First Name *</label>
-                                    <input
-                                        type="text"
-                                        name="firstName"
-                                        value={formData.firstName}
-                                        onChange={handleInputChange}
-                                        required
-                                        disabled={isProcessing}
-                                        className={fieldErrors.firstName ? 'error' : ''}
-                                        placeholder="First Name"
-                                        autoComplete="given-name"
-                                    />
-                                    {fieldErrors.firstName && (
-                                        <span className="error-message">{fieldErrors.firstName}</span>
-                                    )}
+                        {showCard ? (
+                            <div className="address-card">
+                                <h2 className="section-title-compact">Welcome back, {toDetails(form).firstName}</h2>
+                                <p className="address-card__left">Your details are saved on this device. Only the payment is left.</p>
+                                <div className="address-card__to">
+                                    <p>
+                                        <strong>{form.name.trim()}</strong><br />
+                                        {form.address}, {form.city}, {form.state} {form.zip}{!isIndiaOrder && `, ${form.country}`}<br />
+                                        {form.countryCode} {form.phone}<br />
+                                        {form.email}
+                                    </p>
+                                    <button type="button" onClick={() => setIsEditing(true)} disabled={isProcessing}>Edit</button>
                                 </div>
-                                <div className="form-group">
-                                    <label>Last Name</label>
-                                    <input
-                                        type="text"
-                                        name="lastName"
-                                        value={formData.lastName}
-                                        onChange={handleInputChange}
-                                        disabled={isProcessing}
-                                        className={fieldErrors.lastName ? 'error' : ''}
-                                        placeholder="Last Name"
-                                        autoComplete="family-name"
-                                    />
-                                    {fieldErrors.lastName && (
-                                        <span className="error-message">{fieldErrors.lastName}</span>
-                                    )}
-                                </div>
+                                <p className="address-card__clear">Not you? <button type="button" onClick={saved.clear} disabled={isProcessing}>Clear these details</button></p>
+                                {/* Pay submits this form, whichever way the details are shown */}
+                                <form id="checkout-form" onSubmit={handleSubmit} />
                             </div>
+                        ) : (
+                            <>
+                                <h2 className="section-title-compact">Where should we send it?</h2>
+                                <p className="checkout-privacy-note">
+                                    <Icon name="fa-lock" /> {saved.restored && hasStarted
+                                        ? <span>Welcome back. We kept what you typed on this device. <button type="button" onClick={saved.clear} disabled={isProcessing}>Clear</button></span>
+                                        : <span>Your details are saved securely as you type, so we can assist you with your order.</span>}
+                                </p>
 
-                            <div className="form-group">
-                                <label>Phone Number *</label>
-                                <div className="phone-input-group">
-                                    <select
-                                        name="countryCode"
-                                        value={formData.countryCode}
-                                        onChange={handleInputChange}
-                                        disabled={isProcessing}
-                                        className="country-code-select"
-                                        aria-label="Country code"
-                                    >
-                                        {COUNTRY_CODES.map(({ code, country }) => (
-                                            <option key={`${code}-${country}`} value={code}>
-                                                {code} {country}
-                                            </option>
-                                        ))}
-                                    </select>
-                                    <input
-                                        type="tel"
-                                        name="phone"
-                                        value={formData.phone}
-                                        onChange={handleInputChange}
-                                        required
-                                        disabled={isProcessing}
-                                        className={fieldErrors.phone ? 'error' : ''}
-                                        placeholder={isIndianPhone ? '10-digit number' : 'Phone number'}
-                                        maxLength={20}
-                                        onBlur={() => {
-                                            if (isIndianPhone) setFormData(prev => ({ ...prev, phone: normalizeIndianPhone(prev.phone) }));
-                                        }}
-                                        inputMode="numeric"
-                                        autoComplete="tel-national"
-                                    />
-                                </div>
-                                {fieldErrors.phone && (
-                                    <span className="error-message">{fieldErrors.phone}</span>
-                                )}
-                            </div>
+                                <CheckoutAuth authedEmail={authedEmail} disabled={isProcessing} />
 
-                            <div className="form-group">
-                                <label>Email Address *</label>
-                                <input
-                                    type="email"
-                                    name="email"
-                                    value={formData.email}
-                                    onChange={handleInputChange}
-                                    required
+                                <CheckoutFields
+                                    form={form}
+                                    update={update}
+                                    countries={COUNTRY_CODES}
+                                    showAll={showProblems}
                                     disabled={isProcessing}
-                                    className={fieldErrors.email ? 'error' : ''}
-                                    placeholder="your@email.com"
-                                    autoComplete="email"
-                                    inputMode="email"
+                                    emailFromAccount={!!authedEmail && form.email === authedEmail}
+                                    onSubmit={handleSubmit}
                                 />
-                                {isEmailFromAuth && formData.email === authedEmail ? (
-                                    <span className="field-note field-note--success">Signed-in email — order confirmation will be sent here</span>
-                                ) : (
-                                    <span className="field-note">Your order confirmation will be sent to this email.</span>
-                                )}
-                                {fieldErrors.email && (
-                                    <span className="error-message">{fieldErrors.email}</span>
-                                )}
-                            </div>
-
-                            <div className="form-group">
-                                <label>Address *</label>
-                                <input
-                                    type="text"
-                                    name="address"
-                                    value={formData.address}
-                                    onChange={handleInputChange}
-                                    placeholder="House no., Street name"
-                                    required
-                                    disabled={isProcessing}
-                                    className={fieldErrors.address ? 'error' : ''}
-                                    autoComplete="street-address"
-                                />
-                                {fieldErrors.address && (
-                                    <span className="error-message">{fieldErrors.address}</span>
-                                )}
-                            </div>
-
-                            <div className="form-group">
-                                <label>Country *</label>
-                                <select
-                                    name="country"
-                                    value={formData.country}
-                                    onChange={handleInputChange}
-                                    required
-                                    disabled={isProcessing}
-                                    className={fieldErrors.country ? 'error' : ''}
-                                >
-                                    {COUNTRY_CODES.map(({ country }) => (
-                                        <option key={country} value={country}>
-                                            {country}
-                                        </option>
-                                    ))}
-                                </select>
-                                {fieldErrors.country && (
-                                    <span className="error-message">{fieldErrors.country}</span>
-                                )}
-                            </div>
-
-                            <div className="form-row compact-triple">
-                                <div className="form-group">
-                                    <label>City *</label>
-                                    <input
-                                        type="text"
-                                        name="city"
-                                        value={formData.city}
-                                        onChange={handleInputChange}
-                                        required
-                                        disabled={isProcessing}
-                                        className={fieldErrors.city ? 'error' : ''}
-                                        placeholder="City"
-                                        autoComplete="address-level2"
-                                    />
-                                    {fieldErrors.city && (
-                                        <span className="error-message">{fieldErrors.city}</span>
-                                    )}
-                                </div>
-                                <div className="form-group">
-                                    <label>State *</label>
-                                    <input
-                                        type="text"
-                                        name="state"
-                                        value={formData.state}
-                                        onChange={handleInputChange}
-                                        required
-                                        disabled={isProcessing}
-                                        className={fieldErrors.state ? 'error' : ''}
-                                        placeholder="State"
-                                        autoComplete="address-level1"
-                                    />
-                                    {fieldErrors.state && (
-                                        <span className="error-message">{fieldErrors.state}</span>
-                                    )}
-                                </div>
-                                <div className="form-group">
-                                    <label>{isIndiaOrder ? 'PIN Code *' : 'ZIP / Postal Code *'}</label>
-                                    <input
-                                        type="text"
-                                        name="zip"
-                                        value={formData.zip}
-                                        onChange={handleInputChange}
-                                        required
-                                        disabled={isProcessing}
-                                        maxLength={isIndiaOrder ? 6 : 10}
-                                        inputMode={isIndiaOrder ? 'numeric' : 'text'}
-                                        className={fieldErrors.zip ? 'error' : ''}
-                                        placeholder={isIndiaOrder ? '6-digit PIN' : 'Postal code'}
-                                        autoComplete="postal-code"
-                                    />
-                                    {fieldErrors.zip && (
-                                        <span className="error-message">{fieldErrors.zip}</span>
-                                    )}
-                                </div>
-                            </div>
-                        </form>
+                            </>
+                        )}
                     </div>
 
                     {/* Right Column: Order Summary & Payment */}
                     <div className="checkout-summary-section">
                         <div className="desktop-only">
                             <h2 className="section-title-compact">Order Summary</h2>
-                            <div className="summary-items">
-                                {cart.map((item, idx) => (
-                                    <div key={idx} className="summary-item">
-                                        <div className="item-info">
-                                            <span className="item-name">{item.name} {item.size ? `(${item.size})` : ''}</span>
-                                            <span className="item-qty">x {item.quantity}</span>
-                                        </div>
-                                        <span className="item-price">₹{(item.price * item.quantity).toLocaleString('en-IN')}</span>
-                                    </div>
-                                ))}
-                            </div>
+                            <OrderItems cart={cart} disabled={isProcessing} onChange={clearNotice} />
+                            <p className="summary-included">{included}</p>
 
                             <div className="summary-totals">
                                 <div className="total-row">
                                     <span>Subtotal</span>
-                                    <span>₹{total.toLocaleString('en-IN')}</span>
+                                    <span>{rupees(total)}</span>
                                 </div>
                                 {discount > 0 && (
                                     <div className="total-row" style={{ color: '#4ade80' }}>
                                         <span>Coupon {appliedCoupon}</span>
-                                        <span>−₹{discount.toLocaleString('en-IN')}</span>
+                                        <span>−{rupees(discount)}</span>
                                     </div>
                                 )}
                                 <div className="total-row">
-                                    <span>Shipping</span>
-                                    <span>{formData.country === 'India' ? 'Free' : 'Quoted via WhatsApp'}</span>
+                                    <span>Delivery</span>
+                                    <span className="summary-delivery">{delivery}</span>
                                 </div>
                                 <div className="total-row grand-total">
                                     <span>Total</span>
-                                    <span>₹{payable.toLocaleString('en-IN')}</span>
-                                </div>
-                            </div>
-
-                            {/* Order trust indicators */}
-                            <div className="secure-payment-badges">
-                                <div className="secure-badge">
-                                    <Icon name="fa-shipping-fast" />
-                                    <span>{formData.country === 'India' ? 'Free Delivery' : 'Intl. Shipping'}</span>
-                                </div>
-                                <div className="secure-badge">
-                                    <Icon name="fa-whatsapp" />
-                                    <span>WhatsApp Confirmed</span>
-                                </div>
-                                <div className="secure-badge">
-                                    <Icon name="fa-undo-alt" />
-                                    <span>Defect Returns</span>
+                                    <span>{rupees(payable)}</span>
                                 </div>
                             </div>
                         </div>
 
-                        {/* Coupon */}
-                        <div className="coupon-box">
-                            {appliedCoupon ? (
+                        <div className="payment-section">
+                            <h3>How would you like to pay?</h3>
+
+                            {!isIndiaOrder && (
+                                <div className="intl-notice">
+                                    <Icon name="fa-globe" />
+                                    <div>
+                                        <strong>International Order</strong>
+                                        <p>Cash on Delivery is only available within India. For international orders, full payment is required. Delivery charges will be communicated to you via WhatsApp or email after your order is placed.</p>
+                                        {form.country === 'United States' && (
+                                            <p>Ordering to the USA? <Link href="/usa">See our US page</Link> for prices in dollars and $25 delivery.</p>
+                                        )}
+                                    </div>
+                                </div>
+                            )}
+
+                            <div className="payment-options">
+                                <label className={`payment-option ${isCOD ? '' : 'selected'}`}>
+                                    <input
+                                        type="radio"
+                                        name="paymentMethod"
+                                        value="full"
+                                        checked={!isCOD}
+                                        onChange={() => { clearNotice(); update(() => ({ paymentMethod: 'full' })); }}
+                                        disabled={isProcessing}
+                                    />
+                                    <div className="payment-option-content">
+                                        <span><Icon name="fa-lock" /> Pay online now</span>
+                                        <small>UPI, card or net banking. No extra charges.</small>
+                                        {isIndiaOrder && <span className="payment-save-badge">Save {rupees(codFee)} vs COD</span>}
+                                    </div>
+                                </label>
+                                {isIndiaOrder && (
+                                    <label className={`payment-option ${isCOD ? 'selected' : ''}`}>
+                                        <input
+                                            type="radio"
+                                            name="paymentMethod"
+                                            value="cod"
+                                            checked={isCOD}
+                                            onChange={() => { clearNotice(); update(() => ({ paymentMethod: 'cod' })); }}
+                                            disabled={isProcessing}
+                                        />
+                                        <div className="payment-option-content">
+                                            <span><Icon name="fa-money-bill-wave" /> Cash on Delivery</span>
+                                            <small>Pay ₹{COD_BOOKING_PER_BAT}/bat now + balance at door</small>
+                                        </div>
+                                    </label>
+                                )}
+                            </div>
+
+                            {isCOD ? (
+                                <div className="cod-breakdown">
+                                    <div className="cod-row">
+                                        <span>Order total{discount > 0 ? ' (after coupon)' : ''}</span>
+                                        <span>{rupees(payable)}</span>
+                                    </div>
+                                    <div className="cod-row">
+                                        <span>Booking amount <em>(paid now via Razorpay)</em></span>
+                                        <span className="cod-booking">− {rupees(booking)}</span>
+                                    </div>
+                                    <div className="cod-row">
+                                        <span>Remaining at delivery</span>
+                                        <span>{rupees(remaining)}</span>
+                                    </div>
+                                    <div className="cod-row cod-fee-row">
+                                        <span>
+                                            COD convenience fee (5%)
+                                            <span className="cod-fee-note"> — charged by India Post / DTDC, not by Wular Sports</span>
+                                        </span>
+                                        <span className="cod-fee">+ {rupees(codFee)}</span>
+                                    </div>
+                                    <div className="cod-row cod-total-door">
+                                        <span><strong>Amount due at delivery</strong></span>
+                                        <span><strong>{rupees(dueAtDoor)}</strong></span>
+                                    </div>
+                                    <p className="cod-save-hint">
+                                        <Icon name="fa-lightbulb" /> Choose <strong>Pay online now</strong> and save {rupees(codFee)} in COD charges.
+                                    </p>
+                                </div>
+                            ) : !isIndiaOrder && (
+                                <div className="full-payment-note">
+                                    <Icon name="fa-check-circle" />
+                                    <p>Pay {rupees(payable)} securely via Razorpay now. Delivery charges for your country will be confirmed via WhatsApp or email after order placement.</p>
+                                </div>
+                            )}
+                        </div>
+
+                        {/* Coupon: out of the way, so nobody leaves to hunt for a code */}
+                        {appliedCoupon ? (
+                            <div className="coupon-box">
                                 <div className="coupon-applied">
-                                    <span><Icon name="fa-check-circle" /> Coupon <strong>{appliedCoupon}</strong> applied — you save ₹{discount.toLocaleString('en-IN')}</span>
+                                    <span><Icon name="fa-check-circle" /> Coupon <strong>{appliedCoupon}</strong> applied — you save {rupees(discount)}</span>
                                     <button
                                         type="button"
-                                        onClick={() => { setActiveCoupon(null); setCouponError(''); }}
+                                        onClick={() => { setActiveCoupon(null); setCouponError(''); clearNotice(); }}
                                         disabled={isProcessing}
                                         aria-label="Remove coupon"
                                     >
                                         ✕
                                     </button>
                                 </div>
-                            ) : (
-                                <>
-                                    <div className="coupon-input-row">
-                                        <input
-                                            type="text"
-                                            value={couponInput}
-                                            onChange={(e) => { setCouponInput(e.target.value.toUpperCase()); setCouponError(''); }}
-                                            placeholder="Have a coupon code?"
-                                            disabled={isProcessing}
-                                            autoComplete="off"
-                                        />
-                                        <button type="button" onClick={handleApplyCoupon} disabled={isProcessing || couponChecking || !couponInput.trim()}>
-                                            {couponChecking ? 'Checking…' : 'Apply'}
-                                        </button>
+                            </div>
+                        ) : couponOpen ? (
+                            <div className="coupon-box">
+                                <div className="coupon-input-row">
+                                    <input
+                                        type="text"
+                                        value={couponInput}
+                                        onChange={(e) => { setCouponInput(e.target.value.toUpperCase()); setCouponError(''); }}
+                                        onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); handleApplyCoupon(); } }}
+                                        placeholder="Coupon code"
+                                        aria-label="Coupon code"
+                                        disabled={isProcessing}
+                                        autoComplete="off"
+                                        autoFocus
+                                    />
+                                    <button type="button" onClick={handleApplyCoupon} disabled={isProcessing || couponChecking || !couponInput.trim()}>
+                                        {couponChecking ? 'Checking…' : 'Apply'}
+                                    </button>
+                                </div>
+                                {couponError && <span className="error-message" role="alert">{couponError}</span>}
+                            </div>
+                        ) : (
+                            <button type="button" className="coupon-link" onClick={() => setCouponOpen(true)} disabled={isProcessing}>Have a coupon code?</button>
+                        )}
+
+                        {notice ? (
+                            <div className={`pay-notice pay-notice--${notice.kind}`} role="alert" ref={noticeRef}>
+                                <p>{notice.text}</p>
+                                {(notice.kind === 'cancelled' || notice.help) && (
+                                    <div className="pay-notice__ways">
+                                        {notice.kind === 'cancelled' && isIndiaOrder && !isCOD && (
+                                            <button
+                                                type="button"
+                                                onClick={() => {
+                                                    update(() => ({ paymentMethod: 'cod' }));
+                                                    setNotice({ kind: 'info', text: `Cash on delivery chosen: ${rupees(booking)} now and ${rupees(dueAtDoor)} when the ${cartBats === 1 ? 'bat arrives' : 'bats arrive'}.` });
+                                                }}
+                                            >
+                                                Pay on delivery instead ({rupees(booking)} now)
+                                            </button>
+                                        )}
+                                        <a
+                                            href={buildPaymentHelpUrl()}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            onClick={() => {
+                                                import('../services/leads').then(({ trackWhatsAppClick }) =>
+                                                    trackWhatsAppClick('checkout_payment_help', undefined, { type: 'order_help', total: payable })
+                                                ).catch(() => { /* best-effort */ });
+                                            }}
+                                        >
+                                            <Icon name="fa-whatsapp" /> Order on WhatsApp
+                                        </a>
                                     </div>
-                                    {couponError && <span className="error-message">{couponError}</span>}
-                                </>
-                            )}
-                        </div>
-
-                        <div className="payment-section">
-                            <h3>Payment Method</h3>
-
-                            {(() => {
-                                const isIndia = formData.country === 'India';
-                                const totalBats = cart.reduce((acc, item) => acc + item.quantity, 0);
-                                const booking = totalBats * COD_BOOKING_PER_BAT;
-                                const remaining = payable - booking;
-                                const codFee = Math.round(remaining * COD_FEE_PERCENT);
-                                const totalAtDoor = remaining + codFee;
-
-                                return (
-                                    <>
-                                        {!isIndia && (
-                                            <div className="intl-notice">
-                                                <Icon name="fa-globe" />
-                                                <div>
-                                                    <strong>International Order</strong>
-                                                    <p>Cash on Delivery is only available within India. For international orders, full payment is required. Delivery charges will be communicated to you via WhatsApp or email after your order is placed.</p>
-                                                    {formData.country === 'United States' && (
-                                                        <p>Ordering to the USA? <Link href="/usa">See our US page</Link> for prices in dollars and $25 delivery.</p>
-                                                    )}
-                                                </div>
-                                            </div>
-                                        )}
-
-                                        <div className="payment-options">
-                                            <label className={`payment-option ${formData.paymentMethod === 'full' ? 'selected' : ''}`}>
-                                                <input
-                                                    type="radio"
-                                                    name="paymentMethod"
-                                                    value="full"
-                                                    checked={formData.paymentMethod === 'full'}
-                                                    onChange={handleInputChange}
-                                                    disabled={isProcessing}
-                                                />
-                                                <div className="payment-option-content">
-                                                    <span><Icon name="fa-lock" /> Full Payment</span>
-                                                    <small>Pay securely now — no extra charges</small>
-                                                    {isIndia && <span className="payment-save-badge">Save ₹{codFee.toLocaleString('en-IN')} vs COD</span>}
-                                                </div>
-                                            </label>
-                                            {isIndia && (
-                                                <label className={`payment-option ${formData.paymentMethod === 'cod' ? 'selected' : ''}`}>
-                                                    <input
-                                                        type="radio"
-                                                        name="paymentMethod"
-                                                        value="cod"
-                                                        checked={formData.paymentMethod === 'cod'}
-                                                        onChange={handleInputChange}
-                                                        disabled={isProcessing}
-                                                    />
-                                                    <div className="payment-option-content">
-                                                        <span><Icon name="fa-money-bill-wave" /> Cash on Delivery</span>
-                                                        <small>Pay ₹{COD_BOOKING_PER_BAT}/bat now + balance at door</small>
-                                                    </div>
-                                                </label>
-                                            )}
-                                        </div>
-
-                                        {formData.paymentMethod === 'cod' && isIndia ? (
-                                            <div className="cod-breakdown">
-                                                <div className="cod-row">
-                                                    <span>Order total{discount > 0 ? ' (after coupon)' : ''}</span>
-                                                    <span>₹{payable.toLocaleString('en-IN')}</span>
-                                                </div>
-                                                <div className="cod-row">
-                                                    <span>Booking amount <em>(paid now via Razorpay)</em></span>
-                                                    <span className="cod-booking">− ₹{booking.toLocaleString('en-IN')}</span>
-                                                </div>
-                                                <div className="cod-row">
-                                                    <span>Remaining at delivery</span>
-                                                    <span>₹{remaining.toLocaleString('en-IN')}</span>
-                                                </div>
-                                                <div className="cod-row cod-fee-row">
-                                                    <span>
-                                                        COD convenience fee (5%)
-                                                        <span className="cod-fee-note"> — charged by India Post / DTDC, not by Wular Sports</span>
-                                                    </span>
-                                                    <span className="cod-fee">+ ₹{codFee.toLocaleString('en-IN')}</span>
-                                                </div>
-                                                <div className="cod-row cod-total-door">
-                                                    <span><strong>Amount due at delivery</strong></span>
-                                                    <span><strong>₹{totalAtDoor.toLocaleString('en-IN')}</strong></span>
-                                                </div>
-                                                <p className="cod-save-hint">
-                                                    <Icon name="fa-lightbulb" /> Choose <strong>Full Payment</strong> and save ₹{codFee.toLocaleString('en-IN')} in COD charges.
-                                                </p>
-                                            </div>
-                                        ) : (
-                                            <div className="full-payment-note">
-                                                <Icon name="fa-check-circle" />
-                                                <p>
-                                                    Pay ₹{payable.toLocaleString('en-IN')} securely via Razorpay now.{' '}
-                                                    {isIndia
-                                                        ? <><strong>No COD charges apply.</strong> You save ₹{codFee.toLocaleString('en-IN')} compared to Cash on Delivery.</>
-                                                        : <>Delivery charges for your country will be confirmed via WhatsApp or email after order placement.</>
-                                                    }
-                                                </p>
-                                            </div>
-                                        )}
-                                    </>
-                                );
-                            })()}
-                        </div>
+                                )}
+                            </div>
+                        ) : showProblems && toCheck.length > 0 && (
+                            <div className="pay-notice pay-notice--error" role="status">
+                                <p>Please check: {toCheck.join(', ')}.</p>
+                            </div>
+                        )}
 
                         <button
                             type="submit"
@@ -1410,22 +1241,27 @@ export const CheckoutView: FC<CheckoutViewProps> = ({ cart, total, onPlaceOrder 
                             {isProcessing ? (
                                 <span className="btn-spinner"><Icon name="fa-spinner" spin /> Processing...</span>
                             ) : (
-                                <><Icon name="fa-lock" /> {formData.paymentMethod === 'cod' && isIndiaOrder
-                                    ? `Pay ₹${(COD_BOOKING_PER_BAT * cartBats).toLocaleString('en-IN')} booking & place order`
-                                    : `Pay ₹${payable.toLocaleString('en-IN')} & place order`}</>
+                                <><Icon name="fa-lock" /> {isCOD
+                                    ? `Pay ${rupees(booking)} booking & place order`
+                                    : `Pay ${rupees(payable)} & place order`}</>
                             )}
                         </button>
-                        <p className="checkout-secure-note">
-                            <Icon name="fa-shield-alt" /> Secure payment by Razorpay — UPI, cards, net banking
-                        </p>
+                        <ul className="checkout-promises">
+                            <li><Icon name="fa-lock" /> Secure payment by Razorpay. We never see your card or bank details.</li>
+                            {isIndiaOrder && <li><Icon name="fa-truck-fast" /> Free delivery{arrivesBy && `, usually by ${arrivesBy}`}</li>}
+                            {isIndiaOrder && <li><Icon name="fa-shield-alt" /> 6-month handle warranty</li>}
+                            <li><Icon name="fa-undo-alt" /> <span>Defective bats returnable within 3 days (<a href="/return-policy" target="_blank" rel="noopener">return policy</a>)</span></li>
+                            <li><Icon name="fa-box-open" /> Made and packed in our own factory in Srinagar, Kashmir</li>
+                        </ul>
+
                         <p className="checkout-help">
                             Questions before you pay?{' '}
-                            <a href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hi! I have a question before placing my order.${getVisitorRef() ? ` (Ref: ${getVisitorRef()})` : ''}`)}`} target="_blank" rel="noopener noreferrer">
+                            <a href={whatsApp([`Hi! I have a question before placing my order.${getVisitorRef() ? ` (Ref: ${getVisitorRef()})` : ''}`])} target="_blank" rel="noopener noreferrer">
                                 Chat with us on WhatsApp
                             </a>
                         </p>
 
-                        {formData.country !== 'India' && (
+                        {!isIndiaOrder && (
                             <button
                                 type="button"
                                 className="btn-delivery-inquiry"

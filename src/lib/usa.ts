@@ -176,7 +176,7 @@ export const USA_ADDRESS_SCHEMA: ValidationSchema = {
     zip: { required: true, type: 'string', pattern: /^\d{5}(-\d{4})?$/ },
 };
 export const USA_FIELD_HELP: Record<string, string> = {
-    firstName: 'Enter your first name', lastName: 'Enter your last name', email: 'Enter a valid email address',
+    firstName: 'Enter your first and last name', lastName: 'Enter your first and last name', email: 'Enter a valid email address',
     phone: 'Enter a 10-digit US phone number', address: 'Enter your street address', apartment: 'Use 60 characters or fewer',
     city: 'Enter your city', state: 'Choose your state', zip: 'Enter a 5-digit ZIP code',
 };

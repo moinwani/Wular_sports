@@ -24,6 +24,7 @@ declare global {
 const CartSidebar = dynamic(() => import('../src/components/checkout/CartSidebar').then(m => ({ default: m.CartSidebar })), { ssr: false });
 const FloatingButtons = dynamic(() => import('../src/components/common/FloatingButtons').then(m => ({ default: m.FloatingButtons })), { ssr: false });
 const FloatingCallButton = dynamic(() => import('../src/components/common/FloatingButtons').then(m => ({ default: m.FloatingCallButton })), { ssr: false });
+const BagReminder = dynamic(() => import('../src/components/checkout/BagReminder').then(m => ({ default: m.BagReminder })), { ssr: false });
 const UsaBar = dynamic(() => import('../src/components/usa/UsaBar').then(m => ({ default: m.UsaBar })), { ssr: false });
 const ExitIntentPopup = dynamic(() => import('../src/components/common/ExitIntentPopup').then(m => ({ default: m.ExitIntentPopup })), { ssr: false });
 
@@ -112,8 +113,9 @@ function AppShell({ Component, pageProps }: AppProps) {
 
             <Toast
                 message={toast?.message || ''}
-                // "Added to cart" is noise once the shopper is already at checkout
-                isVisible={!!toast && !atCheckout}
+                // "Added to cart" is noise once the shopper is already at checkout, and on
+                // phones it covered the open bag's "Proceed to Checkout" button
+                isVisible={!!toast && !atCheckout && !isCartOpen}
                 type={toast?.type}
                 onClose={clearToast}
             />
@@ -122,7 +124,7 @@ function AppShell({ Component, pageProps }: AppProps) {
                 <>
                     <FloatingButtons />
                     {/* A call to India from the USA is expensive, and the button covers the price on phones */}
-                    {!usa && <><FloatingCallButton /><UsaBar /></>}
+                    {!usa && <><FloatingCallButton /><UsaBar /><BagReminder /></>}
                 </>
             )}
             <ExitIntentPopup />

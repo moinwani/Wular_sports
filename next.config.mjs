@@ -80,6 +80,11 @@ const nextConfig = {
                 headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
             },
             {
+                // PIN code → city and state lists for the checkout (public/pin); they change rarely
+                source: '/pin/:file*',
+                headers: [{ key: 'Cache-Control', value: 'public, max-age=604800' }],
+            },
+            {
                 source: '/(.*)',
                 headers: [
                     { key: 'X-Frame-Options', value: 'DENY' },

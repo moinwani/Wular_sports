@@ -1,4 +1,7 @@
 import { Customer, firstName, isPaid, toDate } from './customers';
+import { bagLink, readBagLines, readCartSummary } from '../lib/bagLink';
+import { USA_COUNTRY } from '../lib/usa';
+import type { ProductFull } from '../types';
 
 /**
  * Pre-written WhatsApp messages for reaching customers from the admin panel.
@@ -32,17 +35,32 @@ const productIdOfLastOrder = (c: Customer) => {
 let offer: { code: string; text: string } | null = { code: 'WELCOME100', text: '₹100 off per bat' };
 export const setTemplateOffer = (o: { code: string; text: string } | null) => { offer = o; };
 
+/** The bats on sale now (set by the admin panel), so a message can link to a filled bag */
+let bats: ProductFull[] = [];
+export const setTemplateBats = (products: ProductFull[]) => { bats = products; };
+
+/** Opens the checkout with the bats this buyer was looking at; '' when we can't tell which */
+export const finishOrderLink = (lead: any, pendingOrder?: any): string => {
+    const lines = lead?.cartSummary ? readCartSummary(String(lead.cartSummary), bats) : readBagLines(pendingOrder?.items, bats);
+    const country = lead?.country || pendingOrder?.customerAddress?.country;
+    return lines.length ? bagLink(lines, country === USA_COUNTRY) : '';
+};
+
 export const WA_TEMPLATES: WaTemplate[] = [
     {
         id: 'checkout_recovery',
         label: 'Finish your order',
         suits: c => c.paidOrders === 0 && (!!c.lead || c.unfinishedCheckouts > 0),
         build: c => {
-            const cart = c.lead?.cartSummary || c.orders.find(o => o.status === 'pending')?.items?.map((i: any) => i.productName).join(', ') || 'your bat';
+            const pending = c.orders.find(o => o.status === 'pending');
+            const cart = c.lead?.cartSummary || pending?.items?.map((i: any) => i.productName).join(', ') || 'your bat';
+            const link = finishOrderLink(c.lead, pending);
             return `Hi ${firstName(c.name)}! This is Wular Sports 🏏\n\n` +
                 `I noticed you were checking out ${cart} but the order didn't go through. ` +
-                `Can I help with anything — size, delivery time, or payment? ` +
-                `You can also order directly here on WhatsApp.`;
+                `Can I help with anything — size, delivery time, or payment?\n\n` +
+                (link
+                    ? `Your order is still ready. Tap here to finish it:\n${link}\n\nOr just order here on WhatsApp.`
+                    : `You can also order directly here on WhatsApp.`);
         },
     },
     {

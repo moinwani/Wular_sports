@@ -13,12 +13,13 @@ export const PrivacyPolicyView: FC = () => (
         <div className="container">
             <h1 className="section-title">Privacy Policy</h1>
             <div className="policy-content">
-                <p><strong>Effective Date:</strong> 17/07/2025</p>
+                <p><strong>Effective Date:</strong> 25/12/2026</p>
                 <p>At Wular Sports, your privacy is important to us. This Privacy Policy explains how we collect, use, and protect your personal information when you use our website.</p>
                 <h3>Information We Collect:</h3>
                 <ul>
                     <li>Name, phone number, address, and other order-related information</li>
                     <li>Details you enter on our checkout form are saved securely as you type — including if you don't complete the order — so we can assist you with your purchase and follow up if you had trouble ordering</li>
+                    <li>The checkout details are also kept in your own browser, so they are still there if you leave the page and come back. They are removed after you pay, when you tap &ldquo;Clear&rdquo;, or after 7 days</li>
                     <li>Interactions with our website, such as taps on our WhatsApp buttons and the products you were viewing, along with an anonymous reference code that helps us connect your WhatsApp chat to your enquiry</li>
                     <li>Email addresses submitted for our newsletter or discount offers</li>
                     <li>Product reviews you choose to submit (published only after moderation)</li>
@@ -121,6 +122,7 @@ export const ShippingPolicyView: FC = () => (
                 <p>If your bat arrives damaged, contact us within 3 days of delivery with photos or a video. Our <Link href="/return-policy">return policy</Link> explains what happens next.</p>
                 <h3>Contact:</h3>
                 <p>WhatsApp: <a href="https://wa.me/919320622451">+91 93206 22451</a><br />Email: <a href="mailto:wularsports@gmail.com">wularsports@gmail.com</a></p>
+                <p><small>The city and state filled in from your PIN code at checkout are adapted from the <a href="https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month" rel="nofollow">All India Pincode Directory</a> of the Department of Posts, Government of India, under the <a href="https://www.data.gov.in/Godl" rel="nofollow">Government Open Data License – India</a>.</small></p>
             </div>
         </div>
     </div>

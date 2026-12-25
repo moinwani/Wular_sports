@@ -7,7 +7,7 @@ import { Lightbox } from '../common/Lightbox';
 import { useVisitorRef } from '../../hooks/useVisitorRef';
 import { usaBag } from '../../hooks/useUsaBag';
 import { whatsAppLinkWithRef } from '../../utils/helpers';
-import { productSizes } from '../../lib/catalog';
+import { productSizes, sizeHelp } from '../../lib/catalog';
 import { shortName } from '../../lib/seoContent';
 import { photoAlt } from '../../data/photoAlts';
 import { oaiItemsAdded } from '../../services/openaiPixel';
@@ -140,6 +140,7 @@ export const UsaBuy: FC<{ product: ProductFull }> = ({ product }) => {
                     ))}
                 </fieldset>
             )}
+            {sizeHelp(product) && <p className="size-help">{sizeHelp(product)}</p>}
             {missing && <p className="usa-error" role="alert">Choose a size first</p>}
             <div className="usa-buy-ways">
                 <button type="button" className="btn usa-btn" onClick={buy}>Buy now</button>

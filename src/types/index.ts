@@ -49,6 +49,8 @@ export interface ProductFull {
 export interface CartItem extends ProductFull {
     quantity: number;
     size?: string;
+    /** Put in with "Buy now": buying the same bat in another size replaces it */
+    buyNow?: boolean;
 }
 
 export interface CustomerDetails {

@@ -3,6 +3,7 @@ import { collection, query, orderBy, limit, getDocs, doc, deleteDoc } from 'fire
 import { getFirestoreDb } from '../../services/firebase-firestore';
 import { Icon } from '../common/Icon';
 import { useAdminData } from '../../hooks/useAdminData';
+import { finishOrderLink } from '../../services/whatsappTemplates';
 
 interface Lead {
     id: string;
@@ -74,8 +75,10 @@ export const LeadsManagement: FC = () => {
     const whatsappLink = (lead: Lead): string | null => {
         if (!lead.phone) return null;
         const number = `${lead.countryCode || '+91'}${lead.phone}`.replace(/\D/g, '');
+        const link = finishOrderLink(lead);
         const msg = encodeURIComponent(
-            `Hi${lead.firstName ? ' ' + lead.firstName : ''}! This is Wular Sports 🏏 — noticed you were checking out${lead.cartSummary ? ` our ${lead.cartSummary}` : ' one of our bats'}. Happy to answer any questions or help you complete your order!`
+            `Hi${lead.firstName ? ' ' + lead.firstName : ''}! This is Wular Sports 🏏 — noticed you were checking out${lead.cartSummary ? ` our ${lead.cartSummary}` : ' one of our bats'}. Happy to answer any questions or help you complete your order!` +
+            (link ? `\n\nYour order is still ready. Tap here to finish it:\n${link}` : '')
         );
         return `https://wa.me/${number}?text=${msg}`;
     };

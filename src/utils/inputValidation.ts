@@ -104,6 +104,15 @@ export function isValidName(name: string): boolean {
 }
 
 /**
+ * One "Full name" box → the first and last name that orders, emails and ads
+ * keep apart: "Rahul Kumar Sharma" → "Rahul" and "Kumar Sharma"
+ */
+export function splitFullName(fullName: string): { firstName: string; lastName: string } {
+  const [firstName = '', ...rest] = fullName.trim().split(/\s+/);
+  return { firstName, lastName: rest.join(' ') };
+}
+
+/**
  * Validate address (alphanumeric with common address characters)
  */
 export function isValidAddress(address: string): boolean {

@@ -3,15 +3,22 @@
  * (/checkout, rupees) and the US checkout (/usa/checkout, dollars).
  */
 
+let razorpayScript: Promise<boolean> | null = null;
+/**
+ * Razorpay's payment window. The checkouts call this early, while the buyer is
+ * still typing, so the window opens straight away on Pay. Loaded once; after a
+ * failure (weak signal) the next call tries again.
+ */
 export function loadRazorpayScript(): Promise<boolean> {
-    return new Promise((resolve) => {
-        if ((window as any).Razorpay) return resolve(true);
+    if ((window as any).Razorpay) return Promise.resolve(true);
+    razorpayScript ??= new Promise((resolve) => {
         const script = document.createElement('script');
         script.src = 'https://checkout.razorpay.com/v1/checkout.js';
         script.onload = () => resolve(true);
-        script.onerror = () => resolve(false);
+        script.onerror = () => { razorpayScript = null; script.remove(); resolve(false); };
         document.body.appendChild(script);
     });
+    return razorpayScript;
 }
 
 /*

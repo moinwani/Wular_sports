@@ -2,6 +2,7 @@ import { FC, useEffect } from 'react';
 import Link from 'next/link';
 import { SEOHead } from '../components/common/SEOHead';
 import { Breadcrumb } from '../components/common/Breadcrumb';
+import { Icon } from '../components/common/Icon';
 import { UsaBuy, UsaPhotos, UsaPrice, UsaSpecs, UsaWhatsApp } from '../components/usa/UsaBat';
 import { UsaFaq, UsaGuideLinks } from '../components/usa/UsaBlocks';
 import { useCatalog } from '../context/CatalogContext';
@@ -114,6 +115,11 @@ export const UsaBatView: FC<{ product: ProductFull; guides: GuideLink[] }> = ({ 
                     <h1>{name}</h1>
                     <UsaPrice product={product} />
                     <UsaBuy key={product.id} product={product} />
+                    <ul className="checkout-promises">
+                        <li><Icon name="fa-truck-fast" /> Delivered to every US state</li>
+                        <li><Icon name="fa-lock" /> Secure card payment in US dollars</li>
+                        <li><Icon name="fa-undo-alt" /> Defective or damaged bats returnable within 3 days</li>
+                    </ul>
                     <UsaWhatsApp message={usaQuestionMessage(product)} source="usa_bat_page" product={product}>Ask about this bat</UsaWhatsApp>
                     {text.map(t => <p key={t} className="usa-text">{t}</p>)}
                     <UsaSpecs product={product} />

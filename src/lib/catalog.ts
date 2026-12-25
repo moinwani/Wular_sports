@@ -126,6 +126,10 @@ export const productSizes = (p: ProductFull): string[] => {
     return p.category.some(c => ['Hard Tennis', 'Soft Tennis', 'Leather Ball'].includes(c)) ? ['35 inch', '36 inch'] : [];
 };
 
+/** Beside the size choice, for bats that come in both sizes (the same rule as in our size guides) */
+export const sizeHelp = (p: ProductFull): string =>
+    productSizes(p).join() === '35 inch,36 inch' ? 'Up to about 5 ft 7 in tall? Choose 35 inch. Taller? Choose 36 inch.' : '';
+
 /* ───────────── Validation (API routes store only clean data) ───────────── */
 
 class CatalogError extends Error {}

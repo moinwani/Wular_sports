@@ -1,0 +1,40 @@
+import type { ProductFull } from '../types';
+import { productSizes } from './catalog';
+
+/**
+ * Links for "finish your order" messages: they open the checkout with the same
+ * bats in the bag. Many buyers start in the browser inside Instagram or
+ * Facebook, and a WhatsApp link opens another one, where their bag is empty.
+ *
+ * e.g. https://wularsports.com/checkout?bag=legacy-edition:35-inch:1
+ */
+export interface BagLine { product: ProductFull; size: string; quantity: number }
+
+const dashed = (size: string) => size.trim().replace(/\s+/g, '-');
+
+/** Only a bat we still sell, in a size it comes in */
+const toLine = (product: ProductFull | undefined, size: string, quantity: number): BagLine[] => {
+    if (!product || !(quantity >= 1)) return [];
+    const sizes = productSizes(product);
+    const found = sizes.find(s => dashed(s) === dashed(size));
+    if (sizes.length && !found) return [];
+    return [{ product, size: found || '', quantity: Math.min(Math.floor(quantity), 20) }];
+};
+
+export const bagLink = (lines: BagLine[], usa: boolean): string =>
+    `https://wularsports.com${usa ? '/usa' : ''}/checkout?bag=${lines.map(l => `${l.product.id}:${encodeURIComponent(dashed(l.size))}:${l.quantity}`).join(',')}`;
+
+export const readBagLink = (bag: string, products: ProductFull[]): BagLine[] =>
+    bag.split(',').slice(0, 10).flatMap(part => {
+        const [id, size = '', quantity] = part.split(':');
+        return toLine(products.find(p => p.id === id), size, Number(quantity));
+    });
+
+/** The bats in an order we have on file */
+export const readBagLines = (items: unknown, products: ProductFull[]): BagLine[] =>
+    (Array.isArray(items) ? items : []).flatMap(i => toLine(products.find(p => p.id === i?.productId), String(i?.size || ''), Number(i?.quantity)));
+
+/** The bats in the line a lead is saved with: "Legacy Edition 1.0 — … (35 inch) x1, …" */
+export const readCartSummary = (summary: string, products: ProductFull[]): BagLine[] =>
+    [...summary.matchAll(/(.+?)(?: \(([^()]+)\))? x(\d+)(?:, |$)/g)].flatMap(([, name, size = '', quantity]) =>
+        toLine(products.find(p => p.name === name), size, Number(quantity)));

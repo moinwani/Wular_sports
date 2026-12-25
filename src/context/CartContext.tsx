@@ -5,11 +5,18 @@ import { useCatalog } from './CatalogContext';
 
 interface CartContextType {
     cart: CartItem[];
+    /** false until the saved cart has been read, so "your cart is empty" is never shown too early */
+    ready: boolean;
     cartItemCount: number;
     isCartOpen: boolean;
     openCart: () => void;
     closeCart: () => void;
     addToCart: (product: ProductFull, size: string | null, quantity?: number) => void;
+    /**
+     * "Buy now": puts exactly this many in the cart. Going back from the checkout and tapping it
+     * again doesn't double the order, and choosing the other size swaps the bat.
+     */
+    buyNow: (product: ProductFull, size: string | null, quantity?: number) => void;
     removeFromCart: (id: string, size?: string) => void;
     updateQuantity: (id: string, quantity: number, size?: string) => void;
     clearCart: () => void;
@@ -25,14 +32,17 @@ export function CartProvider({ children }: { children: ReactNode }) {
     const [cart, setCart] = useState<CartItem[]>([]);
     const [isCartOpen, setIsCartOpen] = useState(false);
 
+    const [ready, setReady] = useState(false);
+
     useEffect(() => {
         const saved = cartStorage.load();
         if (saved.length > 0) setCart(saved);
+        setReady(true);
     }, []);
 
     useEffect(() => {
-        cartStorage.save(cart);
-    }, [cart]);
+        if (ready) cartStorage.save(cart);
+    }, [cart, ready]);
 
     // Keep prices, names and photos in the cart up to date with the live
     // catalog (e.g. after a price change in the admin panel). The server
@@ -66,45 +76,37 @@ export function CartProvider({ children }: { children: ReactNode }) {
         if (gone.length) setUnavailable(prev => [...new Set([...prev, ...gone])]);
     }, [products, loaded, live, cart]);
 
+    const isLine = (item: CartItem, id: string, size?: string | null) =>
+        item.id === id && (item.size || 'default') === (size || 'default');
+
     const addToCart = (product: ProductFull, size: string | null, quantity = 1) => {
-        setCart(prev => {
-            const sizeKey = size || 'default';
-            const existing = prev.find(item => item.id === product.id && (item.size || 'default') === sizeKey);
-            if (existing) {
-                return prev.map(item =>
-                    item.id === product.id && (item.size || 'default') === sizeKey
-                        ? { ...item, quantity: item.quantity + quantity }
-                        : item
-                );
-            }
-            return [...prev, { ...product, size: size || undefined, quantity }];
-        });
+        setCart(prev => prev.some(item => isLine(item, product.id, size))
+            ? prev.map(item => (isLine(item, product.id, size) ? { ...item, quantity: item.quantity + quantity, buyNow: false } : item))
+            : [...prev, { ...product, size: size || undefined, quantity }]);
         setIsCartOpen(true);
     };
 
-    const removeFromCart = (id: string, size?: string) => {
-        const sizeKey = size || 'default';
-        setCart(prev => prev.filter(item => !(item.id === id && (item.size || 'default') === sizeKey)));
-    };
+    const buyNow = (product: ProductFull, size: string | null, quantity = 1) =>
+        setCart(prev => [
+            ...prev.filter(item => !isLine(item, product.id, size) && !(item.id === product.id && item.buyNow)),
+            { ...product, size: size || undefined, quantity, buyNow: true },
+        ]);
 
-    const updateQuantity = (id: string, quantity: number, size?: string) => {
-        const sizeKey = size || 'default';
-        setCart(prev => prev.map(item =>
-            item.id === id && (item.size || 'default') === sizeKey
-                ? { ...item, quantity: Math.max(1, quantity) }
-                : item
-        ));
-    };
+    const removeFromCart = (id: string, size?: string) =>
+        setCart(prev => prev.filter(item => !isLine(item, id, size)));
+
+    const updateQuantity = (id: string, quantity: number, size?: string) =>
+        setCart(prev => prev.map(item => (isLine(item, id, size) ? { ...item, quantity: Math.max(1, quantity) } : item)));
 
     const cartItemCount = cart.reduce((acc, item) => acc + item.quantity, 0);
     const cartTotal = cart.reduce((acc, item) => acc + item.price * item.quantity, 0);
 
     return (
         <CartContext.Provider value={{
-            cart, cartItemCount, isCartOpen,
+            cart, ready, cartItemCount, isCartOpen,
             openCart: () => setIsCartOpen(true),
             closeCart: () => setIsCartOpen(false),
-            addToCart, removeFromCart, updateQuantity,
+            addToCart, buyNow, removeFromCart, updateQuantity,
             clearCart: () => setCart([]),
             cartTotal,
             unavailable,

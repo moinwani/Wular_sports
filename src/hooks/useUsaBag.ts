@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import type { BagLine } from '../lib/bagLink';
 
 /**
  * The bag for the US shop: kept apart from the Indian cart, so prices in
@@ -37,6 +38,10 @@ export const usaBag = {
     /** "Buy now" on a bat already in the bag keeps the quantity as it is */
     add: (id: string, size: string) => {
         if (!read().some(l => l.id === id && l.size === size)) write([...read(), { id, size, quantity: 1 }]);
+    },
+    /** From a link in a message we sent (lib/bagLink). A bag already started here is left as it is */
+    fill: (bats: BagLine[]) => {
+        if (!read().length) write(bats.map(b => ({ id: b.product.id, size: b.size, quantity: b.quantity })));
     },
     update: (index: number, change: Partial<Pick<UsaBagLine, 'size' | 'quantity'>>) =>
         write(read().map((l, i) => (i === index ? { ...l, ...change } : l))),

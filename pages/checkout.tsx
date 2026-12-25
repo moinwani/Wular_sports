@@ -11,10 +11,12 @@ export default function CheckoutPage() {
         <CheckoutView
             cart={cart}
             total={cartTotal}
-            onPlaceOrder={(orderDetails: any) => {
-                clearCart();
+            onPlaceOrder={async (orderDetails: any) => {
+                // The saved copy first; the one on screen once the next page is up, so a
+                // buyer who has just paid never sees "Your cart is empty"
                 cartStorage.clear();
-                router.push(`/order-success?id=${orderDetails.id || ''}`);
+                await router.push(`/order-success?id=${orderDetails.id || ''}`);
+                clearCart();
             }}
         />
     );

@@ -6,11 +6,13 @@ import { SEOHead } from '../components/common/SEOHead';
 import { Icon } from '../components/common/Icon';
 import { UsaWhatsApp } from '../components/usa/UsaBat';
 import { useCatalog } from '../context/CatalogContext';
+import { USA_CHECKOUT_FORM_KEY, clearSavedForm, useSavedForm } from '../hooks/useSavedForm';
 import { usaBag, useUsaBag } from '../hooks/useUsaBag';
+import { readBagLink } from '../lib/bagLink';
 import { productSizes } from '../lib/catalog';
 import { shortName } from '../lib/seoContent';
 import { getAttribution } from '../utils/attributionCapture';
-import { validateFormData } from '../utils/inputValidation';
+import { splitFullName, validateFormData } from '../utils/inputValidation';
 import { oaiCheckoutStarted, oaiOrderCreated } from '../services/openaiPixel';
 import {
     PendingPayment, USA_PENDING_KEY, clearPending, fetchOrderStatus, loadPending, loadRazorpayScript, orderToken, savePending, verifyPayment,
@@ -23,12 +25,11 @@ import {
 /** Google Ads conversion action "Purchase" (same one as the Indian checkout) */
 const GOOGLE_ADS_PURCHASE = 'AW-18597608223/oZd5CKnq38AdEJ_2g6RF';
 
-const EMPTY_FORM = { firstName: '', lastName: '', email: '', phone: '', address: '', apartment: '', city: '', state: '', zip: '' };
+const EMPTY_FORM = { name: '', email: '', phone: '', address: '', apartment: '', city: '', state: '', zip: '' };
 type Form = typeof EMPTY_FORM;
 
 const FIELDS: { name: keyof Form; label: string; autoComplete: string; type?: string; inputMode?: 'numeric' | 'email' | 'tel'; half?: boolean; optional?: boolean }[] = [
-    { name: 'firstName', label: 'First name', autoComplete: 'given-name', half: true },
-    { name: 'lastName', label: 'Last name', autoComplete: 'family-name', half: true },
+    { name: 'name', label: 'Full name', autoComplete: 'name' },
     { name: 'email', label: 'Email', autoComplete: 'email', type: 'email', inputMode: 'email' },
     { name: 'phone', label: 'US phone number', autoComplete: 'tel', type: 'tel', inputMode: 'tel' },
     { name: 'address', label: 'Street address', autoComplete: 'address-line1' },
@@ -38,6 +39,10 @@ const FIELDS: { name: keyof Form; label: string; autoComplete: string; type?: st
     { name: 'zip', label: 'ZIP code', autoComplete: 'postal-code', inputMode: 'numeric', half: true },
 ];
 
+/** The form the way the order API and our lead list want it: first and last name apart */
+const toCustomer = ({ name, phone, ...rest }: Form) => ({ ...splitFullName(name), ...rest, phone: usPhone(phone) });
+type Customer = ReturnType<typeof toCustomer>;
+
 /** The US checkout: prices, delivery and payment all in dollars */
 export const UsaCheckoutView: FC = () => {
     const router = useRouter();
@@ -45,11 +50,35 @@ export const UsaCheckoutView: FC = () => {
     const { products, loaded, refresh } = useCatalog();
     useEffect(() => { refresh(); }, [refresh]);
 
-    // The bag lives in the browser, so the first (server) render can't know it
-    const [ready, setReady] = useState(false);
-    useEffect(() => { setReady(true); }, []);
-
     const [form, setForm] = useState<Form>(EMPTY_FORM);
+    // Someone who went back to look at the bat, or reloaded, finds their details still here
+    const saved = useSavedForm(USA_CHECKOUT_FORM_KEY, EMPTY_FORM, form, setForm);
+
+    // A "finish your order" link from us (see lib/bagLink) fills an empty bag
+    const [bagFromLink, setBagFromLink] = useState('');
+    useEffect(() => {
+        const bag = new URLSearchParams(window.location.search).get('bag');
+        if (!bag) return;
+        setBagFromLink(bag);
+        // The bat list didn't arrive (weak signal): don't keep the buyer waiting on it
+        const timer = setTimeout(() => setBagFromLink(''), 12000);
+        return () => clearTimeout(timer);
+    }, []);
+    useEffect(() => {
+        if (!bagFromLink || !(lines.length || loaded)) return;
+        usaBag.fill(readBagLink(bagFromLink, products));
+        setBagFromLink('');
+        router.replace('/usa/checkout', undefined, { shallow: true });
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [bagFromLink, loaded]);
+
+    // The bag lives in the browser, so the first (server) render can't know it
+    const ready = !saved.loading && !(bagFromLink && !lines.length);
+
+    // Get the card window ready while the buyer is still typing, so it opens at once on Pay
+    const hasStarted = !!(form.name || form.email || form.phone);
+    useEffect(() => { if (hasStarted) loadRazorpayScript(); }, [hasStarted]);
+
     const [errors, setErrors] = useState<Record<string, string>>({});
     const [message, setMessage] = useState('');
     const [busy, setBusy] = useState(false);
@@ -96,9 +125,9 @@ export const UsaCheckoutView: FC = () => {
     useEffect(() => {
         if (busy || !order || !(usPhone(form.phone).length >= 10 || /@.+\./.test(form.email))) return;
         const timer = setTimeout(() => {
-            const { apartment, ...rest } = form;
+            const { apartment, ...rest } = toCustomer(form);
             import('../services/leads').then(({ saveCheckoutLead }) => saveCheckoutLead(
-                { ...rest, phone: usPhone(form.phone), address: [form.address, apartment].filter(Boolean).join(', '), countryCode: '+1', country: USA_COUNTRY },
+                { ...rest, address: [form.address, apartment].filter(Boolean).join(', '), countryCode: '+1', country: USA_COUNTRY },
                 bag.map(l => ({ ...l.product!, size: l.size, quantity: l.quantity })),
                 order.total,
             )).catch(() => { /* best-effort */ });
@@ -117,6 +146,7 @@ export const UsaCheckoutView: FC = () => {
         if (finished.current) return;
         finished.current = true;
         clearPending(USA_PENDING_KEY);
+        clearSavedForm(USA_CHECKOUT_FORM_KEY);
         import('../services/leads').then(({ markLeadConverted }) => markLeadConverted()).catch(() => { /* best-effort */ });
         if (paidOrder) {
             window.dataLayer?.push({
@@ -132,7 +162,7 @@ export const UsaCheckoutView: FC = () => {
         usaBag.clear();
     };
 
-    const openCardWindow = (pending: PendingPayment, buyer: Form, current: UsaOrder) => {
+    const openCardWindow = (pending: PendingPayment, buyer: Customer, current: UsaOrder) => {
         paid.current = false;
         const rzp = new (window as any).Razorpay({
             key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
@@ -176,11 +206,14 @@ export const UsaCheckoutView: FC = () => {
     const submit = async (e: FormEvent) => {
         e.preventDefault();
         if (!order) { setMessage('error' in priced ? priced.error : ''); return; }
-        const checked = validateFormData({ ...form, phone: usPhone(form.phone) }, USA_ADDRESS_SCHEMA);
+        const checked = validateFormData(toCustomer(form), USA_ADDRESS_SCHEMA);
         if (!checked.valid) {
-            setErrors(Object.fromEntries(Object.keys(checked.errors).map(f => [f, USA_FIELD_HELP[f] || 'Please check this'])));
+            // Both parts of the name are in one box
+            const wrong: Record<string, string> = Object.fromEntries(Object.keys(checked.errors).map(f =>
+                [/^(first|last)Name$/.test(f) ? 'name' : f, USA_FIELD_HELP[f] || 'Please check this']));
+            setErrors(wrong);
             setMessage('');
-            const first = FIELDS.find(f => checked.errors[f.name]);
+            const first = FIELDS.find(f => wrong[f.name]);
             if (first) document.getElementById(`usa-${first.name}`)?.focus();
             return;
         }
@@ -191,7 +224,7 @@ export const UsaCheckoutView: FC = () => {
         setBusy(true);
 
         try {
-            const buyer = { ...EMPTY_FORM, ...checked.sanitized } as Form;
+            const buyer = { ...toCustomer(EMPTY_FORM), ...checked.sanitized } as Customer;
             const items = order.items.map(i => ({ id: i.productId, size: i.size, quantity: i.quantity }));
             if (!(await loadRazorpayScript())) { stop('The payment window did not load. Check your connection and try again.'); return; }
 
@@ -256,7 +289,7 @@ export const UsaCheckoutView: FC = () => {
 
     // The whole order for WhatsApp, with whatever has been typed so far
     const sendTo = [
-        `${form.firstName} ${form.lastName}`, [form.address, form.apartment].filter(Boolean).join(', '),
+        form.name, [form.address, form.apartment].filter(Boolean).join(', '),
         [form.city, `${form.state} ${form.zip}`.trim()].filter(Boolean).join(', '), form.email, form.phone,
     ].map(l => l.trim()).filter(Boolean);
     const orderMessage = order ? [
@@ -307,7 +340,11 @@ export const UsaCheckoutView: FC = () => {
 
                     <section className="usa-section" aria-label="Delivery address">
                         <h2>Where should we send it?</h2>
-                        <p className="usa-note">We save these details as you type, so we can help if something goes wrong with your order. Ordering on WhatsApp? You can skip this and tell us in the chat.</p>
+                        <p className="usa-note">
+                            {saved.restored && hasStarted
+                                ? <>Welcome back. We kept what you typed on this device. <button type="button" onClick={saved.clear} disabled={busy}>Clear</button></>
+                                : 'We save these details as you type, so we can help if something goes wrong with your order. Ordering on WhatsApp? You can skip this and tell us in the chat.'}
+                        </p>
                         <div className="usa-fields">
                             {FIELDS.map(f => {
                                 const common = {

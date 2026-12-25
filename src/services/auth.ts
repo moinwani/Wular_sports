@@ -33,7 +33,7 @@ if (typeof window !== 'undefined') {
 }
 
 /**
- * Sign in with Google using an ID Token (from One Tap)
+ * Sign in with Google using an ID Token (from the "Sign in with Google" button)
  */
 export const signInWithGoogle = async (idToken: string): Promise<User> => {
     try {

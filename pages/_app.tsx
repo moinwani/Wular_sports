@@ -9,7 +9,6 @@ import { Header } from '../src/components/common/Header';
 import { Footer } from '../src/components/common/Footer';
 import { Toast } from '../src/components/common/Toast';
 import { captureAttribution } from '../src/utils/attributionCapture';
-import { startGoogleOneTap } from '../src/services/googleIdentity';
 import { CatalogProvider } from '../src/context/CatalogContext';
 import '../index.css';
 import { oaiPageViewed } from '../src/services/openaiPixel';
@@ -31,40 +30,12 @@ const ExitIntentPopup = dynamic(() => import('../src/components/common/ExitInten
 function AppShell({ Component, pageProps }: AppProps) {
     const router = useRouter();
     const { cart, cartTotal, isCartOpen, openCart, closeCart, addToCart, removeFromCart, updateQuantity } = useCart();
-    const { toast, showToast, clearToast } = useToast();
+    const { toast, clearToast } = useToast();
     const atCheckout = router.pathname === '/checkout' || router.pathname === '/usa/checkout';
     const usa = isUsaPath(router.pathname);
 
     // _document sets this for the first page; moving between the two shops changes it
     useEffect(() => { document.documentElement.lang = usa ? 'en-US' : 'en'; }, [usa]);
-
-    // Google One Tap ("Continue as …") — 4 seconds after the page has loaded, so
-    // it never competes with the page itself. Not on checkout (it would cover the
-    // form) or admin (it has its own sign-in). Firebase loads only if they tap it.
-    // Signing in only pre-fills checkout: it does NOT subscribe anyone to emails
-    // (the privacy policy promises newsletters only to people who opt in).
-    useEffect(() => {
-        const excluded = () => /^\/(checkout|usa\/checkout|admin)/.test(window.location.pathname);
-        if (excluded()) return;
-
-        const handleCredential = async (credential: string) => {
-            try {
-                const { signInWithGoogle } = await import('../src/services/auth');
-                const user = await signInWithGoogle(credential);
-                showToast(`Welcome, ${user.displayName || 'friend'}! Your details will be ready at checkout.`, 'success');
-            } catch { /* silent */ }
-        };
-
-        let timer: ReturnType<typeof setTimeout> | undefined;
-        // Checked again when it fires: the visitor may have reached checkout by then
-        const begin = () => { timer = setTimeout(() => { if (!excluded()) startGoogleOneTap(handleCredential); }, 4000); };
-        if (document.readyState === 'complete') begin();
-        else window.addEventListener('load', begin, { once: true });
-        return () => {
-            window.removeEventListener('load', begin);
-            clearTimeout(timer);
-        };
-    }, []);
 
     useEffect(() => {
         captureAttribution();

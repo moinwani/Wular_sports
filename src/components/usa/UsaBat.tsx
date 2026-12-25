@@ -98,7 +98,7 @@ export const UsaPhotos: FC<{ product: ProductFull; sizes: string; priority?: boo
                 <div className="usa-thumbs">
                     {photos.map((src, i) => (
                         <button type="button" key={src} onClick={() => go(i)} aria-label={`Photo ${i + 1}`} aria-current={i === at}>
-                            <Image src={src} alt="" width={128} height={128} sizes="64px" loading="lazy" />
+                            <Image src={src} alt={photoAlt(src, `${name}, photo ${i + 1}`)} width={128} height={128} sizes="64px" loading="lazy" />
                         </button>
                     ))}
                 </div>
@@ -183,7 +183,7 @@ export const UsaPick: FC<{ product: ProductFull; note?: string }> = ({ product, 
     const href = `${USA_PATH}/${product.id}`;
     return (
         <li className="usa-pick">
-            <Link href={href} tabIndex={-1} aria-hidden="true"><Image src={usaPhotos(product)[0]} alt="" width={256} height={320} sizes="112px" /></Link>
+            <Link href={href} tabIndex={-1} aria-hidden="true"><Image src={usaPhotos(product)[0]} alt={photoAlt(usaPhotos(product)[0], shortName(product))} width={256} height={320} sizes="112px" /></Link>
             <div>
                 <h3><Link href={href}>{shortName(product)}</Link></h3>
                 {note && <p>{note}</p>}

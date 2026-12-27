@@ -13,10 +13,11 @@ export const blogsBuyA: BlogPost[] = [
         description: 'The best cricket bat for 2027 depends on your ball. Clear picks for leather ball, hard tennis and soft tennis, with Kashmir willow picks by budget.',
         category: 'Buying Guides',
         ...WHEN,
+        modifiedAt: '2026-12-27',
         readTime: '8 min read',
         image: `${IMG}/legacy-2.0/photo_6078080698049826304_w.jpg`,
-        content: `<p>The best cricket bat for 2027 is the one built for the ball you actually play with. For leather ball cricket on a budget under ₹5,000, buy a top-grade Kashmir willow bat of about 1150–1250 g with straight grains and a cane handle. For hard tennis ball cricket, buy a hard-pressed Kashmir willow bat of 950–1100 g with 46–52 mm edges and a scoop. For soft tennis and tape ball, buy a lighter bat of 820–950 g.</p>
-<p>Our picks at the time of writing (December 2026): the <a href="/product/legacy-edition">Legacy Edition 1.0</a> (₹2,799) for most hard tennis players, the <a href="/product/knight-edition-kashmiri-willow-hard-tennis-bat">Knight Edition</a> (₹3,999) for regular tournament players, the <a href="/product/ak-47-honeycomb">AK-47 Edition</a> (₹1,999) for soft tennis and tape ball, and our <a href="/product/standard-leather-bat">Leather Cricket Bat</a> (₹4,799) for leather ball cricket. We make these bats in Srinagar, so we are not neutral; the checklists work for any maker's bat.</p>
+        content: `<p>The best cricket bat for 2027 is the one built for the ball you actually play with. For leather ball cricket at school, academy or club level, buy a top-grade Kashmir willow bat of about 1150–1250 g with straight grains and a cane handle. For hard tennis ball cricket, buy a hard-pressed Kashmir willow bat of 950–1100 g with 46–52 mm edges and a scoop. For soft tennis and tape ball, buy a lighter bat of 820–950 g.</p>
+<p>Our picks at the time of writing (December 2026): the <a href="/product/legacy-edition">Legacy Edition 1.0</a> (₹2,799) for most hard tennis players, the <a href="/product/knight-edition-kashmiri-willow-hard-tennis-bat">Knight Edition</a> (₹3,999) for regular tournament players, the <a href="/product/ak-47-honeycomb">AK-47 Edition</a> (₹1,999) for soft tennis and tape ball, and our <a href="/product/standard-leather-bat">Leather Cricket Bat</a> (₹6,200) for leather ball cricket. We make these bats in Srinagar, so we are not neutral; the checklists work for any maker's bat.</p>
 <h2>Best cricket bat for 2027 at a glance</h2>
 <table>
 <thead><tr><th>Bat</th><th>Best for</th><th>Weight</th><th>Edges</th><th>Back / scoop</th><th>Price (Dec 2026)</th></tr></thead>
@@ -26,7 +27,7 @@ export const blogsBuyA: BlogPost[] = [
 <tr><td><a href="/product/bahubali-edition">Bahubali Edition</a></td><td>Hard tennis power hitters who like weight</td><td>950–1100 g</td><td>46–52 mm</td><td>Scooped back</td><td>₹2,999</td></tr>
 <tr><td><a href="/product/legacy-edition-2.0">Legacy Edition 2.0</a></td><td>Hard tennis, heavy balls, thick edges</td><td>980–1100 g</td><td>48–52 mm</td><td>Ramp scoop</td><td>₹3,499</td></tr>
 <tr><td><a href="/product/knight-edition-kashmiri-willow-hard-tennis-bat">Knight Edition</a></td><td>Regular hard tennis tournament players</td><td>950–1050 g</td><td>About 50 mm</td><td>Mughal-arch scoop, drilled back</td><td>₹3,999</td></tr>
-<tr><td><a href="/product/standard-leather-bat">Leather Cricket Bat</a></td><td>Leather ball: school, academy and club cricket</td><td>1150–1250 g</td><td>—</td><td>Full profile, no scoop</td><td>₹4,799</td></tr>
+<tr><td><a href="/product/standard-leather-bat">Leather Cricket Bat</a></td><td>Leather ball: school, academy and club cricket</td><td>1150–1250 g</td><td>—</td><td>Full profile, no scoop</td><td>₹6,200</td></tr>
 </tbody>
 </table>
 <p>All six are made from naturally seasoned Kashmir willow, knocked-in and oiled before dispatch, and shipped free across India with a bat cover, toe guard and extra grip. If none of them fits, the <a href="/#customize">custom bat builder</a> lets you choose the weight band, finish, handle and length yourself.</p>
@@ -39,9 +40,9 @@ export const blogsBuyA: BlogPost[] = [
 </ul>
 <p>A light soft tennis bat can crack against a hard tennis ball or a leather ball, and a leather ball bat feels slow with a light tennis ball, so two formats usually means two bats. Our guide to <a href="/blog/hard-tennis-vs-soft-tennis-vs-tape-ball-bat-guide">hard tennis vs soft tennis vs tape ball bats</a> explains the differences, and <a href="/blog/tennis-bat-vs-leather-bat-difference">tennis bat vs leather bat</a> covers whether one can stand in for the other.</p>
 <h2>Best cricket bat for leather ball cricket</h2>
-<p>For most school, academy and club cricketers in India, the best value leather ball bat is a top-grade Kashmir willow bat. Under ₹5,000, English willow bats are usually the lowest grades, with uneven grains and visible blemishes, while the same money buys Kashmir willow from the top of its range. Look for straight, evenly spaced grains, a full profile, a cane handle and a face that is knocked in before you face a new ball.</p>
-<p><strong>Our pick:</strong> the <a href="/product/standard-leather-bat">Leather Cricket Bat</a>, made from Grade A+ Kashmir willow with 5–12 clear grains, 1150–1250 g, a full profile, in 35 or 36 inch, at ₹4,799 at the time of writing. If you want a heavier bat (the builder offers up to 1300–1400 g) or your name engraved, build a custom leather bat instead.</p>
-<p><strong>Be honest with yourself about English willow.</strong> If you play senior league or district cricket on good pitches with good-quality balls, and you can afford one of the better grades, an English willow bat is lighter for its size and usually gives more ping off the middle. We do not make English willow bats, so our <a href="/blog/best-leather-cricket-bat-2027">best leather ball cricket bat guide for 2027</a> explains what to check in one. For the tighter budget, see <a href="/blog/best-leather-cricket-bat-under-5000-india">best leather cricket bat under ₹5,000</a>.</p>
+<p>For most school, academy and club cricketers in India, the best value leather ball bat is a top-grade Kashmir willow bat. For the same money, English willow bats are usually the lowest grades, with uneven grains and visible blemishes. Look for straight, evenly spaced grains, a full profile, a cane handle and a face that is knocked in before you face a new ball.</p>
+<p><strong>Our pick:</strong> the <a href="/product/standard-leather-bat">Leather Cricket Bat</a>, made from Grade A+ Kashmir willow with 5–12 clear grains, 1150–1250 g, a full profile, in 35 or 36 inch, at ₹6,200 at the time of writing. If you want a heavier bat (the builder offers up to 1300–1400 g) or your name engraved, build a custom leather bat instead.</p>
+<p><strong>Be honest with yourself about English willow.</strong> If you play senior league or district cricket on good pitches with good-quality balls, and you can afford one of the better grades, an English willow bat is lighter for its size and usually gives more ping off the middle. We do not make English willow bats, so our <a href="/blog/best-leather-cricket-bat-2027">best leather ball cricket bat guide for 2027</a> explains what to check in one. For a tighter budget, see <a href="/blog/best-leather-cricket-bat-under-5000-india">best leather cricket bat under ₹5,000</a>.</p>
 <p>One rule change to know: from 1 October 2026, laminated (Type D) bats are allowed in open-age recreational cricket under the MCC Laws. Whether one is worth buying is a separate question, covered in <a href="/blog/laminated-vs-solid-willow-bat-2027">laminated vs solid willow bats</a>.</p>
 <h2>Best cricket bat for hard tennis ball cricket</h2>
 <p>A good hard tennis bat is made of hard-pressed Kashmir willow, weighs 950–1100 g, has 46–52 mm edges, uses a scoop so the weight sits where you want it, and has a cane handle. Under ₹2,000 most bats are not pressed hard enough for a heavy ball; from about ₹2,500 you can get a properly made one.</p>
@@ -63,8 +64,8 @@ export const blogsBuyA: BlogPost[] = [
 <tr><td>₹1,000–₹2,000</td><td>Entry-level Kashmir willow soft tennis and tape ball bats; weight and edges often not stated</td><td><a href="/product/ak-47-honeycomb">AK-47 Edition</a></td></tr>
 <tr><td>₹2,000–₹3,000</td><td>The first properly hard-pressed hard tennis bats, with thick edges and cane handles</td><td><a href="/product/legacy-edition">Legacy Edition 1.0</a> or <a href="/product/bahubali-edition">Bahubali Edition</a></td></tr>
 <tr><td>₹3,000–₹4,500</td><td>Longer-seasoned, selected willow, firmer pressing and better handles for tournament play</td><td><a href="/product/legacy-edition-2.0">Legacy Edition 2.0</a> or <a href="/product/knight-edition-kashmiri-willow-hard-tennis-bat">Knight Edition</a></td></tr>
-<tr><td>₹3,500–₹5,000 (leather ball)</td><td>Top-grade Kashmir willow leather ball bats with clear grains, often knocked in</td><td><a href="/product/standard-leather-bat">Leather Cricket Bat</a></td></tr>
-<tr><td>Above ₹5,000</td><td>Entry-grade English willow starts here and rises steeply; also special editions and big-name stickers</td><td>We do not make English willow bats</td></tr>
+<tr><td>₹3,500–₹5,000 (leather ball)</td><td>Good Kashmir willow leather ball bats with clear grains, often knocked in</td><td>None at this price; see <a href="/blog/best-leather-cricket-bat-under-5000-india">what to look for</a></td></tr>
+<tr><td>Above ₹5,000</td><td>The best Kashmir willow leather ball bats. Entry-grade English willow also starts here and rises steeply; so do special editions and big-name stickers</td><td><a href="/product/standard-leather-bat">Leather Cricket Bat</a>; we do not make English willow bats</td></tr>
 </tbody>
 </table>
 <p>These bands describe the Indian market at the time of writing and are a guide, not a rule. If your budget is tight, read <a href="/blog/best-cricket-bat-under-2000">best cricket bat under ₹2,000</a>; for every tennis bat price point, see <a href="/blog/tennis-cricket-bat-price-india">tennis cricket bat price in India</a>.</p>
@@ -93,11 +94,11 @@ export const blogsBuyA: BlogPost[] = [
 <li><strong>Hard tennis, power hitters:</strong> <a href="/product/bahubali-edition">Bahubali Edition</a>, ₹2,999.</li>
 <li><strong>Hard tennis, heavy balls:</strong> <a href="/product/legacy-edition-2.0">Legacy Edition 2.0</a>, ₹3,499.</li>
 <li><strong>Hard tennis, tournament players:</strong> <a href="/product/knight-edition-kashmiri-willow-hard-tennis-bat">Knight Edition</a>, ₹3,999.</li>
-<li><strong>Leather ball:</strong> <a href="/product/standard-leather-bat">Leather Cricket Bat</a>, ₹4,799.</li>
+<li><strong>Leather ball:</strong> <a href="/product/standard-leather-bat">Leather Cricket Bat</a>, ₹6,200.</li>
 </ul>
 <p>Prices are as listed at the time of writing, December 2026. Every bat ships free across India, is dispatched within 24 hours (India Post usually takes 6–7 business days) and has a 6-month handle warranty. You can pay online or choose cash on delivery with a ₹500 booking per bat. Compare every model on the <a href="/comparison">comparison page</a>. Not sure which fits? Send us your ball type, height and budget on <a href="https://wa.me/919320622451">WhatsApp</a> and we will suggest one.</p>`,
         faq: [
-            { question: "Which is the best cricket bat to buy in 2027?", answer: "The best cricket bat is the one built for the ball you play. For leather ball under ₹5,000, choose a top-grade Kashmir willow bat; for hard tennis, a hard-pressed Kashmir willow bat of 950–1100 g; for soft tennis and tape ball, a light bat of 820–950 g." },
+            { question: "Which is the best cricket bat to buy in 2027?", answer: "The best cricket bat is the one built for the ball you play. For leather ball at school or club level, choose a top-grade Kashmir willow bat; for hard tennis, a hard-pressed Kashmir willow bat of 950–1100 g; for soft tennis and tape ball, a light bat of 820–950 g." },
             { question: "Is Kashmir willow or English willow better?", answer: "English willow is lighter and more responsive and is the usual choice at higher levels of leather ball cricket, but its better grades cost much more. Kashmir willow is denser and far cheaper, which makes it the standard choice for tennis ball cricket and good value for school and club leather ball cricket." },
             { question: "Can I use one cricket bat for leather ball and tennis ball?", answer: "It is not a good idea. A tennis bat is usually scooped and built for a lighter ball, so a leather ball can crack it, and a leather ball bat feels slow with a tennis ball. If you play both regularly, use two bats." },
             { question: "What is the best cricket bat under ₹3,000?", answer: "For hard tennis, look for hard-pressed Kashmir willow with 46–52 mm edges and a cane handle; our picks are the Legacy Edition 1.0 (₹2,799) and the Bahubali Edition (₹2,999). For soft tennis and tape ball, the AK-47 Edition (₹1,999) is enough." },
@@ -293,12 +294,13 @@ export const blogsBuyA: BlogPost[] = [
         id: 'best-leather-cricket-bat-2027',
         title: 'Best Leather Ball Cricket Bat for 2027: What to Buy at Each Budget',
         seoTitle: 'Best Leather Cricket Bat 2027: Buy by Budget',
-        description: 'The best leather cricket bat for 2027 at each budget: top-grade Kashmir willow under ₹5,000, when English willow is worth it, and what to check in any bat.',
+        description: 'The best leather cricket bat for 2027 at each budget: when top-grade Kashmir willow is enough, when English willow is worth it, and what to check in any bat.',
         category: 'Buying Guides',
         ...WHEN,
+        modifiedAt: '2026-12-27',
         readTime: '8 min read',
         image: `${IMG}/leather-bat/IMG_3629.JPG`,
-        content: `<p>The best leather ball cricket bat for 2027 depends on your level and your budget. Under ₹5,000, buy a top-grade Kashmir willow bat with straight grains, a weight of about 1150–1250 g, a full profile, a cane handle and a knocked-in face. Our pick at that budget is our <a href="/product/standard-leather-bat">Leather Cricket Bat</a> (₹4,799 at the time of writing, December 2026). English willow starts to make sense when you play regular senior cricket with good balls and can afford one of its better grades; a bottom-grade English willow bat at Kashmir willow money is usually the weaker buy.</p>
+        content: `<p>The best leather ball cricket bat for 2027 depends on your level and your budget. For school, academy and club cricket, buy a top-grade Kashmir willow bat with straight grains, a weight of about 1150–1250 g, a full profile, a cane handle and a knocked-in face. Our pick is our own <a href="/product/standard-leather-bat">Leather Cricket Bat</a> (₹6,200 at the time of writing, December 2026). English willow starts to make sense when you play regular senior cricket with good balls and can afford one of its better grades; a bottom-grade English willow bat at Kashmir willow money is usually the weaker buy.</p>
 <p>A note before you read: we make one leather ball bat and no English willow bats, so the English willow advice here is general and the picks are our own. Use the checklists to judge any bat.</p>
 <h2>Best leather cricket bat at each budget</h2>
 <table>
@@ -306,8 +308,8 @@ export const blogsBuyA: BlogPost[] = [
 <tbody>
 <tr><td>Under ₹2,000</td><td>Lower-grade Kashmir willow or poplar, basic handle, rarely knocked in</td><td>Occasional nets, trying the game</td><td>None at this price</td></tr>
 <tr><td>₹2,000–₹3,500</td><td>Mid-grade Kashmir willow; a cane handle on the better ones</td><td>School and academy players</td><td>None at this price</td></tr>
-<tr><td>₹3,500–₹5,000</td><td>Top-grade Kashmir willow with clear grains, well pressed, often knocked in</td><td>Club, league and serious academy cricket</td><td><a href="/product/standard-leather-bat">Leather Cricket Bat</a> or a <a href="/#customize">custom leather bat</a></td></tr>
-<tr><td>Above ₹5,000</td><td>Entry-grade English willow begins; the lowest grades have blemishes and uneven grains</td><td>Players moving up, ideally into better grades</td><td>We do not sell English willow</td></tr>
+<tr><td>₹3,500–₹5,000</td><td>Good Kashmir willow with clear grains, well pressed, often knocked in</td><td>Club, league and serious academy cricket</td><td>None at this price</td></tr>
+<tr><td>Above ₹5,000</td><td>The best Kashmir willow. Entry-grade English willow also begins here; its lowest grades have blemishes and uneven grains</td><td>Regular club and league players</td><td><a href="/product/standard-leather-bat">Leather Cricket Bat</a>; we do not sell English willow</td></tr>
 <tr><td>Several times that</td><td>Better-grade English willow: straighter grains, fewer marks, lighter for its size</td><td>Senior league, district and higher-level players</td><td>We do not sell English willow</td></tr>
 </tbody>
 </table>
@@ -315,18 +317,18 @@ export const blogsBuyA: BlogPost[] = [
 <table>
 <thead><tr><th>Bat</th><th>Best for</th><th>Weight</th><th>Profile</th><th>Willow</th><th>Price (Dec 2026)</th></tr></thead>
 <tbody>
-<tr><td><a href="/product/standard-leather-bat">Leather Cricket Bat</a></td><td>School, academy and club cricket</td><td>1150–1250 g</td><td>Full profile, no scoop</td><td>Grade A+ Kashmir willow, 5–12 clear grains</td><td>₹4,799</td></tr>
+<tr><td><a href="/product/standard-leather-bat">Leather Cricket Bat</a></td><td>School, academy and club cricket</td><td>1150–1250 g</td><td>Full profile, no scoop</td><td>Grade A+ Kashmir willow, 5–12 clear grains</td><td>₹6,200</td></tr>
 <tr><td><a href="/#customize">Custom leather bat</a></td><td>A heavier bat, or your name engraved</td><td>1100–1200 g, 1200–1300 g or 1300–1400 g</td><td>Ask us</td><td>Kashmir willow</td><td>Ask on WhatsApp</td></tr>
 </tbody>
 </table>
-<h2>Under ₹5,000: why Kashmir willow is the right buy (and its limits)</h2>
+<h2>Under ₹7,000: why Kashmir willow is the right buy (and its limits)</h2>
 <p>At this budget, you are choosing between the best of Kashmir willow and the worst of English willow. The Kashmir willow bat usually wins for most players:</p>
 <ul>
 <li><strong>You get the top of its range.</strong> Clear grains, careful pressing and proper finishing, instead of the leftovers of a more expensive wood.</li>
 <li><strong>It is dense and tough.</strong> It usually copes well with older, rougher practice balls in nets.</li>
 <li><strong>It is affordable to replace.</strong> School and academy players can grow into a bat without a big loss.</li>
 </ul>
-<p>Be clear about the limits too. Kashmir willow is heavier for the same size and gives less spring off the middle than good English willow. At the higher levels of the game, players use English willow. If you are already playing at that level, read the next section. Our <a href="/blog/best-leather-cricket-bat-under-5000-india">best leather cricket bat under ₹5,000</a> goes deeper on this budget, and the <a href="/blog/kashmir-willow-leather-bat-buying-guide">Kashmir willow leather bat buying guide</a> explains each check.</p>
+<p>Be clear about the limits too. Kashmir willow is heavier for the same size and gives less spring off the middle than good English willow. At the higher levels of the game, players use English willow. If you are already playing at that level, read the next section. Our <a href="/blog/best-leather-cricket-bat-under-5000-india">best leather cricket bat under ₹5,000</a> covers a tighter budget, and the <a href="/blog/kashmir-willow-leather-bat-buying-guide">Kashmir willow leather bat buying guide</a> explains each check.</p>
 <h2>When does English willow make sense?</h2>
 <p>English willow is softer, lighter and more fibrous. Once it has been knocked in, it compresses at impact and gives the ball more ping, and a maker can give it a bigger profile for the same weight. That is why it is the usual choice in higher-level leather ball cricket. It is worth the money when most of these are true:</p>
 <ol>
@@ -358,16 +360,16 @@ export const blogsBuyA: BlogPost[] = [
 <p>From 1 October 2026, laminated (Type D) bats are allowed in open-age recreational cricket under the MCC Laws. A laminated bat is not one solid piece of willow, which can make it cheaper to produce. The construction is still new to most players, so long-term feel and durability are less proven than solid willow, and your league's playing conditions may still matter. If a laminated bat costs about the same as a solid top-grade Kashmir willow bat, the solid bat is the safer choice for now. Our <a href="/blog/laminated-vs-solid-willow-bat-2027">laminated vs solid willow guide</a> covers the details.</p>
 <h2>Which one should you buy?</h2>
 <ul>
-<li><strong>School, academy or club cricket on a budget under ₹5,000:</strong> our <a href="/product/standard-leather-bat">Leather Cricket Bat</a>, ₹4,799, Grade A+ Kashmir willow, 1150–1250 g, 35 or 36 inch.</li>
+<li><strong>School, academy or club cricket:</strong> our <a href="/product/standard-leather-bat">Leather Cricket Bat</a>, ₹6,200, Grade A+ Kashmir willow, 1150–1250 g, 35 or 36 inch.</li>
 <li><strong>You want a heavier bat or your name engraved:</strong> a <a href="/#customize">custom leather bat</a>; ask us the price on WhatsApp.</li>
 <li><strong>Senior league or district cricket, with the budget for a better grade:</strong> a good English willow bat from a maker who answers the checklist above. We do not make one.</li>
 <li><strong>You play tennis ball cricket too:</strong> buy a separate tennis bat; see our <a href="/blog/best-cricket-bat-2027">best cricket bat guide for 2027</a>.</li>
 </ul>
 <p>Prices are as listed at the time of writing, December 2026; you can see the bat on our <a href="/leather-cricket-bats">leather cricket bats</a> page. It ships free across India with a bat cover, toe guard and extra grip, is dispatched within 24 hours, and has a 6-month handle warranty. Returns are for defective bats reported within 3 days of delivery; see our <a href="/return-policy">return policy</a>. For help with weight or grains, message us on <a href="https://wa.me/919320622451">WhatsApp</a>.</p>`,
         faq: [
-            { question: "Which is the best leather cricket bat for 2027?", answer: "Under ₹5,000, a top-grade Kashmir willow bat with straight grains, about 1150–1250 g, a full profile and a knocked-in face. For senior league or district cricket with a bigger budget, a better grade of English willow." },
+            { question: "Which is the best leather cricket bat for 2027?", answer: "For school, academy and club cricket, a top-grade Kashmir willow bat with straight grains, about 1150–1250 g, a full profile and a knocked-in face. For senior league or district cricket with a bigger budget, a better grade of English willow." },
             { question: "Is Kashmir willow good for leather ball cricket?", answer: "Yes, for school, academy and most club cricket. It is denser and heavier for its size than English willow and gives a little less spring, but top-grade Kashmir willow is far better value than bottom-grade English willow." },
-            { question: "How much should I spend on an English willow bat?", answer: "Enough to get one of the better grades. The lowest grades often cost about the same as top Kashmir willow but have blemishes and uneven grains; under ₹5,000, top-grade Kashmir willow is usually the better bat." },
+            { question: "How much should I spend on an English willow bat?", answer: "Enough to get one of the better grades. The lowest grades often cost about the same as top Kashmir willow but have blemishes and uneven grains; under ₹7,000, top-grade Kashmir willow is usually the better bat." },
             { question: "Does a new leather bat need knocking in?", answer: "Yes. A leather ball bat needs a hardened face before it meets a new ball. Our leather bat arrives knocked-in and oiled, but play a few net sessions with older balls before using it against a new ball in a match." },
             { question: "Are laminated cricket bats legal in 2027?", answer: "Under the MCC Laws, laminated (Type D) bats are allowed in open-age recreational cricket from 1 October 2026. Check your league’s playing conditions before you buy one." },
         ],

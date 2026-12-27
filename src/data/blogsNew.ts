@@ -377,7 +377,7 @@ export const blogsNew: BlogPost[] = [
 <table>
 <thead><tr><th>Feature</th><th>Legacy 1.0</th><th>Legacy 2.0</th><th>Bahubali</th><th>AK-47</th><th>Leather</th></tr></thead>
 <tbody>
-<tr><td><strong>Price</strong></td><td>₹2,799 (MRP ₹4,000)</td><td>₹3,499 (MRP ₹4,600)</td><td>₹2,999 (MRP ₹4,500)</td><td>₹1,999 (MRP ₹3,000)</td><td>₹4,799 (MRP ₹6,500)</td></tr>
+<tr><td><strong>Price</strong></td><td>₹2,799 (MRP ₹4,000)</td><td>₹3,499 (MRP ₹4,600)</td><td>₹2,999 (MRP ₹4,500)</td><td>₹1,999 (MRP ₹3,000)</td><td>₹6,200 (MRP ₹6,500)</td></tr>
 <tr><td><strong>Willow</strong></td><td>Grade A Kashmir</td><td>Premium 3-yr seasoned Kashmir</td><td>Kashmir ~1yr seasoned</td><td>Soft tennis</td><td>Grade A+</td></tr>
 <tr><td><strong>Weight</strong></td><td>950–1050g</td><td>980–1100g</td><td>950–1100g</td><td>820–950g</td><td>1150–1250g</td></tr>
 <tr><td><strong>Edges</strong></td><td>48–52mm</td><td>48–52mm</td><td>46–52mm</td><td>40–45mm</td><td>—</td></tr>

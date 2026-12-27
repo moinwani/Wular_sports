@@ -87,7 +87,7 @@ export const blogsDepthE: BlogPost[] = [
 <tr><td><a href="/product/legacy-edition">Legacy Edition 1.0</a></td><td>Grade A Kashmir willow, hard-pressed</td><td>950–1050 g, 48–52 mm edges, scoop with drilled shoulders</td><td>₹2,799</td></tr>
 <tr><td><a href="/product/legacy-edition-2.0">Legacy Edition 2.0</a></td><td>Premium Kashmir willow, naturally seasoned 3 years, hard-pressed</td><td>980–1100 g, 48–52 mm edges, ramp scoop</td><td>₹3,499</td></tr>
 <tr><td><a href="/product/knight-edition-kashmiri-willow-hard-tennis-bat">Knight Edition</a></td><td>Top 3% of the willow clefts we source, hard-pressed five times</td><td>950–1050 g, edges about 50 mm, Mughal-arch scoop with drilled back</td><td>₹3,999</td></tr>
-<tr><td><a href="/product/standard-leather-bat">Leather Cricket Bat</a></td><td>Grade A+ Kashmir willow, 5–12 clear grains</td><td>1150–1250 g, full profile for the leather ball</td><td>₹4,799</td></tr>
+<tr><td><a href="/product/standard-leather-bat">Leather Cricket Bat</a></td><td>Grade A+ Kashmir willow, 5–12 clear grains</td><td>1150–1250 g, full profile for the leather ball</td><td>₹6,200</td></tr>
 </tbody>
 </table>
 <p>"Grade A", "Grade A+", "premium" and "top 3%" are our own grading of the willow we buy. They are not an outside certificate. If you want to know more about a particular bat before you buy, ask us on WhatsApp. Every bat is handcrafted in our Srinagar workshop, knocked-in and oiled before dispatch, and covered by a 6-month handle warranty.</p>
@@ -169,7 +169,7 @@ export const blogsDepthE: BlogPost[] = [
 <ul>
 <li><a href="/product/legacy-edition-2.0">Legacy Edition 2.0</a> (₹3,499): premium Kashmir willow naturally seasoned for 3 years, hard-pressed, for hard tennis and heavy balls.</li>
 <li><a href="/product/bahubali-edition">Bahubali Edition</a> (₹2,999): Kashmir willow seasoned for about a year, hard-pressed, for hard tennis.</li>
-<li><a href="/product/standard-leather-bat">Leather Cricket Bat</a> (₹4,799): Grade A+ Kashmir willow with 5–12 clear grains, for leather ball cricket.</li>
+<li><a href="/product/standard-leather-bat">Leather Cricket Bat</a> (₹6,200): Grade A+ Kashmir willow with 5–12 clear grains, for leather ball cricket.</li>
 </ul>
 <p>Want to see how we work? Read <a href="/blog/behind-the-craft-wular-sports-srinagar">behind the craft in our Srinagar workshop</a>, or ask us anything about the wood on <a href="https://wa.me/919320622451">WhatsApp (+91 93206 22451)</a>.</p>`,
         faq: [
@@ -240,7 +240,7 @@ export const blogsDepthE: BlogPost[] = [
 <tr><td>Light tennis ball or tape ball</td><td>Neither: the <a href="/product/ak-47-honeycomb">AK-47 Edition</a> (₹1,999)</td><td>820–950 g with a honeycomb scoop; both Legacy bats are heavier than this ball needs</td></tr>
 <tr><td>Standard heavy tennis ball in local tournaments</td><td>Legacy 1.0</td><td>Thick edges and a hard-pressed face at a lower price, with a quicker pickup</td></tr>
 <tr><td>The heaviest tennis balls</td><td>Legacy 2.0</td><td>Up to 1100 g of three-year seasoned, hard-pressed willow</td></tr>
-<tr><td>Leather ball</td><td>Neither: the <a href="/product/standard-leather-bat">Leather Cricket Bat</a> (₹4,799)</td><td>Tennis bats are not built for a leather ball</td></tr>
+<tr><td>Leather ball</td><td>Neither: the <a href="/product/standard-leather-bat">Leather Cricket Bat</a> (₹6,200)</td><td>Tennis bats are not built for a leather ball</td></tr>
 </tbody>
 </table>
 <p>Not sure how heavy your tournament ball is? Our <a href="/blog/hard-tennis-ball-weight-guide-130g-140g">guide to hard tennis ball weights</a> and our page on the <a href="/blog/best-bat-for-vicky-ball-heavy-tennis-ball">best bat for heavy tennis balls</a> will help.</p>
@@ -540,7 +540,7 @@ export const blogsDepthE: BlogPost[] = [
 <ul>
 <li><a href="/product/legacy-edition">Legacy Edition 1.0</a> (₹2,799): Grade A Kashmir willow, hard-pressed, for hard tennis balls.</li>
 <li><a href="/product/knight-edition-kashmiri-willow-hard-tennis-bat">Knight Edition</a> (₹3,999): the top 3% of the willow clefts we source, hard-pressed five times.</li>
-<li><a href="/product/standard-leather-bat">Leather Cricket Bat</a> (₹4,799): Grade A+ Kashmir willow with 5–12 clear grains, for leather ball cricket.</li>
+<li><a href="/product/standard-leather-bat">Leather Cricket Bat</a> (₹6,200): Grade A+ Kashmir willow with 5–12 clear grains, for leather ball cricket.</li>
 </ul>
 <p>Read more <a href="/about">about us</a>, or see <a href="/blog/behind-the-craft-wular-sports-srinagar">how we make bats in Srinagar</a>. Questions about where or how a bat is made? Ask us on <a href="https://wa.me/919320622451">WhatsApp (+91 93206 22451)</a>.</p>`,
         faq: [

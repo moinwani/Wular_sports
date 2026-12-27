@@ -265,7 +265,7 @@ const PRODUCT_GUIDES: Record<string, string[]> = {
     'legacy-edition': ['legacy-1-0-vs-legacy-2-0-hard-tennis-bat', 'best-kashmiri-willow-cricket-bat-under-3000', 'best-hard-tennis-bat-under-3000', 'best-hard-tennis-bat', 'best-kashmir-willow-bat', 'how-to-choose-hard-tennis-bat-weight-scoop-edge'],
     'bahubali-edition': ['bahubali-edition-hard-tennis-bat-guide', 'heavy-hard-tennis-bat-guide', 'best-kashmiri-willow-cricket-bat-under-3000', 'best-bat-for-hitting-sixes-tennis-cricket', 'best-hard-tennis-bat-under-3000', 'best-hard-tennis-bat'],
     'ak-47-honeycomb': ['ak-47-edition-honeycomb-scoop-soft-tennis-bat-guide', 'best-soft-tennis-bat-2027', 'soft-tennis-bat-guide-tape-ball-cricket', 'best-cricket-bat-under-2000', 'best-tennis-cricket-bat-2027'],
-    'standard-leather-bat': ['best-leather-cricket-bat-2027', 'kashmir-willow-leather-bat-buying-guide', 'best-leather-cricket-bat-under-5000-india', 'kashmir-willow-grades-explained', 'best-cricket-bat-2027'],
+    'standard-leather-bat': ['best-leather-cricket-bat-2027', 'kashmir-willow-leather-bat-buying-guide', 'cricket-bat-grains-explained', 'kashmir-willow-grades-explained', 'best-cricket-bat-2027'],
 };
 
 /** Bats added later in Admin have no list of their own yet, so they get the general guides */

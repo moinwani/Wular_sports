@@ -408,7 +408,7 @@ export const blogsDepthI: BlogPost[] = [
 <p>Before you order, ask your captain or organiser which ball the league uses and whether it has any rules on bats. Then choose by the ball. Prices are at the time of writing, December 2026, and your bank converts rupees at its own rate.</p>
 <p>For light tennis balls and lightly taped balls, choose a light scooped bat: the <a href="/product/ak-47-honeycomb">AK-47 Edition</a> (₹1,999) weighs 820–950 g and comes in 35 inch only. For heavy tennis balls and heavily taped balls, choose a hard-pressed hard tennis bat of 950–1100 g, such as the <a href="/product/legacy-edition-2.0">Legacy Edition 2.0</a> (₹3,499), which is made for heavy balls. Our guide to <a href="/blog/how-to-make-tape-ball-cricket">tape ball cricket</a> explains how the amount of tape changes the bat you need.</p>
 <p>Pitches matter too. Many local grounds in both countries have synthetic pitches laid over a hard base, and some games are played on bare concrete or indoors. These surfaces are hard on the toe: keep the toe guard on, never tap the bat on the pitch, and see our guide to <a href="/blog/best-bat-for-concrete-matting-cement-pitch">bats for concrete and matting pitches</a>.</p>
-<p>If you play leather ball club cricket, do not use a tennis bat. Club cricket is played under the Laws of Cricket, which limit edges to 40 mm, and our hard tennis bats have edges of 46–52 mm. Our <a href="/product/standard-leather-bat">Leather Cricket Bat</a> (₹4,799) is made for the leather ball; if your club checks bats with a gauge, ask us for its measurements on WhatsApp before you order.</p>
+<p>If you play leather ball club cricket, do not use a tennis bat. Club cricket is played under the Laws of Cricket, which limit edges to 40 mm, and our hard tennis bats have edges of 46–52 mm. Our <a href="/product/standard-leather-bat">Leather Cricket Bat</a> (₹6,200) is made for the leather ball; if your club checks bats with a gauge, ask us for its measurements on WhatsApp before you order.</p>
 <h2>Seasons, heat and cold</h2>
 <ul>
 <li><strong>Order early.</strong> Allow time for transit and a possible biosecurity check (and a few extra days if you order a custom bat), and order well before your first match.</li>
@@ -471,7 +471,7 @@ export const blogsDepthI: BlogPost[] = [
 <li><strong>Heavy tennis ball, all-round batting:</strong> the <a href="/product/legacy-edition">Legacy Edition 1.0</a> (₹2,799), a hard-pressed hard tennis bat of 950–1050 g.</li>
 <li><strong>Heavy balls and big hitting:</strong> the <a href="/product/bahubali-edition">Bahubali Edition</a> (₹2,999), 950–1100 g.</li>
 <li><strong>Heavy or heavily taped balls:</strong> the <a href="/product/legacy-edition-2.0">Legacy Edition 2.0</a> (₹3,499), 980–1100 g, made for hard tennis and heavy balls.</li>
-<li><strong>Leather ball:</strong> the <a href="/product/standard-leather-bat">Leather Cricket Bat</a> (₹4,799), 1150–1250 g. Never use a tennis bat with a leather ball.</li>
+<li><strong>Leather ball:</strong> the <a href="/product/standard-leather-bat">Leather Cricket Bat</a> (₹6,200), 1150–1250 g. Never use a tennis bat with a leather ball.</li>
 </ul>
 <p>Our <a href="/comparison">comparison page</a> puts the Legacy 1.0, Legacy 2.0 and Bahubali side by side if you are choosing between them.</p>
 <h2>Heat: the biggest risk to a bat in the Gulf</h2>

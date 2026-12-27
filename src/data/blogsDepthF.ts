@@ -70,7 +70,7 @@ export const blogsDepthF: BlogPost[] = [
 <li><strong>Poplar</strong>, often sold as "popular willow", is the cheapest and the softest. It is fine for light balls but dents against heavy ones; see <a href="/blog/popular-willow-vs-kashmir-willow-bat">popular willow vs Kashmir willow</a>.</li>
 </ul>
 <p>That gives you two quick sense checks. A full-size "English willow" bat priced like a basic tennis bat is very unlikely to be English willow. A "Kashmir willow" bat priced like a plastic bat may well be poplar; very pale, very light wood with hardly any grain is a common sign. Judge the price you will actually pay against the specs, and ignore the size of the discount from the MRP.</p>
-<p>As a reference point, our own handcrafted Kashmir willow tennis bats cost ₹1,999 to ₹3,999, and our leather ball bat costs ₹4,799, at the time of writing, December 2026. Our <a href="/blog/tennis-cricket-bat-price-india">tennis cricket bat price guide</a> shows what each budget usually buys.</p>
+<p>As a reference point, our own handcrafted Kashmir willow tennis bats cost ₹1,999 to ₹3,999, and our leather ball bat costs ₹6,200, at the time of writing, December 2026. Our <a href="/blog/tennis-cricket-bat-price-india">tennis cricket bat price guide</a> shows what each budget usually buys.</p>
 <h2>Returns and warranty: read the actual wording</h2>
 <p>"Easy returns" and "warranty included" mean little until you read the terms. Look for clear answers to these questions:</p>
 <ul>
@@ -113,7 +113,7 @@ export const blogsDepthF: BlogPost[] = [
 <li><strong>If a seller ignores a genuine complaint,</strong> contact the National Consumer Helpline by calling 1915 or by registering a grievance at consumerhelpline.gov.in.</li>
 </ul>
 <h2>Buying a bat from Wular Sports</h2>
-<p>We make Kashmir willow bats by hand in our Srinagar workshop and sell them on this site. Every bat is knocked-in and oiled before dispatch and comes with a bat cover, a toe guard and an extra grip. Choose by the ball you play with: the <a href="/product/ak-47-honeycomb">AK-47 Edition</a> (₹1,999) for soft tennis and tape ball; the <a href="/product/legacy-edition">Legacy Edition 1.0</a> (₹2,799) up to the <a href="/product/knight-edition-kashmiri-willow-hard-tennis-bat">Knight Edition</a> (₹3,999) for hard tennis; and the <a href="/product/standard-leather-bat">Leather Cricket Bat</a> (₹4,799) for leather ball cricket. Prices are at the time of writing, December 2026. If you have a question, ask us on <a href="https://wa.me/919320622451">WhatsApp</a> before you pay; we would rather answer it first.</p>`,
+<p>We make Kashmir willow bats by hand in our Srinagar workshop and sell them on this site. Every bat is knocked-in and oiled before dispatch and comes with a bat cover, a toe guard and an extra grip. Choose by the ball you play with: the <a href="/product/ak-47-honeycomb">AK-47 Edition</a> (₹1,999) for soft tennis and tape ball; the <a href="/product/legacy-edition">Legacy Edition 1.0</a> (₹2,799) up to the <a href="/product/knight-edition-kashmiri-willow-hard-tennis-bat">Knight Edition</a> (₹3,999) for hard tennis; and the <a href="/product/standard-leather-bat">Leather Cricket Bat</a> (₹6,200) for leather ball cricket. Prices are at the time of writing, December 2026. If you have a question, ask us on <a href="https://wa.me/919320622451">WhatsApp</a> before you pay; we would rather answer it first.</p>`,
         faq: [
             { question: "Is it safe to buy a cricket bat online in India?", answer: "Yes, if you can confirm who the seller is, see real photos and full specs, and read clear return and warranty terms before you pay. Pay through a proper checkout or cash on delivery, and check the bat on the day it arrives." },
             { question: "How can I check that an online bat seller is genuine?", answer: "Look for a business name, a full address and a phone or WhatsApp number that someone answers. If the seller is GST-registered, look up its GSTIN on the GST portal and check that the business name matches." },
@@ -269,7 +269,7 @@ export const blogsDepthF: BlogPost[] = [
 <tr><td>Are buying a prize or a gift</td><td>Knight Edition</td><td>A cushioned cover, a premium spare grip and a ball in the box</td></tr>
 <tr><td>Play with a light tennis ball or a tape ball</td><td>Neither: the AK-47 Edition (₹1,999)</td><td>Both premium bats are heavier than a light ball needs</td></tr>
 <tr><td>Want to spend under ₹3,000</td><td>Legacy Edition 1.0 (₹2,799) or Bahubali Edition (₹2,999)</td><td>Hard-pressed hard tennis bats for less</td></tr>
-<tr><td>Play leather ball cricket</td><td>Neither: the Leather Cricket Bat (₹4,799)</td><td>Tennis bats are not made for a leather ball</td></tr>
+<tr><td>Play leather ball cricket</td><td>Neither: the Leather Cricket Bat (₹6,200)</td><td>Tennis bats are not made for a leather ball</td></tr>
 </tbody>
 </table>
 <h2>What comes in the box?</h2>
@@ -367,7 +367,7 @@ export const blogsDepthF: BlogPost[] = [
 <li><strong>"Left-handers should use an oval handle."</strong> Handle shape is about your hands and the way you play, not the side you bat on.</li>
 </ul>
 <h2>Which Wular bat for a left-hander?</h2>
-<p>The same one we would suggest to a right-hander who plays with your ball and is your height. For soft tennis and tape ball, the <a href="/product/ak-47-honeycomb">AK-47 Edition</a> (₹1,999). For hard tennis, the <a href="/product/legacy-edition">Legacy Edition 1.0</a> (₹2,799) is our all-round pick, and the full range is on our <a href="/hard-tennis-bats">hard tennis bats</a> page. For leather ball cricket, the <a href="/product/standard-leather-bat">Leather Cricket Bat</a> (₹4,799). Prices are at the time of writing, December 2026. Every bat suits left-handers and right-handers alike; if you have a grip or sticker preference, tell us on <a href="https://wa.me/919320622451">WhatsApp</a> before you order.</p>`,
+<p>The same one we would suggest to a right-hander who plays with your ball and is your height. For soft tennis and tape ball, the <a href="/product/ak-47-honeycomb">AK-47 Edition</a> (₹1,999). For hard tennis, the <a href="/product/legacy-edition">Legacy Edition 1.0</a> (₹2,799) is our all-round pick, and the full range is on our <a href="/hard-tennis-bats">hard tennis bats</a> page. For leather ball cricket, the <a href="/product/standard-leather-bat">Leather Cricket Bat</a> (₹6,200). Prices are at the time of writing, December 2026. Every bat suits left-handers and right-handers alike; if you have a grip or sticker preference, tell us on <a href="https://wa.me/919320622451">WhatsApp</a> before you order.</p>`,
         faq: [
             { question: "Is there a left-handed cricket bat?", answer: "No. Standard cricket bats are symmetrical, so left-handed and right-handed batters use the same bats. Only things like stickers, grip preference and wear patterns differ." },
             { question: "Is a cricket bat left or right handed?", answer: "Neither. Both edges are the same thickness, and the spine and the handle run down the middle, so any batter can use any standard bat." },
@@ -445,7 +445,7 @@ export const blogsDepthF: BlogPost[] = [
 <ul>
 <li><strong>Light tennis ball or tape ball:</strong> a light, scooped Kashmir willow soft tennis bat of about 820–950 g, such as our <a href="/product/ak-47-honeycomb">AK-47 Edition</a> (₹1,999). Our <a href="/blog/soft-tennis-bat-guide-tape-ball-cricket">soft tennis bat guide</a> explains what to look for.</li>
 <li><strong>Heavy tennis ball:</strong> a hard-pressed hard tennis bat of about 950–1100 g with thick edges, such as our <a href="/product/legacy-edition">Legacy Edition 1.0</a> (₹2,799).</li>
-<li><strong>Leather ball:</strong> a leather ball bat, such as our <a href="/product/standard-leather-bat">Leather Cricket Bat</a> (₹4,799).</li>
+<li><strong>Leather ball:</strong> a leather ball bat, such as our <a href="/product/standard-leather-bat">Leather Cricket Bat</a> (₹6,200).</li>
 </ul>
 <p>Prices are at the time of writing, December 2026. A new wooden tennis bat needs very little preparation; see <a href="/blog/do-tennis-cricket-bats-need-knocking-in">do tennis bats need knocking in?</a> Oil only bare, unpolished wood, and keep the toe guard on.</p>
 <h2>Getting your first wooden tennis bat</h2>
@@ -537,7 +537,7 @@ export const blogsDepthF: BlogPost[] = [
 <ul>
 <li>Soft tennis and tape ball: the <a href="/product/ak-47-honeycomb">AK-47 Edition</a> (₹1,999), 820–950 g with a honeycomb scoop.</li>
 <li>Hard tennis: the <a href="/product/legacy-edition">Legacy Edition 1.0</a> (₹2,799), the <a href="/product/bahubali-edition">Bahubali Edition</a> (₹2,999), the <a href="/product/legacy-edition-2.0">Legacy Edition 2.0</a> (₹3,499) and the <a href="/product/knight-edition-kashmiri-willow-hard-tennis-bat">Knight Edition</a> (₹3,999).</li>
-<li>Leather ball: the <a href="/product/standard-leather-bat">Leather Cricket Bat</a> (₹4,799), Grade A+ Kashmir willow with a full, non-scoop profile.</li>
+<li>Leather ball: the <a href="/product/standard-leather-bat">Leather Cricket Bat</a> (₹6,200), Grade A+ Kashmir willow with a full, non-scoop profile.</li>
 </ul>
 <p>You can compare the Legacy 1.0, Legacy 2.0 and Bahubali side by side on our <a href="/comparison">comparison page</a>, browse the <a href="/collection">full collection</a>, or tell us your ball and your height on <a href="https://wa.me/919320622451">WhatsApp</a> and we will suggest a bat.</p>`,
         faq: [

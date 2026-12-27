@@ -104,7 +104,7 @@ export const blogsGapA: BlogPost[] = [
 <tr><td><a href="/product/bahubali-edition">Bahubali Edition</a></td><td>Hard tennis</td><td>950–1100 g</td><td>35 or 36 inch</td><td>₹2,999</td></tr>
 <tr><td><a href="/product/legacy-edition-2.0">Legacy Edition 2.0</a></td><td>Hard tennis, heavy balls</td><td>980–1100 g</td><td>35 or 36 inch</td><td>₹3,499</td></tr>
 <tr><td><a href="/product/knight-edition-kashmiri-willow-hard-tennis-bat">Knight Edition</a></td><td>Hard tennis</td><td>950–1050 g</td><td>35 or 36 inch</td><td>₹3,999</td></tr>
-<tr><td><a href="/product/standard-leather-bat">Leather Cricket Bat</a></td><td>Leather ball</td><td>1150–1250 g</td><td>35 or 36 inch</td><td>₹4,799</td></tr>
+<tr><td><a href="/product/standard-leather-bat">Leather Cricket Bat</a></td><td>Leather ball</td><td>1150–1250 g</td><td>35 or 36 inch</td><td>₹6,200</td></tr>
 <tr><td><a href="/#customize">Custom tennis bat</a></td><td>Your choice</td><td>Single Blade 800–950 g or Double Blade 950–1100 g</td><td>35 or 36 inch</td><td>Build it in the custom builder</td></tr>
 </tbody>
 </table>
@@ -201,7 +201,7 @@ export const blogsGapA: BlogPost[] = [
 <tr><td><a href="/product/bahubali-edition">Bahubali Edition</a></td><td>Is strong and likes a heavier bat</td><td>950–1100 g</td><td>35 or 36 inch</td><td>₹2,999</td></tr>
 <tr><td><a href="/product/legacy-edition">Legacy Edition 1.0</a></td><td>Wants an all-round hard tennis bat</td><td>950–1050 g</td><td>35 or 36 inch</td><td>₹2,799</td></tr>
 <tr><td><a href="/#customize">Custom tennis bat</a></td><td>Plays soft tennis and wants a light 36 inch bat (Single Blade), or wants to choose the handle</td><td>800–950 g or 950–1100 g</td><td>35 or 36 inch</td><td>Build it in the custom builder</td></tr>
-<tr><td><a href="/product/standard-leather-bat">Leather Cricket Bat</a></td><td>Plays leather ball cricket</td><td>1150–1250 g</td><td>35 or 36 inch</td><td>₹4,799</td></tr>
+<tr><td><a href="/product/standard-leather-bat">Leather Cricket Bat</a></td><td>Plays leather ball cricket</td><td>1150–1250 g</td><td>35 or 36 inch</td><td>₹6,200</td></tr>
 </tbody>
 </table>
 <p>One honest note: our light soft tennis bat, the <a href="/product/ak-47-honeycomb">AK-47 Edition</a>, is made in 35 inch only. If you are tall and play with a light ball, the custom Single Blade bat in 36 inch is the better route.</p>
@@ -295,7 +295,7 @@ export const blogsGapA: BlogPost[] = [
 <tr><td><a href="/#customize">Custom tennis bat, Single Blade</a></td><td>A light tennis bat in 35 or 36 inch, with your choice of finish and handle</td><td>800–950 g</td><td>35 or 36 inch</td><td>Build it in the custom builder</td></tr>
 <tr><td><a href="/product/legacy-edition">Legacy Edition 1.0</a></td><td>Stronger teenagers moving up to hard tennis ball</td><td>950–1050 g</td><td>35 or 36 inch</td><td>₹2,799</td></tr>
 <tr><td><a href="/#customize">Custom leather bat</a></td><td>Older teenagers starting leather ball; lightest band 1100–1200 g, optional name engraving</td><td>1100–1200 g band</td><td>Ask us on WhatsApp</td><td>Build it in the custom builder</td></tr>
-<tr><td><a href="/product/standard-leather-bat">Leather Cricket Bat</a></td><td>Strong, older teenagers already playing leather ball</td><td>1150–1250 g</td><td>35 or 36 inch</td><td>₹4,799</td></tr>
+<tr><td><a href="/product/standard-leather-bat">Leather Cricket Bat</a></td><td>Strong, older teenagers already playing leather ball</td><td>1150–1250 g</td><td>35 or 36 inch</td><td>₹6,200</td></tr>
 </tbody>
 </table>
 <p>Our heavier hard tennis bats, the Bahubali Edition and Legacy Edition 2.0, go up to 1100 g. They are usually better left until a player is stronger. Our guide to the <a href="/blog/best-cricket-bat-for-beginners">best cricket bat for beginners</a> has more first-bat advice.</p>
@@ -373,7 +373,7 @@ export const blogsGapA: BlogPost[] = [
 <p>Scoops come in many styles: a ramp scoop, a honeycomb scoop, an arch scoop, a drilled back or drilled shoulders. They change how much wood is removed and where, which changes pickup and balance. Our guides to the <a href="/blog/best-scoop-bat-tennis-cricket">best scoop bat for tennis ball cricket</a> and <a href="/blog/scoop-vs-non-scoop-cricket-bat-guide">scoop vs non-scoop bats</a> explain the differences.</p>
 <p>If a tournament bans scooped bats completely, be aware that every hard tennis and soft tennis bat we make is scooped. That includes the Legacy Edition 2.0, whose ramp scoop removes less wood than most. The only bat in our range without a scoop is our leather ball bat, and it is built for a leather ball, not for a tennis tournament.</p>
 <h2>Playing a leather ball league instead?</h2>
-<p>If your matches are played under the Laws, use a proper leather ball bat. Our <a href="/product/standard-leather-bat">Leather Cricket Bat</a> (₹4,799 at the time of writing, December 2026) is made from Grade A+ Kashmir willow with a full profile and no scoop, and weighs 1150–1250 g. If your league checks bats with a gauge, message us on WhatsApp for its measurements before you buy. Our <a href="/blog/kashmir-willow-leather-bat-buying-guide">Kashmir willow leather bat buying guide</a> covers what else to check.</p>
+<p>If your matches are played under the Laws, use a proper leather ball bat. Our <a href="/product/standard-leather-bat">Leather Cricket Bat</a> (₹6,200 at the time of writing, December 2026) is made from Grade A+ Kashmir willow with a full profile and no scoop, and weighs 1150–1250 g. If your league checks bats with a gauge, message us on WhatsApp for its measurements before you buy. Our <a href="/blog/kashmir-willow-leather-bat-buying-guide">Kashmir willow leather bat buying guide</a> covers what else to check.</p>
 <h2>Which scoop bat for your next tennis ball tournament?</h2>
 <p>All our tennis bats are handcrafted from Kashmir willow in Srinagar, arrive knocked in and oiled, and come with a 6-month handle warranty. Prices are at the time of writing, December 2026, with free delivery across India.</p>
 <table>

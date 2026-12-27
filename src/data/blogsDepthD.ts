@@ -106,7 +106,7 @@ export const blogsDepthD: BlogPost[] = [
 <tr><td>You are not sure yet what you want</td><td>You want a name engraved on a leather bat</td></tr>
 </tbody>
 </table>
-<p>Our ready-made bats, at the time of writing (December 2026): the <a href="/product/ak-47-honeycomb">AK-47 Edition</a> (₹1,999) for soft tennis and tape ball; the <a href="/product/legacy-edition">Legacy Edition 1.0</a> (₹2,799), <a href="/product/bahubali-edition">Bahubali Edition</a> (₹2,999), <a href="/product/legacy-edition-2.0">Legacy Edition 2.0</a> (₹3,499) and <a href="/product/knight-edition-kashmiri-willow-hard-tennis-bat">Knight Edition</a> (₹3,999) for hard tennis; and the Leather Cricket Bat at ₹4,799. Each arrives knocked-in and oiled with a cover, toe guard and extra grip.</p>
+<p>Our ready-made bats, at the time of writing (December 2026): the <a href="/product/ak-47-honeycomb">AK-47 Edition</a> (₹1,999) for soft tennis and tape ball; the <a href="/product/legacy-edition">Legacy Edition 1.0</a> (₹2,799), <a href="/product/bahubali-edition">Bahubali Edition</a> (₹2,999), <a href="/product/legacy-edition-2.0">Legacy Edition 2.0</a> (₹3,499) and <a href="/product/knight-edition-kashmiri-willow-hard-tennis-bat">Knight Edition</a> (₹3,999) for hard tennis; and the Leather Cricket Bat at ₹6,200. Each arrives knocked-in and oiled with a cover, toe guard and extra grip.</p>
 <h2>Custom bats as gifts, and for teams</h2>
 <p>A made-to-order bat makes a personal gift, especially a leather bat with the player’s name engraved. Our <a href="/blog/cricket-bat-gift-guide-personalised">cricket bat gift guide</a> explains how to choose for someone else and when to order. For a team, matching custom bats with the same finish and sticker look smart together; see our guide to <a href="/blog/cricket-bats-for-teams-academies-tournaments">bats for teams, academies and tournaments</a>. For a tennis bat, ask us on WhatsApp what personalisation is possible before you plan around it.</p>
 <h2>Start your custom bat</h2>
@@ -292,7 +292,7 @@ export const blogsDepthD: BlogPost[] = [
 <tr><td>Bahubali Edition</td><td>Hard tennis</td><td>₹2,999</td><td>Power hitters who want up to 1100 g</td></tr>
 <tr><td>Legacy Edition 2.0</td><td>Hard tennis, heavy balls</td><td>₹3,499</td><td>Regular tournament players</td></tr>
 <tr><td>Knight Edition</td><td>Hard tennis</td><td>₹3,999</td><td>Frequent tournament players and prize bats</td></tr>
-<tr><td>Leather Cricket Bat</td><td>Leather ball</td><td>₹4,799</td><td>Club and academy leather ball players</td></tr>
+<tr><td>Leather Cricket Bat</td><td>Leather ball</td><td>₹6,200</td><td>Club and academy leather ball players</td></tr>
 </tbody>
 </table>
 <h2>Mistakes to avoid when buying for a team</h2>

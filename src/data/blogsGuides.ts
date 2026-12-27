@@ -285,26 +285,26 @@ export const blogsGuides: BlogPost[] = [
         id: 'best-leather-cricket-bat-under-5000-india',
         title: 'Best Leather Cricket Bat Under ₹5,000 in India: What to Look For',
         seoTitle: 'Best Leather Cricket Bat Under ₹5,000',
-        description: 'How to choose the best leather cricket bat under ₹5,000 in India: why Kashmir willow wins at this price, what to check, and what our leather bat offers.',
+        description: 'How to choose the best leather cricket bat under ₹5,000 in India: why Kashmir willow wins at this price, what to check, and when to spend a little more.',
         category: 'Buying Guides',
         ...WHEN,
-        modifiedAt: '2026-11-26',
+        modifiedAt: '2026-12-27',
         readTime: '6 min read',
         image: `${IMG}/leather-bat/IMG_3479.JPG`,
-        content: `<p>Under ₹5,000, the best leather cricket bat you can buy in India is a top-grade Kashmir willow bat. At this price, English willow bats are the lowest grades with visible flaws, while the same money buys Kashmir willow from the top of its range. Look for a clean face with straight grains, a weight of 1150–1250 grams, a cane handle, and a bat that arrives knocked-in and oiled.</p>
+        content: `<p>Under ₹5,000, the best leather cricket bat you can buy in India is a well-made Kashmir willow bat. At this price, English willow bats are the lowest grades with visible flaws, while the same money buys much better wood in Kashmir willow. Look for a clean face with straight grains, a weight of 1150–1250 grams, a cane handle, and a bat that arrives knocked-in and oiled.</p>
 <h2>What can ₹5,000 buy in a leather ball bat?</h2>
 <table>
 <thead><tr><th>Budget</th><th>What you usually get</th><th>Suitable for</th></tr></thead>
 <tbody>
 <tr><td>Under ₹2,000</td><td>Lower-grade Kashmir willow, basic handle, often not knocked-in</td><td>Beginners, occasional net sessions</td></tr>
 <tr><td>₹2,000–₹3,500</td><td>Mid-grade Kashmir willow with a cane handle</td><td>School and academy players</td></tr>
-<tr><td>₹3,500–₹5,000</td><td>Top-grade Kashmir willow with clear grains, well pressed and prepared</td><td>Club, league and serious academy cricket</td></tr>
-<tr><td>Above ₹5,000</td><td>Entry-grade English willow begins here and rises steeply</td><td>Players moving into higher-level cricket</td></tr>
+<tr><td>₹3,500–₹5,000</td><td>Good Kashmir willow with clear grains, well pressed and prepared</td><td>Club, league and serious academy cricket</td></tr>
+<tr><td>Above ₹5,000</td><td>The best Kashmir willow; entry-grade English willow also begins here and rises steeply</td><td>Regular club and league players, and those moving into higher-level cricket</td></tr>
 </tbody>
 </table>
-<p>These bands are a general guide to the Indian market in late 2026, and prices move with the season. The point is that ₹3,500–₹5,000 is where Kashmir willow is at its best.</p>
+<p>These bands are a general guide to the Indian market in late 2026, and prices move with the season. The point is that at ₹3,500–₹5,000 your money goes much further in Kashmir willow than in English willow.</p>
 <h2>Kashmir willow or English willow at this price?</h2>
-<p>Choose Kashmir willow. A good Kashmir willow bat and a bottom-grade English willow bat can cost about the same, but they are not equal. The English willow bat at this level usually has uneven grains, knots or discoloured wood, and it is still softer and shorter-lived. The Kashmir willow bat is harder, lasts longer, and is made from the best cut of its own wood. English willow starts to be worth the money only when you can afford its better grades. See our comparison of <a href="/blog/kashmir-willow-vs-english-willow-tennis-ball-cricket">Kashmir willow vs English willow</a>.</p>
+<p>Choose Kashmir willow. A good Kashmir willow bat and a bottom-grade English willow bat can cost about the same, but they are not equal. The English willow bat at this level usually has uneven grains, knots or discoloured wood, and it is still softer and shorter-lived. The Kashmir willow bat is harder, lasts longer, and is made from a cleaner piece of wood. English willow starts to be worth the money only when you can afford its better grades. See our comparison of <a href="/blog/kashmir-willow-vs-english-willow-tennis-ball-cricket">Kashmir willow vs English willow</a>.</p>
 <h2>What should you check before buying?</h2>
 <ul>
 <li><strong>Grains.</strong> Look for 5 to 12 grains that run straight down a clean face. Straightness and even spacing matter more than the count.</li>
@@ -317,7 +317,7 @@ export const blogsGuides: BlogPost[] = [
 </ul>
 <p>Our <a href="/blog/kashmir-willow-leather-bat-buying-guide">Kashmir willow leather bat buying guide</a> covers each point in more detail.</p>
 <h2>The Wular Sports leather cricket bat</h2>
-<p>We make one leather ball bat, and it is built for exactly this budget. At the time of writing (November 2026) it is priced under ₹5,000 with free delivery; the current price is always on the <a href="/product/standard-leather-bat">Leather Cricket Bat</a> page.</p>
+<p>We make one leather ball bat. It costs ₹6,200 with free delivery (December 2026), so it is above this budget. If you can stretch by about ₹1,200, this is what you get. The current price is always on the <a href="/product/standard-leather-bat">Leather Cricket Bat</a> page.</p>
 <table>
 <thead><tr><th>Feature</th><th>Detail</th></tr></thead>
 <tbody>
@@ -355,8 +355,8 @@ export const blogsGuides: BlogPost[] = [
 <li><strong>Skipping knocking-in.</strong> An unprepared bat can crack in its first match against a new ball.</li>
 </ul>`,
         faq: [
-            { question: 'Which is the best leather cricket bat under ₹5,000?', answer: 'A top-grade Kashmir willow bat with straight grains on a clean face, a weight of 1150–1250 grams, a cane handle, and knocked-in and oiled before delivery. At this price Kashmir willow gives better wood than entry-grade English willow.' },
-            { question: 'Can I get an English willow bat under ₹5,000?', answer: 'Sometimes, but it will be the lowest grade, often with knots, uneven grains or discoloured wood. A top-grade Kashmir willow bat at the same price is harder and lasts longer.' },
+            { question: 'Which is the best leather cricket bat under ₹5,000?', answer: 'A well-made Kashmir willow bat with straight grains on a clean face, a weight of 1150–1250 grams, a cane handle, and knocked-in and oiled before delivery. At this price Kashmir willow gives better wood than entry-grade English willow. Our own leather ball bat costs ₹6,200, so it is above this budget.' },
+            { question: 'Can I get an English willow bat under ₹5,000?', answer: 'Sometimes, but it will be the lowest grade, often with knots, uneven grains or discoloured wood. A good Kashmir willow bat at the same price is harder and lasts longer.' },
             { question: 'Is a Kashmir willow bat good for leather ball matches?', answer: 'Yes. Kashmir willow is fully suitable for club, school, academy and league leather ball cricket, and it is tougher than English willow.' },
             { question: 'What weight should a leather ball bat be?', answer: 'Most adults use 1150–1250 grams. Pick the bat whose pickup feels comfortable for a long innings rather than choosing by the number alone.' },
         ],

@@ -725,7 +725,7 @@ export const blogsDepthH: BlogPost[] = [
 <tr><td><a href="/product/bahubali-edition">Bahubali Edition</a></td><td>Scooped back</td><td>46–52 mm</td><td>4.4 in</td><td>₹2,999</td></tr>
 <tr><td><a href="/product/legacy-edition-2.0">Legacy Edition 2.0</a></td><td>Ramp scoop</td><td>48–52 mm</td><td>4.5 in</td><td>₹3,499</td></tr>
 <tr><td><a href="/product/knight-edition-kashmiri-willow-hard-tennis-bat">Knight Edition</a></td><td>Mughal-arch scoop, drilled back</td><td>About 50 mm</td><td>—</td><td>₹3,999</td></tr>
-<tr><td><a href="/product/standard-leather-bat">Leather Cricket Bat</a></td><td>Full profile, no scoop</td><td>—</td><td>—</td><td>₹4,799</td></tr>
+<tr><td><a href="/product/standard-leather-bat">Leather Cricket Bat</a></td><td>Full profile, no scoop</td><td>—</td><td>—</td><td>₹6,200</td></tr>
 </tbody>
 </table>
 <p>Want to know more about any part of a bat before you order? Ask us on <a href="https://wa.me/919320622451">WhatsApp (+91 93206 22451)</a>.</p>`,

@@ -815,7 +815,7 @@ export const blogs: BlogPost[] = [
             },
             {
                 question: "Can I get a leather ball bat under ₹3000?",
-                answer: "We do not make one under ₹3,000. Our Kashmir willow leather ball bat costs ₹4,799 at the time of writing. Do not use a tennis bat against a leather ball: it is not made for that impact and can crack."
+                answer: "We do not make one under ₹3,000. Our Kashmir willow leather ball bat costs ₹6,200 at the time of writing. Do not use a tennis bat against a leather ball: it is not made for that impact and can crack."
             }
         ]
     },

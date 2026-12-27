@@ -8,7 +8,7 @@ CEO: Moin Wani (since 1 January 2025), a cricketer from Lal Bazaar, Srinagar, wh
 
 - **Hard tennis bats:** Knight Edition (₹3,999), Legacy Edition 1.0 (₹2,799), Legacy Edition 2.0 (₹3,499), Bahubali Edition (₹2,999)
 - **Soft tennis bats:** AK-47 Honeycomb Scoop (₹1,999)
-- **Leather ball bats:** Leather Cricket Bat Grade A+ (₹4,799)
+- **Leather ball bats:** Leather Cricket Bat Grade A+ (₹6,200)
 
 ## Key facts
 

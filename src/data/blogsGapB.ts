@@ -13,6 +13,7 @@ export const blogsGapB: BlogPost[] = [
         description: 'Can you buy a cricket bat with cash on delivery in India? How COD works, the ₹500 booking, the 5% fee and the real cost for our Kashmir willow bats.',
         category: 'Buying Guides',
         ...WHEN,
+        modifiedAt: '2026-12-27',
         readTime: '8 min read',
         image: `${IMG}/legacy-1.0/photo_6078080698049826392_w.jpg`,
         content: `<p>Yes, you can buy a cricket bat with cash on delivery (COD) in India, but read the checkout carefully first: many online sellers now ask for a small booking amount upfront and add a COD fee on the balance. At Wular Sports, where we make handcrafted Kashmir willow bats in Srinagar, you pay ₹500 per bat online to book the order, then pay the rest at the door plus a 5% COD fee on that balance. For a ₹2,799 bat, that means ₹500 now and ₹2,414 at the door: ₹2,914 in total, or ₹2,799 if you pay the full amount online.</p>
@@ -26,10 +27,10 @@ export const blogsGapB: BlogPost[] = [
 <tr><td><a href="/product/bahubali-edition">Bahubali Edition</a></td><td>₹2,999</td><td>₹500</td><td>₹2,499</td><td>₹125</td><td>₹2,624</td><td>₹3,124</td></tr>
 <tr><td><a href="/product/legacy-edition-2.0">Legacy Edition 2.0</a></td><td>₹3,499</td><td>₹500</td><td>₹2,999</td><td>₹150</td><td>₹3,149</td><td>₹3,649</td></tr>
 <tr><td><a href="/product/knight-edition-kashmiri-willow-hard-tennis-bat">Knight Edition</a></td><td>₹3,999</td><td>₹500</td><td>₹3,499</td><td>₹175</td><td>₹3,674</td><td>₹4,174</td></tr>
-<tr><td><a href="/product/standard-leather-bat">Leather Cricket Bat</a></td><td>₹4,799</td><td>₹500</td><td>₹4,299</td><td>₹215</td><td>₹4,514</td><td>₹5,014</td></tr>
+<tr><td><a href="/product/standard-leather-bat">Leather Cricket Bat</a></td><td>₹6,200</td><td>₹500</td><td>₹5,700</td><td>₹285</td><td>₹5,985</td><td>₹6,485</td></tr>
 </tbody>
 </table>
-<p>Paying the full price online removes the COD fee, so you save between ₹75 and ₹215 depending on the bat. Our <a href="/blog/tennis-cricket-bat-price-india">tennis cricket bat price guide</a> explains what each budget usually buys.</p>
+<p>Paying the full price online removes the COD fee, so you save between ₹75 and ₹285 depending on the bat. Our <a href="/blog/tennis-cricket-bat-price-india">tennis cricket bat price guide</a> explains what each budget usually buys.</p>
 <h2>How does cash on delivery work, step by step?</h2>
 <ol>
 <li><strong>Choose your bat and go to checkout.</strong> Enter your address and phone number carefully, including the right PIN code. The postman and the tracking updates depend on them.</li>
@@ -61,7 +62,7 @@ export const blogsGapB: BlogPost[] = [
 <thead><tr><th></th><th>Cash on delivery</th><th>Full payment online</th></tr></thead>
 <tbody>
 <tr><td>Paid before delivery</td><td>₹500 per bat</td><td>The full price</td></tr>
-<tr><td>Extra cost</td><td>5% of the balance (₹75 to ₹215 per bat)</td><td>None</td></tr>
+<tr><td>Extra cost</td><td>5% of the balance (₹75 to ₹285 per bat)</td><td>None</td></tr>
 <tr><td>Paid at the door</td><td>Balance plus the COD fee</td><td>Nothing</td></tr>
 <tr><td>Where it is offered</td><td>Addresses in India only</td><td>India and international orders</td></tr>
 <tr><td>The bat, free delivery in India, 24-hour dispatch, warranty and returns</td><td>The same</td><td>The same</td></tr>
@@ -104,12 +105,12 @@ export const blogsGapB: BlogPost[] = [
 <li>Hard tennis on a budget: <a href="/product/legacy-edition">Legacy Edition 1.0</a>, ₹2,799, or the <a href="/product/bahubali-edition">Bahubali Edition</a>, ₹2,999, which goes up to 1100 g.</li>
 <li>Heavy hard tennis balls: <a href="/product/legacy-edition-2.0">Legacy Edition 2.0</a>, ₹3,499.</li>
 <li>Our most premium hard tennis bat: <a href="/product/knight-edition-kashmiri-willow-hard-tennis-bat">Knight Edition</a>, ₹3,999.</li>
-<li>Leather ball cricket: <a href="/product/standard-leather-bat">Leather Cricket Bat</a>, ₹4,799.</li>
+<li>Leather ball cricket: <a href="/product/standard-leather-bat">Leather Cricket Bat</a>, ₹6,200.</li>
 </ul>
 <p>Not sure which one to pick, or want to check the COD amount before you order? Message us on <a href="https://wa.me/919320622451">WhatsApp (+91 93206 22451)</a>.</p>`,
         faq: [
             { question: "Can I buy a cricket bat with cash on delivery in India?", answer: "Yes. Many sellers offer it, often with a booking amount and a COD fee. At Wular Sports you pay ₹500 per bat online to book, then the balance plus a 5% COD fee at the door." },
-            { question: "How much extra does cash on delivery cost?", answer: "On our orders, the only extra is 5% of the balance after the ₹500 booking, rounded to the nearest rupee: ₹75 to ₹215 per bat at December 2026 prices. Paying in full online avoids it." },
+            { question: "How much extra does cash on delivery cost?", answer: "On our orders, the only extra is 5% of the balance after the ₹500 booking, rounded to the nearest rupee: ₹75 to ₹285 per bat at December 2026 prices. Paying in full online avoids it." },
             { question: "Is the ₹500 booking an extra charge?", answer: "No. It is part of the bat’s price, so it comes off the amount you pay at the door. The only extra on a COD order is the 5% fee on the balance." },
             { question: "Can I open the parcel before I pay the COD amount?", answer: "Usually not: with most COD deliveries you pay the postman first and open the parcel afterwards. Check the bat the same day and report any defect within 3 days of delivery." },
             { question: "Is cash on delivery available for orders outside India?", answer: "No. International orders are full payment only, the delivery charge is confirmed on WhatsApp or email, and import duties are paid by the buyer." },
@@ -210,7 +211,7 @@ export const blogsGapB: BlogPost[] = [
 <ul>
 <li>Soft tennis and tape ball: <a href="/product/ak-47-honeycomb">AK-47 Edition</a>, ₹1,999.</li>
 <li>Hard tennis: <a href="/product/legacy-edition">Legacy Edition 1.0</a>, ₹2,799; <a href="/product/bahubali-edition">Bahubali Edition</a>, ₹2,999; <a href="/product/legacy-edition-2.0">Legacy Edition 2.0</a>, ₹3,499; <a href="/product/knight-edition-kashmiri-willow-hard-tennis-bat">Knight Edition</a>, ₹3,999.</li>
-<li>Leather ball: <a href="/product/standard-leather-bat">Leather Cricket Bat</a>, ₹4,799.</li>
+<li>Leather ball: <a href="/product/standard-leather-bat">Leather Cricket Bat</a>, ₹6,200.</li>
 </ul>
 <p>You can also browse all our <a href="/tennis-cricket-bats">tennis cricket bats</a>. Questions about delivery to your PIN code? Ask us on <a href="https://wa.me/919320622451">WhatsApp (+91 93206 22451)</a>.</p>`,
         faq: [
@@ -317,7 +318,7 @@ export const blogsGapB: BlogPost[] = [
 <li><a href="/product/legacy-edition">Legacy Edition 1.0</a> (₹2,799) and <a href="/product/bahubali-edition">Bahubali Edition</a> (₹2,999): hard tennis.</li>
 <li><a href="/product/legacy-edition-2.0">Legacy Edition 2.0</a> (₹3,499): hard tennis and heavy balls.</li>
 <li><a href="/product/knight-edition-kashmiri-willow-hard-tennis-bat">Knight Edition</a> (₹3,999): our most premium hard tennis bat, with a 6-month handle replacement guarantee.</li>
-<li><a href="/product/standard-leather-bat">Leather Cricket Bat</a> (₹4,799): Grade A+ Kashmir willow with 5–12 clear grains, for leather ball cricket.</li>
+<li><a href="/product/standard-leather-bat">Leather Cricket Bat</a> (₹6,200): Grade A+ Kashmir willow with 5–12 clear grains, for leather ball cricket.</li>
 </ul>
 <p>Want to choose the weight class, finish, length and handle yourself? Our <a href="/#customize">custom bat builder</a> sends your order to us on WhatsApp, and the bat is made to order, which takes a few extra days. Every bat is knocked in and oiled, ships free across India with a bat cover, a toe guard and an extra grip, and has a 6-month handle warranty. Questions about how a bat is made? Ask us on <a href="https://wa.me/919320622451">WhatsApp (+91 93206 22451)</a>.</p>`,
         faq: [

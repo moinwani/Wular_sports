@@ -91,7 +91,7 @@ export const blogsDepthB: BlogPost[] = [
 <tr><td><a href="/product/bahubali-edition">Bahubali Edition</a></td><td>Hard tennis</td><td>Scooped back</td><td>950–1100 g</td><td>₹2,999</td></tr>
 <tr><td><a href="/product/legacy-edition-2.0">Legacy Edition 2.0</a></td><td>Hard tennis, heavy balls</td><td>Ramp scoop (minimal scoop)</td><td>980–1100 g</td><td>₹3,499</td></tr>
 <tr><td><a href="/product/knight-edition-kashmiri-willow-hard-tennis-bat">Knight Edition</a></td><td>Hard tennis</td><td>Mughal-arch scoop with drilled back</td><td>950–1050 g</td><td>₹3,999</td></tr>
-<tr><td><a href="/product/standard-leather-bat">Leather Cricket Bat</a></td><td>Leather ball</td><td>Non-scoop, full profile</td><td>1150–1250 g</td><td>₹4,799</td></tr>
+<tr><td><a href="/product/standard-leather-bat">Leather Cricket Bat</a></td><td>Leather ball</td><td>Non-scoop, full profile</td><td>1150–1250 g</td><td>₹6,200</td></tr>
 </tbody>
 </table>
 <p>Each bat is shaped by hand, so we do not publish a fixed middle position for each model. Instead, tell us how you play: the ball, the pitches, your main scoring shots and your height. Message us on <a href="https://wa.me/919320622451">WhatsApp (+91 93206 22451)</a> and we will suggest a bat and a weight. To see how the middle should feel in your hands, read our guide to the <a href="/blog/cricket-bat-sweet-spot-explained">sweet spot on a cricket bat</a>.</p>`,
@@ -171,7 +171,7 @@ export const blogsDepthB: BlogPost[] = [
 <li><a href="/product/bahubali-edition">Bahubali Edition</a>: hard tennis, scooped back, 950–1100 g, ₹2,999.</li>
 <li><a href="/product/legacy-edition-2.0">Legacy Edition 2.0</a>: hard tennis and heavy balls, ramp scoop, 980–1100 g, ₹3,499.</li>
 <li><a href="/product/knight-edition-kashmiri-willow-hard-tennis-bat">Knight Edition</a>: hard tennis, Mughal-arch scoop with drilled back, 950–1050 g, ₹3,999.</li>
-<li><a href="/product/standard-leather-bat">Leather Cricket Bat</a>: leather ball, non-scoop with a full profile, 1150–1250 g, ₹4,799.</li>
+<li><a href="/product/standard-leather-bat">Leather Cricket Bat</a>: leather ball, non-scoop with a full profile, 1150–1250 g, ₹6,200.</li>
 </ul>
 <p>Every bat arrives knocked-in and oiled, so you can do the tap test on the day it arrives.</p>`,
         faq: [
@@ -333,7 +333,7 @@ export const blogsDepthB: BlogPost[] = [
 <h2>Grains on Wular Sports bats</h2>
 <p>We describe our bats by the willow and how it is prepared, not by grain count alone. Prices are at the time of writing, December 2026.</p>
 <ul>
-<li><a href="/product/standard-leather-bat">Leather Cricket Bat</a>: Grade A+ Kashmir willow with 5–12 clear grains, non-scoop with a full profile, 1150–1250 g, ₹4,799.</li>
+<li><a href="/product/standard-leather-bat">Leather Cricket Bat</a>: Grade A+ Kashmir willow with 5–12 clear grains, non-scoop with a full profile, 1150–1250 g, ₹6,200.</li>
 <li><a href="/product/knight-edition-kashmiri-willow-hard-tennis-bat">Knight Edition</a>: made from the top 3% of the willow clefts we source and hard-pressed five times, ₹3,999.</li>
 <li><a href="/product/legacy-edition-2.0">Legacy Edition 2.0</a>: premium Kashmir willow naturally seasoned for 3 years, hard-pressed, ₹3,499.</li>
 <li><a href="/product/legacy-edition">Legacy Edition 1.0</a>: Grade A Kashmir willow, hard-pressed, ₹2,799.</li>

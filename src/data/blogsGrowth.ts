@@ -267,7 +267,7 @@ export const blogsGrowth: BlogPost[] = [
         category: 'Buying Guides',
         author: 'Moin Wani',
         date: 'Nov 10, 2026',
-        modifiedAt: '2026-11-24',
+        modifiedAt: '2026-12-27',
         readTime: '5 min read',
         image: `${IMG}/bahubali/photo_6078080698049826379_w.jpg`,
         content: `<p>Kashmir willow cricket bats in India typically cost between about ₹1,000 and ₹6,000. Under ₹1,500 you get a basic bat for casual play; ₹1,500–₹3,000 buys a solid tennis ball bat; ₹3,000–₹5,000 gets better-seasoned, better-finished willow for tournament tennis cricket or club leather ball cricket; and above ₹5,000 you are paying for the best Kashmir clefts or entering English willow territory.</p>
@@ -294,16 +294,16 @@ export const blogsGrowth: BlogPost[] = [
 <h2>Is a tennis bat cheaper than a leather ball bat?</h2>
 <p>Usually, yes. A leather ball bat needs a larger, higher-grade cleft with clean grains, and more preparation, so it sits at the upper end of the Kashmir willow range. Tennis ball bats cover a wider spread: light soft tennis bats are the most affordable, and premium hard-pressed tournament bats cost the most.</p>
 <h2>What do Wular Sports bats cost?</h2>
-<p>As of November 2026, our prices are below. They include free delivery across India, a bat cover, toe guard and extra grip, and every bat is knocked-in and oiled. Prices can change, so the product page always shows the current one.</p>
+<p>As of December 2026, our prices are below. They include free delivery across India, a bat cover, toe guard and extra grip, and every bat is knocked-in and oiled. Prices can change, so the product page always shows the current one.</p>
 <table>
-<thead><tr><th>Bat</th><th>For</th><th>Price (Nov 2026)</th></tr></thead>
+<thead><tr><th>Bat</th><th>For</th><th>Price (Dec 2026)</th></tr></thead>
 <tbody>
 <tr><td><a href="/product/ak-47-honeycomb">AK-47 Edition</a></td><td>Soft tennis, tape ball</td><td>₹1,999</td></tr>
 <tr><td><a href="/product/legacy-edition">Legacy Edition 1.0</a></td><td>Hard tennis</td><td>₹2,799</td></tr>
 <tr><td><a href="/product/bahubali-edition">Bahubali Edition</a></td><td>Hard tennis</td><td>₹2,999</td></tr>
 <tr><td><a href="/product/legacy-edition-2.0">Legacy Edition 2.0</a></td><td>Hard tennis</td><td>₹3,499</td></tr>
 <tr><td><a href="/product/knight-edition-kashmiri-willow-hard-tennis-bat">Knight Edition</a></td><td>Hard tennis, premium</td><td>₹3,999</td></tr>
-<tr><td><a href="/product/standard-leather-bat">Leather Cricket Bat</a></td><td>Leather ball</td><td>₹4,799</td></tr>
+<tr><td><a href="/product/standard-leather-bat">Leather Cricket Bat</a></td><td>Leather ball</td><td>₹6,200</td></tr>
 </tbody>
 </table>
 <h2>Is it cheaper to buy a Kashmir willow bat online or in a shop?</h2>

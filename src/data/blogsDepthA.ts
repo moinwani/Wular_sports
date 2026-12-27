@@ -82,7 +82,7 @@ export const blogsDepthA: BlogPost[] = [
 <tr><td><a href="/product/legacy-edition">Legacy Edition 1.0</a></td><td>₹2,799</td><td>Hard tennis</td><td>One or two sessions with old balls</td></tr>
 <tr><td><a href="/product/legacy-edition-2.0">Legacy Edition 2.0</a></td><td>₹3,499</td><td>Hard tennis, heavy balls</td><td>One or two sessions with old balls</td></tr>
 <tr><td><a href="/product/knight-edition-kashmiri-willow-hard-tennis-bat">Knight Edition</a></td><td>₹3,999</td><td>Tournament hard tennis</td><td>One or two sessions with old balls</td></tr>
-<tr><td><a href="/product/standard-leather-bat">Leather Cricket Bat</a></td><td>₹4,799</td><td>Leather ball</td><td>Gentle net sessions with older leather balls before a new ball</td></tr>
+<tr><td><a href="/product/standard-leather-bat">Leather Cricket Bat</a></td><td>₹6,200</td><td>Leather ball</td><td>Gentle net sessions with older leather balls before a new ball</td></tr>
 </tbody>
 </table>
 <p>Not sure how much preparation your bat needs? Message us on <a href="https://wa.me/919320622451">WhatsApp (+91 93206 22451)</a> and tell us which ball you play with. For the full mallet routine on a leather bat, see <a href="/blog/how-to-knock-in-a-cricket-bat">how to knock in a cricket bat</a>, and for the wider differences between the two kinds of bat, read <a href="/blog/tennis-bat-vs-leather-bat-difference">tennis bat vs leather bat</a>.</p>`,
@@ -243,7 +243,7 @@ export const blogsDepthA: BlogPost[] = [
 <tr><td>Soft tennis, tape ball</td><td><a href="/product/ak-47-honeycomb">AK-47 Edition</a></td><td>₹1,999</td><td>820–950 g, 40–45 mm edges, honeycomb scoop</td></tr>
 <tr><td>Hard tennis</td><td><a href="/product/legacy-edition">Legacy Edition 1.0</a></td><td>₹2,799</td><td>950–1050 g, 48–52 mm edges, scoop with drilled shoulders</td></tr>
 <tr><td>Hard tennis, heavy balls</td><td><a href="/product/legacy-edition-2.0">Legacy Edition 2.0</a></td><td>₹3,499</td><td>980–1100 g, 48–52 mm edges, ramp scoop</td></tr>
-<tr><td>Leather ball</td><td><a href="/product/standard-leather-bat">Leather Cricket Bat</a></td><td>₹4,799</td><td>Grade A+ Kashmir willow with 5–12 clear grains, 1150–1250 g, full profile with no scoop</td></tr>
+<tr><td>Leather ball</td><td><a href="/product/standard-leather-bat">Leather Cricket Bat</a></td><td>₹6,200</td><td>Grade A+ Kashmir willow with 5–12 clear grains, 1150–1250 g, full profile with no scoop</td></tr>
 </tbody>
 </table>
 <p>Want a leather bat in a different weight? Our <a href="/#customize">custom bat builder</a> makes leather bats at 1100–1200 g, 1200–1300 g or 1300–1400 g, with optional name engraving; the order comes to us on WhatsApp and the bat is made to order. Our <a href="/blog/kashmir-willow-leather-bat-buying-guide">Kashmir willow leather bat buying guide</a> helps you choose. Compare our tennis range on the <a href="/tennis-cricket-bats">tennis cricket bats</a> page, or message us on <a href="https://wa.me/919320622451">WhatsApp</a> if you are not sure which bat you need.</p>`,
@@ -401,7 +401,7 @@ export const blogsDepthA: BlogPost[] = [
 <tr><td>Concrete, cement or matting, standard hard tennis</td><td><a href="/product/legacy-edition">Legacy Edition 1.0</a></td><td>₹2,799</td><td>Hard-pressed Grade A willow, 48–52 mm edges</td></tr>
 <tr><td>Tournament play on any hard surface</td><td><a href="/product/knight-edition-kashmiri-willow-hard-tennis-bat">Knight Edition</a></td><td>₹3,999</td><td>Hard-pressed five times, chemical toe guard, 6-month handle replacement guarantee</td></tr>
 <tr><td>Cement or artificial turf, light ball or tape ball</td><td><a href="/product/ak-47-honeycomb">AK-47 Edition</a></td><td>₹1,999</td><td>820–950 g, honeycomb scoop for quick hands</td></tr>
-<tr><td>Matting or turf, leather ball</td><td><a href="/product/standard-leather-bat">Leather Cricket Bat</a></td><td>₹4,799</td><td>Grade A+ Kashmir willow, full profile, 1150–1250 g</td></tr>
+<tr><td>Matting or turf, leather ball</td><td><a href="/product/standard-leather-bat">Leather Cricket Bat</a></td><td>₹6,200</td><td>Grade A+ Kashmir willow, full profile, 1150–1250 g</td></tr>
 </tbody>
 </table>
 <p>Tell us where you play and with which ball on <a href="https://wa.me/919320622451">WhatsApp</a>, and we will suggest a bat. You can see the whole range on the <a href="/collection">collection</a> page.</p>`,

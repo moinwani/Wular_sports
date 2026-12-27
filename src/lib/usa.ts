@@ -16,7 +16,7 @@ export const USA_DELIVERY_USD = 25;
 export const INR_PER_USD = 93;
 export const USA_COUNTRY = 'United States';
 
-/** ₹4,799 → 52. Whole dollars, rounded up */
+/** ₹6,200 → 67. Whole dollars, rounded up */
 export const toUsd = (inr: number) => Math.ceil(Number(inr || 0) / INR_PER_USD);
 export const deliveredUsd = (inr: number) => toUsd(inr) + USA_DELIVERY_USD;
 

@@ -250,7 +250,7 @@ export const blogsMarket: BlogPost[] = [
 <tr><td>Around ₹2,000</td><td><a href="/product/ak-47-honeycomb">AK-47 Edition</a> (₹1,999)</td><td>Soft tennis and tape ball players</td></tr>
 <tr><td>Around ₹3,000</td><td><a href="/product/legacy-edition">Legacy Edition 1.0</a> (₹2,799) or <a href="/product/bahubali-edition">Bahubali Edition</a> (₹2,999)</td><td>Hard tennis players</td></tr>
 <tr><td>Around ₹3,500–4,000</td><td><a href="/product/legacy-edition-2.0">Legacy Edition 2.0</a> (₹3,499) or <a href="/product/knight-edition-kashmiri-willow-hard-tennis-bat">Knight Edition</a> (₹3,999)</td><td>Serious tournament players</td></tr>
-<tr><td>Around ₹5,000</td><td><a href="/product/standard-leather-bat">Leather Cricket Bat</a> (₹4,799)</td><td>Club and academy leather ball cricketers</td></tr>
+<tr><td>Around ₹6,000</td><td><a href="/product/standard-leather-bat">Leather Cricket Bat</a> (₹6,200)</td><td>Club and academy leather ball cricketers</td></tr>
 </tbody>
 </table>
 <p>Every bat arrives knocked-in and oiled with a bat cover, toe guard and extra grip, so it is ready to use the day it is unwrapped, and delivery is free across India.</p>

@@ -68,9 +68,16 @@ export const UsaCheckoutView: FC = () => {
         if (!bagFromLink || !(lines.length || loaded)) return;
         usaBag.fill(readBagLink(bagFromLink, products));
         setBagFromLink('');
-        router.replace('/usa/checkout', undefined, { shallow: true });
+        setLinkUsed(true);
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [bagFromLink, loaded]);
+    // The link's bag then leaves the address, so going back after paying doesn't fill the bag
+    // again. Not before the router is ready: on a slow connection it would put it back.
+    const [linkUsed, setLinkUsed] = useState(false);
+    useEffect(() => {
+        if (linkUsed && router.isReady) router.replace('/usa/checkout', undefined, { shallow: true });
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [linkUsed, router.isReady]);
 
     // The bag lives in the browser, so the first (server) render can't know it
     const ready = !saved.loading && !(bagFromLink && !lines.length);

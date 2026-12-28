@@ -1,6 +1,7 @@
 import { Customer, firstName, isPaid, toDate } from './customers';
 import { bagLink, readBagLines, readCartSummary } from '../lib/bagLink';
 import { USA_COUNTRY } from '../lib/usa';
+import { inr } from '../components/admin/format';
 import type { ProductFull } from '../types';
 
 /**
@@ -55,9 +56,14 @@ export const WA_TEMPLATES: WaTemplate[] = [
             const pending = c.orders.find(o => o.status === 'pending');
             const cart = c.lead?.cartSummary || pending?.items?.map((i: any) => i.productName).join(', ') || 'your bat';
             const link = finishOrderLink(c.lead, pending);
+            // Most who stop here chose cash on delivery: say what is due now and what at the door
+            const cod = link && pending?.paymentMethod === 'cod' && link === finishOrderLink(null, pending)
+                ? `For cash on delivery, you pay ${inr(pending.bookingAmount)} now to book it and ${inr(pending.totalAtDoor)} when it arrives.\n\n`
+                : '';
             return `Hi ${firstName(c.name)}! This is Wular Sports 🏏\n\n` +
                 `I noticed you were checking out ${cart} but the order didn't go through. ` +
                 `Can I help with anything — size, delivery time, or payment?\n\n` +
+                cod +
                 (link
                     ? `Your order is still ready. Tap here to finish it:\n${link}\n\nOr just order here on WhatsApp.`
                     : `You can also order directly here on WhatsApp.`);

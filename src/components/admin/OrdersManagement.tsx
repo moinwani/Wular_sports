@@ -5,6 +5,13 @@ import { keyFor } from '../../services/customers';
 import { Icon } from '../common/Icon';
 import { useAdminData } from '../../hooks/useAdminData';
 import { OrderSource } from './OrderSource';
+import { UnpaidOrder } from './UnpaidOrder';
+import { browserAndDevice } from '../../lib/browserName';
+
+/** A website order whose buyer never finished paying (not even a COD booking) */
+const isUnpaid = (o: any) => o.status === 'pending' && o.channel !== 'whatsapp';
+/** What "payment pending" means for this order */
+const pendingPayment = (o: any) => (isUnpaid(o) ? 'Not paid' : o.paymentMethod === 'cod' ? 'Due at the door' : 'Pending');
 
 /** WhatsApp link asking a delivered customer to review their bat */
 const buildReviewRequestLink = (order: any): string => {
@@ -55,9 +62,8 @@ export const OrdersManagement: FC = () => {
         // One mis-tap shouldn't cancel a paid order
         if (newStatus === 'cancelled' && order && order.status !== 'pending'
             && !confirm(`Cancel ${order.customerName || 'this'}’s order? It’s marked as paid — remember to refund the customer if needed.`)) return;
-        // A website order still 'pending' never finished paying (not even a COD booking)
         const o: any = order;
-        if (o && o.status === 'pending' && o.channel !== 'whatsapp' && ['processing', 'shipped', 'delivered'].includes(newStatus)
+        if (o && isUnpaid(o) && ['processing', 'shipped', 'delivered'].includes(newStatus)
             && !confirm(`${o.customerName || 'This customer'} never finished paying for this order${o.paymentMethod === 'cod' ? ' (the ₹' + Number(o.bookingAmount || 0).toLocaleString('en-IN') + ' COD booking wasn’t paid)' : ''}. Mark it as ${newStatus} anyway?`)) return;
         setUpdating(true);
         try {
@@ -80,6 +86,12 @@ export const OrdersManagement: FC = () => {
         } finally {
             setUpdating(false);
         }
+    };
+
+    /** The "finish your order" message, through the shared contact log, so Today knows they were asked */
+    const messageUnpaid = (order: any) => {
+        const c = customers.find(x => x.key === keyFor(order.customerPhone, order.customerEmail));
+        if (!c || !contact(c, 'checkout_recovery')) alert(`WhatsApp can’t open this number: ${order.customerPhone}`);
     };
 
     if (loading) {
@@ -124,7 +136,7 @@ export const OrdersManagement: FC = () => {
                     className="status-filter"
                 >
                     <option value="all">All Status</option>
-                    <option value="pending">Pending</option>
+                    <option value="pending">Not paid</option>
                     <option value="confirmed">Confirmed</option>
                     <option value="processing">Processing</option>
                     <option value="shipped">Shipped</option>
@@ -176,7 +188,7 @@ export const OrdersManagement: FC = () => {
                                             disabled={updating}
                                             onClick={(e) => e.stopPropagation()}
                                         >
-                                            <option value="pending">Pending</option>
+                                            <option value="pending">{isUnpaid(order) ? 'Not paid' : 'Pending'}</option>
                                             <option value="confirmed">Confirmed</option>
                                             <option value="processing">Processing</option>
                                             <option value="shipped">Shipped</option>
@@ -195,7 +207,7 @@ export const OrdersManagement: FC = () => {
                                             disabled={updating}
                                             onClick={(e) => e.stopPropagation()}
                                         >
-                                            <option value="pending">Pending</option>
+                                            <option value="pending">{pendingPayment(order)}</option>
                                             <option value="completed">Completed</option>
                                             <option value="failed">Failed</option>
                                         </select>
@@ -256,6 +268,9 @@ export const OrdersManagement: FC = () => {
                             {selectedOrder.needsReview && (
                                 <p className="order-flag">⚠️ Payment check failed: {selectedOrder.needsReview}. This order was NOT marked paid — check it in your Razorpay dashboard before packing anything.</p>
                             )}
+                            {isUnpaid(selectedOrder) && !selectedOrder.needsReview && selectedOrder.razorpayOrderId && (
+                                <UnpaidOrder key={selectedOrder.id} order={selectedOrder} onMessage={() => messageUnpaid(selectedOrder)} />
+                            )}
                             {selectedOrder.reopenedAfterPayment && (
                                 <p className="order-flag order-flag--info">This order had been cancelled, but the customer’s payment came through — it was moved back to Confirmed.</p>
                             )}
@@ -263,9 +278,12 @@ export const OrdersManagement: FC = () => {
                                 <h3>Order Information</h3>
                                 <p><strong>Order Number:</strong> {selectedOrder.orderNumber || selectedOrder.id}</p>
                                 <p><strong>Date:</strong> {selectedOrder.createdAt ? new Date(selectedOrder.createdAt).toLocaleString() : 'N/A'}</p>
-                                <p><strong>Status:</strong> <span className={`status-badge status-${selectedOrder.status}`}>{selectedOrder.status}</span></p>
-                                <p><strong>Payment Status:</strong> <span className={`status-badge payment-${selectedOrder.paymentStatus}`}>{selectedOrder.paymentStatus}</span></p>
+                                <p><strong>Status:</strong> <span className={`status-badge status-${selectedOrder.status}`}>{isUnpaid(selectedOrder) ? 'Not paid' : selectedOrder.status}</span></p>
+                                <p><strong>Payment Status:</strong> <span className={`status-badge payment-${selectedOrder.paymentStatus}`}>{selectedOrder.paymentStatus === 'pending' ? pendingPayment(selectedOrder) : selectedOrder.paymentStatus}</span></p>
                                 <p><strong>Payment Method:</strong> {selectedOrder.paymentMethod}</p>
+                                {selectedOrder.client?.userAgent && (
+                                    <p><strong>Browser:</strong> {browserAndDevice(selectedOrder.client.userAgent)}</p>
+                                )}
                                 {selectedOrder.razorpayOrderId && (
                                     <p><strong>Razorpay Order ID:</strong> {selectedOrder.razorpayOrderId}</p>
                                 )}

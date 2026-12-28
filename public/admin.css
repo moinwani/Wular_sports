@@ -979,6 +979,7 @@
 .an-conv__big strong { font-family: 'Oswald', sans-serif; font-size: 2.2rem; color: var(--golden); font-variant-numeric: tabular-nums; line-height: 1; }
 .an-conv__big span { font-size: 0.75rem; color: #888; margin-top: 0.3rem; }
 @media (max-width: 640px) { .an-conv { grid-template-columns: 1fr; } }
+.an-conv + .viz-bars { margin-top: 1.1rem; }
 
 /* ─── Admin: Marketing ────────────────────────────────── */
 .management-header:has(> .btn) { display: grid; grid-template-columns: 1fr auto; column-gap: 1rem; align-items: center; }
@@ -1196,6 +1197,8 @@
 /* Order details: flags and COD breakdown */
 .order-flag { margin: 0 0 1rem; padding: 0.75rem 0.9rem; border-radius: 8px; background: rgba(207, 92, 68, 0.12); border: 1px solid rgba(207, 92, 68, 0.5); color: #f0b6a8; font-size: 0.9rem; line-height: 1.45; }
 .order-flag--info { background: rgba(127, 178, 232, 0.1); border-color: rgba(127, 178, 232, 0.45); color: #bcd6f2; }
+.order-flag p { margin: 0 0 0.5rem; }
+.order-flag__actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.75rem; }
 .order-cod-box { margin-top: 0.75rem; padding: 0.6rem 0.8rem; background: #161616; border: 1px solid #2a2a2a; border-radius: 8px; }
 .order-cod-box p { display: flex; justify-content: space-between; margin: 0.25rem 0; font-size: 0.88rem; color: #ccc; }
 

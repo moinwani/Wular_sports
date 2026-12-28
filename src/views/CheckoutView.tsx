@@ -290,9 +290,16 @@ export const CheckoutView: FC<CheckoutViewProps> = ({ cart, total, onPlaceOrder 
         if (!bagFromLink || !cartReady || !(cart.length || catalogLoaded)) return;
         if (!cart.length) readBagLink(bagFromLink, products).forEach(l => buyNow(l.product, l.size, l.quantity));
         setBagFromLink('');
-        router.replace('/checkout', undefined, { shallow: true });
+        setLinkUsed(true);
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [bagFromLink, cartReady, catalogLoaded]);
+    // The link's bag then leaves the address, so going back after paying doesn't fill the bag
+    // again. Not before the router is ready: on a slow connection it would put it back.
+    const [linkUsed, setLinkUsed] = useState(false);
+    useEffect(() => {
+        if (linkUsed && router.isReady) router.replace('/checkout', undefined, { shallow: true });
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [linkUsed, router.isReady]);
 
     // Back on the checkout with a payment that wasn't finished here (e.g. Android
     // closed the tab while the buyer was in their UPI app): if it went through,

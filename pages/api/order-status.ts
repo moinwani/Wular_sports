@@ -1,9 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
-import Razorpay from 'razorpay';
 import { getClientIp, checkRateLimit } from '../../src/lib/rateLimit';
 import { auth, db } from '../../src/lib/firebaseAdmin';
-import { confirmPaidOrder } from '../../src/lib/orderNotifications';
-import { orderProblem } from '../../src/lib/orderIntegrity';
+import { askRazorpay } from '../../src/lib/razorpayOrders';
 
 /**
  * "Has my order been paid?" — asked by the checkout when the Razorpay window
@@ -11,18 +9,12 @@ import { orderProblem } from '../../src/lib/orderIntegrity';
  * opened again with an unfinished payment. Answers only for the buyer's own
  * order.
  *
- * If our order is still pending but Razorpay already has a captured payment
- * for it (the buyer paid in their UPI app and the webhook hasn't arrived yet),
- * the order is confirmed here — with the same integrity check as the webhook.
- * The checkout then shows "order placed" instead of letting the buyer pay twice.
+ * If our order is still pending but Razorpay already has the money, the order is
+ * confirmed here (see askRazorpay). The checkout then shows "order placed" instead
+ * of letting the buyer pay twice.
  */
 
 const PAID_STATUSES = new Set(['confirmed', 'processing', 'shipped', 'delivered']);
-
-const razorpay = () => new Razorpay({
-    key_id: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || '',
-    key_secret: process.env.RAZORPAY_KEY_SECRET || '',
-});
 
 async function verifyAuth(req: NextApiRequest): Promise<string> {
     const header = req.headers.authorization;
@@ -59,23 +51,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         if (o.status !== 'pending' || !o.razorpayOrderId) return res.status(200).json({ paid: false, status: o.status });
 
         // Still pending on our side — ask Razorpay whether a payment came through
-        const { items = [] } = (await razorpay().orders.fetchPayments(o.razorpayOrderId)) as any;
-        const captured = items.find((p: any) => p.status === 'captured');
-        if (!captured) {
-            // "authorized" = the bank approved it and capture is moments away
-            const authorised = items.some((p: any) => p.status === 'authorized');
-            return res.status(200).json({ paid: false, processing: authorised, status: 'pending' });
-        }
-
-        const rzpOrder: any = await razorpay().orders.fetch(o.razorpayOrderId);
-        const problem = orderProblem(o, Number(rzpOrder?.amount));
-        if (problem) {
-            // The buyer did pay; don't auto-confirm a tampered order — flag it for the owner
-            console.error('order-status: order failed integrity check', id, problem);
-            await ref.update({ needsReview: problem });
-            return res.status(200).json({ paid: true, status: 'pending', review: true, method: o.paymentMethod });
-        }
-        await confirmPaidOrder(ref, captured.id);
+        const { paid, processing, problem } = await askRazorpay(ref, o);
+        if (!paid) return res.status(200).json({ paid: false, processing, status: 'pending' });
+        if (problem) return res.status(200).json({ paid: true, status: 'pending', review: true, method: o.paymentMethod });
         return res.status(200).json({ paid: true, status: 'confirmed', method: o.paymentMethod });
     } catch (err: any) {
         console.error('order-status failed:', err?.message || err);

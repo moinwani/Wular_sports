@@ -6,6 +6,7 @@ import { csvCell } from './customers';
 import type { Attribution, Campaign, CouponDef, SpendEntry } from '../lib/marketing';
 import type { Category } from '../lib/catalog';
 import type { ManagedPost } from '../lib/blog';
+import type { RazorpayAnswer } from '../lib/razorpayOrders';
 import type { ProductFull } from '../types';
 
 /**
@@ -222,6 +223,12 @@ export const adminOrderEmails = (
     orderId?: string
 ): Promise<{ emails?: EmailStatus; error?: string }> =>
     adminApi('/api/admin/order-emails', 'POST', { action, orderId });
+
+export type PaymentCheck = Partial<RazorpayAnswer> & { error?: string };
+
+/** What Razorpay knows about an order that isn't paid yet (the server confirms it if the money did arrive) */
+export const checkOrderPayment = (orderId: string): Promise<PaymentCheck> =>
+    adminApi('/api/admin/order-payment', 'POST', { orderId });
 
 /** Authenticated call to an admin-only API route as the signed-in owner. */
 async function adminApi(path: string, method: 'GET' | 'POST', body?: unknown): Promise<any> {

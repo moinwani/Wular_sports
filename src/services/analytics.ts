@@ -10,6 +10,7 @@
 
 import { isPaid, toDate, Customer, SEGMENTS, Segment, keyFor } from './customers';
 import { products } from '../data/products';
+import { browserName } from '../lib/browserName';
 
 const DAY = 86400000;
 /** One person = one phone number (else email), as on the Customers tab */
@@ -163,7 +164,20 @@ export const checkoutConversion = (orders: any[]) => {
     const started = new Set(site.map(personKey));
     const paidKeys = new Set(site.filter(isPaid).map(personKey));
     const paid = paidKeys.size;
-    return { started: started.size, paid, unpaid: started.size - paid, rate: started.size ? Math.round((paid / started.size) * 100) : 0 };
+    // Per browser, so a payment window that fails inside one app shows up here
+    const browsers = new Map<string, { started: Set<string>; paid: Set<string> }>();
+    for (const o of site) {
+        if (!o.client?.userAgent) continue;
+        const name = browserName(o.client.userAgent);
+        const b = browsers.get(name) || { started: new Set(), paid: new Set() };
+        browsers.set(name, b);
+        b.started.add(personKey(o));
+        if (isPaid(o)) b.paid.add(personKey(o));
+    }
+    return {
+        started: started.size, paid, unpaid: started.size - paid, rate: started.size ? Math.round((paid / started.size) * 100) : 0,
+        browsers: [...browsers].map(([name, b]) => ({ name, started: b.started.size, paid: b.paid.size })).sort((a, b) => b.started - a.started),
+    };
 };
 
 export interface SegmentRow { segment: Segment; customers: number; revenue: number; share: number; }

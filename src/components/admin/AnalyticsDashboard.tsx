@@ -180,6 +180,13 @@ export const AnalyticsDashboard: FC = () => {
                             countName="checkouts"
                         />
                     </div>
+                    {m.checkout.browsers.length > 0 && (
+                        <BarList
+                            rows={m.checkout.browsers.map(b => ({ label: b.name, value: b.started, sub: `${b.paid} paid` }))}
+                            format={n => `${n} started`}
+                            ariaLabel="Checkouts by browser"
+                        />
+                    )}
                     <p className="an-hint">A checkout starts when a customer taps Pay. Unpaid ones show up in Today → “Recover unfinished checkouts”. Page views and add-to-cart live in Google Analytics.</p>
                 </section>
 

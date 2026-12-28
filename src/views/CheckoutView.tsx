@@ -12,7 +12,7 @@ import { getVisitorRef } from '../utils/helpers';
 import { normalizeCouponCode } from '../data/coupons';
 import { couponDiscount, CouponType } from '../lib/marketing';
 import { getAttribution } from '../utils/attributionCapture';
-import { WHATSAPP_NUMBER } from '../data/constants';
+import { PAYMENT_LOGO, WHATSAPP_NUMBER } from '../data/constants';
 import { SEOHead } from '../components/common/SEOHead';
 import { Icon } from '../components/common/Icon';
 import { CheckoutAuth } from '../components/checkout/CheckoutAuth';
@@ -550,6 +550,7 @@ export const CheckoutView: FC<CheckoutViewProps> = ({ cart, total, onPlaceOrder 
             amount: amountPaise,
             currency: 'INR',
             name: 'Wular Sports',
+            image: PAYMENT_LOGO,
             description,
             order_id: razorpayOrderId,
             handler: (response: { razorpay_payment_id: string; razorpay_order_id: string; razorpay_signature: string }) => {

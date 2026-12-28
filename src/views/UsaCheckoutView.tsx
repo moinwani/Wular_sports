@@ -6,6 +6,7 @@ import { SEOHead } from '../components/common/SEOHead';
 import { Icon } from '../components/common/Icon';
 import { UsaWhatsApp } from '../components/usa/UsaBat';
 import { useCatalog } from '../context/CatalogContext';
+import { PAYMENT_LOGO } from '../data/constants';
 import { USA_CHECKOUT_FORM_KEY, clearSavedForm, useSavedForm } from '../hooks/useSavedForm';
 import { usaBag, useUsaBag } from '../hooks/useUsaBag';
 import { readBagLink } from '../lib/bagLink';
@@ -177,6 +178,7 @@ export const UsaCheckoutView: FC = () => {
             amount: pending.chargeAmount * 100, // cents
             currency: 'USD',
             name: 'Wular Sports',
+            image: PAYMENT_LOGO,
             description: pending.description,
             prefill: { name: `${buyer.firstName} ${buyer.lastName}`, contact: `+1${buyer.phone}`, email: buyer.email },
             // Ways to pay that only work with an Indian bank account

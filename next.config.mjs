@@ -63,7 +63,8 @@ const nextConfig = {
             // Google Ads (Google tag GTM-PMX4WSX4 / AW-18597608223) reports visits and conversions to
             // googleadservices.com, doubleclick.net and google.com (Google's CSP guide for Google Ads)
             // *.analytics.google.com: Google Analytics 4 also sends data there (Google's own CSP guide)
-            "connect-src 'self' https://accounts.google.com https://*.firebaseio.com https://*.googleapis.com https://api.razorpay.com https://*.clarity.ms https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://script.google.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.facebook.com https://bzrcdn.openai.com https://bzr.openai.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://google.com https://pagead2.googlesyndication.com https://www.google.co.in",
+            // lumberjack.razorpay.com: Razorpay's own log of what happens in the payment window
+            "connect-src 'self' https://accounts.google.com https://*.firebaseio.com https://*.googleapis.com https://api.razorpay.com https://lumberjack.razorpay.com https://*.clarity.ms https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://script.google.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.facebook.com https://bzrcdn.openai.com https://bzr.openai.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://google.com https://pagead2.googlesyndication.com https://www.google.co.in",
             "media-src 'self' https://cdn.jsdelivr.net",
         ].join('; ');
 

@@ -1,5 +1,8 @@
 export const WHATSAPP_NUMBER = '919320622451';
 
+/** The logo in Razorpay's payment window. Keep it square: a round one gets white corners there. */
+export const PAYMENT_LOGO = 'https://wularsports.com/apple-touch-icon.png';
+
 // The store owner's email — the only account allowed into /admin.
 // Enforced both in the UI (AdminRoute) and in Firestore security rules.
 export const ADMIN_EMAIL = process.env.NEXT_PUBLIC_ADMIN_EMAIL || 'moinwani91@gmail.com';

@@ -1,311 +1,182 @@
 import { FC, useEffect, useRef, useState } from 'react';
-import { productAction, uploadProductPhoto, discardProductPhoto } from '../../services/admin';
+import { discardProductPhoto, productAction, uploadProductPhoto } from '../../services/admin';
+import { shortBat } from '../../services/customers';
 import { Category, productImages, productSizes, slugify } from '../../lib/catalog';
 import type { ProductFull } from '../../types';
-import { inr } from './format';
-import { Icon } from '../common/Icon';
-import { getCDNUrl } from '../../services/githubService';
+import { I } from './AdminIcon';
+import { PhotoThumb } from './PhotoThumb';
+import { Dialog, Field, Fold, useAct, useLeave, useUi } from './ui';
 
-interface Props {
-    product: ProductFull | null;      // null = new product
-    categories: Category[];
-    photosReady: boolean;
-    onSaved: (p: ProductFull) => void;
-    onDeleted: (id: string) => void;
-    onClose: () => void;
-}
+const SIZES = ['35 inch', '36 inch', 'Size 4', 'Size 5', 'Size 6'];
 
-const SIZE_PRESETS: { label: string; sizes: string[] }[] = [
-    { label: '35 & 36 inch', sizes: ['35 inch', '36 inch'] },
-    { label: 'Only 35 inch', sizes: ['35 inch'] },
-    { label: 'Sizes 4–6 (kids)', sizes: ['Size 4', 'Size 5', 'Size 6'] },
-    { label: 'No size', sizes: [] },
-];
-
-const move = <T,>(list: T[], i: number, d: number) => {
-    const j = i + d;
-    if (j < 0 || j >= list.length) return list;
+const swap = <T,>(list: T[], i: number, by: number) => {
     const next = [...list];
-    [next[i], next[j]] = [next[j], next[i]];
+    [next[i], next[i + by]] = [next[i + by], next[i]];
     return next;
 };
 
-export const ProductEditor: FC<Props> = ({ product, categories, photosReady, onSaved, onDeleted, onClose }) => {
-    // After a new product's first save, further saves edit it
-    const [created, setCreated] = useState<ProductFull | null>(null);
-    const saved = product || created;
-    const isNew = !saved;
-    const [name, setName] = useState(product?.name || '');
-    const [id, setId] = useState(product?.id || '');
-    const [idTouched, setIdTouched] = useState(false);
-    const [sku, setSku] = useState(product?.sku || '');
-    const [price, setPrice] = useState(product ? String(product.price) : '');
-    const [mrp, setMrp] = useState(product ? String(product.originalPrice) : '');
-    const [cats, setCats] = useState<string[]>(product?.category || []);
-    const [sizes, setSizes] = useState<string[]>(product ? productSizes(product) : ['35 inch', '36 inch']);
-    const [sizeInput, setSizeInput] = useState('');
-    const [description, setDescription] = useState(product?.description || '');
-    const [specs, setSpecs] = useState<string[]>(product?.specs?.length ? product.specs : ['']);
-    const [images, setImages] = useState<string[]>(product ? productImages(product) : []);
-    const [imageLink, setImageLink] = useState('');
-    const [videoUrl, setVideoUrl] = useState(product?.videoUrl || '');
-    const [visible, setVisible] = useState(!product?.hidden);
-    const [uploading, setUploading] = useState<{ done: number; total: number } | null>(null);
-    const [busy, setBusy] = useState(false);
-    const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
-    const fileRef = useRef<HTMLInputElement>(null);
-    // Photos uploaded in this session that aren't saved yet — removed if the editor is abandoned
-    const freshUploads = useRef<Set<string>>(new Set());
+/** One product: photos, price, sizes and texts */
+export const ProductEditor: FC<{
+    /** null = a new one */
+    product: ProductFull | null;
+    categories: Category[];
+    photosReady: boolean;
+    onSaved: (p: ProductFull) => void;
+    onClose: () => void;
+}> = ({ product, categories, photosReady, onSaved, onClose }) => {
+    const isNew = !product;
+    const { toast } = useUi();
+    const { busy, error, setError, act } = useAct(true);
+    const [start] = useState(() => ({
+        name: product?.name || '', id: product?.id || '', sku: product?.sku || '',
+        price: product ? String(product.price) : '', was: product && product.originalPrice > product.price ? String(product.originalPrice) : '',
+        category: product?.category || [], sizes: product ? productSizes(product) : ['35 inch', '36 inch'],
+        description: product?.description || '', specs: product?.specs?.length ? product.specs : [''],
+        images: product ? productImages(product) : [], videoUrl: product?.videoUrl || '', visible: !product?.hidden,
+    }));
+    const [f, setF] = useState(start);
+    const set = (patch: Partial<typeof f>) => setF(old => ({ ...old, ...patch }));
+    const [ownAddress, setOwnAddress] = useState(false);
+    const [otherSize, setOtherSize] = useState('');
+    const [link, setLink] = useState('');
+    const [uploading, setUploading] = useState('');
+    const file = useRef<HTMLInputElement>(null);
+    // Photos uploaded here but not saved yet: removed again when the owner closes without saving
+    const fresh = useRef(new Set<string>());
 
-    useEffect(() => {
-        const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close(); };
-        window.addEventListener('keydown', onKey);
-        return () => window.removeEventListener('keydown', onKey);
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, []);
+    // The web address of a new product follows its name until it's typed by hand
+    useEffect(() => { if (isNew && !ownAddress) set({ id: slugify(f.name) }); }, [f.name, isNew, ownAddress]);
 
-    // New product: web address follows the name until edited by hand
-    useEffect(() => {
-        if (isNew && !idTouched) setId(slugify(name));
-    }, [name, isNew, idTouched]);
-
-    const close = () => {
-        freshUploads.current.forEach(u => discardProductPhoto(u));
+    const leave = useLeave(JSON.stringify({ ...f, id: '' }) !== JSON.stringify({ ...start, id: '' }), () => {
+        fresh.current.forEach(u => discardProductPhoto(u));
         onClose();
-    };
+    });
 
     const onFiles = async (files: FileList | null) => {
         if (!files?.length) return;
-        setMsg(null);
+        setError('');
         const list = Array.from(files).slice(0, 20);
-        setUploading({ done: 0, total: list.length });
-        const errors: string[] = [];
+        const problems: string[] = [];
         for (let i = 0; i < list.length; i++) {
-            const r = await uploadProductPhoto(list[i], id || slugify(name) || 'new');
+            setUploading(list.length > 1 ? `Uploading ${i + 1} of ${list.length}…` : 'Uploading…');
+            const r = await uploadProductPhoto(list[i], f.id || 'new').catch(() => ({ url: undefined, error: 'not uploaded, check your connection' }));
             if (r.url) {
-                freshUploads.current.add(r.url);
-                setImages(prev => [...prev, r.url!]);
-            } else errors.push(`${list[i].name}: ${r.error}`);
-            setUploading({ done: i + 1, total: list.length });
+                fresh.current.add(r.url);
+                setF(old => ({ ...old, images: [...old.images, r.url!] }));
+            } else problems.push(`${list[i].name}: ${r.error}`);
         }
-        setUploading(null);
-        if (errors.length) setMsg({ ok: false, text: errors.join(' · ') });
+        setUploading('');
+        if (problems.length) setError(problems.join('. '));
     };
-
-    const removeImage = (url: string) => {
-        setImages(prev => prev.filter(u => u !== url));
-        if (freshUploads.current.has(url)) {
-            freshUploads.current.delete(url);
-            discardProductPhoto(url);
-        }
+    const removePhoto = (url: string) => {
+        set({ images: f.images.filter(u => u !== url) });
+        if (fresh.current.delete(url)) discardProductPhoto(url);
     };
-
     const addSize = () => {
-        const v = sizeInput.trim();
-        if (v && !sizes.includes(v)) setSizes([...sizes, v]);
-        setSizeInput('');
+        const s = otherSize.trim();
+        if (s && !f.sizes.includes(s)) set({ sizes: [...f.sizes, s] });
+        setOtherSize('');
     };
+    const toggle = (list: string[], x: string) => (list.includes(x) ? list.filter(y => y !== x) : [...list, x]);
 
     const save = async () => {
-        setMsg(null);
-        if (!images.length) return setMsg({ ok: false, text: 'Add at least one photo.' });
-        if (!cats.length) return setMsg({ ok: false, text: 'Pick at least one category.' });
-        setBusy(true);
-        const res = await productAction('saveProduct', {
+        if (busy || uploading) return;
+        const problem = !f.images.length ? 'Add at least one photo.'
+            : !f.name.trim() ? 'Give the product a name.'
+                : !(Number(f.price) > 0) ? 'Enter the price.'
+                    : f.was && Number(f.was) < Number(f.price) ? 'The crossed-out price must be higher than the price.'
+                        : !f.category.length ? 'Choose a category.' : '';
+        setError(problem);
+        if (problem) return;
+        const res = await act(() => productAction('saveProduct', {
             isNew,
             product: {
-                ...(saved || {}),
-                id, name, sku,
-                price: Number(price),
-                originalPrice: mrp === '' ? Number(price) : Number(mrp),
-                category: cats,
-                sizes,
-                description,
-                specs: specs.map(s => s.trim()).filter(Boolean),
-                image: images,
-                videoUrl,
-                hidden: !visible,
+                ...(product || {}), id: f.id, name: f.name, sku: f.sku, price: Number(f.price), originalPrice: Number(f.was || f.price),
+                category: f.category, sizes: f.sizes, description: f.description, specs: f.specs.map(s => s.trim()).filter(Boolean),
+                image: f.images, videoUrl: f.videoUrl, hidden: !f.visible,
             },
-        }).catch(() => ({ error: 'Could not save — check your connection.' }));
-        setBusy(false);
-        if (res.error) return setMsg({ ok: false, text: res.error });
-        freshUploads.current.clear();
-        setCreated(res.product);
+        }), '');
+        if (!res) return;
+        fresh.current.clear();
         onSaved(res.product);
-        setMsg({
-            ok: true,
-            text: res.refreshFailed?.length
-                ? 'Saved. Some pages will update within 10 minutes.'
-                : visible ? 'Saved — live on the website now.' : 'Saved — hidden from the website.',
-        });
+        onClose();
+        toast(!f.visible ? 'Saved. It’s hidden from the website.' : res.refreshFailed?.length ? 'Saved. The website shows it within 10 minutes.' : 'Saved. The website shows it now.',
+            f.visible ? () => window.open(`/product/${res.product.id}`, '_blank', 'noopener') : undefined, 'Open');
     };
 
-    const remove = async () => {
-        if (!saved || !confirm(`Delete “${saved.name}” from the website? Past orders keep their details. This can’t be undone.`)) return;
-        setBusy(true);
-        const res = await productAction('deleteProduct', { id: saved.id }).catch(() => ({ error: 'Could not delete.' }));
-        setBusy(false);
-        if (res.error) return setMsg({ ok: false, text: res.error });
-        onDeleted(saved.id);
-    };
-
-    const discount = Number(mrp) > Number(price) && Number(price) > 0 ? Math.round(((Number(mrp) - Number(price)) / Number(mrp)) * 100) : 0;
+    const cheaper = Number(f.was) > Number(f.price) && Number(f.price) > 0 ? Math.round(((Number(f.was) - Number(f.price)) / Number(f.was)) * 100) : 0;
+    const noEnter = (then?: () => void) => (e: React.KeyboardEvent) => { if (e.key === 'Enter') { e.preventDefault(); then?.(); } };
 
     return (
-        <div className="crm-drawer-overlay" onClick={close}>
-            <aside className="crm-drawer pe-drawer" role="dialog" aria-modal="true" aria-label={isNew ? 'Add a product' : `Edit ${saved?.name}`} onClick={e => e.stopPropagation()}>
-                <div className="crm-drawer__head">
-                    <div>
-                        <h2>{isNew ? 'Add a product' : 'Edit product'}</h2>
-                        <p className="crm-muted">{isNew ? 'Fill in the details and save — it goes live straight away.' : `wularsports.com/product/${saved?.id}`}</p>
+        <Dialog wide title={isNew ? 'Add a product' : shortBat(product.name)} onClose={leave} onSubmit={save} foot={
+            <>{error && <p className="ws-bad" role="alert">{error}</p>}<button type="submit" className="ws-btn ws-btn--main" disabled={busy || !!uploading}>{busy ? 'Saving…' : 'Save'}</button></>
+        }>
+            <h3>Photos</h3>
+            <p className="ws-help">The first photo is the main one.</p>
+            <ul className="ws-photos">
+                {f.images.map((url, i) => (
+                    <li key={url}>
+                        <PhotoThumb src={url} size={104} alt={`Photo ${i + 1}`} />
+                        <span className="ws-photos__acts">
+                            <button type="button" className="ws-iconbtn" disabled={i === 0} aria-label={`Move photo ${i + 1} forward`} onClick={() => set({ images: swap(f.images, i, -1) })}><I name="chevron-left" /></button>
+                            <button type="button" className="ws-iconbtn" aria-label={`Remove photo ${i + 1}`} onClick={() => removePhoto(url)}><I name="trash" /></button>
+                            <button type="button" className="ws-iconbtn" disabled={i === f.images.length - 1} aria-label={`Move photo ${i + 1} back`} onClick={() => set({ images: swap(f.images, i, 1) })}><I name="chevron-right" /></button>
+                        </span>
+                    </li>
+                ))}
+                <li><button type="button" className="ws-photos__add" disabled={!photosReady || !!uploading} onClick={() => file.current?.click()}><I name="plus" />{uploading || 'Add photos'}</button></li>
+            </ul>
+            <input ref={file} type="file" accept="image/jpeg,image/png,image/webp,image/*" multiple hidden onChange={e => { onFiles(e.target.files); e.target.value = ''; }} />
+
+            <h3>Name and price</h3>
+            <Field label="Name"><input type="text" value={f.name} onChange={e => set({ name: e.target.value })} onKeyDown={noEnter()} placeholder="Thunder Edition — Kashmiri Willow Hard Tennis Bat" maxLength={140} /></Field>
+            <div className="ws-two">
+                <Field label="Price, ₹"><input type="text" inputMode="numeric" value={f.price} onChange={e => set({ price: e.target.value.replace(/\D/g, '') })} onKeyDown={noEnter()} /></Field>
+                <Field label="Crossed-out price, ₹" hint={cheaper ? `The website says “Save ${cheaper}%”.` : 'Leave empty to show one price only.'}><input type="text" inputMode="numeric" value={f.was} onChange={e => set({ was: e.target.value.replace(/\D/g, '') })} onKeyDown={noEnter()} /></Field>
+            </div>
+            <label className="ws-check"><input type="checkbox" checked={f.visible} onChange={e => set({ visible: e.target.checked })} /><span>Show it on the website</span></label>
+
+            <h3>Category</h3>
+            <div className="ws-picks" role="group" aria-label="Category">
+                {categories.map(c => <label key={c.id}><input type="checkbox" checked={f.category.includes(c.name)} onChange={() => set({ category: toggle(f.category, c.name) })} /><span>{c.title}</span></label>)}
+            </div>
+
+            <h3>Sizes to choose from</h3>
+            <div className="ws-picks" role="group" aria-label="Sizes">
+                {[...new Set([...SIZES, ...f.sizes])].map(s => <label key={s}><input type="checkbox" checked={f.sizes.includes(s)} onChange={() => set({ sizes: toggle(f.sizes, s) })} /><span>{s}</span></label>)}
+            </div>
+            <div className="ws-inline">
+                <input type="text" value={otherSize} onChange={e => setOtherSize(e.target.value)} onKeyDown={noEnter(addSize)} placeholder="Another size" aria-label="Another size" maxLength={30} />
+                <button type="button" className="ws-btn" disabled={!otherSize.trim()} onClick={addSize}>Add</button>
+            </div>
+            <p className="ws-help">{f.sizes.length > 1 ? 'Buyers must choose one.' : f.sizes.length ? `Every order is for ${f.sizes[0]}.` : 'Buyers aren’t asked for a size.'}</p>
+
+            <h3>Texts</h3>
+            <Field label="Description" hint="An empty line starts a new paragraph."><textarea rows={8} value={f.description} onChange={e => set({ description: e.target.value })} maxLength={6000} /></Field>
+            <div className="ws-field" role="group" aria-label="Details">
+                <span className="ws-field__label">Details</span>
+                <span className="ws-field__hint">One on each line, like “Weight: 980–1100 grams”.</span>
+                {f.specs.map((s, i) => (
+                    <div className="ws-inline" key={i}>
+                        <input type="text" value={s} onChange={e => set({ specs: f.specs.map((x, j) => (j === i ? e.target.value : x)) })} onKeyDown={noEnter(() => set({ specs: [...f.specs, ''] }))} aria-label={`Detail ${i + 1}`} maxLength={200} />
+                        <button type="button" className="ws-iconbtn" disabled={i === 0} aria-label={`Move detail ${i + 1} up`} onClick={() => set({ specs: swap(f.specs, i, -1) })}><I name="chevron-up" /></button>
+                        <button type="button" className="ws-iconbtn" aria-label={`Remove detail ${i + 1}`} onClick={() => set({ specs: f.specs.length > 1 ? f.specs.filter((_, j) => j !== i) : [''] })}><I name="trash" /></button>
                     </div>
-                    <button className="modal-close" onClick={close} aria-label="Close">×</button>
+                ))}
+                <button type="button" className="ws-link" onClick={() => set({ specs: [...f.specs, ''] })}><I name="plus" />Add a line</button>
+            </div>
+
+            <Fold title="Video, web address and more">
+                <Field label="YouTube link"><input type="url" value={f.videoUrl} onChange={e => set({ videoUrl: e.target.value.trim() })} onKeyDown={noEnter()} placeholder="https://www.youtube.com/shorts/…" /></Field>
+                {isNew
+                    ? <Field label="Web address" hint={`wularsports.com/product/${f.id || '…'} (can’t be changed later)`}><input type="text" value={f.id} onChange={e => { setOwnAddress(true); set({ id: slugify(e.target.value) }); }} onKeyDown={noEnter()} /></Field>
+                    : <p className="ws-help">Web address: wularsports.com/product/{product.id}</p>}
+                <Field label="Your own product number"><input type="text" value={f.sku} onChange={e => set({ sku: e.target.value })} onKeyDown={noEnter()} placeholder="WS-THUNDER" maxLength={40} /></Field>
+                <div className="ws-inline">
+                    <input type="url" value={link} onChange={e => setLink(e.target.value.trim())} onKeyDown={noEnter()} placeholder="Link to a photo, https://…" aria-label="Link to a photo" />
+                    <button type="button" className="ws-btn" disabled={!/^https:\/\/\S+\.\S/.test(link) || f.images.includes(link)} onClick={() => { set({ images: [...f.images, link] }); setLink(''); }}>Add photo</button>
                 </div>
-
-                <div className="crm-drawer__body">
-                    <section className="crm-section">
-                        <h3>Photos</h3>
-                        <p className="crm-muted">The first photo is the main one on the shop page. Use the arrows to change the order.</p>
-                        <div className="pe-photos">
-                            {images.map((url, i) => (
-                                <figure key={url} className="pe-photo">
-                                    <img src={getCDNUrl(url)} alt={`Photo ${i + 1}`} loading="lazy" />
-                                    {i === 0 && <span className="pe-photo__main">Main</span>}
-                                    <div className="pe-photo__tools">
-                                        <button onClick={() => setImages(move(images, i, -1))} disabled={i === 0} aria-label="Move earlier"><Icon name="fa-chevron-left" /></button>
-                                        <button onClick={() => removeImage(url)} aria-label="Remove photo"><Icon name="fa-trash-alt" /></button>
-                                        <button onClick={() => setImages(move(images, i, 1))} disabled={i === images.length - 1} aria-label="Move later"><Icon name="fa-chevron-right" /></button>
-                                    </div>
-                                </figure>
-                            ))}
-                            <button className="pe-photo pe-photo--add" onClick={() => fileRef.current?.click()} disabled={!photosReady || !!uploading}>
-                                <Icon name={uploading ? 'fa-spinner' : 'fa-plus'} />
-                                <span>{uploading ? `Uploading ${uploading.done + 1 > uploading.total ? uploading.total : uploading.done + 1} of ${uploading.total}…` : 'Add photos'}</span>
-                            </button>
-                        </div>
-                        <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp,image/*" multiple hidden onChange={e => { onFiles(e.target.files); e.target.value = ''; }} />
-                        {!photosReady && <p className="crm-warn">Photo uploads aren’t switched on yet — you can still paste a photo link below.</p>}
-                        <details className="mk-more">
-                            <summary>Add a photo by link</summary>
-                            <div className="mk-copy__row">
-                                <input className="mk-input" value={imageLink} onChange={e => setImageLink(e.target.value.trim())} placeholder="https://…" />
-                                <button className="btn" disabled={!/^https:\/\//.test(imageLink)} onClick={() => { setImages([...images, imageLink]); setImageLink(''); }}>Add</button>
-                            </div>
-                        </details>
-                    </section>
-
-                    <section className="crm-section">
-                        <h3>Basics</h3>
-                        <div className="mk-grid">
-                            <label className="mk-field mk-span2">
-                                <span>Product name</span>
-                                <input className="mk-input" value={name} onChange={e => setName(e.target.value)} placeholder="e.g. Thunder Edition — Kashmiri Willow Hard Tennis Bat" autoFocus={isNew} />
-                            </label>
-                            <label className="mk-field mk-span2">
-                                <span>Web address {isNew ? '(can’t be changed later)' : '(fixed)'}</span>
-                                <div className="pe-url">
-                                    <span>wularsports.com/product/</span>
-                                    <input className="mk-input" value={id} disabled={!isNew} onChange={e => { setIdTouched(true); setId(slugify(e.target.value)); }} />
-                                </div>
-                            </label>
-                            <label className="mk-field">
-                                <span>Selling price ₹</span>
-                                <input className="mk-input" inputMode="numeric" value={price} onChange={e => setPrice(e.target.value.replace(/\D/g, ''))} placeholder="3499" />
-                            </label>
-                            <label className="mk-field">
-                                <span>Original price ₹ (shown crossed out)</span>
-                                <input className="mk-input" inputMode="numeric" value={mrp} onChange={e => setMrp(e.target.value.replace(/\D/g, ''))} placeholder="4600" />
-                            </label>
-                            <label className="mk-field">
-                                <span>SKU (optional)</span>
-                                <input className="mk-input" value={sku} onChange={e => setSku(e.target.value)} placeholder="WS-THUNDER" />
-                            </label>
-                            <div className="mk-field">
-                                <span>On the website</span>
-                                <p className="pe-price">
-                                    {Number(price) > 0 ? <strong>{inr(Number(price))}</strong> : '—'}
-                                    {discount > 0 && <> <s>{inr(Number(mrp))}</s> <em>Save {discount}%</em></>}
-                                </p>
-                            </div>
-                        </div>
-                        <label className="crm-check pe-visible">
-                            <input type="checkbox" checked={visible} onChange={e => setVisible(e.target.checked)} />
-                            Show on the website (untick to hide it without deleting)
-                        </label>
-                    </section>
-
-                    <section className="crm-section">
-                        <h3>Categories</h3>
-                        <div className="crm-tpl-row">
-                            {categories.map(c => (
-                                <button
-                                    key={c.id}
-                                    role="checkbox"
-                                    aria-checked={cats.includes(c.name)}
-                                    className={`crm-chip ${cats.includes(c.name) ? 'active' : ''}`}
-                                    onClick={() => setCats(cats.includes(c.name) ? cats.filter(x => x !== c.name) : [...cats, c.name])}
-                                >
-                                    {cats.includes(c.name) && <Icon name="fa-check" />} {c.title}
-                                </button>
-                            ))}
-                        </div>
-                    </section>
-
-                    <section className="crm-section">
-                        <h3>Sizes customers choose from</h3>
-                        <div className="crm-tags-edit">
-                            {sizes.map(s => (
-                                <span key={s} className="crm-tag crm-tag--edit">{s}<button onClick={() => setSizes(sizes.filter(x => x !== s))} aria-label={`Remove ${s}`}>×</button></span>
-                            ))}
-                            <input
-                                value={sizeInput}
-                                onChange={e => setSizeInput(e.target.value)}
-                                onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); addSize(); } }}
-                                onBlur={addSize}
-                                placeholder={sizes.length ? 'Add a size + Enter' : 'No size choice — type one + Enter'}
-                            />
-                        </div>
-                        <div className="crm-quicktags">
-                            {SIZE_PRESETS.map(p => <button key={p.label} className="crm-linkbtn" onClick={() => setSizes(p.sizes)}>{p.label}</button>)}
-                        </div>
-                        <p className="crm-muted">{sizes.length > 1 ? 'Customers must pick a size before adding to cart.' : sizes.length === 1 ? `Added to cart as ${sizes[0]} automatically.` : 'No size is asked.'}</p>
-                    </section>
-
-                    <section className="crm-section">
-                        <h3>Description</h3>
-                        <textarea className="crm-textarea" rows={8} value={description} onChange={e => setDescription(e.target.value)} placeholder="What makes this bat special… (leave an empty line between paragraphs)" />
-                    </section>
-
-                    <section className="crm-section">
-                        <h3>Specifications</h3>
-                        <p className="crm-muted">One line each, e.g. “Weight: 980–1100 grams”. Start a line with “Scoop Profile:” to use the scoop filter on category pages.</p>
-                        <div className="pe-specs">
-                            {specs.map((s, i) => (
-                                <div className="pe-spec" key={i}>
-                                    <input className="mk-input" value={s} onChange={e => setSpecs(specs.map((x, j) => (j === i ? e.target.value : x)))} placeholder="Label: value" />
-                                    <button className="crm-linkbtn" onClick={() => setSpecs(move(specs, i, -1))} disabled={i === 0} aria-label="Move up"><Icon name="fa-chevron-up" /></button>
-                                    <button className="crm-linkbtn" onClick={() => setSpecs(move(specs, i, 1))} disabled={i === specs.length - 1} aria-label="Move down"><Icon name="fa-chevron-down" /></button>
-                                    <button className="crm-linkbtn" onClick={() => setSpecs(specs.length > 1 ? specs.filter((_, j) => j !== i) : [''])} aria-label="Remove line"><Icon name="fa-trash-alt" /></button>
-                                </div>
-                            ))}
-                        </div>
-                        <button className="crm-linkbtn" onClick={() => setSpecs([...specs, ''])}>+ Add a line</button>
-                    </section>
-
-                    <section className="crm-section">
-                        <h3>Video (optional)</h3>
-                        <input className="mk-input" value={videoUrl} onChange={e => setVideoUrl(e.target.value.trim())} placeholder="YouTube link, e.g. https://www.youtube.com/shorts/…" />
-                    </section>
-
-                    {msg && <p className={msg.ok ? 'crm-ok' : 'crm-warn'} role="status">{msg.text}</p>}
-                    <div className="crm-save-row pe-actions">
-                        <button className="btn" onClick={save} disabled={busy || !!uploading}>{busy ? 'Saving…' : isNew ? 'Add product' : 'Save changes'}</button>
-                        {!isNew && visible && <a className="crm-linkbtn" href={`/product/${saved!.id}`} target="_blank" rel="noopener noreferrer">View on website ↗</a>}
-                        <button className="crm-linkbtn" onClick={close}>Close</button>
-                        {!isNew && <button className="crm-linkbtn pe-delete" onClick={remove} disabled={busy}><Icon name="fa-trash-alt" /> Delete product</button>}
-                    </div>
-                </div>
-            </aside>
-        </div>
+            </Fold>
+        </Dialog>
     );
 };

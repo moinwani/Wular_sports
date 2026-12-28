@@ -1,6 +1,5 @@
-import { collection, query, getDocs, orderBy, limit } from 'firebase/firestore';
+import { collection, deleteDoc, doc, getDocs, limit, orderBy, query, updateDoc } from 'firebase/firestore';
 import { getFirestoreDb } from './firebase-firestore';
-import { updateDoc, doc } from 'firebase/firestore';
 import type { CustomerProfileData } from './customers';
 import { csvCell } from './customers';
 import type { Attribution, Campaign, CouponDef, SpendEntry } from '../lib/marketing';
@@ -19,18 +18,6 @@ export interface Subscriber {
     email: string;
     status: string;
     subscribedAt: Date;
-}
-
-export interface OrderAnalytics {
-    totalOrders: number;
-    paidOrders: number;
-    totalRevenue: number;
-    monthRevenue: number;
-    needsAction: number;
-    abandonedCheckouts: number;
-    codPending: number;
-    totalSubscribers: number;
-    recentOrders: any[];
 }
 
 /**
@@ -60,105 +47,31 @@ export const getAllSubscribers = async (): Promise<Subscriber[]> => {
     }
 };
 
-/**
- * Update order status
- * Admin only
- */
-export const updateOrderStatus = async (
-    orderId: string,
-    status: string
-): Promise<void> => {
+export interface OrderPatch {
+    status?: 'pending' | 'confirmed' | 'processing' | 'shipped' | 'delivered' | 'cancelled';
+    paymentStatus?: 'pending' | 'completed' | 'failed';
+}
+
+/** Change where an order stands (status), whether its money is in (paymentStatus), or both at once */
+export const saveOrder = async (orderId: string, patch: OrderPatch): Promise<void> => {
+    const ref = doc(getFirestoreDb(), 'orders', orderId);
+    const update: Record<string, any> = { ...patch, updatedAt: new Date() };
+    if (patch.status !== 'delivered') return updateDoc(ref, update);
+    // Remember when it was delivered: "Ask for a review" counts from this date
     try {
-        const orderRef = doc(getFirestoreDb(), 'orders', orderId);
-        const update: Record<string, any> = { status, updatedAt: new Date() };
-        // Remember when it was delivered — "Ask for reviews" counts from this date
-        if (status === 'delivered') update.deliveredAt = new Date();
-        try {
-            await updateDoc(orderRef, update);
-        } catch (err) {
-            // Older Firestore rules don't allow deliveredAt yet — still save the status
-            if (!('deliveredAt' in update)) throw err;
-            delete update.deliveredAt;
-            await updateDoc(orderRef, update);
-        }
-    } catch (error) {
-        console.error('Error updating order status:', error);
-        throw error;
+        await updateDoc(ref, { ...update, deliveredAt: new Date() });
+    } catch {
+        // Older Firestore rules don't allow deliveredAt yet: still save the rest
+        await updateDoc(ref, update);
     }
 };
 
-/**
- * Update payment status
- * Admin only
- */
-export const updatePaymentStatus = async (
-    orderId: string,
-    paymentStatus: string,
-    paymentId?: string
-): Promise<void> => {
-    try {
-        const orderRef = doc(getFirestoreDb(), 'orders', orderId);
-        const updateData: any = {
-            paymentStatus: paymentStatus,
-            updatedAt: new Date()
-        };
+/** Mark an order as sent, with the India Post number when there is one; returns { error } on failure */
+export const markOrderSent = (orderId: string, trackingNumber: string): Promise<{ ok?: true; error?: string }> =>
+    adminApi('/api/admin/order-sent', 'POST', { orderId, trackingNumber });
 
-        if (paymentId) {
-            updateData.paymentId = paymentId;
-        }
-
-        await updateDoc(orderRef, updateData);
-    } catch (error) {
-        console.error('Error updating payment status:', error);
-        throw error;
-    }
-};
-
-/**
- * Calculate order analytics.
- *
- * Order lifecycle: 'pending' means the checkout was started but payment was
- * never completed (an abandoned checkout — a follow-up lead, NOT revenue).
- * Anything from 'confirmed' onwards is a real, paid order.
- */
-export const getOrderAnalytics = (orders: any[]): OrderAnalytics => {
-    const isPaid = (o: any) =>
-        ['confirmed', 'processing', 'shipped', 'delivered'].includes(o.status);
-
-    const paid = orders.filter(isPaid);
-    const totalRevenue = paid.reduce((sum, o) => sum + (o.total || 0), 0);
-
-    const now = new Date();
-    const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
-    const monthRevenue = paid
-        .filter(o => o.createdAt && new Date(o.createdAt) >= monthStart)
-        .reduce((sum, o) => sum + (o.total || 0), 0);
-
-    // Paid orders waiting to be packed / shipped
-    const needsAction = orders.filter(o =>
-        o.status === 'confirmed' || o.status === 'processing'
-    ).length;
-
-    // Checkouts started but never paid — call these customers on WhatsApp!
-    const abandonedCheckouts = orders.filter(o => o.status === 'pending').length;
-
-    // COD orders where the balance is still due at the door
-    const codPending = orders.filter(o =>
-        isPaid(o) && o.paymentMethod === 'cod' && o.paymentStatus !== 'completed'
-    ).length;
-
-    return {
-        totalOrders: orders.length,
-        paidOrders: paid.length,
-        totalRevenue,
-        monthRevenue,
-        needsAction,
-        abandonedCheckouts,
-        codPending,
-        totalSubscribers: 0, // Will be updated by component
-        recentOrders: orders.slice(0, 5)
-    };
-};
+/** Remove a checkout lead (someone who typed their details and left) */
+export const deleteLead = (id: string): Promise<void> => deleteDoc(doc(getFirestoreDb(), 'leads', id));
 
 /**
  * Export subscribers to CSV
@@ -184,32 +97,21 @@ export const exportSubscribersCSV = (subscribers: Subscriber[]): void => {
     document.body.removeChild(link);
 };
 
-/**
- * Search orders by customer name or email
- */
-export const searchOrders = (orders: any[], searchTerm: string): any[] => {
-    if (!searchTerm) return orders;
-
-    const term = searchTerm.toLowerCase().trim();
-    // Phone search ignores spaces and +91 — "98765 43210" finds +919876543210
+/** Orders matching a name, phone, email, city, bat or any number the buyer or the post may quote */
+export const searchOrders = (orders: any[], term: string): any[] => {
+    const words = term.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    if (!words.length) return orders;
+    // Phone search ignores spaces and +91: "98765 43210" finds +919876543210
     const digits = term.replace(/\D/g, '');
-    return orders.filter(order =>
-        order.customerName?.toLowerCase().includes(term) ||
-        order.customerEmail?.toLowerCase().includes(term) ||
-        order.orderNumber?.toLowerCase().includes(term) ||
-        // The ID customers see on their confirmation page and email
-        String(order.id || '').toLowerCase().includes(term) ||
-        String(order.receipt || '').toLowerCase().includes(term) ||
-        (digits.length >= 4 && String(order.customerPhone || '').replace(/\D/g, '').includes(digits))
-    );
-};
-
-/**
- * Filter orders by status
- */
-export const filterOrdersByStatus = (orders: any[], status: string): any[] => {
-    if (status === 'all') return orders;
-    return orders.filter(order => order.status === status);
+    return orders.filter(o => {
+        const text = [
+            o.customerName, o.customerEmail, o.customerAddress?.city, o.customerAddress?.state,
+            // The ID customers see on their confirmation page and email
+            o.orderNumber, o.receipt, o.id, o.trackingNumber, ...(o.items || []).map((i: any) => i.productName),
+        ].filter(Boolean).join(' ').toLowerCase();
+        return words.every(w => text.includes(w)) ||
+            (digits.length >= 4 && String(o.customerPhone || '').replace(/\D/g, '').includes(digits));
+    });
 };
 
 export type EmailStatus = { admin?: string; customer?: string };

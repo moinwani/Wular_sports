@@ -9,7 +9,7 @@ const EXCLUDED_PATHS = ['/checkout', '/admin', '/order-success', '/review', '/us
 interface LiveCoupon { code: string; type: 'per_bat' | 'percent'; value: number; label: string }
 
 /** The offer as it stands right now — null if it's switched off or expired in
- *  Admin → Marketing → Coupons (then the popup doesn't show at all) */
+ *  Admin → More → Coupons (then the popup doesn't show at all) */
 async function liveCoupon(): Promise<LiveCoupon | null> {
     try {
         const r = await fetch(`/api/coupon?code=${COUPON_CODE}`);

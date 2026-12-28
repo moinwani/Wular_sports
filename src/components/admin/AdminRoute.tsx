@@ -1,6 +1,6 @@
 import { FC, ReactNode, useState, useEffect, useRef } from 'react';
 import { isAdmin } from '../../services/auth';
-import { Icon } from '../common/Icon';
+import { Loading } from './ui';
 
 interface AdminRouteProps {
     children: ReactNode;
@@ -58,36 +58,18 @@ export const AdminRoute: FC<AdminRouteProps> = ({ children }) => {
         return () => { cancelled = true; };
     }, [loading, authorized]);
 
-    if (loading) {
-        return (
-            <div className="admin-loading">
-                <div className="loading-spinner"></div>
-                <p>Verifying authorization...</p>
-            </div>
-        );
-    }
+    if (loading) return <Loading what="Checking who you are…" />;
 
     if (!authorized) {
         return (
-            <div className="admin-unauthorized">
-                <div className="unauthorized-content">
-                    <Icon name="fa-lock" style={{ fontSize: '64px', color: '#8b0000', marginBottom: '20px' }} />
-                    <h1>Admin Access</h1>
-                    <p>Sign in with the store owner's Google account to open the admin panel.</p>
-                    <div
-                        ref={googleBtnRef}
-                        style={{ display: 'flex', justifyContent: 'center', margin: '20px 0' }}
-                    ></div>
-                    <p className="hint">Signed in with a different account? Only the owner's email is allowed.</p>
-                    <button
-                        className="btn"
-                        onClick={() => window.location.href = '/'}
-                        style={{ marginTop: '20px' }}
-                    >
-                        Return to Home
-                    </button>
-                </div>
-            </div>
+            <main className="ws-gate">
+                <img src="/icon-192.png" alt="" width={64} height={64} />
+                <h1>Wular Sports admin</h1>
+                <p>Sign in with the shop owner’s Google account.</p>
+                <div ref={googleBtnRef} className="ws-gate__google"></div>
+                <p className="ws-help">Any other account sees only this page.</p>
+                <a className="ws-btn" href="/">Back to the shop</a>
+            </main>
         );
     }
 

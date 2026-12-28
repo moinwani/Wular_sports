@@ -1,21 +1,20 @@
-import { isPaid, toDate, keyFor } from './customers';
-import { RangeWindow, timeBuckets, isWebsiteOrder } from './analytics';
+import { isOldRecord, isSale, keyFor, toDate } from './customers';
+import { isWhatsAppSale } from './shopNumbers';
 import {
     Attribution, Campaign, SpendEntry, SourceId, Touch,
-    classifyTouch, isPaidSource, platformSource, sourceDef,
+    classifyTouch, isPaidSource, platformSource,
 } from '../lib/marketing';
 
 /**
  * Marketing numbers for the admin panel: which source and campaign each
- * paid order is credited to, and what the ads cost against what they sold.
+ * sale is credited to, and what the ads cost against what they sold.
  *
  * How a sale is credited (first match wins):
  *  1. The source you picked in the admin panel (WhatsApp sales, fixes)
  *  2. A coupon that belongs to a campaign
  *  3. The ad link / referrer of the visitor's latest, then first, visit
- *  4. Imported pre-website history → "Before the website"
- *  5. Bought before → "Repeat customer"; otherwise "Website, no source" /
- *     "Not recorded" (WhatsApp)
+ *  4. Bought before → "Bought before"; otherwise "Straight to the website" /
+ *     "Not written down" (WhatsApp)
  */
 
 const DAY = 86400000;
@@ -113,23 +112,25 @@ export const resolveOrderSource = (o: any, idx: CampaignIndex, boughtBefore: boo
     const trail = resolveTrail(a, idx);
     if (trail) return trail;
 
-    if (o.migrated || o.source === 'whatsapp_pre_website') return { source: 'legacy', ...none, basis: 'imported history' };
     if (boughtBefore) return { source: 'repeat', ...none, basis: 'bought before' };
-    return isWebsiteOrder(o)
-        ? { source: 'direct', ...none, basis: 'no ad link or referrer' }
-        : { source: 'unknown', ...none, basis: 'source not recorded' };
+    return isWhatsAppSale(o)
+        ? { source: 'unknown', ...none, basis: 'not written down' }
+        : { source: 'direct', ...none, basis: 'no ad or link seen' };
 };
 
-/** Credit every paid order, oldest first (so "new customer" is known). */
+const personOf = (o: any) => keyFor(o.customerPhone, o.customerEmail) || String(o.userId || o.id);
+
+/** Credit every sale, oldest first (so "new customer" is known). */
 export const attributeOrders = (orders: any[], campaigns: Campaign[]): AttributedOrder[] => {
     const idx = indexCampaigns(campaigns);
-    const paid = orders
-        .filter(isPaid)
+    const sales = orders
+        .filter(isSale)
         .map(o => ({ o, t: toDate(o.createdAt)?.getTime() || 0 }))
         .sort((a, b) => a.t - b.t);
-    const seen = new Set<string>();
-    return paid.map(({ o, t }) => {
-        const key = keyFor(o.customerPhone, o.customerEmail) || String(o.userId || o.id);
+    // People on the old WhatsApp list had bought before any of these sales
+    const seen = new Set<string>(orders.filter(isOldRecord).map(personOf));
+    return sales.map(({ o, t }) => {
+        const key = personOf(o);
         const before = seen.has(key);
         seen.add(key);
         return {
@@ -137,7 +138,7 @@ export const attributeOrders = (orders: any[], campaigns: Campaign[]): Attribute
             at: t,
             revenue: o.total || 0,
             ...resolveOrderSource(o, idx, before),
-            via: isWebsiteOrder(o) ? 'website' : 'whatsapp',
+            via: isWhatsAppSale(o) ? 'whatsapp' : 'website',
             newCustomer: !before,
             customerKey: key,
         };
@@ -164,65 +165,25 @@ export const spendIn = (entries: SpendEntry[], start: number, end: number) =>
 
 /* ───────────── Summaries ───────────── */
 
-export interface MarketingKpis {
+export interface AdTotals {
     spend: number;
-    adRevenue: number;
-    adOrders: number;
-    /** ₹ of sales per ₹1 of ads; null without spend */
-    roas: number | null;
-    newFromAds: number;
-    /** Ad spend ÷ new customers credited to ads */
-    costPerNewCustomer: number | null;
-    results: number;
-    costPerResult: number | null;
-    orders: number;
+    /** Sales credited to ads */
     revenue: number;
-    /** Paid orders whose source we couldn't work out */
-    unknownOrders: number;
-}
-
-export const marketingKpis = (inWin: AttributedOrder[], spend: SpendEntry[], start: number, end: number): MarketingKpis => {
-    const s = spendIn(spend, start, end);
-    const ads = inWin.filter(a => isPaidSource(a.source));
-    const adRevenue = ads.reduce((t, a) => t + a.revenue, 0);
-    const newFromAds = ads.filter(a => a.newCustomer).length;
-    return {
-        spend: s.amount,
-        adRevenue,
-        adOrders: ads.length,
-        roas: s.amount > 0 ? adRevenue / s.amount : null,
-        newFromAds,
-        costPerNewCustomer: s.amount > 0 && newFromAds > 0 ? s.amount / newFromAds : null,
-        results: s.results,
-        costPerResult: s.amount > 0 && s.results > 0 ? s.amount / s.results : null,
-        orders: inWin.length,
-        revenue: inWin.reduce((t, a) => t + a.revenue, 0),
-        unknownOrders: inWin.filter(a => a.source === 'unknown' || a.source === 'meta_untagged').length,
-    };
-};
-
-export interface SourceRow {
-    source: SourceId;
-    label: string;
-    paid: boolean;
     orders: number;
-    revenue: number;
     newCustomers: number;
-    viaWhatsApp: number;
+    /** ₹ of sales for every ₹1 of ads; null without spend */
+    back: number | null;
 }
 
-export const bySource = (inWin: AttributedOrder[]): SourceRow[] => {
-    const m = new Map<SourceId, SourceRow>();
-    for (const a of inWin) {
-        const d = sourceDef(a.source);
-        const row = m.get(a.source) || { source: a.source, label: d.label, paid: d.paid, orders: 0, revenue: 0, newCustomers: 0, viaWhatsApp: 0 };
-        row.orders++;
-        row.revenue += a.revenue;
-        if (a.newCustomer) row.newCustomers++;
-        if (a.via === 'whatsapp') row.viaWhatsApp++;
-        m.set(a.source, row);
-    }
-    return [...m.values()].sort((x, y) => y.revenue - x.revenue);
+export const adTotals = (sales: AttributedOrder[], spend: SpendEntry[], start: number, end: number): AdTotals => {
+    const s = spendIn(spend, start, end);
+    const ads = sales.filter(a => isPaidSource(a.source));
+    const revenue = ads.reduce((t, a) => t + a.revenue, 0);
+    return {
+        spend: s.amount, revenue, orders: ads.length,
+        newCustomers: ads.filter(a => a.newCustomer).length,
+        back: s.amount > 0 ? revenue / s.amount : null,
+    };
 };
 
 export interface CampaignRow {
@@ -230,22 +191,19 @@ export interface CampaignRow {
     name: string;
     campaign: Campaign | null;
     spend: number;
+    /** Ads Manager "Results", e.g. chats started */
     results: number;
     orders: number;
     revenue: number;
-    newCustomers: number;
-    viaWhatsApp: number;
-    roas: number | null;
-    costPerOrder: number | null;
-    costPerResult: number | null;
+    back: number | null;
 }
 
-export const byCampaign = (inWin: AttributedOrder[], spend: SpendEntry[], campaigns: Campaign[], start: number, end: number): CampaignRow[] => {
+export const byCampaign = (sales: AttributedOrder[], spend: SpendEntry[], campaigns: Campaign[], start: number, end: number): CampaignRow[] => {
     const rows = new Map<string, CampaignRow>();
     const row = (key: string, name: string, campaign: Campaign | null) => {
         let r = rows.get(key);
         if (!r) {
-            r = { key, name, campaign, spend: 0, results: 0, orders: 0, revenue: 0, newCustomers: 0, viaWhatsApp: 0, roas: null, costPerOrder: null, costPerResult: null };
+            r = { key, name, campaign, spend: 0, results: 0, orders: 0, revenue: 0, back: null };
             rows.set(key, r);
         }
         return r;
@@ -259,56 +217,15 @@ export const byCampaign = (inWin: AttributedOrder[], spend: SpendEntry[], campai
         r.spend += e.amount * f;
         r.results += (e.results || 0) * f;
     }
-    for (const a of inWin) {
+    for (const a of sales) {
         if (!a.campaignKey) continue;
-        const r = row(a.campaignKey, a.campaignName || 'Unnamed', byId.get(a.campaignKey) || null);
+        const r = row(a.campaignKey, a.campaignName || 'No name', byId.get(a.campaignKey) || null);
         r.orders++;
         r.revenue += a.revenue;
-        if (a.newCustomer) r.newCustomers++;
-        if (a.via === 'whatsapp') r.viaWhatsApp++;
     }
-    // Active campaigns show even before they have spend or sales
-    for (const c of campaigns) if (c.status === 'active') row(c.id, c.name, c);
+    // The owner's own campaigns always show, even without spend or sales in this period
+    for (const c of campaigns) row(c.id, c.name, c);
     return [...rows.values()]
-        .map(r => ({
-            ...r,
-            roas: r.spend > 0 ? r.revenue / r.spend : null,
-            costPerOrder: r.spend > 0 && r.orders > 0 ? r.spend / r.orders : null,
-            costPerResult: r.spend > 0 && r.results > 0 ? r.spend / r.results : null,
-        }))
-        .sort((x, y) => (y.spend - x.spend) || (y.revenue - x.revenue));
-};
-
-export interface AdSeriesPoint { label: string; tooltipLabel: string; adRevenue: number; spend: number; orders: number; }
-
-/** Sales credited to ads, per chart bucket, with that bucket's spend for the tooltip. */
-export const adSeries = (inWin: AttributedOrder[], spend: SpendEntry[], win: RangeWindow, now: number): AdSeriesPoint[] => {
-    const ads = inWin.filter(a => isPaidSource(a.source));
-    const earliest = [...ads.map(a => a.at), ...spend.map(e => dayStart(e.from))].filter(t => t > 0);
-    return timeBuckets(win, now, earliest.length ? earliest : [now]).map(b => {
-        const hits = ads.filter(a => a.at >= b.start && a.at < b.end);
-        return {
-            label: b.label,
-            tooltipLabel: b.tooltipLabel,
-            adRevenue: hits.reduce((t, a) => t + a.revenue, 0),
-            orders: hits.length,
-            spend: spendIn(spend, b.start, b.end).amount,
-        };
-    });
-};
-
-/** Website visitors who tapped WhatsApp or started checkout, grouped by where they came from. */
-export const visitorsBySource = (visitors: { attribution: Attribution | null; whatsappClicks: number; startedCheckout: boolean; updatedAt?: string }[], idx: CampaignIndex, start: number, end: number) => {
-    const m = new Map<SourceId, { source: SourceId; label: string; people: number; tappedWhatsApp: number; startedCheckout: number }>();
-    for (const v of visitors) {
-        const t = Date.parse(v.updatedAt || '');
-        if (!(t >= start && t < end)) continue;
-        const s = resolveTrail(v.attribution, idx)?.source || 'direct';
-        const r = m.get(s) || { source: s, label: sourceDef(s).label, people: 0, tappedWhatsApp: 0, startedCheckout: 0 };
-        r.people++;
-        if (v.whatsappClicks > 0) r.tappedWhatsApp++;
-        if (v.startedCheckout) r.startedCheckout++;
-        m.set(s, r);
-    }
-    return [...m.values()].sort((a, b) => b.people - a.people);
+        .map(r => ({ ...r, back: r.spend > 0 ? r.revenue / r.spend : null }))
+        .sort((x, y) => (y.spend - x.spend) || (y.revenue - x.revenue) || x.name.localeCompare(y.name));
 };

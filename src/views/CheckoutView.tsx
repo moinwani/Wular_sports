@@ -794,7 +794,7 @@ export const CheckoutView: FC<CheckoutViewProps> = ({ cart, total, onPlaceOrder 
                     items,
                     paymentMethod: details.paymentMethod,
                     coupon: appliedCoupon || undefined,
-                    // Which ad / post brought this buyer (for the Marketing tab and Meta)
+                    // Which ad / post brought this buyer (for Admin → Reports and Meta)
                     attribution: getAttribution(),
                     customer,
                 }),

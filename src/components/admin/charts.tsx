@@ -1,161 +1,78 @@
 import { FC, useState } from 'react';
+import type { Row, SeriesPoint } from '../../services/shopNumbers';
+import { count, inr, inrShort } from './format';
 
 /**
- * Small, dependency-free chart pieces for the admin panel (dark surface).
- * Colours are validated for the #141414 surface: --viz-1 amber, --viz-2 blue.
- * Marks follow fixed specs: ≤24px bars, 4px rounded data-end, 2px gaps,
- * hairline gridlines, values in text colours, hover + keyboard tooltips.
+ * The two chart shapes of the report, without any library. One colour, because each
+ * chart shows one thing. Every bar can be read by mouse, finger, keyboard and as a table.
  */
 
-const niceMax = (max: number) => {
-    if (max <= 0) return 1;
+/** A round number at or above the highest bar, so the lines land on readable amounts */
+const topOf = (max: number) => {
+    if (max <= 0) return 1000;
     const pow = 10 ** Math.floor(Math.log10(max));
     const n = max / pow;
-    return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * pow;
+    return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 4 ? 4 : n <= 6 ? 6 : n <= 8 ? 8 : 10) * pow;
 };
 
-/* ───────────── Column chart (one series over time) ───────────── */
+const detail = (p: SeriesPoint) => (p.orders ? count(p.orders, 'order') : 'no orders');
 
-export interface ColumnDatum { label: string; tooltipLabel: string; value: number; detail?: string; }
-
-interface ColumnChartProps {
-    data: ColumnDatum[];
-    format: (n: number) => string;
-    axisFormat: (n: number) => string;
-    ariaLabel: string;
-    valueName: string;
-}
-
-export const ColumnChart: FC<ColumnChartProps> = ({ data, format, axisFormat, ariaLabel, valueName }) => {
-    const [hover, setHover] = useState<number | null>(null);
-    const [asTable, setAsTable] = useState(false);
-    const max = niceMax(Math.max(0, ...data.map(d => d.value)));
-    const ticks = [max, max / 2, 0];
-    const every = Math.max(1, Math.ceil(data.length / 8));
-    const h = hover != null ? data[hover] : null;
+export const SalesChart: FC<{ data: SeriesPoint[]; each: 'day' | 'week' | 'month' }> = ({ data, each }) => {
+    const [at, setAt] = useState<number | null>(null);
+    const [table, setTable] = useState(false);
+    const top = topOf(Math.max(0, ...data.map(d => d.sales)));
+    // About six dates fit under a phone-wide chart
+    const every = Math.max(1, Math.ceil(data.length / 6));
+    const p = at != null ? data[at] : null;
 
     return (
-        <div className="viz">
-            <div className="viz__toolbar">
-                <button className="crm-linkbtn" onClick={() => setAsTable(v => !v)} aria-pressed={asTable}>
-                    {asTable ? 'Show chart' : 'Show table'}
-                </button>
-            </div>
-            {asTable ? (
-                <div className="viz__table scroll">
-                    <table className="admin-table">
-                        <thead><tr><th>Period</th><th className="num">{valueName}</th><th>Details</th></tr></thead>
-                        <tbody>
-                            {data.map(d => (
-                                <tr key={d.tooltipLabel}><td>{d.tooltipLabel}</td><td className="num">{format(d.value)}</td><td>{d.detail}</td></tr>
-                            ))}
-                        </tbody>
+        <figure className="ws-chart">
+            <figcaption>
+                <span className="ws-help">{p ? <><strong>{inr(p.sales)}</strong> {p.long}, {detail(p)}</> : table ? `Only ${each}s with sales are listed.` : 'Tap a bar to see its amount.'}</span>
+                <button type="button" className="ws-link" aria-pressed={table} onClick={() => { setTable(v => !v); setAt(null); }}>{table ? 'Show the chart' : 'Show as a table'}</button>
+            </figcaption>
+            {table ? (
+                <div className="ws-tablebox" tabIndex={0}>
+                    <table>
+                        <thead><tr><th scope="col">When</th><th scope="col">Sales</th><th scope="col">Orders</th></tr></thead>
+                        <tbody>{data.filter(d => d.orders > 0).map(d => <tr key={d.start}><th scope="row">{d.long}</th><td>{inr(d.sales)}</td><td>{d.orders}</td></tr>)}</tbody>
                     </table>
                 </div>
             ) : (
-                <div className="viz-col" role="group" aria-label={ariaLabel}>
-                    <div className="viz-col__axis" aria-hidden="true">
-                        {ticks.map(t => <span key={t}>{axisFormat(t)}</span>)}
-                    </div>
-                    <div className="viz-col__plot">
-                        {ticks.map((t, i) => <div key={t} className="viz-col__grid" style={{ top: `${(i / 2) * 100}%` }} aria-hidden="true" />)}
-                        <div className="viz-col__bars">
-                            {data.map((d, i) => (
-                                <button
-                                    key={`${d.tooltipLabel}-${i}`}
-                                    className={`viz-col__slot ${hover === i ? 'is-hover' : ''}`}
-                                    onMouseEnter={() => setHover(i)}
-                                    onMouseLeave={() => setHover(null)}
-                                    onFocus={() => setHover(i)}
-                                    onBlur={() => setHover(null)}
-                                    aria-label={`${d.tooltipLabel}: ${format(d.value)}${d.detail ? `, ${d.detail}` : ''}`}
-                                >
-                                    <span className="viz-col__bar" style={{ height: `${(d.value / max) * 100}%` }} />
-                                </button>
-                            ))}
-                        </div>
-                        {h && hover != null && (
-                            <div
-                                className="viz-tip"
-                                style={{
-                                    left: `${((hover + 0.5) / data.length) * 100}%`,
-                                    bottom: `calc(${(h.value / max) * 100}% + 10px)`,
-                                }}
-                                role="status"
-                            >
-                                <strong>{format(h.value)}</strong>
-                                <span>{h.tooltipLabel}</span>
-                                {h.detail && <span>{h.detail}</span>}
-                            </div>
-                        )}
-                    </div>
-                    <div className="viz-col__labels" aria-hidden="true">
+                <div className="ws-chart__area" role="group" aria-label={`Sales by ${each}`} onMouseLeave={() => setAt(null)}>
+                    <div className="ws-chart__lines" aria-hidden="true">{[top, top / 2, 0].map(v => <span key={v}><i>{inrShort(v)}</i></span>)}</div>
+                    <div className="ws-chart__bars">
                         {data.map((d, i) => (
-                            <span key={`${d.label}-${i}`}>{i % every === 0 || i === data.length - 1 ? d.label : ''}</span>
+                            <button
+                                key={d.start} type="button" className={at === i ? 'is-on' : ''}
+                                onMouseEnter={() => setAt(i)} onFocus={() => setAt(i)} onBlur={() => setAt(null)} onClick={() => setAt(i)}
+                                aria-label={`${d.long}: ${inr(d.sales)}, ${detail(d)}`}
+                            >
+                                <span style={{ height: d.sales ? `max(3px, ${(d.sales / top) * 100}%)` : 0 }} />
+                            </button>
                         ))}
+                    </div>
+                    <div className="ws-chart__dates" aria-hidden="true">
+                        {data.map((d, i) => i % every === 0 && <span key={d.start} style={{ left: `${((i + 0.5) / data.length) * 100}%` }}>{d.label}</span>)}
                     </div>
                 </div>
             )}
-        </div>
+        </figure>
     );
 };
 
-/* ───────────── Ranked horizontal bars ───────────── */
-
-export interface BarListRow { label: string; value: number; sub?: string; }
-
-export const BarList: FC<{ rows: BarListRow[]; format: (n: number) => string; ariaLabel: string }> = ({ rows, format, ariaLabel }) => {
-    const max = Math.max(1, ...rows.map(r => r.value));
-    if (!rows.length) return <p className="an-empty">No sales in this period.</p>;
+/** A list with a bar behind each amount; the amounts add up to the sales figure */
+export const Bars: FC<{ rows: Row[]; unit: [string, string?] }> = ({ rows, unit }) => {
+    const top = Math.max(1, ...rows.map(r => r.value));
     return (
-        <ul className="viz-bars" aria-label={ariaLabel}>
+        <ul className="ws-bars">
             {rows.map(r => (
-                <li key={r.label} title={`${r.label}: ${format(r.value)}${r.sub ? ` · ${r.sub}` : ''}`}>
-                    <span className="viz-bars__label">{r.label}</span>
-                    <span className="viz-bars__track">
-                        <span className="viz-bars__bar" style={{ width: `${Math.max((r.value / max) * 100, 1.5)}%` }} />
-                    </span>
-                    <span className="viz-bars__value">{format(r.value)}{r.sub && <small>{r.sub}</small>}</span>
+                <li key={r.label}>
+                    <span className="ws-bars__name">{r.label}</span>
+                    <span className="ws-bars__value"><strong>{inr(r.value)}</strong> <small>{count(r.count, unit[0], unit[1])}</small></span>
+                    <span className={`ws-bars__track ${r.rest ? 'ws-bars__track--rest' : ''}`} aria-hidden="true"><i style={{ width: `${r.value > 0 ? Math.max((r.value / top) * 100, 1) : 0}%` }} /></span>
                 </li>
             ))}
         </ul>
-    );
-};
-
-/* ───────────── Two-part split (part-to-whole) ───────────── */
-
-export interface SplitDatum { label: string; value: number; count: number; }
-
-export const SplitBar: FC<{ title: string; parts: [SplitDatum, SplitDatum]; format: (n: number) => string; countName: string }> = ({ title, parts, format, countName }) => {
-    const total = parts[0].value + parts[1].value;
-    const pct = (v: number) => (total > 0 ? Math.round((v / total) * 100) : 0);
-    return (
-        <div className="viz-split">
-            <h3>{title}</h3>
-            {total === 0 ? <p className="an-empty">No sales in this period.</p> : (
-                <>
-                    <div className="viz-split__bar" role="img" aria-label={`${parts[0].label} ${pct(parts[0].value)}%, ${parts[1].label} ${pct(parts[1].value)}%`}>
-                        {parts.map((p, i) => p.value > 0 && (
-                            <span
-                                key={p.label}
-                                className={`viz-split__seg viz-split__seg--${i + 1}`}
-                                style={{ flexGrow: p.value }}
-                                title={`${p.label}: ${format(p.value)} (${pct(p.value)}%) · ${p.count} ${countName}`}
-                            />
-                        ))}
-                    </div>
-                    <ul className="viz-legend">
-                        {parts.map((p, i) => (
-                            <li key={p.label}>
-                                <span className={`viz-legend__key viz-legend__key--${i + 1}`} aria-hidden="true" />
-                                <span className="viz-legend__label">{p.label}</span>
-                                <strong>{pct(p.value)}%</strong>
-                                <span className="viz-legend__sub">{format(p.value)} · {p.count} {countName}</span>
-                            </li>
-                        ))}
-                    </ul>
-                </>
-            )}
-        </div>
     );
 };

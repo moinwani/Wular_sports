@@ -129,7 +129,7 @@ export const UsaCheckoutView: FC = () => {
         oaiCheckoutStarted(adItems(order), order.total);
     }, [ready, order]);
 
-    // Someone who leaves a phone number or email but doesn't finish shows up in Admin → Leads
+    // Someone who leaves a phone number or email but doesn't finish shows up in Admin → Orders → Not paid
     useEffect(() => {
         if (busy || !order || !(usPhone(form.phone).length >= 10 || /@.+\./.test(form.email))) return;
         const timer = setTimeout(() => {

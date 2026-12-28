@@ -1,4 +1,4 @@
-import { Customer, firstName, isPaid, toDate } from './customers';
+import { Customer, firstName, isPaid, isSale, paidOnline, shortBat, toDate } from './customers';
 import { bagLink, readBagLines, readCartSummary } from '../lib/bagLink';
 import { USA_COUNTRY } from '../lib/usa';
 import { inr } from '../components/admin/format';
@@ -21,16 +21,24 @@ const lastProduct = (c: Customer) => c.products[0] || 'bat';
 
 /** An order in one of these statuses placed within `days` days */
 const hasRecentOrder = (c: Customer, statuses: string[], days: number) =>
-    c.orders.some(o => statuses.includes(o.status) &&
+    c.orders.some(o => statuses.includes(o.status) && isPaid(o) &&
         Date.now() - (toDate(o.createdAt)?.getTime() || 0) <= days * 86400000);
 /** The bat from their latest PAID order (not an abandoned checkout) */
 const productIdOfLastOrder = (c: Customer) => {
-    const o = c.orders.find(x => isPaid(x) && x.items?.length);
+    const o = c.orders.find(x => isSale(x) && x.items?.length);
     return o?.items?.[0]?.productId || '';
 };
 
+/** "Legacy Edition 1.0 (35 inch) × 2" from an order's items */
+export const itemsInWords = (items: any): string =>
+    (Array.isArray(items) ? items : []).map(i => `${shortBat(i.productName || i.name) || 'Bat'}${i.size ? ` (${i.size})` : ''}${i.quantity > 1 ? ` × ${i.quantity}` : ''}`).join(', ');
+
+/** The same from the line a checkout lead is saved with: "Legacy Edition 1.0 — … Bat (35 inch) x1, …" */
+export const summaryInWords = (summary: any): string =>
+    String(summary || '').replace(/ — .*?(?= \(| x\d|$)/g, '').replace(/ x1(?=,|$)/g, '').replace(/ x(\d+)(?=,|$)/g, ' × $1');
+
 /**
- * The welcome offer messages mention — kept in step with Marketing → Coupons
+ * The welcome offer messages mention — kept in step with the coupons page
  * by the admin panel, so a switched-off coupon is never promised.
  */
 let offer: { code: string; text: string } | null = { code: 'WELCOME100', text: '₹100 off per bat' };
@@ -53,8 +61,8 @@ export const WA_TEMPLATES: WaTemplate[] = [
         label: 'Finish your order',
         suits: c => c.paidOrders === 0 && (!!c.lead || c.unfinishedCheckouts > 0),
         build: c => {
-            const pending = c.orders.find(o => o.status === 'pending');
-            const cart = c.lead?.cartSummary || pending?.items?.map((i: any) => i.productName).join(', ') || 'your bat';
+            const pending = c.orders.find(o => o.status === 'pending' && !paidOnline(o));
+            const cart = summaryInWords(c.lead?.cartSummary) || itemsInWords(pending?.items) || 'your bat';
             const link = finishOrderLink(c.lead, pending);
             // Most who stop here chose cash on delivery: say what is due now and what at the door
             const cod = link && pending?.paymentMethod === 'cod' && link === finishOrderLink(null, pending)
@@ -70,15 +78,8 @@ export const WA_TEMPLATES: WaTemplate[] = [
         },
     },
     {
-        id: 'thank_you',
-        label: 'Thank you / check-in',
-        suits: c => c.paidOrders > 0 && (c.daysSinceLastOrder ?? 999) <= 21,
-        build: c => `Hi ${firstName(c.name)}! Thank you for choosing Wular Sports 🙏\n\n` +
-            `How is your ${lastProduct(c)} playing? If you need anything — oiling tips, knocking-in advice — just message us here.`,
-    },
-    {
         id: 'order_update',
-        label: 'Order being packed',
+        label: 'Your order is being packed',
         suits: c => hasRecentOrder(c, ['confirmed', 'processing'], 30),
         build: c => `Hi ${firstName(c.name)}! Wular Sports here 🏏\n\n` +
             `Your order is confirmed and your ${lastProduct(c)} is being knocked-in and packed. ` +
@@ -94,33 +95,40 @@ export const WA_TEMPLATES: WaTemplate[] = [
             `https://wularsports.com/review${productIdOfLastOrder(c) ? `?product=${productIdOfLastOrder(c)}` : ''}\n\nThank you! 🙏`,
     },
     {
+        id: 'thank_you',
+        label: 'Thank you and check-in',
+        suits: c => c.paidOrders > 0 && (c.daysSinceLastOrder ?? 999) <= 21,
+        build: c => `Hi ${firstName(c.name)}! Thank you for choosing Wular Sports 🙏\n\n` +
+            `How is your ${lastProduct(c)} playing? If you need anything — oiling tips, knocking-in advice — just message us here.`,
+    },
+    {
         id: 'win_back',
-        label: 'Win-back offer',
-        suits: c => c.atRisk,
+        label: 'Win back an old customer',
+        suits: c => c.quiet,
         build: c => `Hi ${firstName(c.name)}! It's been a while 🏏\n\n` +
             (offer ? `As one of our valued customers, here's ${offer.text} on your next order with code ${offer.code}. ` : `We'd love to have you back. `) +
-            `New season Kashmiri willow is in — want me to send you photos of what's available?`,
+            `Want me to send you photos of the bats we have now?`,
     },
     {
         id: 'new_arrivals',
-        label: 'New stock / launch',
-        suits: c => c.paidOrders > 0,
+        label: 'New bats are ready',
+        suits: c => c.buyer,
         build: c => `Hi ${firstName(c.name)}! Wular Sports here 🏏\n\n` +
-            `Fresh Kashmiri willow stock just landed — Legacy Edition 2.0, Bahubali and AK-47 Honeycomb. ` +
-            `Limited pieces this batch. Want me to share photos and weights?\n\nhttps://wularsports.com`,
+            `New Kashmiri willow bats are ready — Legacy Edition 2.0, Bahubali and AK-47 Honeycomb. ` +
+            `Want me to send photos and weights?\n\nhttps://wularsports.com`,
     },
     {
         id: 'wholesale',
-        label: 'Wholesale / bulk order',
-        suits: c => c.segment === 'Wholesale',
+        label: 'Bulk order',
+        suits: c => c.bulk,
         build: c => `Hi ${firstName(c.name)}! Wular Sports here 🏏\n\n` +
             `New batch of Kashmiri willow is ready. As a bulk partner you get priority pick and wholesale pricing. ` +
             `How many pieces should I keep aside for you this month?`,
     },
     {
         id: 'referral',
-        label: 'Refer a teammate',
-        suits: c => c.paidOrders > 0 && (c.segment === 'VIP' || c.segment === 'Repeat'),
+        label: 'Ask to tell a friend',
+        suits: c => c.repeat && !c.bulk,
         build: c => `Hi ${firstName(c.name)}! Thanks for being a regular at Wular Sports 🙌\n\n` +
             (offer
                 ? `If your teammates need a bat, send them our way — they get ${offer.text} with code ${offer.code}, `
@@ -139,3 +147,20 @@ export const defaultTemplateFor = (c: Customer): WaTemplate =>
     DEFAULT_PRIORITY.map(templateById).find(t => t && t.suits(c)) || templateById('new_arrivals')!;
 
 export const templateById = (id: string) => WA_TEMPLATES.find(t => t.id === id);
+
+/** What a logged message was, for the customer's message history */
+export const messageLabel = (id: string): string =>
+    templateById(id)?.label || (id === 'order_sent' ? 'Your order is on its way' : id === 'checkout_email' ? 'Finish your order (email)' : 'Message');
+
+/** The parcel has left: tracking number, how long it usually takes, and the cash to keep ready */
+export const orderSentMessage = (order: any, tracking: string): string => {
+    const inIndia = (order.customerAddress?.country || 'India') === 'India';
+    const cash = order.paymentMethod === 'cod' && order.paymentStatus !== 'completed' ? order.totalAtDoor : 0;
+    const bats = (order.items || []).length === 1 && !(order.items[0].quantity > 1) ? shortBat(order.items[0].productName) || 'bat' : 'bats';
+    return `Hi ${firstName(order.customerName)}! Wular Sports here 🏏\n\n` +
+        `Your ${bats} ${bats === 'bats' ? 'are' : 'is'} on the way by India Post.` +
+        (inIndia ? ` It usually takes 6 to 7 business days.` : '') +
+        (tracking ? `\n\nTracking number: ${tracking}\nTrack it here: https://www.indiapost.gov.in` : '') +
+        (cash ? `\n\nPlease keep ${inr(cash)} ready in cash for when it arrives.` : '') +
+        `\n\nAny questions, just reply here!`;
+};

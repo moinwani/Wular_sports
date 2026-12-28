@@ -7,7 +7,7 @@ import { checkRateLimit, getClientIp } from '../../../src/lib/rateLimit';
  * WhatsApp sales that came from a Google ad click, as a Google Ads
  * click-conversion file. Google Ads (or a Google Sheet with IMPORTDATA)
  * fetches it on a schedule. Private: needs the key shown in
- * Admin → Marketing → Setup.
+ * Admin → More → Settings.
  */
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
     if (req.method !== 'GET') return res.status(405).end();

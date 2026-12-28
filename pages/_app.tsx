@@ -54,6 +54,18 @@ function AppShell({ Component, pageProps }: AppProps) {
         };
     }, []);
 
+    // The owner's admin panel has its own frame: no shop menu, bag, footer or pop-ups around it
+    if (router.pathname === '/admin') {
+        return (
+            <>
+                <Head>
+                    <meta name="viewport" content="width=device-width, initial-scale=1" />
+                </Head>
+                <Component {...pageProps} />
+            </>
+        );
+    }
+
     return (
         <div className="app">
             <Head>
@@ -90,8 +102,8 @@ function AppShell({ Component, pageProps }: AppProps) {
                 type={toast?.type}
                 onClose={clearToast}
             />
-            {/* Contact buttons would cover admin tables and distract at checkout (it has its own WhatsApp link) */}
-            {!router.pathname.startsWith('/admin') && !atCheckout && (
+            {/* Contact buttons would distract at checkout (it has its own WhatsApp link) */}
+            {!atCheckout && (
                 <>
                     <FloatingButtons />
                     {/* A call to India from the USA is expensive, and the button covers the price on phones */}

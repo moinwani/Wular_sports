@@ -5,15 +5,24 @@
  */
 
 export const PAID_STATUSES = ['confirmed', 'processing', 'shipped', 'delivered'];
-/** Counts as a sale: in a paid status and not marked "payment failed" (e.g. COD refused at the door) */
+/** In a paid status and not marked "payment failed" (a COD parcel refused at the door) */
 export const isPaid = (o: any) => PAID_STATUSES.includes(o?.status) && o?.paymentStatus !== 'failed';
+/** Razorpay took a payment for it (all of it, or the cash on delivery booking) */
+export const paidOnline = (o: any) => !!(o?.razorpayPaymentId || o?.paymentId);
+/**
+ * An order made up by the import of the old WhatsApp customer list. The people are
+ * real, but the list held only names and numbers: the dates, bats, amounts and
+ * addresses were filled in (analytics/etl/migrate-whatsapp-customers.mjs).
+ */
+export const isOldRecord = (o: any) => !!o?.migrated || o?.source === 'whatsapp_pre_website';
+/** What counts as a sale everywhere in the admin panel */
+export const isSale = (o: any) => isPaid(o) && !isOldRecord(o);
 
-export type Segment = 'Wholesale' | 'VIP' | 'Repeat' | 'New buyer' | 'Lead' | 'Subscriber';
-
-export const SEGMENTS: Segment[] = ['Wholesale', 'VIP', 'Repeat', 'New buyer', 'Lead', 'Subscriber'];
-
-/** A buyer whose last paid order is older than this is flagged "at risk". */
-export const AT_RISK_DAYS = 120;
+/** A buyer who hasn't bought for this many days is "quiet" */
+export const QUIET_DAYS = 120;
+/** One order this big, or this much spent in all, makes a bulk buyer */
+const BULK_BATS = 10;
+const BULK_SPENT = 100000;
 
 export interface CustomerProfileData {
     tags?: string[];
@@ -31,20 +40,26 @@ export interface Customer {
     state: string;
     country: string;
     orders: any[];          // every order, newest first
+    /** Sales only (see isSale), like every number below */
     paidOrders: number;
     totalSpent: number;
-    avgOrder: number;
     batsBought: number;
-    firstOrderAt: Date | null;
     lastOrderAt: Date | null;
     daysSinceLastOrder: number | null;
+    /** Checkouts they started but never paid for */
     unfinishedCheckouts: number;
+    /** Short names of the bats they bought, newest first */
     products: string[];
     lead: any | null;       // most recent checkout lead
     subscribed: boolean;
-    sources: string[];      // 'website', 'whatsapp'
-    segment: Segment;
-    atRisk: boolean;
+    /** On the old WhatsApp customer list: bought before the website, when wasn't written down */
+    boughtBefore: boolean;
+    /** Has bought at least once, on the website, on WhatsApp or before the website */
+    buyer: boolean;
+    repeat: boolean;
+    bulk: boolean;
+    /** Bought before, but nothing for QUIET_DAYS */
+    quiet: boolean;
     profile: CustomerProfileData;
 }
 
@@ -69,11 +84,16 @@ export const keyFor = (phone: any, email: any): string => phoneKey(phone) || ema
 
 const blank = (key: string): Customer => ({
     key, name: '', phone: '', email: '', city: '', state: '', country: '',
-    orders: [], paidOrders: 0, totalSpent: 0, avgOrder: 0, batsBought: 0,
-    firstOrderAt: null, lastOrderAt: null, daysSinceLastOrder: null,
+    orders: [], paidOrders: 0, totalSpent: 0, batsBought: 0,
+    lastOrderAt: null, daysSinceLastOrder: null,
     unfinishedCheckouts: 0, products: [], lead: null, subscribed: false,
-    sources: [], segment: 'Subscriber', atRisk: false, profile: {},
+    boughtBefore: false, buyer: false, repeat: false, bulk: false, quiet: false, profile: {},
 });
+
+/** Bats in an order */
+export const batsIn = (o: any): number => (o?.items || []).reduce((n: number, it: any) => n + (it.quantity || 1), 0);
+/** "Legacy Edition 1.0 — Kashmiri Willow Hard Tennis Bat" → "Legacy Edition 1.0" */
+export const shortBat = (name: any): string => text(name).split(' — ')[0].trim();
 
 export function buildCustomers(
     orders: any[],
@@ -107,9 +127,8 @@ export function buildCustomers(
         c.phone = c.phone || text(o.customerPhone);
         c.email = c.email || text(o.customerEmail);
         const a = o.customerAddress || {};
-        if (!c.city && text(a.city)) { c.city = text(a.city); c.state = text(a.state); c.country = text(a.country) || 'India'; }
-        const src = o.source === 'whatsapp_pre_website' || o.channel === 'whatsapp' ? 'whatsapp' : 'website';
-        if (!c.sources.includes(src)) c.sources.push(src);
+        // The import made up its addresses, so those never tell us where someone lives
+        if (!c.city && text(a.city) && !o.addressReconstructed) { c.city = text(a.city); c.state = text(a.state); c.country = text(a.country) || 'India'; }
     }
 
     for (const l of leads) {
@@ -136,30 +155,22 @@ export function buildCustomers(
 
     for (const c of byKey.values()) {
         c.orders.sort((a, b) => (toDate(b.createdAt)?.getTime() || 0) - (toDate(a.createdAt)?.getTime() || 0));
-        const paid = c.orders.filter(isPaid);
-        c.paidOrders = paid.length;
-        c.totalSpent = paid.reduce((s, o) => s + (o.total || 0), 0);
-        c.avgOrder = paid.length ? Math.round(c.totalSpent / paid.length) : 0;
-        c.batsBought = paid.reduce((s, o) => s + (o.items || []).reduce((q: number, it: any) => q + (it.quantity || 1), 0), 0);
-        c.unfinishedCheckouts = c.orders.filter(o => o.status === 'pending').length;
-        const dates = paid.map(o => toDate(o.createdAt)).filter(Boolean) as Date[];
-        c.firstOrderAt = dates.length ? new Date(Math.min(...dates.map(d => d.getTime()))) : null;
-        c.lastOrderAt = dates.length ? new Date(Math.max(...dates.map(d => d.getTime()))) : null;
+        const sales = c.orders.filter(isSale);
+        c.paidOrders = sales.length;
+        c.totalSpent = sales.reduce((s, o) => s + (o.total || 0), 0);
+        c.batsBought = sales.reduce((s, o) => s + batsIn(o), 0);
+        c.unfinishedCheckouts = c.orders.filter(o => o.status === 'pending' && !paidOnline(o)).length;
+        c.lastOrderAt = toDate(sales[0]?.createdAt);
         c.daysSinceLastOrder = c.lastOrderAt ? Math.floor((now - c.lastOrderAt.getTime()) / DAY) : null;
-        c.products = [...new Set(paid.flatMap(o => (o.items || []).map((it: any) => it.productName || it.name)).filter(Boolean))];
-        c.name = c.name || (c.email ? c.email.split('@')[0] : 'Unknown');
+        c.products = [...new Set(sales.flatMap(o => (o.items || []).map((it: any) => shortBat(it.productName || it.name))).filter(Boolean))] as string[];
+        c.name = c.name || (c.email ? c.email.split('@')[0] : 'No name');
         // Notes saved while we only knew their email stay with them once a phone number appears
         c.profile = profiles[c.key] || (c.email ? profiles[c.email.trim().toLowerCase()] : undefined) || {};
-
-        const maxBatsInOrder = Math.max(0, ...paid.map(o => (o.items || []).reduce((q: number, it: any) => q + (it.quantity || 1), 0)));
-        c.segment =
-            c.totalSpent >= 100000 || maxBatsInOrder >= 10 ? 'Wholesale'
-            : c.paidOrders >= 3 || c.totalSpent >= 15000 ? 'VIP'
-            : c.paidOrders >= 2 ? 'Repeat'
-            : c.paidOrders === 1 ? 'New buyer'
-            : c.lead || c.unfinishedCheckouts > 0 ? 'Lead'
-            : 'Subscriber';
-        c.atRisk = c.paidOrders > 0 && (c.daysSinceLastOrder ?? 0) > AT_RISK_DAYS;
+        c.boughtBefore = c.orders.some(isOldRecord);
+        c.buyer = c.paidOrders > 0 || c.boughtBefore;
+        c.repeat = c.paidOrders > 1 || (c.paidOrders > 0 && c.boughtBefore);
+        c.bulk = c.totalSpent >= BULK_SPENT || sales.some(o => batsIn(o) >= BULK_BATS);
+        c.quiet = c.buyer && (c.daysSinceLastOrder ?? Infinity) > QUIET_DAYS;
     }
 
     return [...byKey.values()].sort((a, b) => b.totalSpent - a.totalSpent || (toDate(b.lead?.updatedAt)?.getTime() || 0) - (toDate(a.lead?.updatedAt)?.getTime() || 0));
@@ -199,16 +210,19 @@ const download = (filename: string, rows: (string | number)[][]) => {
     URL.revokeObjectURL(url);
 };
 
-const isoDay = (d: Date | null) => (d ? d.toISOString().slice(0, 10) : '');
+/** 2026-12-28, on the owner's own calendar */
+export const isoDay = (d: Date | null) =>
+    (d ? `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` : '');
 
-/** Human-readable customer export (for WhatsApp Business broadcast lists, records). */
+/** The customer list as a file, for your records or a WhatsApp Business broadcast list */
 export const exportCustomersCSV = (customers: Customer[]) => download(
     `wular-customers-${isoDay(new Date())}.csv`,
     [
-        ['Name', 'Phone', 'Email', 'City', 'State', 'Segment', 'At risk', 'Paid orders', 'Total spent', 'Last order', 'Tags', 'Notes'],
+        ['Name', 'Phone', 'Email', 'City', 'State', 'Orders', 'Bats', 'Total spent', 'Last order', 'Bought before the website', 'Tags', 'Notes'],
         ...customers.map(c => [
-            c.name, c.phone, c.email, c.city, c.state, c.segment, c.atRisk ? 'yes' : '',
-            c.paidOrders, c.totalSpent, isoDay(c.lastOrderAt), (c.profile.tags || []).join('; '), c.profile.notes || '',
+            c.name, c.phone, c.email, c.city, c.state,
+            c.paidOrders, c.batsBought, c.totalSpent, isoDay(c.lastOrderAt), c.boughtBefore ? 'yes' : '',
+            (c.profile.tags || []).join('; '), c.profile.notes || '',
         ]),
     ]
 );
@@ -216,7 +230,8 @@ export const exportCustomersCSV = (customers: Customer[]) => download(
 /**
  * Meta Ads "customer list" format — upload in Ads Manager → Audiences →
  * Custom audience → Customer list, then build a Lookalike audience from it.
- * `value` = lifetime spend, which enables value-based lookalikes.
+ * `value` = what they spent, which enables value-based lookalikes; left empty
+ * for people on the old list, whose amounts were never written down.
  */
 export const exportMetaAudienceCSV = (customers: Customer[]) => download(
     `wular-meta-audience-${isoDay(new Date())}.csv`,
@@ -227,7 +242,7 @@ export const exportMetaAudienceCSV = (customers: Customer[]) => download(
             const d = digits(c.phone);
             return [
                 d ? (d.length === 10 ? `91${d}` : d) : '', c.email, fn || '', rest.join(' '),
-                c.city, c.state, c.country === 'India' || !c.country ? 'IN' : c.country, c.totalSpent,
+                c.city, c.state, c.country === 'India' || !c.country ? 'IN' : c.country === 'United States' ? 'US' : c.country, c.totalSpent || '',
             ];
         }),
     ]

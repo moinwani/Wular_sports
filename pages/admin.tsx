@@ -46,9 +46,13 @@ export default function AdminPage() {
     return (
         <>
             <SEOHead title="Admin | Wular Sports" robots="noindex, nofollow" />
-            {/* Start downloading the admin styles straight away, alongside the page's JavaScript */}
-            <Head><link rel="preload" as="style" href={ADMIN_CSS} /></Head>
-            {ready ? <AdminView /> : <p style={{ padding: '3rem 1rem', textAlign: 'center', color: '#888' }}>Loading admin…</p>}
+            <Head>
+                {/* Start downloading the admin styles straight away, alongside the page's JavaScript */}
+                <link rel="preload" as="style" href={ADMIN_CSS} />
+                {/* Light from the first moment, and no room for the shop's header */}
+                <style>{'html body{padding-top:0;background:#f6f6f7;color:#1c1c1f}'}</style>
+            </Head>
+            {ready ? <AdminView /> : <p style={{ padding: '4rem 1rem', textAlign: 'center', color: '#616168' }}>Loading…</p>}
         </>
     );
 }

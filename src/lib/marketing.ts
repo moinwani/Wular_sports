@@ -10,37 +10,35 @@
 export type SourceId =
     | 'meta_ads' | 'google_ads' | 'influencer'
     | 'instagram' | 'facebook' | 'meta_untagged' | 'youtube' | 'pinterest' | 'search' | 'ai_chat'
-    | 'referral' | 'repeat' | 'direct' | 'other' | 'unknown' | 'legacy';
+    | 'referral' | 'repeat' | 'direct' | 'other' | 'unknown';
 
 export interface SourceDef {
     id: SourceId;
     label: string;
-    /** Money was spent to get this sale (counts towards ROAS / cost per customer) */
+    /** Money was spent to get this sale */
     paid: boolean;
     /** Offered in the "Where did they come from?" picker */
     pickable: boolean;
 }
 
 export const SOURCES: SourceDef[] = [
-    { id: 'meta_ads', label: 'Meta ad (Instagram / Facebook)', paid: true, pickable: true },
+    { id: 'meta_ads', label: 'Instagram or Facebook ad', paid: true, pickable: true },
     { id: 'google_ads', label: 'Google ad', paid: true, pickable: true },
-    { id: 'influencer', label: 'Influencer / paid collab', paid: true, pickable: true },
-    { id: 'instagram', label: 'Instagram post or profile (free)', paid: false, pickable: true },
-    { id: 'facebook', label: 'Facebook post or page (free)', paid: false, pickable: true },
-    { id: 'meta_untagged', label: 'Instagram/Facebook link (untagged)', paid: false, pickable: false },
+    { id: 'influencer', label: 'Influencer', paid: true, pickable: true },
+    { id: 'instagram', label: 'Instagram (free)', paid: false, pickable: true },
+    { id: 'facebook', label: 'Facebook (free)', paid: false, pickable: true },
+    { id: 'meta_untagged', label: 'Instagram or Facebook (ad or free, not known)', paid: false, pickable: false },
     { id: 'youtube', label: 'YouTube', paid: false, pickable: true },
     { id: 'pinterest', label: 'Pinterest', paid: false, pickable: true },
     { id: 'search', label: 'Google search', paid: false, pickable: true },
-    { id: 'ai_chat', label: 'AI assistant (ChatGPT, Gemini, Perplexity, Claude, Copilot)', paid: false, pickable: true },
-    { id: 'referral', label: 'Friend / word of mouth', paid: false, pickable: true },
-    { id: 'repeat', label: 'Repeat customer', paid: false, pickable: true },
-    { id: 'direct', label: 'Website, no source', paid: false, pickable: false },
-    { id: 'other', label: 'Other', paid: false, pickable: true },
-    { id: 'unknown', label: 'Not recorded', paid: false, pickable: false },
-    { id: 'legacy', label: 'Before the website', paid: false, pickable: false },
+    { id: 'ai_chat', label: 'AI chat (ChatGPT, Gemini and others)', paid: false, pickable: true },
+    { id: 'referral', label: 'Friend or word of mouth', paid: false, pickable: true },
+    { id: 'repeat', label: 'Bought before', paid: false, pickable: true },
+    { id: 'direct', label: 'Straight to the website', paid: false, pickable: false },
+    { id: 'other', label: 'Something else', paid: false, pickable: true },
+    { id: 'unknown', label: 'Not written down', paid: false, pickable: false },
 ];
 
-export const SOURCE_IDS = SOURCES.map(s => s.id);
 export const sourceDef = (id: string): SourceDef => SOURCES.find(s => s.id === id) || SOURCES.find(s => s.id === 'other')!;
 export const isPaidSource = (id: string) => sourceDef(id).paid;
 

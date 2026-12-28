@@ -34,7 +34,10 @@ export const readBagLink = (bag: string, products: ProductFull[]): BagLine[] =>
 export const readBagLines = (items: unknown, products: ProductFull[]): BagLine[] =>
     (Array.isArray(items) ? items : []).flatMap(i => toLine(products.find(p => p.id === i?.productId), String(i?.size || ''), Number(i?.quantity)));
 
-/** The bats in the line a lead is saved with: "Legacy Edition 1.0 — … (35 inch) x1, …" */
+/** What the line a lead is saved with says: "Legacy Edition 1.0 — … (35 inch) x1, …" */
+export const summaryItems = (summary: string) =>
+    [...summary.matchAll(/(.+?)(?: \(([^()]+)\))? x(\d+)(?:, |$)/g)].map(([, productName, size = '', quantity]) => ({ productName, size, quantity: Number(quantity) }));
+
+/** The same, as bats we still sell */
 export const readCartSummary = (summary: string, products: ProductFull[]): BagLine[] =>
-    [...summary.matchAll(/(.+?)(?: \(([^()]+)\))? x(\d+)(?:, |$)/g)].flatMap(([, name, size = '', quantity]) =>
-        toLine(products.find(p => p.name === name), size, Number(quantity)));
+    summaryItems(summary).flatMap(i => toLine(products.find(p => p.name === i.productName), i.size, i.quantity));

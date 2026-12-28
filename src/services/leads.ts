@@ -105,7 +105,7 @@ export const trackWhatsAppClick = async (
 
 /**
  * Mark the visitor's lead as converted once their order is placed,
- * so the admin Leads tab only surfaces people who still need follow-up.
+ * so Admin → Orders → Not paid only lists people who still need a message.
  */
 export const markLeadConverted = async (): Promise<void> => {
     try {

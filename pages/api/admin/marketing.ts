@@ -31,6 +31,8 @@ const num = (v: unknown, min: number, max: number) => {
     const n = Number(v);
     return Number.isFinite(n) && n >= min && n <= max ? n : null;
 };
+/** 2026-12-01 → 1 Dec 2026 */
+const inWords = (day: string) => new Date(day).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 const isDay = (v: unknown): v is string => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && !isNaN(Date.parse(v));
 const norm = (s?: string) => (s || '').trim().toLowerCase();
 const last10 = (p: string) => p.replace(/\D/g, '').slice(-10);
@@ -136,7 +138,7 @@ async function saveSpend(body: any) {
                     ops.push(b => b.delete(db.collection(SPEND).doc(e.id)));
                 }
             } else {
-                bad(`“${campaign.name}” already has spend entered for ${e.from} to ${e.to}, which overlaps ${r.from} to ${r.to}. Delete that entry under Ad spend first, or import the same dates.`);
+                bad(`“${campaign.name}” already has a cost for ${inWords(e.from)} to ${inWords(e.to)}, so some days would count twice. Delete that one under “Ad costs you filled in” first, or use the same dates again.`);
             }
         }
 
@@ -270,7 +272,7 @@ async function recordSale(b: any) {
         customerPhone: `+${digits}`,
         customerAddress: {
             street: str(c.address, 300), city: str(c.city, 100), state: str(c.state, 100),
-            pincode: str(c.pincode, 10), country: 'India',
+            pincode: str(c.pincode, 10), country: str(c.country, 60) || 'India',
         },
         items: orderItems,
         subtotal, discount, total,

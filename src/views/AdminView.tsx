@@ -1,97 +1,116 @@
-import { FC, useEffect, useState } from 'react';
+import { FC, useEffect, useRef } from 'react';
+import dynamic from 'next/dynamic';
 import { AdminRoute } from '../components/admin/AdminRoute';
-import { AdminDashboard } from '../components/admin/AdminDashboard';
-import { AnalyticsDashboard } from '../components/admin/AnalyticsDashboard';
-import { MarketingDashboard } from '../components/admin/MarketingDashboard';
-import { ProductsManagement } from '../components/admin/ProductsManagement';
-import { BlogManagement } from '../components/admin/BlogManagement';
-import { OrdersManagement } from '../components/admin/OrdersManagement';
-import { CustomersManagement } from '../components/admin/CustomersManagement';
-import { SubscribersManagement } from '../components/admin/SubscribersManagement';
-import { LeadsManagement } from '../components/admin/LeadsManagement';
-import { ReviewsManagement } from '../components/admin/ReviewsManagement';
-import { AdminDataProvider } from '../hooks/useAdminData';
-import { Icon } from '../components/common/Icon';
+import { I } from '../components/admin/AdminIcon';
+import { CustomersPage } from '../components/admin/CustomersPage';
+import { CustomerSheet } from '../components/admin/CustomerSheet';
+import { HomePage } from '../components/admin/HomePage';
+import { MorePage, SUB_PAGES, useSignOut } from '../components/admin/MorePage';
+import { OrdersPage } from '../components/admin/OrdersPage';
+import { OrderSheet } from '../components/admin/OrderSheet';
+import { ReportsPage } from '../components/admin/ReportsPage';
+import { SaleForm } from '../components/admin/SaleForm';
+import { Loading, Notice, UiProvider } from '../components/admin/ui';
+import { AdminDataProvider, useAdminData } from '../hooks/useAdminData';
+import { AdminPlaceProvider, usePlace } from '../hooks/useAdminPlace';
 
-export type AdminTab = 'dashboard' | 'analytics' | 'marketing' | 'customers' | 'orders' | 'products' | 'blog' | 'leads' | 'reviews' | 'subscribers';
+const loading = () => <Loading />;
+const later = (load: () => Promise<FC>) => dynamic(load, { ssr: false, loading });
 
-const TABS: { id: AdminTab; label: string; icon: string }[] = [
-    { id: 'dashboard', label: 'Today', icon: 'fa-inbox' },
-    { id: 'analytics', label: 'Analytics', icon: 'fa-chart-line' },
-    { id: 'marketing', label: 'Marketing', icon: 'fa-bullhorn' },
-    { id: 'customers', label: 'Customers', icon: 'fa-users' },
-    { id: 'orders', label: 'Orders', icon: 'fa-shopping-cart' },
-    { id: 'products', label: 'Products', icon: 'fa-box-open' },
-    { id: 'blog', label: 'Blog', icon: 'fa-newspaper' },
-    { id: 'leads', label: 'Leads', icon: 'fa-user-circle' },
-    { id: 'reviews', label: 'Reviews', icon: 'fa-star' },
-    { id: 'subscribers', label: 'Subscribers', icon: 'fa-envelope' },
+/** Pages under More are fetched when they're opened */
+const SUB: Record<string, ReturnType<typeof later>> = {
+    products: later(() => import('../components/admin/ProductsPage').then(m => m.ProductsPage)),
+    reviews: later(() => import('../components/admin/ReviewsPage').then(m => m.ReviewsPage)),
+    coupons: later(() => import('../components/admin/CouponsPage').then(m => m.CouponsPage)),
+    ads: later(() => import('../components/admin/AdsPage').then(m => m.AdsPage)),
+    blog: later(() => import('../components/admin/BlogPage').then(m => m.BlogPage)),
+    newsletter: later(() => import('../components/admin/NewsletterPage').then(m => m.NewsletterPage)),
+    settings: later(() => import('../components/admin/SettingsPage').then(m => m.SettingsPage)),
+};
+
+const MENU = [
+    { id: 'home', label: 'Home', icon: 'home' },
+    { id: 'orders', label: 'Orders', icon: 'box-open' },
+    { id: 'customers', label: 'Customers', icon: 'users' },
+    { id: 'reports', label: 'Reports', icon: 'chart' },
+    { id: 'more', label: 'More', icon: 'bars' },
 ];
 
-export const AdminView: FC = () => {
-    const [activeTab, setActiveTab] = useState<AdminTab>('dashboard');
+const Page: FC = () => {
+    const { page } = usePlace();
+    const Sub = SUB[page.page];
+    if (Sub) return <Sub />;
+    switch (page.page) {
+        case 'orders': return <OrdersPage tab={page.arg} />;
+        case 'customers': return <CustomersPage />;
+        case 'reports': return <ReportsPage />;
+        case 'more': return <MorePage />;
+        default: return <HomePage />;
+    }
+};
 
-    // Phones: keep the selected tab visible in the swipeable tab strip, and start each tab at the top
+const Frame: FC = () => {
+    const { page, sheet, go } = usePlace();
+    const { loading: starting, failed, refresh, work, saleDraft, closeSale } = useAdminData();
+    const signOut = useSignOut();
+    const main = useRef<HTMLElement>(null);
+    const here = MENU.some(m => m.id === page.page) ? page.page : SUB_PAGES.some(p => p.id === page.page) ? 'more' : 'home';
+
+    // Another page: the keyboard and the screen reader go to it too
+    const shown = useRef(page.page);
     useEffect(() => {
-        document.querySelector('.admin-nav-item.active')?.scrollIntoView({ inline: 'center', block: 'nearest' });
-        if (window.innerWidth <= 768) window.scrollTo({ top: 0 });
-    }, [activeTab]);
-
-    const handleLogout = async () => {
-        if (!confirm('Are you sure you want to logout?')) return;
-        // Really sign out — otherwise anyone on this device could reopen /admin
-        try {
-            const { signOut } = await import('../services/auth');
-            await signOut();
-        } finally {
-            window.location.href = '/';
-        }
-    };
+        if (shown.current === page.page) return;
+        shown.current = page.page;
+        main.current?.focus({ preventScroll: true });
+    }, [page.page]);
 
     return (
-        <AdminRoute>
-            <AdminDataProvider>
-                <div className="admin-panel">
-                    <div className="admin-header">
-                        <div className="admin-header-content">
-                            <h1><Icon name="fa-shield-alt" /> Wular Sports Admin</h1>
-                            <button className="btn-logout" onClick={handleLogout}>
-                                <Icon name="fa-sign-out-alt" /> Logout
-                            </button>
-                        </div>
-                    </div>
-
-                    <div className="admin-body">
-                        <div className="admin-sidebar">
-                            <nav className="admin-nav">
-                                {TABS.map(t => (
-                                    <button
-                                        key={t.id}
-                                        className={`admin-nav-item ${activeTab === t.id ? 'active' : ''}`}
-                                        onClick={() => setActiveTab(t.id)}
-                                    >
-                                        <Icon name={t.icon} />
-                                        <span>{t.label}</span>
-                                    </button>
-                                ))}
-                            </nav>
-                        </div>
-
-                        <div className="admin-content">
-                            {activeTab === 'dashboard' && <AdminDashboard onNavigate={setActiveTab} />}
-                            {activeTab === 'analytics' && <AnalyticsDashboard />}
-                            {activeTab === 'marketing' && <MarketingDashboard />}
-                            {activeTab === 'products' && <ProductsManagement />}
-                            {activeTab === 'blog' && <BlogManagement />}
-                            {activeTab === 'customers' && <CustomersManagement />}
-                            {activeTab === 'orders' && <OrdersManagement />}
-                            {activeTab === 'leads' && <LeadsManagement />}
-                            {activeTab === 'reviews' && <ReviewsManagement />}
-                            {activeTab === 'subscribers' && <SubscribersManagement />}
-                        </div>
-                    </div>
+        <div className="ws-frame">
+            <nav className="ws-nav" aria-label="Admin">
+                <p className="ws-nav__brand"><img src="/icon-192.png" alt="" width={32} height={32} />Wular Sports</p>
+                <div className="ws-nav__menu">
+                    {MENU.map(m => (
+                        <button key={m.id} type="button" aria-current={here === m.id ? 'page' : undefined} onClick={() => go(m.id)}>
+                            <I name={m.icon} /><span>{m.label}</span>
+                            {m.id === 'orders' && work.pack.length > 0 && <span className="ws-count" aria-label={`${work.pack.length} to pack`}>{work.pack.length}</span>}
+                        </button>
+                    ))}
                 </div>
-            </AdminDataProvider>
-        </AdminRoute>
+                <div className="ws-nav__end">
+                    <a href="/" target="_blank" rel="noopener noreferrer"><I name="external-link-alt" /><span>Open your shop</span></a>
+                    <button type="button" onClick={signOut}><I name="sign-out" /><span>Sign out</span></button>
+                </div>
+            </nav>
+            <main className="ws-main" ref={main} tabIndex={-1}>
+                {starting ? <Loading what="Loading your shop…" /> : (
+                    <>
+                        {failed.length > 0 && (
+                            <Notice tone="red">
+                                <p><strong>Not everything could be loaded:</strong> {failed.join(', ')}. The numbers may be incomplete.</p>
+                                <div className="ws-acts"><button type="button" className="ws-btn" onClick={() => (failed.includes('orders') ? window.location.reload() : refresh())}>Try again</button></div>
+                            </Notice>
+                        )}
+                        <Page />
+                    </>
+                )}
+            </main>
+            {!starting && sheet?.page === 'order' && <OrderSheet key={sheet.arg} id={sheet.arg} />}
+            {!starting && sheet?.page === 'customer' && <CustomerSheet key={sheet.arg} id={sheet.arg} />}
+            {saleDraft && <SaleForm draft={saleDraft} onClose={closeSale} />}
+        </div>
     );
 };
+
+export const AdminView: FC = () => (
+    <div className="ws">
+        <AdminRoute>
+            <UiProvider>
+                <AdminPlaceProvider>
+                    <AdminDataProvider>
+                        <Frame />
+                    </AdminDataProvider>
+                </AdminPlaceProvider>
+            </UiProvider>
+        </AdminRoute>
+    </div>
+);

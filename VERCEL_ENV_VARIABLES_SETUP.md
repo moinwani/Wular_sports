@@ -44,7 +44,7 @@ You need to add these variables **one by one**. For each variable:
 1. **Click the "Add New" button** (usually at the top right)
 2. **Fill in the form:**
    - **Key:** `RAZORPAY_KEY_ID`
-   - **Value:** `rzp_live_RzoBAX8SQwb6SQ` (your actual key ID)
+   - **Value:** `rzp_live_xxxxxxxxxxxxxx` (your actual key ID)
    - **Environment:** Select **all three** (Production, Preview, Development)
    - ✅ Check: Production
    - ✅ Check: Preview  
@@ -56,7 +56,7 @@ You need to add these variables **one by one**. For each variable:
 1. **Click "Add New" again**
 2. **Fill in the form:**
    - **Key:** `RAZORPAY_KEY_SECRET`
-   - **Value:** `Y0dlH8YzGdxqlpZXLQPVbzME` (your actual key secret)
+   - **Value:** `your_razorpay_key_secret` (your actual key secret)
    - **Environment:** Select **all three** (Production, Preview, Development)
    - ✅ Check: Production
    - ✅ Check: Preview
@@ -70,7 +70,7 @@ You need to add these variables **one by one**. For each variable:
 1. **Click "Add New" again**
 2. **Fill in the form:**
    - **Key:** `VITE_RAZORPAY_KEY_ID`
-   - **Value:** `rzp_live_RzoBAX8SQwb6SQ` (same as RAZORPAY_KEY_ID)
+   - **Value:** `rzp_live_xxxxxxxxxxxxxx` (same as RAZORPAY_KEY_ID)
    - **Environment:** Select **all three** (Production, Preview, Development)
    - ✅ Check: Production
    - ✅ Check: Preview

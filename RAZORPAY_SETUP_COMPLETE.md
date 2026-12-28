@@ -75,7 +75,7 @@ Create a `.env` file in your project root:
 
 ```env
 # Razorpay Live Key (Public - Frontend)
-VITE_RAZORPAY_KEY_ID=rzp_live_RzoBAX8SQwb6SQ
+VITE_RAZORPAY_KEY_ID=rzp_live_xxxxxxxxxxxxxx
 
 # Backend API URL (Update with your Vercel domain)
 VITE_RAZORPAY_BACKEND_URL=https://your-project.vercel.app/api

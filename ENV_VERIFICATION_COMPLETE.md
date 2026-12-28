@@ -5,7 +5,7 @@
 ### ✅ All 4 Variables Present:
 
 1. **RAZORPAY_KEY_ID** ✅
-   - Value: `rzp_live_RzoBAX8SQwb6SQ`
+   - Value: `rzp_live_xxxxxxxxxxxxxx`
    - Scope: All Environments ✅
    - Status: **CORRECT**
 
@@ -15,7 +15,7 @@
    - Status: **LOOKS CORRECT** (but verify in Razorpay dashboard)
 
 3. **VITE_RAZORPAY_KEY_ID** ✅
-   - Value: `rzp_live_RzoBAX8SQwb6SQ`
+   - Value: `rzp_live_xxxxxxxxxxxxxx`
    - Scope: All Environments ✅
    - Status: **CORRECT**
 
@@ -55,7 +55,7 @@ console.log('Key ID:', import.meta.env.VITE_RAZORPAY_KEY_ID);
 
 **Expected:**
 - Backend URL: `https://wularsports.com/api`
-- Key ID: `rzp_live_RzoBAX8SQwb6SQ`
+- Key ID: `rzp_live_xxxxxxxxxxxxxx`
 
 **If you see `undefined`:**
 - Variables aren't loaded

@@ -71,9 +71,9 @@ Click **Add New** and add these variables:
 
 Check that these variables are set in Vercel:
 
-- [ ] `RAZORPAY_KEY_ID` = `rzp_live_RzoBAX8SQwb6SQ`
-- [ ] `RAZORPAY_KEY_SECRET` = `Y0dlH8YzGdxqlpZXLQPVbzME`
-- [ ] `VITE_RAZORPAY_KEY_ID` = `rzp_live_RzoBAX8SQwb6SQ`
+- [ ] `RAZORPAY_KEY_ID` = `rzp_live_xxxxxxxxxxxxxx`
+- [ ] `RAZORPAY_KEY_SECRET` = `your_razorpay_key_secret`
+- [ ] `VITE_RAZORPAY_KEY_ID` = `rzp_live_xxxxxxxxxxxxxx`
 - [ ] `VITE_RAZORPAY_BACKEND_URL` = `https://your-domain.vercel.app/api`
 
 ---

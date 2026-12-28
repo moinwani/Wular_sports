@@ -3,19 +3,19 @@
 ## What You Have (From Screenshot):
 
 ### ✅ Variable 1: `RAZORPAY_KEY_ID`
-- Value: `rzp_live_RzoBAX8SQwb6SQ`
+- Value: `rzp_live_xxxxxxxxxxxxxx`
 - **Status:** ✅ Correct
 
 ### ⚠️ Variable 2: `RAZORPAY_KEY_SECRET`
 - Value: `Y0d1H8YzGdxq1pZXLQPVbzME`
 - **Status:** ⚠️ **NEEDS VERIFICATION**
 - **Issue:** This looks slightly different from your original key
-- **Original was:** `Y0dlH8YzGdxqlpZXLQPVbzME`
+- **Original was:** `your_razorpay_key_secret`
 - **You have:** `Y0d1H8YzGdxq1pZXLQPVbzME`
 - **Action:** Double-check this in your Razorpay dashboard to make sure it's correct!
 
 ### ✅ Variable 3: `VITE_RAZORPAY_KEY_ID`
-- Value: `rzp_live_RzoBAX8SQwb6SQ`
+- Value: `rzp_live_xxxxxxxxxxxxxx`
 - **Status:** ✅ Correct (matches Variable 1)
 
 ### ⚠️ Variable 4: `VITE_RAZORPAY_BACKEND_URL`
@@ -105,7 +105,7 @@ console.log('Backend URL:', import.meta.env.VITE_RAZORPAY_BACKEND_URL);
 ```
 
 **Expected Output:**
-- Key ID: `rzp_live_RzoBAX8SQwb6SQ`
+- Key ID: `rzp_live_xxxxxxxxxxxxxx`
 - Backend URL: `https://wularsports.com/api`
 
 **If you see `undefined`:**

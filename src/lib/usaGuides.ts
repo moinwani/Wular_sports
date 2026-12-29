@@ -16,8 +16,8 @@ import { PLAYING_GUIDES } from '../data/usaGuidesPlaying';
  * article is right again within minutes of a price change in Admin.
  *
  *   {bat:legacy2} {bat:leather|our leather ball bat}   a link to the bat
- *   {price:legacy2} {delivered:hard} {weight:ak47}      $38 · $56 to $68 · 1 lb 13 oz to …
- *   {delivery}                                          $25
+ *   {price:legacy2} {delivered:hard} {weight:ak47}      $53 · $76 to $88 · 1 lb 13 oz to …
+ *   {delivery}                                          $30
  *   [[bats:legacy1=Why this one;knight]]                bats with photo, price and buy links
  *   [[table:legacy1,knight]]                            the same bats side by side
  */

@@ -3,24 +3,28 @@ import type { ValidationSchema } from '../utils/inputValidation';
 import { getCDNUrl } from '../services/githubService';
 import { productSizes } from './catalog';
 import { shortName, specOf, type Faq } from './seoContent';
+import { USA_DELIVERY_USD } from './usaRegion';
 
 /**
  * The US shop (/usa): dollar prices, texts and order rules. Bat names, photos,
  * weights and rupee prices come from the live catalog; the two numbers below
- * are the only ones to change by hand.
+ * and the delivery charge in usaRegion.ts are the only ones to change by hand.
  */
 export const USA_PATH = '/usa';
-/** Delivery to any US state, per bat, in US dollars (set by the owner, December 2026) */
-export const USA_DELIVERY_USD = 25;
+export { USA_DELIVERY_USD };
+/** Added to the price of every bat in the US shop, in US dollars (set by the owner, December 2026) */
+export const USA_EXTRA_USD = 15;
 /** Rupees to one US dollar (December 2026): turns catalog prices into the dollar prices we charge */
 export const INR_PER_USD = 93;
 export const USA_COUNTRY = 'United States';
 
-/** ₹6,200 → 67. Whole dollars, rounded up */
-export const toUsd = (inr: number) => Math.ceil(Number(inr || 0) / INR_PER_USD);
+/** ₹6,200 → 82: whole dollars, rounded up, plus the extra */
+export const toUsd = (inr: number) => Math.ceil(Number(inr || 0) / INR_PER_USD) + USA_EXTRA_USD;
 export const deliveredUsd = (inr: number) => toUsd(inr) + USA_DELIVERY_USD;
+/** What a US buyer pays for a bat, in rupees, for the shop's own books and ad reports */
+export const usaInr = (inr: number) => Number(inr || 0) + USA_EXTRA_USD * INR_PER_USD;
 
-/** "$22 to $43" (or one price) */
+/** "$37 to $58" (or one price) */
 export const usdRange = (products: Pick<ProductFull, 'price'>[], price = toUsd): string => {
     const all = products.map(p => price(p.price));
     const min = Math.min(...all), max = Math.max(...all);
@@ -140,7 +144,7 @@ export function priceUsaOrder(lines: unknown, products: ProductFull[]): { error:
         const sizes = productSizes(p);
         const size = sizes.length === 1 ? sizes[0] : String(line.size || '');
         if (sizes.length > 1 && !sizes.includes(size)) return { error: `Please choose a size for ${shortName(p)}.` };
-        items.push({ productId: p.id, productName: p.name, price: p.price, priceUsd: toUsd(p.price), quantity, size });
+        items.push({ productId: p.id, productName: p.name, price: usaInr(p.price), priceUsd: toUsd(p.price), quantity, size });
     }
     const sum = (f: (i: UsaOrderItem) => number) => items.reduce((t, i) => t + f(i) * i.quantity, 0);
     const bats = sum(() => 1);

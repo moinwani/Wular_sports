@@ -18,10 +18,10 @@ export const STATIC_PAGES = [
  * whose dates move for no reason.
  */
 const INDIA_PAGES = '2026-12-25';
-const USA_PAGES = '2026-12-24';
+const USA_PAGES = '2026-12-29';
 export const pageUpdated = (path: string): string | undefined => {
     if (path === '/usa' || path.startsWith('/usa/')) return USA_PAGES;
-    if (path === '/shipping-policy') return '2026-12-24';
+    if (path === '/shipping-policy') return '2026-12-29';
     if (path === '/' || path === '/collection' || path === '/comparison' || path.startsWith('/product/') || path.endsWith('-bats')) return INDIA_PAGES;
     return undefined;
 };

@@ -311,8 +311,9 @@ export const BUYING_GUIDES: UsaGuide[] = [
         description: 'New to cricket in the USA? Which bat to buy first, what size and weight, what to skip, and how to hold it, with prices in dollars.',
         photo: `${PHOTOS}legacy-1.0/photo_6078080698049826398_w.jpg`,
         photoAlt: 'A player holding a Legacy Edition 1.0 bat beside a lake in Kashmir',
-        answer: 'Buy a light bat in your size, made for the ball your group plays with. If that is a hard tennis ball, a bat of about 2 lb 2 oz to 2 lb 5 oz is a good first choice. Expect to pay about $50 to $80 with delivery. You do not need English willow to learn.',
+        answer: 'Buy a light bat in your size, made for the ball your group plays with. If that is a hard tennis ball, a bat of about 2 lb 2 oz to 2 lb 5 oz is a good first choice. Ours cost {delivered:all} with delivery, depending on the ball. You do not need English willow to learn.',
         published: '2026-12-24',
+        updated: '2026-12-29',
         content: `
 <h2>Ask one question before you buy</h2>
 <p>Ask the person who invited you to play: “What ball do you use?” Cricket is played with several balls, and each one needs a different bat. If you buy the wrong kind, you will find out at your first game.</p>
@@ -354,7 +355,7 @@ export const BUYING_GUIDES: UsaGuide[] = [
 <p>If you don’t have a group yet, read <a href="/usa/guides/how-to-start-playing-cricket">how to start playing cricket in the USA</a>. If you already have one, the <a href="/usa/guides/cricket-gear-checklist">gear checklist</a> tells you what else to bring.</p>
 `,
         faq: [
-            { question: 'How much should a beginner spend on a cricket bat?', answer: 'About $50 to $80 with delivery is enough for a good Kashmir willow bat. Ours cost {delivered:all} with delivery to any US state.' },
+            { question: 'How much should a beginner spend on a cricket bat?', answer: 'Enough for a good Kashmir willow bat made for the ball your group uses. With delivery to any US state, ours cost {delivered:soft} for tape ball, {delivered:hard} for hard tennis balls and {delivered:leather} for leather ball cricket.' },
             { question: 'Should a beginner buy a light or a heavy bat?', answer: 'Light. For a hard tennis ball, about 2 lb 2 oz to 2 lb 5 oz. For a leather ball, about 2 lb 7 oz to 2 lb 10 oz. A bat you can control helps you more than extra power.' },
             { question: 'Can I learn with a plastic bat?', answer: 'For young kids and garden games, yes. An adult who wants to join a team should learn with a wooden bat, because the weight and balance are different.' },
             { question: 'Do I need to do anything before I use a new bat?', answer: 'Check whether it has been knocked in and oiled. If it has not, a leather ball can crack it. Our bats are knocked in and oiled before we ship them.' },
@@ -364,27 +365,31 @@ export const BUYING_GUIDES: UsaGuide[] = [
         slug: 'best-cricket-bat-under-100',
         title: 'Best Cricket Bats Under $100 in the USA',
         seoTitle: 'Best Cricket Bats Under $100 in the USA',
-        description: 'What you can get under $50, $70 and $100 with delivery included: Kashmir willow bats for tape ball, hard tennis ball and leather ball cricket in the USA.',
+        description: 'Kashmir willow bats under $100 for tape ball, hard tennis ball and leather ball cricket in the USA, with each price before and after delivery.',
         photo: `${PHOTOS}bahubali/photo_6078080698049826380_w.jpg`,
         photoAlt: 'Bahubali Edition hard tennis bats with red handles lying on grass',
-        answer: 'Under $100 you can buy a good Kashmir willow bat for any kind of cricket. New English willow bats for adults usually cost more than that. With delivery to any US state included, our bats cost {delivered:soft} for tape ball, {delivered:hard} for hard tennis balls and {delivered:leather} for leather ball cricket.',
+        answer: 'For under $100, before delivery, you can buy a good Kashmir willow bat for any kind of cricket. New English willow bats for adults usually cost more. Our bats are {price:soft} for tape ball, {price:hard} for hard tennis balls and {price:leather} for leather ball cricket, plus {delivery} delivery to any US state.',
         published: '2026-12-24',
+        updated: '2026-12-29',
         content: `
-<h2>What each budget gets you</h2>
+<h2>What you get for under $100</h2>
 <table>
-<thead><tr><th scope="col">Total with delivery</th><th scope="col">What to expect</th><th scope="col">Our bat</th></tr></thead>
+<thead><tr><th scope="col">What to expect</th><th scope="col">Our bat</th><th scope="col">Price</th><th scope="col">With delivery</th></tr></thead>
 <tbody>
-<tr><th scope="row">Under $50</th><td>A light bat for tape ball and soft tennis balls</td><td>{bat:ak47}, {delivered:ak47}</td></tr>
-<tr><th scope="row">$50 to $70</th><td>A scooped, hard-pressed bat for hard tennis balls</td><td>{bat:legacy1}, {delivered:legacy1}<br>{bat:bahubali}, {delivered:bahubali}<br>{bat:legacy2}, {delivered:legacy2}<br>{bat:knight}, {delivered:knight}</td></tr>
-<tr><th scope="row">$70 to $100</th><td>A full-profile Kashmir willow bat for leather ball cricket</td><td>{bat:leather}, {delivered:leather}</td></tr>
-<tr><th scope="row">Over $100</th><td>Entry-level English willow</td><td>We don’t make one</td></tr>
+<tr><th scope="row">A light bat for tape ball and soft tennis balls</th><td>{bat:ak47}</td><td>{price:ak47}</td><td>{delivered:ak47}</td></tr>
+<tr><th scope="row" rowspan="4">A scooped, hard-pressed bat for hard tennis balls</th><td>{bat:legacy1}</td><td>{price:legacy1}</td><td>{delivered:legacy1}</td></tr>
+<tr><td>{bat:bahubali}</td><td>{price:bahubali}</td><td>{delivered:bahubali}</td></tr>
+<tr><td>{bat:legacy2}</td><td>{price:legacy2}</td><td>{delivered:legacy2}</td></tr>
+<tr><td>{bat:knight}</td><td>{price:knight}</td><td>{delivered:knight}</td></tr>
+<tr><th scope="row">A full-profile Kashmir willow bat for leather ball cricket</th><td>{bat:leather}</td><td>{price:leather}</td><td>{delivered:leather}</td></tr>
 </tbody></table>
+<p>Entry-level English willow starts above $100, and we don’t make one.</p>
 
 <h2>Our pick at each price</h2>
 [[bats:ak47=Our lightest bat, for tape ball and soft tennis balls only.;legacy1=For hard tennis balls. Grade A Kashmir willow with 48 to 52 mm edges.;knight=Also for hard tennis balls. Made from the best 3% of our willow and pressed five times.;leather=For leather ball cricket. Grade A+ Kashmir willow with a full back.]]
 
 <h2>Look at the total, not the tag</h2>
-<p>A bat listed at $60 can cost $85 by the time it reaches your door. Bats are long, so shipping costs more than for most things that weigh the same. Before you compare two bats, put both in the cart and look at the last page. We show the delivered price first for this reason: {delivery} per bat, the same for every state.</p>
+<p>A bat listed at $60 can cost $90 by the time it reaches your door. Bats are long, so shipping costs more than for most things that weigh the same. Before you compare two bats, put both in the cart and look at the last page. We show the delivered price first for this reason: {delivery} per bat, the same for every state.</p>
 
 <p>There is more on this in <a href="/usa/guides/where-to-buy-a-cricket-bat">where to buy a cricket bat in the USA</a>.</p>
 
@@ -400,8 +405,8 @@ export const BUYING_GUIDES: UsaGuide[] = [
 <p>Keep the toe guard on, keep it away from wet grass, and never leave it in a hot car. Our <a href="/usa/guides/cricket-bat-care">bat care guide</a> takes five minutes to read and can add seasons to a bat.</p>
 `,
         faq: [
-            { question: 'What is the best cricket bat under $100?', answer: 'For leather ball cricket, a full-profile Kashmir willow bat such as {bat:leather|our leather ball bat}, {delivered:leather} with delivery. For a hard tennis ball, {bat:legacy1} at {delivered:legacy1} or {bat:knight} at {delivered:knight}.' },
-            { question: 'What is the best cricket bat under $50?', answer: 'For tape ball and soft tennis ball cricket, {bat:ak47} costs {delivered:ak47} with delivery to any US state. We would not use a bat at this price with a leather ball.' },
+            { question: 'What is the best cricket bat under $100?', answer: 'For leather ball cricket, a full-profile Kashmir willow bat such as {bat:leather|our leather ball bat}, {price:leather} before delivery and {delivered:leather} with it. For a hard tennis ball, {bat:legacy1} at {delivered:legacy1} or {bat:knight} at {delivered:knight}, delivery included.' },
+            { question: 'What is the best cricket bat under $50?', answer: 'For tape ball and soft tennis ball cricket, {bat:ak47} is {price:ak47} before delivery and {delivered:ak47} with delivery to any US state. We would not use a bat at this price with a leather ball.' },
             { question: 'How do you keep the price under $100?', answer: 'We make the bats ourselves in Srinagar, Kashmir and sell them directly to you, so there is no importer or store in between.' },
             { question: 'Is a $60 bat good enough for a league?', answer: 'In a tennis ball league, yes. Check the league’s bat rule first, because some leagues limit how wide and thick a bat can be.' },
         ],
@@ -415,6 +420,7 @@ export const BUYING_GUIDES: UsaGuide[] = [
         photoAlt: 'Four Legacy Edition 1.0 cricket bats standing in a row on grass',
         answer: 'In December 2026, most Kashmir willow bats in US stores cost $55 to $90, tennis ball bats $38 to $85, and English willow bats from about $110 to more than $1,000, all before shipping. English willow costs more because the trees can take up to 15 years to grow and there are not enough of them.',
         published: '2026-12-24',
+        updated: '2026-12-29',
         content: `
 <h2>Cricket bat prices in the USA</h2>
 <p>We looked at adult bats listed by US cricket stores in December 2026. These are list prices before shipping.</p>
@@ -456,13 +462,13 @@ export const BUYING_GUIDES: UsaGuide[] = [
 </ol>
 
 <h2>How much should you spend?</h2>
-<p>For tape ball or tennis ball cricket, stay under $80. More money will not send a light ball further. For your first leather ball season, spend under $100 on the bat and put the rest toward a good helmet and pads. Once you play leather ball cricket every weekend and time the ball well, a $200 to $400 English willow bat starts to make sense.</p>
+<p>For tape ball or tennis ball cricket, stay under $90 with delivery. More money will not send a light ball further. For your first leather ball season, spend under $100 on the bat, before delivery, and put the rest toward a good helmet and pads. Once you play leather ball cricket every weekend and time the ball well, a $200 to $400 English willow bat starts to make sense.</p>
 <p>If your limit is lower than that, here are <a href="/usa/guides/best-cricket-bat-under-100">the best bats under $100</a>.</p>
 `,
         faq: [
             { question: 'Why are cricket bats so expensive?', answer: 'Mostly because of the wood. English willow can take up to 15 years to grow, there is not enough of it, and only the cleanest pieces are used for top bats. Kashmir willow bats cost much less: ours are {delivered:all} with delivery in the USA.' },
             { question: 'Is a more expensive cricket bat better?', answer: 'Up to a point. Better English willow is lighter and has more rebound, which helps good players against a leather ball. It makes no real difference with a tennis ball, and it does not fix timing.' },
-            { question: 'What is a fair price for a first bat?', answer: 'About $50 to $80 with delivery for a Kashmir willow bat made for the ball you use.' },
+            { question: 'What is a fair price for a first bat?', answer: 'About $40 to $90 before shipping for a Kashmir willow bat made for the ball you use. Ours are {price:all}, or {delivered:all} with delivery to any US state.' },
             { question: 'How much does it cost to ship a cricket bat in the USA?', answer: 'It varies by store and by distance, because bats are long. We charge a flat {delivery} per bat to every US state.' },
         ],
         sources: [

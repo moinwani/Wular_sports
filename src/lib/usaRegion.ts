@@ -5,6 +5,9 @@
  */
 export const isUsaPath = (pathname: string) => pathname === '/usa' || pathname.startsWith('/usa/');
 
+/** Delivery to any US state, per bat, in US dollars (set by the owner, December 2026). Here because the Indian checkout mentions it too */
+export const USA_DELIVERY_USD = 30;
+
 /** The US shop's own menu, so a buyer there never lands on a rupee page by accident */
 export const USA_NAV = [
     { href: '/usa/leather-cricket-bats', label: 'Leather' },

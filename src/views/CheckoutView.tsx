@@ -8,6 +8,7 @@ import { CHECKOUT_FORM_KEY, clearSavedForm, useSavedForm } from '../hooks/useSav
 import { useDeliveryBy } from '../hooks/useDeliveryBy';
 import { rememberOrder } from '../utils/lastOrder';
 import { readBagLink } from '../lib/bagLink';
+import { USA_DELIVERY_USD } from '../lib/usaRegion';
 import { getVisitorRef } from '../utils/helpers';
 import { normalizeCouponCode } from '../data/coupons';
 import { couponDiscount, CouponType } from '../lib/marketing';
@@ -1087,7 +1088,7 @@ export const CheckoutView: FC<CheckoutViewProps> = ({ cart, total, onPlaceOrder 
                                         <strong>International Order</strong>
                                         <p>Cash on Delivery is only available within India. For international orders, full payment is required. Delivery charges will be communicated to you via WhatsApp or email after your order is placed.</p>
                                         {form.country === 'United States' && (
-                                            <p>Ordering to the USA? <Link href="/usa">See our US page</Link> for prices in dollars and $25 delivery.</p>
+                                            <p>Ordering to the USA? <Link href="/usa">See our US page</Link> for prices in dollars and ${USA_DELIVERY_USD} delivery.</p>
                                         )}
                                     </div>
                                 </div>

@@ -24,7 +24,7 @@ CEO: Moin Wani (since 1 January 2025), a cricketer from Lal Bazaar, Srinagar, wh
 - Product pages: `/product/{id}`
 - Buying guides and blog: `/blog`
 - Hard tennis bat comparison: `/comparison`
-- Buyers in the USA: `/usa` (US dollar prices, $25 delivery per bat to any US state; pay by card on the site or order on WhatsApp; team orders)
+- Buyers in the USA: `/usa` (US dollar prices, $30 delivery per bat to any US state; pay by card on the site or order on WhatsApp; team orders)
   - One page per bat: `/usa/{product-id}`
   - By type of bat: `/usa/leather-cricket-bats`, `/usa/hard-tennis-bats`, `/usa/tape-ball-bats`
   - Guides in pounds, inches and dollars: `/usa/guides`

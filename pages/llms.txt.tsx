@@ -41,7 +41,7 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
     const text = [
         '# Wular Sports',
         '',
-        '> Handcrafted Kashmir willow cricket bats — hard tennis, soft tennis and leather ball — made in Srinagar, Kashmir, India and sold online with free delivery across India and $25 delivery to any US state.',
+        `> Handcrafted Kashmir willow cricket bats — hard tennis, soft tennis and leather ball — made in Srinagar, Kashmir, India and sold online with free delivery across India and $${USA_DELIVERY_USD} delivery to any US state.`,
         '',
         'Wular Sports is a cricket bat maker based in Srinagar, Jammu and Kashmir, India, specialising in Kashmir willow bats for tennis ball cricket (hard tennis and soft tennis / tape ball) and for leather ball cricket. A family business: the bat factory was founded in 2015 by Parvez Ahmad Wani (Moin Wani’s father), and Moin Wani has been CEO since 1 January 2025, when the brand went online. Every bat is made from naturally seasoned Kashmir willow, hard-pressed, fitted with a cane handle, and shipped knocked-in and oiled with a bat cover, toe guard and extra grip.',
         '',

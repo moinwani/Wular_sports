@@ -99,7 +99,7 @@ export const ShippingPolicyView: FC = () => (
         <div className="container">
             <h1 className="section-title">Shipping Policy</h1>
             <div className="policy-content">
-                <p><strong>Effective Date:</strong> 24/12/2026</p>
+                <p><strong>Effective Date:</strong> 29/12/2026</p>
                 <p>Every bat is sent from our workshop in Srinagar, Kashmir.</p>
                 <h3>Delivery Within India:</h3>
                 <ul>

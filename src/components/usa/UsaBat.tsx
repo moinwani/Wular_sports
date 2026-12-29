@@ -12,7 +12,7 @@ import { shortName } from '../../lib/seoContent';
 import { photoAlt } from '../../data/photoAlts';
 import { oaiItemsAdded } from '../../services/openaiPixel';
 import type { ProductFull } from '../../types';
-import { USA_DELIVERY_USD, USA_PATH, deliveredUsd, toUsd, usaBuyMessage, usaPhotos, usaSpecs } from '../../lib/usa';
+import { USA_DELIVERY_USD, USA_PATH, deliveredUsd, toUsd, usaBuyMessage, usaInr, usaPhotos, usaSpecs } from '../../lib/usa';
 
 /** Opens WhatsApp with the message already started; counted like every other WhatsApp button */
 export const UsaWhatsApp: FC<{ message: string; source: string; product?: ProductFull; className?: string; children: ReactNode }> = ({ message, source, product, className = 'usa-more', children }) => {
@@ -118,7 +118,7 @@ export const UsaBuy: FC<{ product: ProductFull }> = ({ product }) => {
     const buy = () => {
         if (sizes.length > 1 && !size) { setMissing(true); return; }
         usaBag.add(product.id, size);
-        const item = { id: product.id, name: product.name, price: product.price, quantity: 1 };
+        const item = { id: product.id, name: product.name, price: usaInr(product.price), quantity: 1 };
         window.dataLayer?.push({
             event: 'add_to_cart',
             ecommerce: { currency: 'INR', value: item.price, items: [{ item_id: item.id, item_name: item.name, price: item.price, quantity: 1, item_variant: size }] },

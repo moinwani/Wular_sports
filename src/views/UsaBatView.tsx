@@ -14,7 +14,7 @@ import { faqSchema, shortName } from '../lib/seoContent';
 import { oaiProductViewed } from '../services/openaiPixel';
 import type { ProductFull } from '../types';
 import { photoAlt } from '../data/photoAlts';
-import { USA_BAT_FAQ, USA_DELIVERY_USD, USA_PATH, deliveredUsd, toUsd, usaPhotos, usaQuestionMessage, usaSpecs, usaText, usWeight } from '../lib/usa';
+import { USA_BAT_FAQ, USA_DELIVERY_USD, USA_PATH, deliveredUsd, toUsd, usaInr, usaPhotos, usaQuestionMessage, usaSpecs, usaText, usWeight } from '../lib/usa';
 import type { GuideLink } from '../lib/usaGuides';
 import { usaCategoryOf } from '../lib/usaCategories';
 import { countryAlternates } from '../lib/usaRegion';
@@ -37,8 +37,8 @@ export const UsaBatView: FC<{ product: ProductFull; reviews: PlayerReview[]; gui
     const others = visibleProducts(products).filter(p => p.id !== product.id);
 
     useEffect(() => {
-        window.dataLayer?.push({ event: 'view_item', ecommerce: { items: [{ item_id: product.id, item_name: product.name, price: product.price, item_category: product.category }] } });
-        oaiProductViewed({ id: product.id, name: product.name, price: product.price });
+        window.dataLayer?.push({ event: 'view_item', ecommerce: { items: [{ item_id: product.id, item_name: product.name, price: usaInr(product.price), item_category: product.category }] } });
+        oaiProductViewed({ id: product.id, name: product.name, price: usaInr(product.price) });
     }, [product.id, product.name, product.price, product.category]);
 
     const structuredData = {

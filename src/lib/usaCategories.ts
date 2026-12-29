@@ -1,6 +1,6 @@
 import type { ProductFull } from '../types';
 import type { Faq } from './seoContent';
-import { USA_DELIVERY_USD, deliveredUsd, usWeight, usdRange } from './usa';
+import { USA_DELIVERY_USD, deliveredUsd, sizeText, usWeight, usdRange } from './usa';
 
 /**
  * The three US category pages: one for each ball people play with. Prices and
@@ -45,7 +45,7 @@ export const USA_CATEGORIES: UsaCategory[] = [
 <li><strong>Weight.</strong> Most adult leather ball bats weigh between 2 lb 7 oz and 3 lb. Ours sits in the middle of that range. If you play mostly off the front foot, ask us for one near the top of our range. If you like to cut and pull, ask for one near the bottom.</li>
 <li><strong>Grains.</strong> The lines running down the face are the growth rings of the tree. Straight, even grains matter more than a high number of them.</li>
 <li><strong>Knocking in.</strong> A new bat has to be hit thousands of times with a mallet before it meets a new ball, or the face can crack. We do this in our workshop, so yours arrives ready.</li>
-<li><strong>Size.</strong> A bat may be up to 38 inches long under the <a href="https://www.lords.org/mcc/the-laws/the-bat" target="_blank" rel="noopener">Laws of Cricket</a>. Ours come in 35 and 36 inch.</li>
+<li><strong>Size.</strong> A bat may be up to 38 inches long under the <a href="https://www.lords.org/mcc/the-laws/the-bat" target="_blank" rel="noopener">Laws of Cricket</a>. Ours is 34 inch.</li>
 </ul>`,
             },
             {
@@ -75,10 +75,10 @@ export const USA_CATEGORIES: UsaCategory[] = [
                 question: 'Can I use a leather ball bat with a tennis ball?',
                 answer: 'You can, but it is heavier than you need. For tennis ball or tape ball cricket, a scooped bat of about 2 lb to 2 lb 7 oz is quicker to swing and costs less.',
             },
-            {
-                question: 'Should I order a 35 inch or a 36 inch bat?',
-                answer: 'Most players up to about 5 feet 7 inches choose 35 inch. Taller players often choose 36 inch. If you are not sure, tell us your height on WhatsApp.',
-            },
+            ...(bats[0] ? [{
+                question: 'How long is your leather ball bat?',
+                answer: `${sizeText(bats[0])}, measured from the top of the handle to the toe. If you are not sure that it suits your height, ask us on WhatsApp before you order.`,
+            }] : []),
         ],
         guides: ['how-to-choose-a-leather-ball-bat', 'kashmir-willow-vs-english-willow', 'cricket-bat-care', 'cricket-bat-prices', 'cricket-bat-size-chart', 'how-to-start-playing-cricket'],
     },

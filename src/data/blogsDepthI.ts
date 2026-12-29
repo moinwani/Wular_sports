@@ -423,7 +423,7 @@ export const blogsDepthI: BlogPost[] = [
 <li><strong>Duties and taxes:</strong> paid by the buyer.</li>
 <li><strong>Delivery time:</strong> it depends on the country and the carrier, so ask for an estimate when we confirm the charge.</li>
 <li><strong>What arrives:</strong> a bat that is knocked in and oiled, with a cover, a toe guard and an extra grip.</li>
-<li><strong>Sizes:</strong> full-size adult bats in 35 and 36 inch (the AK-47 is 35 inch only). We do not make junior sizes.</li>
+<li><strong>Sizes:</strong> full-size adult bats: tennis bats in 35 and 36 inch (the AK-47 is 35 inch only) and a leather bat in 34 inch. We do not make junior sizes.</li>
 <li><strong>Returns:</strong> defective bats only, reported within 3 days of delivery with photos. You post the bat back and pay the return shipping, and the original delivery charge is not refunded. From the other side of the world that is costly, so confirm the length and weight with us before you order.</li>
 <li><strong>Team orders:</strong> send us the full list and one delivery address on WhatsApp, and we will quote for the whole order.</li>
 </ul>
@@ -519,7 +519,7 @@ export const blogsDepthI: BlogPost[] = [
 <li>Prices are in Indian rupees, and your card or bank converts them at its own rate.</li>
 <li>Each bat is knocked in and oiled before dispatch and packed with a cover, a toe guard and an extra grip.</li>
 <li>Ask for a delivery estimate when we confirm the charge, and order well ahead of a tournament.</li>
-<li>Bats come in 35 and 36 inch (the AK-47 in 35 inch only). We make full-size bats only.</li>
+<li>Tennis bats come in 35 and 36 inch (the AK-47 in 35 inch only) and the leather bat in 34 inch. We make full-size bats only.</li>
 <li>Returns are for defective bats only, reported within 3 days of delivery. You post the bat back at your own cost, and the original delivery charge is not refunded, so confirm the length and weight on WhatsApp first.</li>
 <li>Ordering for a team? Send the list of bats and one delivery address on WhatsApp for a single quote.</li>
 </ul>

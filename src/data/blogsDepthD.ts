@@ -254,7 +254,7 @@ export const blogsDepthD: BlogPost[] = [
 <li>keep toe guards on and replace grips as they wear (see <a href="/blog/how-to-change-cricket-bat-grip">how to change a bat grip</a>);</li>
 <li>put one person in charge of checking the bats after each game, and set aside any with a loose handle or a deep crack.</li>
 </ul>
-<p>For academies with young players, size matters most of all. We make full-size adult bats only (35 and 36 inch), not junior sizes, so for children you will need junior bats from elsewhere. Size each child by height, not age, using our <a href="/blog/cricket-bat-size-guide-india">cricket bat size guide</a>.</p>
+<p>For academies with young players, size matters most of all. We make full-size adult bats only (34 to 36 inch), not junior sizes, so for children you will need junior bats from elsewhere. Size each child by height, not age, using our <a href="/blog/cricket-bat-size-guide-india">cricket bat size guide</a>.</p>
 <h2>Step 4: Keep the look consistent</h2>
 <p>A matching set looks smart in team photos and makes kit easy to sort. Bats of the same ready-made model already share one design; the Bahubali Edition, for example, has a wine red and black finish. For a particular look, our <a href="/#customize">custom bat builder</a> lets you choose for each tennis bat:</p>
 <ul>
@@ -310,7 +310,7 @@ export const blogsDepthD: BlogPost[] = [
             { question: "How do I order cricket bats for my team?", answer: "Make a list of the bats, lengths, weights and quantities you need and send it to us on WhatsApp at +91 93206 22451. We reply with a quote and confirm the details before you pay." },
             { question: "How do I get a price for a team or academy order?", answer: "Ask us for a quote on WhatsApp with your full list. Website prices are per bat, and we confirm the price for your list before you order." },
             { question: "Can we pay cash on delivery for several bats?", answer: "Yes, within India. Cash on delivery needs a ₹500 booking per bat, and a 5% COD fee applies to the balance you pay at the door. Paying online in full avoids that fee." },
-            { question: "Do you make junior cricket bats for academies?", answer: "No. We make full-size adult bats in 35 and 36 inch only, so younger players will need junior sizes from elsewhere." },
+            { question: "Do you make junior cricket bats for academies?", answer: "No. We make full-size adult bats only, 34 to 36 inch long, so younger players will need junior sizes from elsewhere." },
             { question: "What makes a good tournament prize bat?", answer: "A bat that suits the tournament ball and most adult players: the right type of bat, in a middle weight and 35 inch. For a heavy tennis ball tournament, that means a hard-pressed hard tennis bat." },
         ],
     },

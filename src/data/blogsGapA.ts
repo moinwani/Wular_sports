@@ -104,11 +104,11 @@ export const blogsGapA: BlogPost[] = [
 <tr><td><a href="/product/bahubali-edition">Bahubali Edition</a></td><td>Hard tennis</td><td>950–1100 g</td><td>35 or 36 inch</td><td>₹2,999</td></tr>
 <tr><td><a href="/product/legacy-edition-2.0">Legacy Edition 2.0</a></td><td>Hard tennis, heavy balls</td><td>980–1100 g</td><td>35 or 36 inch</td><td>₹3,499</td></tr>
 <tr><td><a href="/product/knight-edition-kashmiri-willow-hard-tennis-bat">Knight Edition</a></td><td>Hard tennis</td><td>950–1050 g</td><td>35 or 36 inch</td><td>₹3,999</td></tr>
-<tr><td><a href="/product/standard-leather-bat">Leather Cricket Bat</a></td><td>Leather ball</td><td>1150–1250 g</td><td>35 or 36 inch</td><td>₹6,200</td></tr>
+<tr><td><a href="/product/standard-leather-bat">Leather Cricket Bat</a></td><td>Leather ball</td><td>1150–1250 g</td><td>34 inch only</td><td>₹6,200</td></tr>
 <tr><td><a href="/#customize">Custom tennis bat</a></td><td>Your choice</td><td>Single Blade 800–950 g or Double Blade 950–1100 g</td><td>35 or 36 inch</td><td>Build it in the custom builder</td></tr>
 </tbody>
 </table>
-<p>We make 35 and 36 inch bats only, and no junior or Harrow sizes.</p>
+<p>Our tennis bats are 35 or 36 inch and our leather bat is 34 inch. We make no junior or Harrow sizes.</p>
 <h2>Which should you buy?</h2>
 <ul>
 <li><strong>Under about 5 ft 7 in, or a wristy player who scores square:</strong> 35 inch. For hard tennis, the <a href="/product/legacy-edition">Legacy Edition 1.0</a> is a good all-round start.</li>
@@ -121,14 +121,14 @@ export const blogsGapA: BlogPost[] = [
             { question: "Is a 36 inch cricket bat legal?", answer: "Under the Laws of Cricket a bat can be up to 38 inches (96.52 cm) long, so 36 inches is within the length limit. Tennis bats usually break the Laws’ edge limit, though, so they are used in tennis ball tournaments, which set their own bat rules." },
             { question: "Does a 36 inch bat weigh more than a 35 inch bat?", answer: "Often a little, because there is more wood, and it usually feels heavier in the swing because more of the weight sits further from your hands. Always compare the stated weight range as well as the length." },
             { question: "Which length is best for soft tennis or tape ball cricket?", answer: "Most players do well with 35 inch, because bat speed matters more than reach with a light ball. Our AK-47 Edition is made in 35 inch only; tall players who want 36 inch can build a Single Blade tennis bat in the custom builder." },
-            { question: "Do you make 34 inch or 37 inch bats?", answer: "No. Our bats come in 35 or 36 inch (the AK-47 Edition in 35 inch only), and we make full-size bats only." },
+            { question: "Do you make 34 inch or 37 inch bats?", answer: "Our leather bat is 34 inch. Our tennis bats come in 35 or 36 inch (the AK-47 Edition in 35 inch only). We do not make 37 inch bats, and we make full-size bats only." },
         ],
     },
     {
         id: 'cricket-bat-for-tall-players',
         title: 'Cricket Bat for Tall Players (6 ft and Above): Length, Weight and Handle',
         seoTitle: 'Cricket Bat for Tall Players (6 ft and Above)',
-        description: 'Cricket bat for tall players over 6 ft: which length, how heavy, which handle and grip, and which Kashmir willow tennis and leather bats come in 36 inch.',
+        description: 'Cricket bat for tall players over 6 ft: which length, how heavy, which handle and grip, and which Kashmir willow tennis bats come in 36 inch.',
         category: 'Buying Guides',
         ...WHEN,
         readTime: '7 min read',
@@ -154,7 +154,7 @@ export const blogsGapA: BlogPost[] = [
 <h3>Leather ball bats</h3>
 <p>Full-size leather ball bats usually come as Short Handle (SH), Long Handle (LH) or Long Blade (LB). A Long Handle bat adds length to the handle, so you can stand upright with your hands in a natural place. A Long Blade bat adds the length to the blade instead, which some tall players like for reach. Neither is better for everyone; if you can, hold both in your stance before you decide.</p>
 <p>Plenty of players between 6 ft and about 6 ft 2 in still use a Short Handle bat comfortably. Our <a href="/blog/cricket-bat-size-guide-india">cricket bat size guide</a> has the height chart and simple checks. For matches played under the Laws of Cricket, a bat can be no longer than 38 inches (96.52 cm) overall.</p>
-<p>Our <a href="/product/standard-leather-bat">Leather Cricket Bat</a> is offered in 35 or 36 inch overall length. If you are not sure which to choose, send us your height on WhatsApp.</p>
+<p>Our <a href="/product/standard-leather-bat">Leather Cricket Bat</a> is 34 inch in overall length. If you are not sure that it suits your height, ask us on WhatsApp before you order.</p>
 <h2>Should tall players use a heavier bat?</h2>
 <p>Not automatically. Height and strength are different things: a tall, slim 18 year old may be far less strong than a shorter, stockier player. Choose weight by what you can control, not by how big you are.</p>
 <p>Tall players also have a built-in advantage. With longer arms and a longer bat, the bat head travels on a bigger circle. At the same swing speed, it is moving faster when it meets the ball. That is free power, and a bat that is too heavy throws it away by slowing your swing.</p>
@@ -192,7 +192,7 @@ export const blogsGapA: BlogPost[] = [
 <li><strong>Using a tennis bat for leather ball, or the other way round.</strong> Length is only one difference between them.</li>
 </ul>
 <h2>Which Wular Sports bat suits a tall player?</h2>
-<p>All the bats below come in 36 inch, are handcrafted from Kashmir willow in Srinagar and arrive knocked in and oiled. Prices are at the time of writing, December 2026, with free delivery across India.</p>
+<p>All the tennis bats below come in 36 inch; our leather bat is 34 inch. Every bat is handcrafted from Kashmir willow in Srinagar and arrives knocked in and oiled. Prices are at the time of writing, December 2026, with free delivery across India.</p>
 <table>
 <thead><tr><th>Bat</th><th>Suits a tall player who…</th><th>Weight</th><th>Length</th><th>Price</th></tr></thead>
 <tbody>
@@ -201,7 +201,7 @@ export const blogsGapA: BlogPost[] = [
 <tr><td><a href="/product/bahubali-edition">Bahubali Edition</a></td><td>Is strong and likes a heavier bat</td><td>950–1100 g</td><td>35 or 36 inch</td><td>₹2,999</td></tr>
 <tr><td><a href="/product/legacy-edition">Legacy Edition 1.0</a></td><td>Wants an all-round hard tennis bat</td><td>950–1050 g</td><td>35 or 36 inch</td><td>₹2,799</td></tr>
 <tr><td><a href="/#customize">Custom tennis bat</a></td><td>Plays soft tennis and wants a light 36 inch bat (Single Blade), or wants to choose the handle</td><td>800–950 g or 950–1100 g</td><td>35 or 36 inch</td><td>Build it in the custom builder</td></tr>
-<tr><td><a href="/product/standard-leather-bat">Leather Cricket Bat</a></td><td>Plays leather ball cricket</td><td>1150–1250 g</td><td>35 or 36 inch</td><td>₹6,200</td></tr>
+<tr><td><a href="/product/standard-leather-bat">Leather Cricket Bat</a></td><td>Plays leather ball cricket</td><td>1150–1250 g</td><td>34 inch only</td><td>₹6,200</td></tr>
 </tbody>
 </table>
 <p>One honest note: our light soft tennis bat, the <a href="/product/ak-47-honeycomb">AK-47 Edition</a>, is made in 35 inch only. If you are tall and play with a light ball, the custom Single Blade bat in 36 inch is the better route.</p>
@@ -216,7 +216,7 @@ export const blogsGapA: BlogPost[] = [
             { question: "What size cricket bat should a 6 ft player use?", answer: "For tennis ball cricket, a 36 inch bat suits most players of 6 ft. For leather ball cricket, many 6 ft players use a full-size Short Handle bat, and players over about 6 ft 2 in often move to a Long Handle or Long Blade bat; check the bat in your stance before you decide." },
             { question: "Is a Long Handle bat better for tall players?", answer: "It helps a tall player stand upright without stooping, but it is not compulsory. Choose by how the bat sits in your stance, not by height alone." },
             { question: "Should tall players use a heavier bat?", answer: "Not automatically. Tall players get extra bat-head speed from their longer levers, so choose the heaviest bat you can still swing at full speed for a whole innings, not the heaviest one you can lift." },
-            { question: "Can I get a cricket bat longer than 36 inches?", answer: "We make 35 and 36 inch bats only. Under the Laws of Cricket a bat can be up to 38 inches (96.52 cm) overall, but many tall players manage well with a 36 inch tennis bat held near the top of the handle." },
+            { question: "Can I get a cricket bat longer than 36 inches?", answer: "Not from us: our longest bats are 36 inch. Under the Laws of Cricket a bat can be up to 38 inches (96.52 cm) overall, but many tall players manage well with a 36 inch tennis bat held near the top of the handle." },
             { question: "How do I make my bat handle thicker?", answer: "Fit a second grip over the first one. Every Wular Sports bat comes with an extra grip, and our grip guide shows how to fit it with or without a grip cone." },
         ],
     },
@@ -287,7 +287,7 @@ export const blogsGapA: BlogPost[] = [
 <li><strong>Not letting the teenager choose by feel.</strong> They are the one who has to swing it. Let them hold a teammate's bat of a similar weight first.</li>
 </ul>
 <h2>Which Wular Sports bats suit teenagers?</h2>
-<p>To be clear: we make full-size bats only, in 35 or 36 inch. We do not make junior or Harrow sizes. If your teenager is still clearly shorter than about 5 ft 6 in, or cannot yet swing a full-size bat freely, buy a correctly sized bat from a maker that offers junior sizes. For teenagers who are ready, these are our honest picks. All are handcrafted from Kashmir willow in Srinagar and arrive knocked in and oiled; prices are at the time of writing, December 2026, with free delivery across India.</p>
+<p>To be clear: we make full-size bats only, 34 to 36 inch long. We do not make junior or Harrow sizes. If your teenager is still clearly shorter than about 5 ft 6 in, or cannot yet swing a full-size bat freely, buy a correctly sized bat from a maker that offers junior sizes. For teenagers who are ready, these are our honest picks. All are handcrafted from Kashmir willow in Srinagar and arrive knocked in and oiled; prices are at the time of writing, December 2026, with free delivery across India.</p>
 <table>
 <thead><tr><th>Bat</th><th>Suits</th><th>Weight</th><th>Length</th><th>Price</th></tr></thead>
 <tbody>
@@ -295,7 +295,7 @@ export const blogsGapA: BlogPost[] = [
 <tr><td><a href="/#customize">Custom tennis bat, Single Blade</a></td><td>A light tennis bat in 35 or 36 inch, with your choice of finish and handle</td><td>800–950 g</td><td>35 or 36 inch</td><td>Build it in the custom builder</td></tr>
 <tr><td><a href="/product/legacy-edition">Legacy Edition 1.0</a></td><td>Stronger teenagers moving up to hard tennis ball</td><td>950–1050 g</td><td>35 or 36 inch</td><td>₹2,799</td></tr>
 <tr><td><a href="/#customize">Custom leather bat</a></td><td>Older teenagers starting leather ball; lightest band 1100–1200 g, optional name engraving</td><td>1100–1200 g band</td><td>Ask us on WhatsApp</td><td>Build it in the custom builder</td></tr>
-<tr><td><a href="/product/standard-leather-bat">Leather Cricket Bat</a></td><td>Strong, older teenagers already playing leather ball</td><td>1150–1250 g</td><td>35 or 36 inch</td><td>₹6,200</td></tr>
+<tr><td><a href="/product/standard-leather-bat">Leather Cricket Bat</a></td><td>Strong, older teenagers already playing leather ball</td><td>1150–1250 g</td><td>34 inch only</td><td>₹6,200</td></tr>
 </tbody>
 </table>
 <p>Our heavier hard tennis bats, the Bahubali Edition and Legacy Edition 2.0, go up to 1100 g. They are usually better left until a player is stronger. Our guide to the <a href="/blog/best-cricket-bat-for-beginners">best cricket bat for beginners</a> has more first-bat advice.</p>
@@ -305,7 +305,7 @@ export const blogsGapA: BlogPost[] = [
             { question: "What size bat does a 14 year old need?", answer: "It depends on height, not age. Many 14 year olds still need a Size 6 or Harrow bat, while a tall, strong 14 year old may be ready for full size; our size guide has the chart by height." },
             { question: "Can a 15 year old use a full-size bat?", answer: "Yes, if they are about 5 ft 6 in or taller and can swing it at full speed without being late or losing balance. If not, a Harrow bat for one more season is the better choice." },
             { question: "Is a 1,200 g bat too heavy for a teenager?", answer: "For tennis ball cricket, yes for most teenagers, because 820–1,100 g is the normal range. For leather ball, 1,200 g suits only stronger, older teenagers; most should start lighter." },
-            { question: "Do you make junior or Harrow bats?", answer: "No. Wular Sports makes full-size bats only, in 35 or 36 inch (the AK-47 Edition in 35 inch only). If your teenager needs a smaller bat, buy one from a maker that offers junior sizes." },
+            { question: "Do you make junior or Harrow bats?", answer: "No. Wular Sports makes full-size bats only: tennis bats in 35 or 36 inch (the AK-47 Edition in 35 inch only) and a leather bat in 34 inch. If your teenager needs a smaller bat, buy one from a maker that offers junior sizes." },
             { question: "Should a teenager buy a tennis bat or a leather bat first?", answer: "Buy for the ball they play most. A teenager joining a school team or academy needs a leather ball bat and protective gear; one who mostly plays street or tournament tennis ball cricket needs a tennis bat." },
         ],
     },

@@ -27,7 +27,10 @@ export const bagLink = (lines: BagLine[], usa: boolean): string =>
 export const readBagLink = (bag: string, products: ProductFull[]): BagLine[] =>
     bag.split(',').slice(0, 10).flatMap(part => {
         const [id, size = '', quantity] = part.split(':');
-        return toLine(products.find(p => p.id === id), size, Number(quantity));
+        const product = products.find(p => p.id === id);
+        // An older link to a bat that now comes in one size only opens with that size, not an empty bag
+        const sizes = product ? productSizes(product) : [];
+        return toLine(product, sizes.length === 1 ? sizes[0] : size, Number(quantity));
     });
 
 /** The bats in an order we have on file */

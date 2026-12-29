@@ -148,9 +148,10 @@ export const ProductDetailsView: FC<ProductDetailsViewProps> = ({ product, onAdd
     const sizes = productSizes(product);
     const [titleMain, titleSub] = splitProductName(product.name);
     const rating = product.aggregateRating;
-    const highlights = productHighlights(product);
     const singleSize = sizes.length === 1 ? sizes[0] : null;
     const hasSizes = sizes.length > 1;
+    // With one size there is nothing to choose, so it is named among the facts under the price
+    const highlights = singleSize ? [...productHighlights(product, 3), { label: 'Size', value: singleSize }] : productHighlights(product);
     const discountPercentage = product.originalPrice
         ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)
         : 0;

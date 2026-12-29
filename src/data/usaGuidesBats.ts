@@ -121,7 +121,7 @@ export const BAT_GUIDES: UsaGuide[] = [
 <tr><th scope="row">Up to about 5 ft 7 in</th><td>35 inch</td></tr>
 <tr><th scope="row">Taller than 5 ft 7 in</th><td>36 inch, or 35 inch if you like a quicker bat</td></tr>
 </tbody></table>
-<p>The {bat:ak47} is made in 35 inch only. {bat:legacy1}, {bat:bahubali}, {bat:legacy2}, {bat:knight} and {bat:leather|our leather ball bat} come in both.</p>
+<p>The {bat:ak47} is made in 35 inch only. {bat:legacy1}, {bat:bahubali}, {bat:legacy2} and {bat:knight} come in both. {bat:leather|Our leather ball bat} is 34 inch.</p>
 
 <h2>Three ways to check the fit at home</h2>
 <ol>
@@ -132,7 +132,7 @@ export const BAT_GUIDES: UsaGuide[] = [
 
 <h2>Buying for a child</h2>
 <p>Please don’t buy a bat for them to grow into. A child with a bat that is too long holds it halfway down the handle, swings across the line and gets tired. One size too small does less harm than one size too big.</p>
-<p>For children just starting, a junior bat and a regular tennis ball are enough. Our own bats are 35 and 36 inch, so they are too long for most children under 12. Buy a junior size from a US cricket store and use the chart above.</p>
+<p>For children just starting, a junior bat and a regular tennis ball are enough. Our own bats are 34 to 36 inch, so they are too long for most children under 12. Buy a junior size from a US cricket store and use the chart above.</p>
 <p>If the bat is a present, our <a href="/usa/guides/cricket-gifts">cricket gift guide</a> lists what else to find out first.</p>
 
 <h2>Size and weight are separate choices</h2>

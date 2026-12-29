@@ -1,5 +1,6 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { CartItem, ProductFull } from '../types';
+import { productSizes } from '../lib/catalog';
 import { cartStorage } from '../utils/localStorage';
 import { useCatalog } from './CatalogContext';
 
@@ -65,12 +66,21 @@ export function CartProvider({ children }: { children: ReactNode }) {
                 next.push(item);
                 continue;
             }
-            if (p.price === item.price && p.originalPrice === item.originalPrice && p.name === item.name && JSON.stringify(p.image) === JSON.stringify(item.image)) {
+            // A bat that now comes in one size only is ordered in that size (the server does the same), so the cart shows it
+            const sizes = productSizes(p);
+            const size = sizes.length === 1 ? sizes[0] : item.size;
+            const twin = next.findIndex(x => x.id === item.id && (x.size || '') === (size || ''));
+            if (twin >= 0) {
+                changed = true;
+                next[twin] = { ...next[twin], quantity: next[twin].quantity + item.quantity };
+                continue;
+            }
+            if (size === item.size && p.price === item.price && p.originalPrice === item.originalPrice && p.name === item.name && JSON.stringify(p.image) === JSON.stringify(item.image)) {
                 next.push(item);
                 continue;
             }
             changed = true;
-            next.push({ ...item, price: p.price, originalPrice: p.originalPrice, name: p.name, image: p.image });
+            next.push({ ...item, size, price: p.price, originalPrice: p.originalPrice, name: p.name, image: p.image });
         }
         if (changed) setCart(next);
         if (gone.length) setUnavailable(prev => [...new Set([...prev, ...gone])]);

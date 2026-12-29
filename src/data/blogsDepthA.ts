@@ -518,7 +518,7 @@ export const blogsDepthA: BlogPost[] = [
 </tbody>
 </table>
 <p>A Harrow is not only for teenagers: plenty of adults between about 5 ft 4 in and 5 ft 6 in find it easier to control than a full-size bat. Two quick checks confirm any size. Stand the bat upright against the outside of your leg: the top of the handle should come to about the top of your thigh. Then take your stance: the bat should rest behind your back foot without you crouching or standing bolt upright, and it should not catch your pad as you lift it.</p>
-<p>Wular Sports makes full-size 35 and 36 inch bats only, with no junior sizes or Harrow. If you are under about 5 ft 3 in, borrow a 35 inch bat and try the stance test before you order. If it feels long, a shorter bat from a maker who offers Size 6 or Harrow will serve you better than a season with a bat that does not fit. Our <a href="/blog/cricket-bat-size-guide-india">bat size guide</a> has the full chart.</p>
+<p>Wular Sports makes full-size bats only (tennis bats in 35 and 36 inch, a leather bat in 34 inch), with no junior sizes or Harrow. If you are under about 5 ft 3 in, borrow a 35 inch bat and try the stance test before you order. If it feels long, a shorter bat from a maker who offers Size 6 or Harrow will serve you better than a season with a bat that does not fit. Our <a href="/blog/cricket-bat-size-guide-india">bat size guide</a> has the full chart.</p>
 <h2>Weight and pickup: choose what you can swing</h2>
 <p>The right weight is the heaviest bat you can swing at full speed, again and again, and still stop halfway if you change your mind. Strength varies hugely from player to player, so treat these as starting points:</p>
 <table>

@@ -152,7 +152,8 @@ export const products: ProductFull[] = [
             "https://cdn.jsdelivr.net/gh/moinwani/Wular_sports@main/assets/images/products/leather-bat/IMG_3630.JPG"
         ],
         price: 6200,
-        originalPrice: 6500,
+        originalPrice: 8400,
+        sizes: ["34 inch"],
         specs: [
             "Wood: Grade A+ Kashmiri willow",
             "Grains: 5–12 clear grains",

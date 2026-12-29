@@ -188,7 +188,7 @@ export const blogs: BlogPost[] = [
             <li><strong>Round handles</strong> let the bottom hand work freely and suit wristy players and big hitters.</li>
             <li><strong>Thickness</strong> can be adjusted with grips. If the handle feels thin, add a second grip. Every Wular bat ships with an extra grip in the box.</li>
             </ul>
-            <p>Bat length matters too. Several of our bats, including the Legacy Edition 1.0 and the <a href="/product/standard-leather-bat">Leather Cricket Bat</a>, come in 35 and 36 inch lengths. Taller players usually prefer the longer one.</p>
+            <p>Bat length matters too. Our hard tennis bats, including the Legacy Edition 1.0, come in 35 and 36 inch lengths, and taller players usually prefer the longer one. Our <a href="/product/standard-leather-bat">Leather Cricket Bat</a> is 34 inch.</p>
 
             <h2>How do I look after my bat handle?</h2>
             <ul>
@@ -488,7 +488,7 @@ export const blogs: BlogPost[] = [
             <li>Grade A+ Kashmiri willow with 5–12 grains</li>
             <li>1,150–1,250 g</li>
             <li>Non-scoop profile with a full back</li>
-            <li>35 and 36 inch lengths</li>
+            <li>34 inch length</li>
             <li>Ships knocked-in and oiled, with a bat cover, toe guard and extra grip</li>
             </ul>
 

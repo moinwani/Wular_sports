@@ -324,7 +324,7 @@ export const blogsGuides: BlogPost[] = [
 <tr><td>Willow</td><td>Grade A+ Kashmir willow, 5–12 clear grains</td></tr>
 <tr><td>Weight</td><td>1150–1250 grams</td></tr>
 <tr><td>Profile</td><td>Full profile, non-scoop</td></tr>
-<tr><td>Sizes</td><td>35 and 36 inch</td></tr>
+<tr><td>Size</td><td>34 inch</td></tr>
 <tr><td>Preparation</td><td>Knocked-in and oiled before dispatch</td></tr>
 <tr><td>Included</td><td>Bat cover, toe guard and extra grip</td></tr>
 <tr><td>Delivery and returns</td><td>Free delivery across India, 3-day returns on defective bats</td></tr>

@@ -14,7 +14,7 @@ import { faqSchema, shortName } from '../lib/seoContent';
 import { oaiProductViewed } from '../services/openaiPixel';
 import type { ProductFull } from '../types';
 import { photoAlt } from '../data/photoAlts';
-import { USA_BAT_FAQ, USA_DELIVERY_USD, USA_PATH, deliveredUsd, toUsd, usaInr, usaPhotos, usaQuestionMessage, usaSpecs, usaText, usWeight } from '../lib/usa';
+import { USA_DELIVERY_USD, USA_PATH, deliveredUsd, toUsd, usaBatFaq, usaInr, usaPhotos, usaQuestionMessage, usaSpecs, usaText, usWeight } from '../lib/usa';
 import type { GuideLink } from '../lib/usaGuides';
 import { usaCategoryOf } from '../lib/usaCategories';
 import { countryAlternates } from '../lib/usaRegion';
@@ -35,6 +35,7 @@ export const UsaBatView: FC<{ product: ProductFull; reviews: PlayerReview[]; gui
     const stars = starsOf(reviews);
     const description = `${name}: Kashmir willow ${kind} bat${weight ? `, ${weight.imperial}` : ''}. $${toUsd(product.price)} plus $${USA_DELIVERY_USD} delivery to any US state. Pay by card or order on WhatsApp.`;
     const others = visibleProducts(products).filter(p => p.id !== product.id);
+    const faq = usaBatFaq(product);
 
     useEffect(() => {
         window.dataLayer?.push({ event: 'view_item', ecommerce: { items: [{ item_id: product.id, item_name: product.name, price: usaInr(product.price), item_category: product.category }] } });
@@ -93,7 +94,7 @@ export const UsaBatView: FC<{ product: ProductFull; reviews: PlayerReview[]; gui
                     { '@type': 'ListItem', position: category ? 3 : 2, name, item: url },
                 ],
             },
-            faqSchema(USA_BAT_FAQ),
+            faqSchema(faq),
         ],
     };
 
@@ -147,7 +148,7 @@ export const UsaBatView: FC<{ product: ProductFull; reviews: PlayerReview[]; gui
 
             <section className="usa-section">
                 <h2>Before you order</h2>
-                <UsaFaq faq={USA_BAT_FAQ} />
+                <UsaFaq faq={faq} />
             </section>
 
             {guides.length > 0 && (

@@ -215,11 +215,11 @@ const DAMAGE_FAQ: Faq = {
 };
 const SIZE_FAQ: Faq = {
     question: 'Should I order a 35 inch or a 36 inch bat?',
-    answer: 'Most players up to about 5 feet 7 inches choose 35 inch. Taller players often choose 36 inch. The AK-47 Edition comes in 35 inch only. Tell us your height on WhatsApp if you are not sure.',
+    answer: 'Most players up to about 5 feet 7 inches choose 35 inch. Taller players often choose 36 inch. The AK-47 Edition comes in 35 inch only, and our leather ball bat in 34 inch only. Tell us your height on WhatsApp if you are not sure.',
 };
 
-/** Shown on each bat's own page */
-export const USA_BAT_FAQ: Faq[] = [SIZE_FAQ, PAY_FAQ, DAMAGE_FAQ];
+/** Shown on each bat's own page (the size question only where there is a size to choose) */
+export const usaBatFaq = (p: ProductFull): Faq[] => [...(productSizes(p).length > 1 ? [SIZE_FAQ] : []), PAY_FAQ, DAMAGE_FAQ];
 
 export const usaFaq = (leather: ProductFull[], hard: ProductFull[], soft: ProductFull[]): Faq[] => [
     {

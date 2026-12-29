@@ -51,7 +51,7 @@ export const BUYING_GUIDES: UsaGuide[] = [
 <tr><th scope="row">Playing tennis ball tournaments</th><td>{bat:knight}</td><td>Best willow and the most pressing</td></tr>
 <tr><th scope="row">In a leather ball club or college team</th><td>{bat:leather}</td><td>Full back, ready for a hard ball</td></tr>
 <tr><th scope="row">Playing in a backyard or parking lot</th><td>{bat:ak47}</td><td>Lightest and lowest price</td></tr>
-<tr><th scope="row">Taller than about 5 feet 7 inches</th><td>Any of them in 36 inch, except the {bat:ak47}</td><td>That one is made in 35 inch only</td></tr>
+<tr><th scope="row">Taller than about 5 feet 7 inches</th><td>Any of our hard tennis bats in 36 inch</td><td>The {bat:ak47} is made in 35 inch only, and {bat:leather|our leather ball bat} in 34 inch</td></tr>
 <tr><th scope="row">Filling a team bag</th><td>{bat:legacy1}</td><td>Suits the most people. See <a href="/usa/guides/cricket-bats-for-teams">bats for teams</a></td></tr>
 </tbody></table>
 
@@ -256,7 +256,7 @@ export const BUYING_GUIDES: UsaGuide[] = [
 <p>These are starting points. Two bats of the same weight can feel different, because the weight sits higher or lower in the blade. If you can’t test the bat, take the lighter of the two you are considering.</p>
 
 <h2>2. Size</h2>
-<p>With the bat standing on its toe next to you, the top of the handle should reach about the top of your thigh. Our adult bats come in 35 and 36 inch. Kids need a smaller size. Our <a href="/usa/guides/cricket-bat-size-chart">size chart</a> covers both.</p>
+<p>With the bat standing on its toe next to you, the top of the handle should reach about the top of your thigh. Our leather ball bat is 34 inch, for adults. Kids need a smaller size. Our <a href="/usa/guides/cricket-bat-size-chart">size chart</a> covers both.</p>
 
 <h2>3. Willow and grains</h2>
 <p>Grains are the lines that run down the face. Each one is a year of the tree’s growth. Look for grains that run straight from the shoulder to the toe. The number matters less than most people think.</p>
@@ -594,7 +594,7 @@ export const BUYING_GUIDES: UsaGuide[] = [
             { question: 'Do you give a discount on team orders?', answer: 'The saving is mostly in delivery. One bat costs {delivery} to deliver, and several bats in one box usually cost less per bat. Send us your list on WhatsApp and we will reply with one total.' },
             { question: 'Can we mix different bats and sizes in one order?', answer: 'Yes. Put every bat and size on one list, and we pack them in one box to one US address.' },
             { question: 'Can a college or company pay by invoice?', answer: 'Ask us before you order and tell us what your purchasing office needs. We will tell you what we can provide.' },
-            { question: 'Do you have bats for a youth team?', answer: 'Our bats are 35 and 36 inch, which fits teenagers and adults. For children under about 12, buy junior sizes from a US store and use our size chart to pick them.' },
+            { question: 'Do you have bats for a youth team?', answer: 'Our bats are 34 to 36 inch, which fits teenagers and adults. For children under about 12, buy junior sizes from a US store and use our size chart to pick them.' },
         ],
         sources: [
             { label: 'Columbia University intramural cricket rules, fall 2018 (PDF)', url: 'https://perec.columbia.edu/sites/default/files/content/Cricket%20Tournament%20Rules%20Fall%202018.pdf' },
@@ -649,7 +649,7 @@ export const BUYING_GUIDES: UsaGuide[] = [
         faq: [
             { question: 'What is a good gift for someone who plays cricket?', answer: 'If you know which ball they play with and their height, a bat is a great gift. If you don’t, give grips, balls, a kit bag or match tickets, which are much harder to get wrong.' },
             { question: 'What size cricket bat should I buy as a gift for an adult?', answer: 'A 35 inch bat for someone up to about 5 feet 7 inches, and a 36 inch bat for someone taller.' },
-            { question: 'What do I buy for a child who wants to start cricket?', answer: 'A bat in the right junior size and a pack of regular tennis balls. A light tennis ball is safe for kids and is how most of them learn. Our own bats are 35 and 36 inch, which is too long for most children under 12.' },
+            { question: 'What do I buy for a child who wants to start cricket?', answer: 'A bat in the right junior size and a pack of regular tennis balls. A light tennis ball is safe for kids and is how most of them learn. Our own bats are 34 to 36 inch, which is too long for most children under 12.' },
             { question: 'Can you send the bat directly to the person?', answer: 'Yes. Enter their US address at checkout, or give it to us on WhatsApp.' },
         ],
     },

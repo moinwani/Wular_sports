@@ -79,9 +79,6 @@ const nextConfig = {
             // One link for everyone, such as in the Instagram profile: it opens the shop of the visitor's country
             { source: '/shop', destination: '/usa', has: [inCountry('US')], missing: [pickedNoShop], permanent: false },
             { source: '/shop', destination: '/', permanent: false },
-            // TEMPORARY, only for a preview: the Gulf rules, for visitors from the USA
-            { source: '/shop-check', destination: '/api/shop-check#leather', has: [inCountry('US')], missing: [pickedNoShop], permanent: false },
-            { source: `/shop-check/(product|usa)/${BAT}`, destination: '/usa/:id', has: [inCountry('US')], missing: [pickedNoShop], permanent: false },
         ];
     },
     async headers() {
@@ -110,12 +107,6 @@ const nextConfig = {
                 source: '/((?!_next/|api/|img/|fonts/|pin/).*)',
                 has: [inCountry(`(?<country>${GULF.shops.map(s => s.id.toUpperCase()).join('|')})`)],
                 headers: [{ key: 'Set-Cookie', value: 'ws_where=:country; Path=/; Max-Age=7200; SameSite=Lax; Secure' }],
-            },
-            {
-                // TEMPORARY, only for a preview: the cookie rule, for visitors from the USA
-                source: '/shop-check-cookie',
-                has: [inCountry('(?<country>US|CA)')],
-                headers: [{ key: 'Set-Cookie', value: 'ws_check=:country; Path=/shop-check-cookie; Max-Age=60; SameSite=Lax; Secure' }],
             },
             {
                 // Font files never change under the same name

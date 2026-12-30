@@ -80,7 +80,7 @@ const nextConfig = {
             { source: '/shop', destination: '/usa', has: [inCountry('US')], missing: [pickedNoShop], permanent: false },
             { source: '/shop', destination: '/', permanent: false },
             // TEMPORARY, only for a preview: the Gulf rules, for visitors from the USA
-            { source: '/shop-check', destination: '/usa#leather', has: [inCountry('US')], missing: [pickedNoShop], permanent: false },
+            { source: '/shop-check', destination: '/api/shop-check#leather', has: [inCountry('US')], missing: [pickedNoShop], permanent: false },
             { source: `/shop-check/(product|usa)/${BAT}`, destination: '/usa/:id', has: [inCountry('US')], missing: [pickedNoShop], permanent: false },
         ];
     },

@@ -89,7 +89,7 @@ export const blogsGapB: BlogPost[] = [
 </ul>
 <p>The full terms are on our <a href="/return-policy">return policy</a> page, and our guide to <a href="/blog/why-cricket-bats-break-handle-warranty">why bats break and how a bat warranty works</a> explains what counts as a defect.</p>
 <h2>Ordering from outside India?</h2>
-<p>Cash on delivery is for addresses in India only. International orders are full payment only. The delivery charge to your country is confirmed on WhatsApp or email (use the "Ask Delivery Charges on WhatsApp" button at checkout), and any import duties are paid by the buyer. Our guide to <a href="/blog/buy-kashmir-willow-tennis-bat-usa-uk-canada">buying a tennis bat from the USA, UK, Canada or UAE</a> walks you through it.</p>
+<p>Cash on delivery is for addresses in India only. International orders are full payment only. Our shops for the USA and the Gulf countries show the delivery charge with every bat. For other countries it is confirmed on WhatsApp or email (use the "Ask Delivery Charges on WhatsApp" button at checkout). Any import duties are paid by the buyer. Our guide to <a href="/blog/buy-kashmir-willow-tennis-bat-usa-uk-canada">buying a tennis bat from the USA, UK, Canada or UAE</a> walks you through it.</p>
 <h2>COD mistakes to avoid</h2>
 <ul>
 <li><strong>Forgetting the fee.</strong> Budget for the balance plus 5%, not only the price on the product page.</li>
@@ -113,7 +113,7 @@ export const blogsGapB: BlogPost[] = [
             { question: "How much extra does cash on delivery cost?", answer: "On our orders, the only extra is 5% of the balance after the ₹500 booking, rounded to the nearest rupee: ₹75 to ₹285 per bat at December 2026 prices. Paying in full online avoids it." },
             { question: "Is the ₹500 booking an extra charge?", answer: "No. It is part of the bat’s price, so it comes off the amount you pay at the door. The only extra on a COD order is the 5% fee on the balance." },
             { question: "Can I open the parcel before I pay the COD amount?", answer: "Usually not: with most COD deliveries you pay the postman first and open the parcel afterwards. Check the bat the same day and report any defect within 3 days of delivery." },
-            { question: "Is cash on delivery available for orders outside India?", answer: "No. International orders are full payment only, the delivery charge is confirmed on WhatsApp or email, and import duties are paid by the buyer." },
+            { question: "Is cash on delivery available for orders outside India?", answer: "No. International orders are full payment only, delivery is charged separately, and import duties are paid by the buyer." },
         ],
     },
     {
@@ -138,7 +138,7 @@ export const blogsGapB: BlogPost[] = [
 <tr><td>Checking</td><td>The same day</td><td>You have 3 days from delivery to report a defect.</td></tr>
 </tbody>
 </table>
-<p>There are two exceptions. A bat from our <a href="/#customize">custom bat builder</a> is made to order, so it takes a few extra days before dispatch, and we don't promise an exact date. Orders from outside India are full payment only, and the delivery charge is confirmed on WhatsApp or email.</p>
+<p>There are two exceptions. A bat from our <a href="/#customize">custom bat builder</a> is made to order, so it takes a few extra days before dispatch, and we don't promise an exact date. Orders from outside India are full payment only, and delivery is charged separately.</p>
 <h2>How long does cricket bat delivery take in India?</h2>
 <p>Add the dispatch time to the transit time. For a ready-made bat from us, that is up to one day plus, usually, 6–7 business days. Business days leave out Sundays and public holidays, so on the calendar the wait is usually a little over a week.</p>
 <p>Like any postal service, India Post can take longer around big festivals, in very bad weather or to remote PIN codes. If you need the bat for a tournament, order it at least two weeks before. That leaves time for a delay, for checking the bat and, if it is a leather ball bat, for a few net sessions before match day.</p>

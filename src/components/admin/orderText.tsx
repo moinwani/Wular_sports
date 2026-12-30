@@ -1,4 +1,6 @@
 import { FC } from 'react';
+import { moneyText, paidAbroad } from '../../lib/money';
+import { shopFor, shopShort } from '../../lib/usaRegion';
 import { shortBat } from '../../services/customers';
 import { isAbroad, isLate, isWaiting, isWhatsAppSale, moneyOf, needsCheck, orderedAt, sentAt, Stage, STAGE_LABEL, stageOf, timeOf } from '../../services/shopNumbers';
 import { ago, inr } from './format';
@@ -20,8 +22,11 @@ export const placeText = (o: any): string => {
     return [a.city, isAbroad(o) ? a.country : ''].filter(Boolean).join(', ');
 };
 
-/** What the buyer pays or paid: dollars for the US shop */
-export const amountText = (o: any): string => (o.currency === 'USD' && o.usdTotal ? `$${o.usdTotal}` : inr(o.total));
+/** What the buyer pays or paid: their own money in a shop abroad */
+export const amountText = (o: any): string => {
+    const abroad = paidAbroad(o);
+    return abroad ? moneyText(abroad.total, abroad.currency) : inr(o.total);
+};
 
 /** Cash the buyer hands over at the door, the post's fee included */
 export const atDoor = (o: any): number => (o.paymentMethod === 'cod' ? o.totalAtDoor || moneyOf(o).due : 0);
@@ -59,4 +64,9 @@ export const WarnChip: FC<{ order: any; now: number }> = ({ order, now }) =>
         : isWaiting(order, now) ? <Chip tone="amber">Send soon</Chip>
             : null;
 
-export const channelText = (o: any): string => (isWhatsAppSale(o) ? 'WhatsApp sale' : isAbroad(o) ? 'US shop' : 'Website order');
+/** "US shop", "UAE shop" · "Website order" */
+export const channelText = (o: any): string => {
+    if (isWhatsAppSale(o)) return 'WhatsApp sale';
+    const shop = paidAbroad(o) && shopFor(o.customerAddress?.country);
+    return shop ? `${shopShort(shop)} shop` : 'Website order';
+};

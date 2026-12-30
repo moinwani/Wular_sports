@@ -1,6 +1,6 @@
 /**
- * Browser side of a Razorpay payment, shared by the Indian checkout
- * (/checkout, rupees) and the US checkout (/usa/checkout, dollars).
+ * Browser side of a Razorpay payment, shared by the Indian checkout (/checkout,
+ * rupees) and the checkouts abroad (/usa/checkout in dollars, /uae/checkout in dirhams …).
  */
 
 let razorpayScript: Promise<boolean> | null = null;
@@ -29,15 +29,13 @@ export function loadRazorpayScript(): Promise<boolean> {
  * order was paid before letting the buyer pay again — and a retry reuses the
  * same Razorpay order, which Razorpay never lets anyone pay twice.
  */
-const PENDING_KEY = 'ws_pending_payment';
-/** The US checkout keeps its own, so neither checkout picks up the other's order */
-export const USA_PENDING_KEY = 'ws_usa_pending_payment';
+const PENDING_KEY = 'ws_pending_payment'; // each checkout abroad has its own (pendingKey in lib/abroad), so none picks up another's order
 const PENDING_MAX_AGE_MS = 45 * 60 * 1000;
 
 export interface PendingPayment {
     firestoreOrderId: string;
     razorpayOrderId: string;
-    /** rupees (dollars for a US order) */
+    /** rupees, or the buyer's own money abroad */
     chargeAmount: number;
     isCOD: boolean;
     description: string;

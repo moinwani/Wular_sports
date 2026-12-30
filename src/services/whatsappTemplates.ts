@@ -1,6 +1,6 @@
 import { Customer, firstName, isPaid, isSale, paidOnline, shortBat, toDate } from './customers';
 import { bagLink, readBagLines, readCartSummary } from '../lib/bagLink';
-import { USA_COUNTRY } from '../lib/usa';
+import { shopFor } from '../lib/usaRegion';
 import { inr } from '../components/admin/format';
 import type { ProductFull } from '../types';
 
@@ -52,7 +52,7 @@ export const setTemplateBats = (products: ProductFull[]) => { bats = products; }
 export const finishOrderLink = (lead: any, pendingOrder?: any): string => {
     const lines = lead?.cartSummary ? readCartSummary(String(lead.cartSummary), bats) : readBagLines(pendingOrder?.items, bats);
     const country = lead?.country || pendingOrder?.customerAddress?.country;
-    return lines.length ? bagLink(lines, country === USA_COUNTRY) : '';
+    return lines.length ? bagLink(lines, shopFor(country)) : '';
 };
 
 export const WA_TEMPLATES: WaTemplate[] = [

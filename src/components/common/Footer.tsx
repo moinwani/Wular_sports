@@ -8,12 +8,13 @@ import { useToast } from '../../context/ToastContext';
 import { Icon } from './Icon';
 import { useRouter } from 'next/router';
 import { useCatalog } from '../../context/CatalogContext';
-import { USA_GUIDES_PATH, USA_NAV, isUsaPath } from '../../lib/usaRegion';
+import { GULF_SHOPS, shopMenu } from '../../lib/usaRegion';
+import { ShopLink } from './ShopLink';
 
 export const Footer: FC = memo(() => {
     const visitorRef = useVisitorRef();
     const { categories } = useCatalog();
-    const usa = isUsaPath(useRouter().pathname);
+    const abroad = shopMenu(useRouter().pathname);
     const { showToast } = useToast();
     const [email, setEmail] = useState('');
     const [submitting, setSubmitting] = useState(false);
@@ -70,7 +71,7 @@ export const Footer: FC = memo(() => {
                 <div className="container container-flex">
                     <div className="footer-legal">
                     <div className="footer-seo-links" style={{ marginBottom: '1.5rem', display: 'flex', gap: '1.5rem', flexWrap: 'wrap' }}>
-                        {usa ? USA_NAV.map(l => <Link key={l.href} href={l.href} className="legal-link">{l.label} Bats</Link>) : (
+                        {abroad ? abroad.links.map(l => <Link key={l.href} href={l.href} className="legal-link">{l.label} Bats</Link>) : (
                             <>
                                 {categories.map(c => (
                                     <Link key={c.id} href={c.path} className="legal-link">{c.title}</Link>
@@ -79,16 +80,17 @@ export const Footer: FC = memo(() => {
                             </>
                         )}
                         <Link href="/about" className="legal-link">About Us</Link>
-                        {usa ? (
+                        {abroad ? (
                             <>
-                                <Link href={USA_GUIDES_PATH} className="legal-link">Guides for US Players</Link>
-                                <Link href="/" className="legal-link">Indian Shop (₹)</Link>
+                                {abroad.guides && <Link href={abroad.guides} className="legal-link">Guides for {abroad.short} Players</Link>}
+                                <ShopLink to="in" className="legal-link">Indian Shop (₹)</ShopLink>
+                                {abroad.countries && <Link href={abroad.countries} className="legal-link">Other Countries</Link>}
                             </>
                         ) : (
                             <>
                                 <Link href="/blog" className="legal-link">Wular Insights</Link>
                                 <Link href="/comparison" className="legal-link">Bat Comparison</Link>
-                                <Link href="/usa" className="legal-link">USA Shop ($)</Link>
+                                <ShopLink to="us" className="legal-link">USA Shop ($)</ShopLink>
                             </>
                         )}
                     </div>
@@ -98,6 +100,11 @@ export const Footer: FC = memo(() => {
                         <Link href="/return-policy" className="legal-link">Return Policy</Link>
                         <Link href="/terms-conditions" className="legal-link">Terms &amp; Conditions</Link>
                     </div>
+                    {!abroad && (
+                        <div style={{ display: 'flex', gap: '0.75rem 1.5rem', flexWrap: 'wrap', marginBottom: '0.75rem' }}>
+                            {GULF_SHOPS.map(s => <ShopLink key={s.id} to={s.id} className="legal-link">{s.name} Shop</ShopLink>)}
+                        </div>
+                    )}
                         <span className="copyright">© {new Date().getFullYear()} WULAR SPORTS</span>
                     </div>
                     <div className="footer-social-group">

@@ -1,7 +1,10 @@
-import { FC } from 'react';
+import { FC, useEffect, useState } from 'react';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { SEOHead } from '../components/common/SEOHead';
-import { USA_DELIVERY_USD } from '../lib/usa';
+import { GULF_SHOPS, USA_DELIVERY_USD, visitorShop, type ShopId } from '../lib/usaRegion';
+
+const GulfDelivery = dynamic(() => import('../components/usa/GulfDelivery').then(m => m.GulfDelivery));
 
 export const PrivacyPolicyView: FC = () => (
     <div className="view policy-view">
@@ -13,7 +16,7 @@ export const PrivacyPolicyView: FC = () => (
         <div className="container">
             <h1 className="section-title">Privacy Policy</h1>
             <div className="policy-content">
-                <p><strong>Effective Date:</strong> 25/12/2026</p>
+                <p><strong>Effective Date:</strong> 30/12/2026</p>
                 <p>At Wular Sports, your privacy is important to us. This Privacy Policy explains how we collect, use, and protect your personal information when you use our website.</p>
                 <h3>Information We Collect:</h3>
                 <ul>
@@ -25,6 +28,7 @@ export const PrivacyPolicyView: FC = () => (
                     <li>Product reviews you choose to submit (published only after moderation)</li>
                     <li>Payment details (only processed via secure third-party gateways like Razorpay — we never see or store your card/UPI details)</li>
                     <li>Browsing behavior and analytics (for site improvement)</li>
+                    <li>The country you visit from (known from your internet connection) and the time zone of your device, to open the shop for your country. If you choose another shop, your browser remembers it for 30 days</li>
                 </ul>
                 <h3>How We Use It:</h3>
                 <ul>
@@ -89,31 +93,50 @@ export const ReturnPolicyView: FC = () => (
     </div>
 );
 
+/** Someone in a Gulf country reads the delivery charge of that country and no other. The page starts out the same for everyone */
+const DeliveryByCountry: FC = () => {
+    const [shop, setShop] = useState<ShopId>('in');
+    useEffect(() => setShop(visitorShop()), []);
+    if (shop !== 'in' && shop !== 'us') return <GulfDelivery id={shop} />;
+    return (
+        <>
+            <h3>Delivery Within India:</h3>
+            <ul>
+                <li>Delivery is <strong>free</strong> to every address in India.</li>
+                <li>We dispatch orders within 24 hours by India Post. Delivery usually takes 6–7 business days.</li>
+                <li>Cash on delivery is available. You pay ₹500 per bat online to book the order. The rest is paid at the door, with a 5% cash on delivery fee on that amount.</li>
+            </ul>
+            <h3>Delivery to the USA:</h3>
+            <ul>
+                <li>Delivery is <strong>${USA_DELIVERY_USD} per bat</strong> to any US state. You can order in dollars from our <Link href="/usa">US shop</Link>.</li>
+                <li>Teams ordering several bats to one address can ask us for one delivery price for the whole box.</li>
+            </ul>
+            <h3>Delivery to the Gulf:</h3>
+            <ul>
+                <li>Six countries have their own shop, with the bat prices and the delivery charge in their own currency: {GULF_SHOPS.map((s, i) => (
+                    <span key={s.id}>{i > 0 && (i === GULF_SHOPS.length - 1 ? ' and ' : ', ')}<Link href={s.path} prefetch={false}>{s.name}</Link></span>
+                ))}.</li>
+                <li>For an address in Saudi Arabia we need your National Address. Parcel companies there no longer take a parcel without it.</li>
+            </ul>
+            <h3>Delivery to Other Countries:</h3>
+            <p>The charge depends on your address. Ask us on WhatsApp or by email and we will confirm it. Orders from outside India are paid in full online.</p>
+        </>
+    );
+};
+
 export const ShippingPolicyView: FC = () => (
     <div className="view policy-view">
         <SEOHead
             title="Shipping Policy | Wular Sports"
-            description="Wular Sports shipping policy: free delivery across India, delivery charges for the USA and other countries, dispatch times, tracking and import duty."
+            description="Wular Sports shipping policy: free delivery across India, delivery to the USA, the Gulf and other countries, dispatch times, tracking and import duty."
             canonicalUrl="https://wularsports.com/shipping-policy"
         />
         <div className="container">
             <h1 className="section-title">Shipping Policy</h1>
             <div className="policy-content">
-                <p><strong>Effective Date:</strong> 29/12/2026</p>
+                <p><strong>Effective Date:</strong> 30/12/2026</p>
                 <p>Every bat is sent from our workshop in Srinagar, Kashmir.</p>
-                <h3>Delivery Within India:</h3>
-                <ul>
-                    <li>Delivery is <strong>free</strong> to every address in India.</li>
-                    <li>We dispatch orders within 24 hours by India Post. Delivery usually takes 6–7 business days.</li>
-                    <li>Cash on delivery is available. You pay ₹500 per bat online to book the order. The rest is paid at the door, with a 5% cash on delivery fee on that amount.</li>
-                </ul>
-                <h3>Delivery to the USA:</h3>
-                <ul>
-                    <li>Delivery is <strong>${USA_DELIVERY_USD} per bat</strong> to any US state. You can order in dollars from our <Link href="/usa">US shop</Link>.</li>
-                    <li>Teams ordering several bats to one address can ask us for one delivery price for the whole box.</li>
-                </ul>
-                <h3>Delivery to Other Countries:</h3>
-                <p>The charge depends on your address. Ask us on WhatsApp or by email and we will confirm it. Orders from outside India are paid in full online.</p>
+                <DeliveryByCountry />
                 <h3>Import Duty and Taxes:</h3>
                 <p>Duties and taxes charged by the country the bat is sent to are paid by the buyer. They are not part of our price or our delivery charge. Where they have to be paid before posting, we tell you the amount before we ship your bat.</p>
                 <h3>Tracking:</h3>
@@ -138,14 +161,14 @@ export const TermsAndConditionsView: FC = () => (
         <div className="container">
             <h1 className="section-title">Terms and Conditions</h1>
             <div className="policy-content">
-                <p><strong>Effective Date:</strong> 17/07/2025</p>
+                <p><strong>Effective Date:</strong> 30/12/2026</p>
                 <p>By accessing and using Wular Sports, you agree to the following terms:</p>
                 <h3>1. Use of Website:</h3>
                 <p>You must be at least 18 years old or have parental supervision to use our site and make purchases.</p>
                 <h3>2. Product Accuracy:</h3>
                 <p>We strive to display accurate descriptions and images. However, natural wood variations may cause slight differences in actual bats.</p>
                 <h3>3. Pricing:</h3>
-                <p>Prices are listed in Indian rupees (INR), and in US dollars (USD) on our pages for the USA. We reserve the right to change prices without prior notice.</p>
+                <p>Prices are listed in Indian rupees (INR). Our shops for the USA and the Gulf countries list them in the currency of that country. We reserve the right to change prices without prior notice.</p>
                 <h3>4. Orders & Payment:</h3>
                 <p>Orders are confirmed only after full or partial payment is made. We reserve the right to cancel any order due to unforeseen issues like stock unavailability or payment problems.</p>
                 <h3>5. Intellectual Property:</h3>

@@ -12,11 +12,18 @@ import { shortName } from '../../lib/seoContent';
 import { photoAlt } from '../../data/photoAlts';
 import { oaiItemsAdded } from '../../services/openaiPixel';
 import type { ProductFull } from '../../types';
-import { USA_DELIVERY_USD, USA_PATH, deliveredUsd, toUsd, usaBuyMessage, usaInr, usaPhotos, usaSpecs } from '../../lib/usa';
+import { batPhotos, batSpecs, buyMessage, deliveredIn, money, priceIn, unbroken } from '../../lib/abroad';
+import { useShop } from '../../context/ShopContext';
 
-/** Opens WhatsApp with the message already started; counted like every other WhatsApp button */
+/*
+ * Used by every shop abroad, the Gulf ones too: prices, money and links come
+ * from the shop the page belongs to (useShop).
+ */
+
+/** Opens WhatsApp with the message already started; counted like every other WhatsApp button, as "usa_buy" or "uae_buy" */
 export const UsaWhatsApp: FC<{ message: string; source: string; product?: ProductFull; className?: string; children: ReactNode }> = ({ message, source, product, className = 'usa-more', children }) => {
     const visitorRef = useVisitorRef();
+    const shop = useShop();
     return (
         <a
             href={whatsAppLinkWithRef(message, visitorRef)}
@@ -25,7 +32,7 @@ export const UsaWhatsApp: FC<{ message: string; source: string; product?: Produc
             className={className}
             onClick={() => {
                 import('../../services/leads').then(({ trackWhatsAppClick }) =>
-                    trackWhatsAppClick(source, product?.name, { type: 'usa_order' })
+                    trackWhatsAppClick(`${shop.tag}_${source}`, product?.name, { type: shop.id === 'us' ? 'usa_order' : 'gulf_order' })
                 ).catch(() => { /* best-effort */ });
             }}
         >
@@ -34,16 +41,19 @@ export const UsaWhatsApp: FC<{ message: string; source: string; product?: Produc
     );
 };
 
-export const UsaPrice: FC<{ product: ProductFull }> = ({ product }) => (
-    <p className="usa-price">
-        <strong>${deliveredUsd(product.price)}</strong> with delivery
-        <span>${toUsd(product.price)} bat + ${USA_DELIVERY_USD} delivery</span>
-    </p>
-);
+export const UsaPrice: FC<{ product: ProductFull }> = ({ product }) => {
+    const shop = useShop();
+    return (
+        <p className="usa-price">
+            <strong>{unbroken(money(shop, deliveredIn(shop, product)))}</strong> with delivery
+            <span>{unbroken(`${money(shop, priceIn(shop, product))} bat + ${money(shop, shop.delivery)} delivery`)}</span>
+        </p>
+    );
+};
 
 export const UsaSpecs: FC<{ product: ProductFull }> = ({ product }) => (
     <dl className="usa-specs">
-        {usaSpecs(product).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+        {batSpecs(useShop(), product).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
     </dl>
 );
 
@@ -53,7 +63,7 @@ export const UsaSpecs: FC<{ product: ProductFull }> = ({ product }) => (
  * bats stays quick on a phone.
  */
 export const UsaPhotos: FC<{ product: ProductFull; sizes: string; priority?: boolean }> = ({ product, sizes, priority }) => {
-    const photos = usaPhotos(product);
+    const photos = batPhotos(product);
     const name = shortName(product);
     const strip = useRef<HTMLDivElement>(null);
     const [at, setAt] = useState(0);
@@ -111,6 +121,7 @@ export const UsaPhotos: FC<{ product: ProductFull; sizes: string; priority?: boo
 /** Two ways to buy: pick a size and pay by card, or send the bat on WhatsApp (no size needed) */
 export const UsaBuy: FC<{ product: ProductFull }> = ({ product }) => {
     const router = useRouter();
+    const shop = useShop();
     const sizes = productSizes(product);
     const [size, setSize] = useState(sizes.length === 1 ? sizes[0] : '');
     const [missing, setMissing] = useState(false);
@@ -118,13 +129,13 @@ export const UsaBuy: FC<{ product: ProductFull }> = ({ product }) => {
     const buy = () => {
         if (sizes.length > 1 && !size) { setMissing(true); return; }
         usaBag.add(product.id, size);
-        const item = { id: product.id, name: product.name, price: usaInr(product.price), quantity: 1 };
+        const item = { id: product.id, name: product.name, price: shop.books.price(product.price), quantity: 1 };
         window.dataLayer?.push({
             event: 'add_to_cart',
             ecommerce: { currency: 'INR', value: item.price, items: [{ item_id: item.id, item_name: item.name, price: item.price, quantity: 1, item_variant: size }] },
         });
         oaiItemsAdded([item]);
-        router.push('/usa/checkout');
+        router.push(`${shop.path}/checkout`);
     };
 
     return (
@@ -144,21 +155,24 @@ export const UsaBuy: FC<{ product: ProductFull }> = ({ product }) => {
             {missing && <p className="usa-error" role="alert">Choose a size first</p>}
             <div className="usa-buy-ways">
                 <button type="button" className="btn usa-btn" onClick={buy}>Buy now</button>
-                <UsaWhatsApp message={usaBuyMessage(product, size)} source="usa_buy" product={product} className="usa-btn usa-btn-wa">Buy on WhatsApp</UsaWhatsApp>
+                <UsaWhatsApp message={buyMessage(shop, product, size)} source="buy" product={product} className="usa-btn usa-btn-wa">Buy on WhatsApp</UsaWhatsApp>
             </div>
         </div>
     );
 };
 
-const Details: FC<{ product: ProductFull }> = ({ product }) => (
-    <>
-        <h3><Link href={`${USA_PATH}/${product.id}`}>{shortName(product)}</Link></h3>
-        <UsaPrice product={product} />
-        <UsaSpecs product={product} />
-        <UsaBuy product={product} />
-        <Link href={`${USA_PATH}/${product.id}`} className="usa-more">More about this bat</Link>
-    </>
-);
+const Details: FC<{ product: ProductFull }> = ({ product }) => {
+    const href = `${useShop().path}/${product.id}`;
+    return (
+        <>
+            <h3><Link href={href}>{shortName(product)}</Link></h3>
+            <UsaPrice product={product} />
+            <UsaSpecs product={product} />
+            <UsaBuy product={product} />
+            <Link href={href} className="usa-more">More about this bat</Link>
+        </>
+    );
+};
 
 /** One bat: large photos beside its details. Several bats: a grid. */
 export const UsaBats: FC<{ products: ProductFull[]; flip?: boolean; priority?: boolean }> = ({ products, flip, priority }) => (
@@ -181,17 +195,18 @@ export const UsaBats: FC<{ products: ProductFull[]; flip?: boolean; priority?: b
 
 /** A bat inside an article: photo, name, price and both ways to buy */
 export const UsaPick: FC<{ product: ProductFull; note?: string }> = ({ product, note }) => {
-    const href = `${USA_PATH}/${product.id}`;
+    const shop = useShop();
+    const href = `${shop.path}/${product.id}`;
     return (
         <li className="usa-pick">
-            <Link href={href} tabIndex={-1} aria-hidden="true"><Image src={usaPhotos(product)[0]} alt={photoAlt(usaPhotos(product)[0], shortName(product))} width={256} height={320} sizes="112px" /></Link>
+            <Link href={href} tabIndex={-1} aria-hidden="true"><Image src={batPhotos(product)[0]} alt={photoAlt(batPhotos(product)[0], shortName(product))} width={256} height={320} sizes="112px" /></Link>
             <div>
                 <h3><Link href={href}>{shortName(product)}</Link></h3>
                 {note && <p>{note}</p>}
-                <p className="usa-pick-price"><strong>${deliveredUsd(product.price)}</strong> with delivery</p>
+                <p className="usa-pick-price"><strong>{money(shop, deliveredIn(shop, product))}</strong> with delivery</p>
                 <div className="usa-pick-buy">
                     <Link href={href}>See this bat</Link>
-                    <UsaWhatsApp message={usaBuyMessage(product)} source="usa_guide" product={product}>Buy on WhatsApp</UsaWhatsApp>
+                    <UsaWhatsApp message={buyMessage(shop, product)} source="guide" product={product}>Buy on WhatsApp</UsaWhatsApp>
                 </div>
             </div>
         </li>

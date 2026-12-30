@@ -9,7 +9,6 @@ import { useCallback, useEffect, useState } from 'react';
 const MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
 
 export const CHECKOUT_FORM_KEY = 'ws_checkout_form';
-export const USA_CHECKOUT_FORM_KEY = 'ws_usa_checkout_form';
 
 type Form = Record<string, string>;
 

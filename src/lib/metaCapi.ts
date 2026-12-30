@@ -1,4 +1,5 @@
 import crypto from 'crypto';
+import { isoCountry } from './usaRegion';
 
 /**
  * Meta Conversions API — tells Meta about a purchase from our server.
@@ -78,8 +79,8 @@ export async function sendPurchase(e: PurchaseInput): Promise<MetaResult> {
         ct: hashIf(e.city?.replace(/\s+/g, '')),
         st: hashIf(e.state?.replace(/\s+/g, '')),
         zp: hashIf(e.zip?.replace(/\s+/g, '')),
-        // Meta wants ISO country codes; we only know India's and the US page's for sure
-        country: !e.country || /india/i.test(e.country) ? sha('in') : e.country === 'United States' ? sha('us') : undefined,
+        // Meta wants ISO country codes; we know them for India and the countries with their own shop
+        country: hashIf(isoCountry(e.country)),
         external_id: digits ? [sha(digits.slice(-10))] : undefined,
         fbp: e.fbp,
         fbc: e.fbc,

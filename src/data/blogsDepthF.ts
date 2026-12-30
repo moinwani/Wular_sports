@@ -93,7 +93,7 @@ export const blogsDepthF: BlogPost[] = [
 <p>At Wular Sports you can pay online by UPI, card or net banking, or choose cash on delivery with a ₹500 booking per bat (a 5% COD fee applies to the balance).</p>
 <h2>Dispatch and delivery: what to expect</h2>
 <p>Two numbers matter: how soon the bat leaves the seller (dispatch) and how long the courier or the post takes (delivery). A bat made to order takes longer than one that is already made. Once the parcel is on its way, ask for the tracking number. Check whether delivery is free or added at checkout, and allow extra time for smaller towns and remote areas.</p>
-<p>Our ready-made bats are dispatched within 24 hours with free delivery across India, and India Post usually takes 6–7 business days. A bat from our <a href="/#customize">custom bat builder</a> is made to order, so it takes a few extra days. Ordering from outside India works differently: full payment only, a delivery charge that we confirm on WhatsApp or email, and import duties paid by the buyer. Our guide to <a href="/blog/buy-kashmir-willow-tennis-bat-usa-uk-canada">buying a tennis bat from abroad</a> explains the steps.</p>
+<p>Our ready-made bats are dispatched within 24 hours with free delivery across India, and India Post usually takes 6–7 business days. A bat from our <a href="/#customize">custom bat builder</a> is made to order, so it takes a few extra days. Ordering from outside India works differently: full payment only, a separate delivery charge, and import duties paid by the buyer. Our guide to <a href="/blog/buy-kashmir-willow-tennis-bat-usa-uk-canada">buying a tennis bat from abroad</a> explains the steps.</p>
 <h2>The day it arrives: what to check, and how to report a defect</h2>
 <h3>Check the parcel and the bat</h3>
 <ol>

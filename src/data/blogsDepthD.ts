@@ -95,7 +95,7 @@ export const blogsDepthD: BlogPost[] = [
 <li>Check the weight range, the length and the spelling of any name.</li>
 <li>Ask about anything you are unsure of. A detail is easy to change before the bat is made, and impossible after.</li>
 </ul>
-<p>Full details are on our <a href="/return-policy">return policy</a> page. If you are ordering from outside India, payment is in full (no cash on delivery), we confirm the delivery charge on WhatsApp or email, and import duties are paid by the buyer.</p>
+<p>Full details are on our <a href="/return-policy">return policy</a> page. If you are ordering from outside India, payment is in full (no cash on delivery), delivery is charged separately, and import duties are paid by the buyer.</p>
 <h2>Custom or ready-made: which should you buy?</h2>
 <table>
 <thead><tr><th>Choose ready-made if</th><th>Choose custom if</th></tr></thead>

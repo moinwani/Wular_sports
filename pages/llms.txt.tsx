@@ -4,10 +4,12 @@ import { getBlog } from '../src/lib/blogServer';
 import { sortCategories, visibleProducts, productsIn } from '../src/lib/catalog';
 import { livePosts } from '../src/lib/blog';
 import { HOME_GUIDES, TENNIS_HUB, categoryText, homeFaq, priceRange, shortName, specOf } from '../src/lib/seoContent';
-import { USA_DELIVERY_USD, USA_PATH, deliveredUsd, sizeText, toUsd, usWeight, usdRange } from '../src/lib/usa';
+import { sizeText } from '../src/lib/abroad';
+import { USA_DELIVERY_USD, USA_PATH, deliveredUsd, toUsd, usWeight, usdRange } from '../src/lib/usa';
 import { USA_CATEGORIES } from '../src/lib/usaCategories';
 import { guideGroups, guidePath } from '../src/lib/usaGuides';
-import { USA_GUIDES_PATH } from '../src/lib/usaRegion';
+import { GULF_SHOPS, USA_GUIDES_PATH } from '../src/lib/usaRegion';
+import { abroadShop } from '../src/lib/gulf';
 
 /**
  * /llms.txt — a plain-text summary of the shop for AI assistants (ChatGPT,
@@ -41,7 +43,7 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
     const text = [
         '# Wular Sports',
         '',
-        `> Handcrafted Kashmir willow cricket bats — hard tennis, soft tennis and leather ball — made in Srinagar, Kashmir, India and sold online with free delivery across India and $${USA_DELIVERY_USD} delivery to any US state.`,
+        `> Handcrafted Kashmir willow cricket bats — hard tennis, soft tennis and leather ball — made in Srinagar, Kashmir, India and sold online with free delivery across India and $${USA_DELIVERY_USD} delivery to any US state, and through a separate shop for each of six Gulf countries.`,
         '',
         'Wular Sports is a cricket bat maker based in Srinagar, Jammu and Kashmir, India, specialising in Kashmir willow bats for tennis ball cricket (hard tennis and soft tennis / tape ball) and for leather ball cricket. A family business: the bat factory was founded in 2015 by Parvez Ahmad Wani (Moin Wani’s father), and Moin Wani has been CEO since 1 January 2025, when the brand went online. Every bat is made from naturally seasoned Kashmir willow, hard-pressed, fitted with a cane handle, and shipped knocked-in and oiled with a bat cover, toe guard and extra grip.',
         '',
@@ -92,6 +94,14 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
         `All guides: ${SITE}${USA_GUIDES_PATH}`,
         '',
         ...guideGroups(products).flatMap(g => g.guides).map(g => `- [${g.title}](${SITE}${guidePath(g.slug)}): ${g.description}`),
+        '',
+        '## Cricket bats for the Gulf',
+        '',
+        'Six Gulf countries have a separate shop each, for hard tennis ball, tape ball and leather ball bats. A shop shows its bat prices and its delivery charge per bat only in the currency of its own country, so a buyer needs the link for the country the bat is going to:',
+        '',
+        ...GULF_SHOPS.map(s => `- [${s.country}](${SITE}${s.path}): prices, delivery and payment ${abroadShop(s.id)!.inMoney}`),
+        '',
+        'There are two ways to buy: pay by credit or debit card on the site, or order in a WhatsApp chat (+91 93206 22451). For an address in Saudi Arabia the buyer needs their National Address. Teams can ask for one delivery price for a whole box.',
         '',
         '## Common questions',
         '',

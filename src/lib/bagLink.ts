@@ -1,5 +1,6 @@
 import type { ProductFull } from '../types';
 import { productSizes } from './catalog';
+import { samePageIn, type AbroadId } from './usaRegion';
 
 /**
  * Links for "finish your order" messages: they open the checkout with the same
@@ -21,8 +22,9 @@ const toLine = (product: ProductFull | undefined, size: string, quantity: number
     return [{ product, size: found || '', quantity: Math.min(Math.floor(quantity), 20) }];
 };
 
-export const bagLink = (lines: BagLine[], usa: boolean): string =>
-    `https://wularsports.com${usa ? '/usa' : ''}/checkout?bag=${lines.map(l => `${l.product.id}:${encodeURIComponent(dashed(l.size))}:${l.quantity}`).join(',')}`;
+/** `shop`: for a buyer in a country with its own shop, that shop's checkout */
+export const bagLink = (lines: BagLine[], shop?: AbroadId): string =>
+    `https://wularsports.com${shop ? samePageIn(shop, '/') : ''}/checkout?bag=${lines.map(l => `${l.product.id}:${encodeURIComponent(dashed(l.size))}:${l.quantity}`).join(',')}`;
 
 export const readBagLink = (bag: string, products: ProductFull[]): BagLine[] =>
     bag.split(',').slice(0, 10).flatMap(part => {

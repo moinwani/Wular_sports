@@ -9,7 +9,8 @@ import { useCatalog } from '../context/CatalogContext';
 import { getCDNUrl, sitePhotoUrl } from '../services/githubService';
 import { faqSchema, shortName } from '../lib/seoContent';
 import type { GuidePage } from '../lib/usaGuides';
-import { USA_PATH, usaQuestionMessage } from '../lib/usa';
+import { questionMessage } from '../lib/abroad';
+import { USA_PATH, USA_SHOP } from '../lib/usa';
 import { USA_GUIDES_PATH, countryAlternates } from '../lib/usaRegion';
 
 const SITE = 'https://wularsports.com';
@@ -111,7 +112,7 @@ export const UsaGuideView: FC<{ guide: GuidePage }> = ({ guide }) => {
             <section className="usa-section usa-prose">
                 <h2>Common questions</h2>
                 <UsaFaq faq={guide.faq} />
-                <p className="usa-links">Still not sure? <UsaWhatsApp message={usaQuestionMessage()} source="usa_guide" className="">Ask us on WhatsApp</UsaWhatsApp> and tell us your ball and your height.</p>
+                <p className="usa-links">Still not sure? <UsaWhatsApp message={questionMessage(USA_SHOP)} source="guide" className="">Ask us on WhatsApp</UsaWhatsApp> and tell us your ball and your height.</p>
             </section>
 
             {guide.sources.length > 0 && (

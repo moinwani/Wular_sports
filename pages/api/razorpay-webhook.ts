@@ -63,9 +63,10 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     }
 
     try {
-        // Amount Razorpay actually charged (paise) — must match the order
-        const paid = Number(payment?.amount ?? body.payload?.order?.entity?.amount_paid);
-        const found = await findOrderByRazorpayOrderId(rzpOrderId, Number.isFinite(paid) ? paid : null);
+        // What Razorpay actually charged — must match the order
+        const order = body.payload?.order?.entity;
+        const amount = Number(payment?.amount ?? order?.amount_paid);
+        const found = await findOrderByRazorpayOrderId(rzpOrderId, Number.isFinite(amount) ? { amount, currency: payment?.currency ?? order?.currency } : null);
         if (!found) {
             // A payment not created by our checkout (e.g. a manual payment link)
             return res.status(200).json({ status: 'ignored', reason: 'order not found' });

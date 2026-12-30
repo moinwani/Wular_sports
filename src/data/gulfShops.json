@@ -1,0 +1,23 @@
+{
+    "shops": [
+        { "id": "ae", "path": "/uae", "country": "United Arab Emirates", "name": "UAE", "zone": "Asia/Dubai" },
+        { "id": "sa", "path": "/saudi-arabia", "country": "Saudi Arabia", "name": "Saudi Arabia", "zone": "Asia/Riyadh" },
+        { "id": "qa", "path": "/qatar", "country": "Qatar", "name": "Qatar", "zone": "Asia/Qatar" },
+        { "id": "kw", "path": "/kuwait", "country": "Kuwait", "name": "Kuwait", "zone": "Asia/Kuwait" },
+        { "id": "om", "path": "/oman", "country": "Oman", "name": "Oman", "zone": "Asia/Muscat" },
+        { "id": "bh", "path": "/bahrain", "country": "Bahrain", "name": "Bahrain", "zone": "Asia/Bahrain" }
+    ],
+    "pages": {
+        "/": "",
+        "/collection": "",
+        "/comparison": "#hard-tennis",
+        "/tennis-cricket-bats": "#hard-tennis",
+        "/hard-tennis-bats": "#hard-tennis",
+        "/soft-tennis-bats": "#tape-ball",
+        "/leather-cricket-bats": "#leather",
+        "/usa": "",
+        "/usa/hard-tennis-bats": "#hard-tennis",
+        "/usa/tape-ball-bats": "#tape-ball",
+        "/usa/leather-cricket-bats": "#leather"
+    }
+}

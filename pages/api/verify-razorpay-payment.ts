@@ -78,7 +78,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
                     // The amount on Razorpay's order was set by our server at checkout;
                     // the order document must match it, or it was tampered with
                     const rzpOrder: any = await razorpay().orders.fetch(razorpay_order_id);
-                    const problem = orderProblem(order, Number(rzpOrder?.amount));
+                    const problem = orderProblem(order, { amount: rzpOrder?.amount, currency: rzpOrder?.currency });
                     if (problem) {
                         console.error('Order failed integrity check on verify:', firestoreOrderId, problem);
                         await orderRef.update({ needsReview: problem });

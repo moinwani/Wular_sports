@@ -58,7 +58,7 @@ export async function askRazorpay(ref: DocumentReference, order: any): Promise<R
     }
 
     const rzpOrder: any = await razorpay().orders.fetch(order.razorpayOrderId);
-    const problem = orderProblem(order, Number(rzpOrder?.amount));
+    const problem = orderProblem(order, { amount: rzpOrder?.amount, currency: rzpOrder?.currency });
     if (problem) {
         // The buyer did pay; don't auto-confirm a tampered order — flag it for the owner
         console.error('Order failed integrity check', ref.id, problem);

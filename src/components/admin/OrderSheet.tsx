@@ -5,6 +5,9 @@ import { adminOrderEmails, describeEmail, EmailStatus, OrderPatch } from '../../
 import { firstName, isOldRecord, paidOnline, shortBat, whatsappLink } from '../../services/customers';
 import { isAbroad, isWhatsAppSale, moneyOf, needsCheck, orderedAt, Stage, STAGE_LABEL, stageOf } from '../../services/shopNumbers';
 import { browserAndDevice } from '../../lib/browserName';
+import { abroadShop } from '../../lib/gulf';
+import { paidAbroad } from '../../lib/money';
+import { shopFor } from '../../lib/usaRegion';
 import { I } from './AdminIcon';
 import { ago, count, dayAndTime, inr, phoneText } from './format';
 import { NextStepButton, SendDialog } from './OrderRow';
@@ -25,7 +28,8 @@ const Payment: FC<{ order: any }> = ({ order }) => {
     const stage = stageOf(order);
     const cod = order.paymentMethod === 'cod';
     const chat = isWhatsAppSale(order);
-    const usd = order.currency === 'USD' && order.usdTotal;
+    // In dollars, dirhams…: "Paid in UAE dirhams"
+    const theirMoney = paidAbroad(order) && (abroadShop(shopFor(order.customerAddress?.country))?.inMoney || `in ${order.currency}`);
     const { due } = moneyOf(order);
     const door = atDoor(order);
     const open = stage === 'unpaid' && !paidOnline(order);
@@ -37,7 +41,7 @@ const Payment: FC<{ order: any }> = ({ order }) => {
                 {order.discount > 0 && <Line label={order.couponCode ? `Coupon ${order.couponCode}` : 'Discount'}>−{inr(order.discount)}</Line>}
                 {order.deliveryCharge > 0 && <Line label={`Delivery to ${order.customerAddress?.country || 'abroad'}`}>{inr(order.deliveryCharge)}</Line>}
                 <Line label="Order total" strong>{inr(order.total)}</Line>
-                {usd && <Line label={open ? 'To be paid in US dollars' : 'Paid in US dollars'}>${order.usdTotal}</Line>}
+                {theirMoney && <Line label={`${open ? 'To be paid' : 'Paid'} ${theirMoney}`}>{amountText(order)}</Line>}
                 {cod && !chat && order.bookingAmount > 0 && <Line label={open ? 'Booking, not paid yet' : 'Booking, paid online'}>{inr(order.bookingAmount)}</Line>}
                 {cod && (stage === 'done' && due <= 0
                     ? <Line label="Cash from the post">received</Line>
@@ -46,7 +50,7 @@ const Payment: FC<{ order: any }> = ({ order }) => {
                             {inr(door)}
                         </Line>
                     ))}
-                {!cod && !usd && !open && (
+                {!cod && !theirMoney && !open && (
                     <Line label={due > 0 ? 'Not marked as received' : chat ? `Paid by ${PAID_BY[order.paymentMode] || 'another way'}` : 'Paid online'}>{inr(due > 0 ? due : order.total)}</Line>
                 )}
             </dl>

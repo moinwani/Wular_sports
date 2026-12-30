@@ -4,7 +4,7 @@ import { WHATSAPP_NUMBER, INSTAGRAM_LINK, PINTEREST_LINK } from '../../data/cons
 import { Icon } from './Icon';
 import { useRouter } from 'next/router';
 import { useCatalog } from '../../context/CatalogContext';
-import { USA_GUIDES_PATH, USA_NAV, isUsaPath } from '../../lib/usaRegion';
+import { shopMenu } from '../../lib/usaRegion';
 
 interface MobileMenuProps {
     isOpen: boolean;
@@ -13,8 +13,8 @@ interface MobileMenuProps {
 
 export const MobileMenu: FC<MobileMenuProps> = ({ isOpen, onClose }) => {
     const { categories } = useCatalog();
-    const usa = isUsaPath(useRouter().pathname);
-    const shopLinks = usa ? USA_NAV : categories.filter(c => c.showInNav).map(c => ({ href: c.path, label: c.navLabel }));
+    const abroad = shopMenu(useRouter().pathname);
+    const shopLinks = abroad ? abroad.links : categories.filter(c => c.showInNav).map(c => ({ href: c.path, label: c.navLabel }));
     useEffect(() => {
         document.body.style.overflow = isOpen ? 'hidden' : '';
         return () => { document.body.style.overflow = ''; };
@@ -33,19 +33,21 @@ export const MobileMenu: FC<MobileMenuProps> = ({ isOpen, onClose }) => {
                     </button>
                 </div>
                 <nav className="mobile-menu-nav">
-                    <Link prefetch={false} href={usa ? '/usa' : '/collection'} className="mobile-menu-link" onClick={onClose}>
+                    <Link prefetch={false} href={abroad ? abroad.home : '/collection'} className="mobile-menu-link" onClick={onClose}>
                         <Icon name="fa-shopping-bag" />
-                        <span>{usa ? 'Shop USA' : 'Shop Collection'}</span>
+                        <span>{abroad ? `Shop ${abroad.name}` : 'Shop Collection'}</span>
                     </Link>
                     <div className="mobile-menu-sublinks" style={{ paddingLeft: '3rem', display: 'flex', flexDirection: 'column', gap: '0.8rem', paddingBottom: '1rem' }}>
                         {shopLinks.map(l => (
                             <Link prefetch={false} key={l.href} href={l.href} onClick={onClose} style={{ color: '#ccc', textDecoration: 'none', fontSize: '0.95rem' }}>{l.label}</Link>
                         ))}
                     </div>
-                    <Link prefetch={false} href={usa ? USA_GUIDES_PATH : '/blog'} className="mobile-menu-link" onClick={onClose}>
-                        <Icon name="fa-newspaper" />
-                        <span>{usa ? 'Guides for US Players' : 'Wular Insights (Blog)'}</span>
-                    </Link>
+                    {(!abroad || abroad.guides) && (
+                        <Link prefetch={false} href={abroad?.guides || '/blog'} className="mobile-menu-link" onClick={onClose}>
+                            <Icon name="fa-newspaper" />
+                            <span>{abroad ? `Guides for ${abroad.short} Players` : 'Wular Insights (Blog)'}</span>
+                        </Link>
+                    )}
                     <Link prefetch={false} href="/about" className="mobile-menu-link" onClick={onClose}>
                         <Icon name="fa-info-circle" />
                         <span>About Us</span>

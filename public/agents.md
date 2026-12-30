@@ -28,6 +28,8 @@ CEO: Moin Wani (since 1 January 2025), a cricketer from Lal Bazaar, Srinagar, wh
   - One page per bat: `/usa/{product-id}`
   - By type of bat: `/usa/leather-cricket-bats`, `/usa/hard-tennis-bats`, `/usa/tape-ball-bats`
   - Guides in pounds, inches and dollars: `/usa/guides`
+- Buyers in the Gulf: one shop per country, each with prices, delivery and payment in its own currency only: `/uae`, `/saudi-arabia`, `/qatar`, `/kuwait`, `/oman`, `/bahrain` (send a buyer to the shop of the country the bat is going to; pay by card on the site or order on WhatsApp)
+  - One page per bat: `/uae/{product-id}`, `/saudi-arabia/{product-id}` and so on
 - About the brand: `/about`
 
 This store does not implement automated/agentic checkout. Purchases are completed by customers directly on wularsports.com or via WhatsApp at +91 93206 22451.

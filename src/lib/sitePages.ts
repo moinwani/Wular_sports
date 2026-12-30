@@ -4,12 +4,12 @@ import { visibleProducts } from './catalog';
 import { livePosts } from './blog';
 import { USA_CATEGORIES } from './usaCategories';
 import { USA_GUIDES, guidePath } from './usaGuides';
-import { USA_GUIDES_PATH } from './usaRegion';
+import { GULF_SHOPS, USA_GUIDES_PATH, batPages, shopAt } from './usaRegion';
 
 /** Fixed pages worth showing to search engines (the rest are built from the catalog and blog) */
 export const STATIC_PAGES = [
     '/', '/collection', '/tennis-cricket-bats', '/hard-tennis-bats', '/soft-tennis-bats', '/leather-cricket-bats',
-    '/comparison', '/usa', ...USA_CATEGORIES.map(c => c.path), USA_GUIDES_PATH, '/blog', '/about', '/shipping-policy', '/return-policy', '/privacy-policy', '/terms-conditions',
+    '/comparison', '/usa', ...USA_CATEGORIES.map(c => c.path), USA_GUIDES_PATH, ...GULF_SHOPS.map(s => s.path), '/blog', '/about', '/shipping-policy', '/return-policy', '/privacy-policy', '/terms-conditions',
 ];
 
 /**
@@ -19,9 +19,11 @@ export const STATIC_PAGES = [
  */
 const INDIA_PAGES = '2026-12-25';
 const USA_PAGES = '2026-12-29';
+const GULF_PAGES = '2026-12-30';
 export const pageUpdated = (path: string): string | undefined => {
-    if (path === '/usa' || path.startsWith('/usa/')) return USA_PAGES;
-    if (path === '/shipping-policy') return '2026-12-29';
+    const shop = shopAt(path);
+    if (shop !== 'in') return shop === 'us' ? USA_PAGES : GULF_PAGES;
+    if (path === '/shipping-policy') return '2026-12-30';
     if (path === '/' || path === '/collection' || path === '/comparison' || path.startsWith('/product/') || path.endsWith('-bats')) return INDIA_PAGES;
     return undefined;
 };
@@ -32,7 +34,7 @@ export async function allPagePaths(): Promise<string[]> {
     return [...new Set([
         ...STATIC_PAGES,
         ...catalog.categories.map(c => c.path),
-        ...visibleProducts(catalog.products).flatMap(p => [`/product/${p.id}`, `/usa/${p.id}`]),
+        ...visibleProducts(catalog.products).flatMap(p => batPages(p.id)),
         ...USA_GUIDES.map(g => guidePath(g.slug)),
         ...livePosts(blog.posts).map(p => `/blog/${p.id}`),
     ])];

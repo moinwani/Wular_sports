@@ -1,6 +1,6 @@
 
 import { Html, Head, Main, NextScript, type DocumentProps } from 'next/document';
-import { isUsaPath } from '../src/lib/usaRegion';
+import { pageLang } from '../src/lib/usaRegion';
 
 /**
  * Not on the admin panel: Clarity records sessions, and the admin screens show
@@ -50,7 +50,7 @@ oaiq("init",{pixelId:"9PvsxTZQb7RNGwGkdNNxgH",debug:false});
 
 export default function Document({ __NEXT_DATA__ }: DocumentProps) {
     return (
-        <Html lang={isUsaPath(__NEXT_DATA__.page) ? 'en-US' : 'en'}>
+        <Html lang={pageLang(__NEXT_DATA__.page)}>
             <Head>
                 <meta charSet="UTF-8" />
                 <script dangerouslySetInnerHTML={{ __html: OPENAI_PIXEL }} />

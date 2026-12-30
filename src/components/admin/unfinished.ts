@@ -3,7 +3,7 @@ import type { Unfinished } from '../../services/shopNumbers';
 import { summaryItems } from '../../lib/bagLink';
 import { templateById } from '../../services/whatsappTemplates';
 import { inr } from './format';
-import { batsText } from './orderText';
+import { amountText, batsText } from './orderText';
 
 /** Someone who didn't finish paying, in plain words */
 
@@ -15,7 +15,7 @@ export const unfinishedWhat = (u: Unfinished): string => {
 };
 
 export const unfinishedAmount = (u: Unfinished): string =>
-    (u.order?.currency === 'USD' && u.order.usdTotal ? `$${u.order.usdTotal}` : u.order?.total ? inr(u.order.total) : u.lead?.cartTotal ? inr(u.lead.cartTotal) : '');
+    (u.order?.total ? amountText(u.order) : u.lead?.cartTotal ? inr(u.lead.cartTotal) : '');
 
 /** Opens the owner's mail app with the "finish your order" message, for people who left only an email */
 export const finishByEmail = (c: Customer): string =>

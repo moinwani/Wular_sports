@@ -2,7 +2,8 @@ import type { GetServerSideProps } from 'next';
 import { getCatalog } from '../../src/lib/catalogServer';
 import { visibleProducts } from '../../src/lib/catalog';
 import { sitePhotoUrl } from '../../src/services/githubService';
-import { USA_DELIVERY_USD, USA_PATH, sizeText, toUsd, usaPhotos, usaSpecs, usaText } from '../../src/lib/usa';
+import { batPhotos, batText, sizeText } from '../../src/lib/abroad';
+import { USA_DELIVERY_USD, USA_PATH, toUsd, usaSpecs } from '../../src/lib/usa';
 import { batName } from '../../src/lib/usaGuides';
 
 /**
@@ -28,10 +29,10 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
         const title = `Wular Sports ${/\bbat$/i.test(name) ? name : `${name} ${kind} Cricket Bat`}, Kashmir Willow`;
         const details = usaSpecs(p).filter(([k]) => k !== 'Size').map(([k, v]) => `${k}: ${v}.`);
         const description = [
-            ...usaText(p), ...details, `Length: ${sizeText(p)}.`,
+            ...batText(p), ...details, `Length: ${sizeText(p)}.`,
             'Arrives knocked in and oiled, with a cover, a toe guard and an extra grip.',
         ].join(' ');
-        const images = usaPhotos(p).map(sitePhotoUrl);
+        const images = batPhotos(p).map(sitePhotoUrl);
         return [
             '<item>',
             `<g:id>${esc(`${p.sku || p.id}-US`)}</g:id>`,

@@ -5,7 +5,7 @@ import { isAdminRequest } from '../../../src/lib/adminAuth';
 import { BUILT_IN_CATALOG, getCatalog, invalidateCatalog } from '../../../src/lib/catalogServer';
 import { Category, CatalogError, cleanCategory, cleanProduct, productImages, productSizes } from '../../../src/lib/catalog';
 import { deleteUnusedPhotos, photosReady } from '../../../src/lib/productPhotos';
-import { USA_NAV } from '../../../src/lib/usaRegion';
+import { GULF_SHOPS, USA_NAV, batPages } from '../../../src/lib/usaRegion';
 import type { ProductFull } from '../../../src/types';
 
 /**
@@ -64,12 +64,12 @@ async function refreshPages(res: NextApiResponse, paths: string[]): Promise<stri
     });
 }
 
-const LIST_PAGES = ['/', '/collection', '/tennis-cricket-bats', '/usa', ...USA_NAV.map(l => l.href), '/review'];
+const LIST_PAGES = ['/', '/collection', '/tennis-cricket-bats', '/usa', ...USA_NAV.map(l => l.href), ...GULF_SHOPS.map(s => s.path), '/review'];
 
-/** Every product page shows other products ("More to explore") and feeds the cart its prices */
+/** Every product page, in every shop, shows other products and feeds the bag its prices */
 async function allProductPages(): Promise<string[]> {
     const snap = await db.collection(PRODUCTS).get();
-    return snap.docs.filter(d => !d.get('hidden')).flatMap(d => [`/product/${d.id}`, `/usa/${d.id}`]);
+    return snap.docs.filter(d => !d.get('hidden')).flatMap(d => batPages(d.id));
 }
 const pathsFor = (categories: Category[], names: string[]) =>
     categories.filter(c => names.includes(c.name)).map(c => c.path);
@@ -127,8 +127,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
                 const failed = await refreshPages(res, [
                     ...LIST_PAGES,
-                    `/product/${product.id}`,
-                    `/usa/${product.id}`,
+                    ...batPages(product.id),
                     ...(await allProductPages()),
                     ...pathsFor(categories, [...product.category, ...(prev?.category || [])]),
                 ]);
@@ -144,7 +143,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
                 await ref.delete();
                 await deleteUnusedPhotos(productImages(prev));
                 const categories = await loadCategories();
-                const failed = await refreshPages(res, [...LIST_PAGES, `/product/${id}`, `/usa/${id}`, ...(await allProductPages()), ...pathsFor(categories, prev.category || [])]);
+                const failed = await refreshPages(res, [...LIST_PAGES, ...batPages(id), ...(await allProductPages()), ...pathsFor(categories, prev.category || [])]);
                 return res.status(200).json({ ok: true, refreshFailed: failed });
             }
 
@@ -211,7 +210,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
                 if (!bat.exists || !(approve || review.get('status') === 'approved')) return res.status(200).json({ ok: true, refreshFailed: [] });
                 const approved = await db.collection(REVIEWS).where('productId', '==', id).where('status', '==', 'approved').select('rating').get();
                 await bat.ref.update({ written: { count: approved.size, total: approved.docs.reduce((sum, d) => sum + d.get('rating'), 0) } });
-                const failed = await refreshPages(res, [...LIST_PAGES, `/product/${id}`, `/usa/${id}`, ...pathsFor(await loadCategories(), bat.get('category') || [])]);
+                const failed = await refreshPages(res, [...LIST_PAGES, ...batPages(id), ...pathsFor(await loadCategories(), bat.get('category') || [])]);
                 return res.status(200).json({ ok: true, refreshFailed: failed });
             }
 

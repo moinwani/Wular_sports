@@ -3,7 +3,10 @@ import { db, FieldValue, Timestamp } from './firebaseAdmin';
 import { ADMIN_EMAIL } from '../data/constants';
 import { metaConfigured, purchaseFromOrder, sendPurchase } from './metaCapi';
 import { openaiConfigured, sendOpenAiOrder } from './openaiCapi';
-import { isUsdOrder, orderProblem } from './orderIntegrity';
+import { orderProblem } from './orderIntegrity';
+import { abroadShop } from './gulf';
+import { itemAbroad, moneyText, paidAbroad } from './money';
+import { shopFor } from './usaRegion';
 
 /**
  * Server-side order emails (admin notification + customer confirmation),
@@ -34,19 +37,42 @@ const formatDate = (v: any): string => {
     return d.toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
 };
 
-const itemsList = (order: any): string =>
-    (order.items || []).map((item: any) =>
-        `${item.productName || item.name}${item.size ? ` (${item.size})` : ''} (x${item.quantity}) — ${isUsdOrder(order) ? `$${item.priceUsd * item.quantity}` : inr(item.price * item.quantity)}`
-    ).join('\n') + (isUsdOrder(order) ? `\nDelivery to the USA — $${order.usdDelivery}` : '') + (order.discount > 0 ? `\nCoupon ${order.couponCode}: −${inr(order.discount)}` : '');
+/** The shop abroad an order came from: its words for the country and the money. undefined for orders in rupees */
+const shopOf = (order: any) => (paidAbroad(order) ? abroadShop(shopFor(order.customerAddress?.country)) : undefined);
 
+const itemsList = (order: any): string => {
+    const abroad = paidAbroad(order);
+    return [
+        ...(order.items || []).map((item: any) =>
+            `${item.productName || item.name}${item.size ? ` (${item.size})` : ''} (x${item.quantity}) — ${abroad ? moneyText(itemAbroad(item) * item.quantity, abroad.currency) : inr(item.price * item.quantity)}`),
+        ...(abroad ? [`Delivery to ${shopOf(order)?.place || order.customerAddress?.country} — ${moneyText(abroad.delivery, abroad.currency)}`] : []),
+        ...(order.discount > 0 ? [`Coupon ${order.couponCode}: −${inr(order.discount)}`] : []),
+    ].join('\n');
+};
+
+/** Not every country has states and postal codes */
 const shippingAddress = (order: any): string => {
     const a = order.customerAddress || {};
-    return `${a.street}, ${a.city}, ${a.state} - ${a.pincode}, ${a.country || 'India'}`;
+    return [a.street, a.city, [a.state, a.pincode].filter(Boolean).join(' - '), a.country || 'India'].filter(Boolean).join(', ');
+};
+
+const orderTotal = (order: any): string => {
+    const abroad = paidAbroad(order);
+    return abroad ? moneyText(abroad.total, abroad.currency) : inr(order.total);
 };
 
 const paymentLabel = (order: any): string =>
-    isUsdOrder(order) ? 'Paid in US dollars (Razorpay)'
+    paidAbroad(order) ? `Paid ${shopOf(order)?.inMoney || `in ${order.currency}`} (Razorpay)`
         : order.paymentMethod === 'cod' ? 'Cash on Delivery (COD)' : 'Full Payment (Razorpay)';
+
+/** Notes to ourselves: the buyer has not paid for import duty */
+const dutyReminder = (order: any): string => {
+    const shop = shopOf(order);
+    if (!shop) return '';
+    return shop.id === 'us'
+        ? '\nReminder: US import duty is not part of this payment. The post office may ask for it when you send the bat.'
+        : `\nReminder: import duty in ${shop.place} is not part of this payment. If there is any, the buyer pays it when the parcel arrives.`;
+};
 
 export async function postToBridge(payload: Record<string, any>): Promise<EmailResult> {
     if (!BRIDGE_URL) return 'failed: email bridge URL is not configured on the server';
@@ -82,9 +108,8 @@ export function buildAdminPayload(orderId: string, order: any) {
         customer_email: order.customerEmail || 'Not provided',
         customer_phone: order.customerPhone,
         order_id: orderId,
-        order_total: isUsdOrder(order) ? `$${order.usdTotal} (about ${inr(order.total)})` : inr(order.total),
-        // A note to ourselves: the buyer has not paid for this
-        order_items: itemsList(order) + (isUsdOrder(order) ? '\nReminder: US import duty is not part of this payment. The post office may ask for it when you send the bat.' : ''),
+        order_total: orderTotal(order) + (paidAbroad(order) ? ` (about ${inr(order.total)})` : ''),
+        order_items: itemsList(order) + dutyReminder(order),
         shipping_address: shippingAddress(order),
         payment_method: paymentLabel(order),
         cod_breakdown: isCOD
@@ -103,7 +128,7 @@ export function buildCustomerPayload(orderId: string, order: any) {
         to_email: order.customerEmail,
         from_name: 'Wular Sports',
         order_id: orderId,
-        order_total: isUsdOrder(order) ? `$${order.usdTotal}` : inr(order.total),
+        order_total: orderTotal(order),
         order_items: itemsList(order),
         shipping_address: shippingAddress(order),
         payment_method: paymentLabel(order),
@@ -250,11 +275,11 @@ export async function confirmPaidOrder(
  */
 export async function findOrderByRazorpayOrderId(
     rzpOrderId: string,
-    paidPaise?: number | null
+    paid?: { amount: number; currency?: string } | null
 ): Promise<{ ref: DocumentReference; problem: string | null } | null> {
     const snap = await db.collection('orders').where('razorpayOrderId', '==', rzpOrderId).limit(10).get();
     if (snap.empty) return null;
     const docs = [...snap.docs].sort((a, b) => (a.get('createdAt')?.toMillis?.() || 0) - (b.get('createdAt')?.toMillis?.() || 0));
-    const ok = docs.find(d => !orderProblem(d.data(), paidPaise));
-    return ok ? { ref: ok.ref, problem: null } : { ref: docs[0].ref, problem: orderProblem(docs[0].data(), paidPaise) };
+    const ok = docs.find(d => !orderProblem(d.data(), paid));
+    return ok ? { ref: ok.ref, problem: null } : { ref: docs[0].ref, problem: orderProblem(docs[0].data(), paid) };
 }

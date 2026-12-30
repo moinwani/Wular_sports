@@ -453,9 +453,10 @@ export const blogsDepthI: BlogPost[] = [
         description: 'Tennis ball cricket in Saudi Arabia, Qatar, Oman, Kuwait and Bahrain: which bat for which ball, heat and dust care, and ordering from India, with VAT.',
         category: 'Buying Guides',
         ...WHEN,
+        modifiedAt: '2026-12-30',
         readTime: '7 min read',
         image: `${IMG}/bahubali/photo_6078080698049826381_w.jpg`,
-        content: `<p>Tennis ball and tape ball cricket is widely played in Saudi Arabia, Qatar, Oman, Kuwait and Bahrain, often at night under lights on concrete, artificial turf or hard ground. Choose the bat by the ball your league uses, protect it from the heat (never leave it in a parked car), and wipe off sand and dust after every game. You can order a Kashmir willow bat from our workshop in India: you pay in full, we confirm the delivery charge on WhatsApp or email, and any customs duty or VAT is paid by the buyer.</p>
+        content: `<p>Tennis ball and tape ball cricket is widely played in Saudi Arabia, Qatar, Oman, Kuwait and Bahrain, often at night under lights on concrete, artificial turf or hard ground. Choose the bat by the ball your league uses, protect it from the heat (never leave it in a parked car), and wipe off sand and dust after every game. You can order a Kashmir willow bat from our workshop in India. Each country has its own shop, with prices and delivery in its own currency: <a href="/saudi-arabia">Saudi Arabia</a>, <a href="/qatar">Qatar</a>, <a href="/oman">Oman</a>, <a href="/kuwait">Kuwait</a> and <a href="/bahrain">Bahrain</a>. Any customs duty or VAT is paid by the buyer.</p>
 <h2>How tennis ball cricket is played in the Gulf</h2>
 <p>In all five countries, tennis ball and tape ball cricket is played in weekend leagues, company and community tournaments and informal games. A few things shape the game, and the bat you need:</p>
 <ul>
@@ -463,15 +464,15 @@ export const blogsDepthI: BlogPost[] = [
 <li><strong>Surfaces.</strong> Concrete or cement strips, artificial turf laid over concrete, hard sandy ground and indoor or box cricket arenas are all common. Our guides to <a href="/blog/best-bat-for-concrete-matting-cement-pitch">bats for concrete, cement and matting</a> and <a href="/blog/best-bat-for-box-cricket-turf">bats for box cricket and turf</a> explain what each surface does to a bat.</li>
 <li><strong>Balls.</strong> Leagues use light tennis balls, taped tennis balls and heavier tennis balls, and some clubs play leather ball cricket on turf or matting.</li>
 </ul>
-<p>The United Arab Emirates is covered in our guide to <a href="/blog/buy-kashmir-willow-tennis-bat-usa-uk-canada">buying a Kashmir willow bat in the USA, UK, Canada or UAE</a>, which also explains our international ordering steps in full.</p>
+<p>Playing in the United Arab Emirates? Go to our <a href="/uae">UAE shop</a>, or read our guide to <a href="/blog/buy-kashmir-willow-tennis-bat-usa-uk-canada">buying a Kashmir willow bat in the USA, UK, Canada or UAE</a>.</p>
 <h2>Which bat for which ball</h2>
-<p>Ask your captain or organiser which ball the league uses before you order, then choose by the ball rather than by the look. Prices are at the time of writing, December 2026.</p>
+<p>Ask your captain or organiser which ball the league uses before you order, then choose by the ball rather than by the look. The shop for your country shows the price of each bat with delivery.</p>
 <ul>
-<li><strong>Light tennis ball or lightly taped ball:</strong> a light scooped soft tennis bat. The <a href="/product/ak-47-honeycomb">AK-47 Edition</a> (₹1,999) weighs 820–950 g, has 40–45 mm edges and a honeycomb scoop, and comes in 35 inch only.</li>
-<li><strong>Heavy tennis ball, all-round batting:</strong> the <a href="/product/legacy-edition">Legacy Edition 1.0</a> (₹2,799), a hard-pressed hard tennis bat of 950–1050 g.</li>
-<li><strong>Heavy balls and big hitting:</strong> the <a href="/product/bahubali-edition">Bahubali Edition</a> (₹2,999), 950–1100 g.</li>
-<li><strong>Heavy or heavily taped balls:</strong> the <a href="/product/legacy-edition-2.0">Legacy Edition 2.0</a> (₹3,499), 980–1100 g, made for hard tennis and heavy balls.</li>
-<li><strong>Leather ball:</strong> the <a href="/product/standard-leather-bat">Leather Cricket Bat</a> (₹6,200), 1150–1250 g. Never use a tennis bat with a leather ball.</li>
+<li><strong>Light tennis ball or lightly taped ball:</strong> a light scooped soft tennis bat. The <a href="/product/ak-47-honeycomb">AK-47 Edition</a> weighs 820–950 g, has 40–45 mm edges and a honeycomb scoop, and comes in 35 inch only.</li>
+<li><strong>Heavy tennis ball, all-round batting:</strong> the <a href="/product/legacy-edition">Legacy Edition 1.0</a>, a hard-pressed hard tennis bat of 950–1050 g.</li>
+<li><strong>Heavy balls and big hitting:</strong> the <a href="/product/bahubali-edition">Bahubali Edition</a>, 950–1100 g.</li>
+<li><strong>Heavy or heavily taped balls:</strong> the <a href="/product/legacy-edition-2.0">Legacy Edition 2.0</a>, 980–1100 g, made for hard tennis and heavy balls.</li>
+<li><strong>Leather ball:</strong> the <a href="/product/standard-leather-bat">Leather Cricket Bat</a>, 1150–1250 g. Never use a tennis bat with a leather ball.</li>
 </ul>
 <p>Our <a href="/comparison">comparison page</a> puts the Legacy 1.0, Legacy 2.0 and Bahubali side by side if you are choosing between them.</p>
 <h2>Heat: the biggest risk to a bat in the Gulf</h2>
@@ -514,11 +515,11 @@ export const blogsDepthI: BlogPost[] = [
 <p>Rules and rates change, and Qatar has said it is considering VAT, so check the official site before you order. Any customs duty, VAT or fees are paid by you, the buyer, usually when the parcel arrives. A single bat is a small parcel; a team order of several bats is a bigger one, so check the rules for the full value.</p>
 <h2>Ordering from our workshop in India</h2>
 <ul>
-<li>Choose your country at checkout and pay in full online; cash on delivery is for India only.</li>
-<li>Tap "Ask Delivery Charges on WhatsApp" at checkout to get the delivery charge for your address before you pay; otherwise we confirm it on WhatsApp or email.</li>
-<li>Prices are in Indian rupees, and your card or bank converts them at its own rate.</li>
+<li>Open the shop for your country: <a href="/saudi-arabia">Saudi Arabia</a>, <a href="/qatar">Qatar</a>, <a href="/oman">Oman</a>, <a href="/kuwait">Kuwait</a> or <a href="/bahrain">Bahrain</a>. Prices, delivery and payment are in your own currency.</li>
+<li>Pay by card in the shop, or order in a WhatsApp chat with us. Cash on delivery is for India only.</li>
+<li>In Saudi Arabia, have your National Address ready. Parcel companies there no longer take a parcel without it.</li>
 <li>Each bat is knocked in and oiled before dispatch and packed with a cover, a toe guard and an extra grip.</li>
-<li>Ask for a delivery estimate when we confirm the charge, and order well ahead of a tournament.</li>
+<li>Ask us how long delivery takes to your city, and order well ahead of a tournament.</li>
 <li>Tennis bats come in 35 and 36 inch (the AK-47 in 35 inch only) and the leather bat in 34 inch. We make full-size bats only.</li>
 <li>Returns are for defective bats only, reported within 3 days of delivery. You post the bat back at your own cost, and the original delivery charge is not refunded, so confirm the length and weight on WhatsApp first.</li>
 <li>Ordering for a team? Send the list of bats and one delivery address on WhatsApp for a single quote.</li>
@@ -526,7 +527,7 @@ export const blogsDepthI: BlogPost[] = [
 <h2>Need help choosing?</h2>
 <p>Tell us the ball your league uses, the surface you play on and your height, and we will suggest a bat and a weight. Message us on <a href="https://wa.me/919320622451">WhatsApp at +91 93206 22451</a>. Moving to Australia or New Zealand, or ordering for friends there? See our guide to <a href="/blog/buy-cricket-bat-australia-new-zealand">ordering a bat to Australia or New Zealand</a>.</p>`,
         faq: [
-            { question: "Can I order a cricket bat from India to Saudi Arabia, Qatar, Oman, Kuwait or Bahrain?", answer: "Yes. You pay in full online, we confirm the delivery charge for your address on WhatsApp or email, and any customs duty or VAT is paid by you." },
+            { question: "Can I order a cricket bat from India to Saudi Arabia, Qatar, Oman, Kuwait or Bahrain?", answer: "Yes. Each of these countries has its own Wular Sports shop, with prices and delivery in its own currency. You pay by card or order on WhatsApp, and any customs duty or VAT is paid by you." },
             { question: "Do I pay VAT on a cricket bat ordered to Saudi Arabia?", answer: "Yes. ZATCA says VAT, at 15%, is collected on imports whatever their value. Personal online purchases under SAR 1,000 in total, including shipping and insurance, are exempt from customs duty." },
             { question: "How do I protect my bat from Gulf heat?", answer: "Never leave it in a parked car or in direct sun, keep it in its cover in a cool room indoors, and check the toe guard and the grip after the summer." },
             { question: "Which bat is best for tape ball cricket in Qatar or Kuwait?", answer: "For light or lightly taped balls, a light scooped bat such as the AK-47 Edition. For heavy or heavily taped balls, a hard-pressed hard tennis bat such as the Legacy Edition 2.0." },

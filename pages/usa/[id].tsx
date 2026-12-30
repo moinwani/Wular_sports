@@ -1,28 +1,21 @@
+import type { ComponentProps } from 'react';
 import { GetStaticPaths, GetStaticProps } from 'next';
 import { UsaBatView } from '../../src/views/UsaBatView';
-import type { ProductFull } from '../../src/types';
-import { catalogForPage, catalogPageProps, PAGE_REVALIDATE_SECONDS, reviewsOf } from '../../src/lib/catalogServer';
-import { visibleProducts } from '../../src/lib/catalog';
+import { abroadBatPaths, abroadBatProps } from '../../src/lib/abroadPages';
 import { usaCategoryOf } from '../../src/lib/usaCategories';
-import { guideLinks, type GuideLink } from '../../src/lib/usaGuides';
-import type { PlayerReview } from '../../src/lib/reviews';
+import { guideLinks } from '../../src/lib/usaGuides';
 
 /** A bat's page for buyers in the USA */
-export default function UsaBatPage({ product, reviews, guides }: { product: ProductFull; reviews: PlayerReview[]; guides: GuideLink[] }) {
-    return <UsaBatView product={product} reviews={reviews} guides={guides} />;
+export default function UsaBatPage(props: ComponentProps<typeof UsaBatView>) {
+    return <UsaBatView {...props} />;
 }
 
-export const getStaticPaths: GetStaticPaths = async () => ({
-    paths: visibleProducts((await catalogForPage()).products).map(p => ({ params: { id: p.id } })),
-    fallback: 'blocking',
-});
+export const getStaticPaths: GetStaticPaths = abroadBatPaths;
 
-export const getStaticProps: GetStaticProps = async ({ params }) => {
-    const props = await catalogPageProps();
-    const product = props.catalog.products.find(p => p.id === params?.id);
-    if (!product) return { notFound: true, revalidate: 60 };
-    const guides = guideLinks(usaCategoryOf(product)?.guides.slice(0, 4) || []);
-    // Delivery times that players mention are for India, so they stay off the US pages
-    const reviews = (await reviewsOf(product.id)).filter(r => !/\b(delivery|days?)\b/i.test(r.text));
-    return { props: { ...props, product, reviews, guides }, revalidate: PAGE_REVALIDATE_SECONDS };
-};
+export const getStaticProps: GetStaticProps = async ({ params }) => abroadBatProps(params?.id, product => {
+    const category = usaCategoryOf(product);
+    return {
+        category: category ? { name: category.crumb, url: category.path } : null,
+        guides: guideLinks(category?.guides.slice(0, 4) || []),
+    };
+});

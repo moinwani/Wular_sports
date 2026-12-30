@@ -3,13 +3,14 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { SEOHead } from '../components/common/SEOHead';
 import { UsaBats, UsaWhatsApp } from '../components/usa/UsaBat';
-import { UsaFaq, UsaGuideLinks } from '../components/usa/UsaBlocks';
+import { UsaFaq, UsaGuideLinks, UsaHowToOrder, UsaMaker } from '../components/usa/UsaBlocks';
 import { useCatalog } from '../context/CatalogContext';
 import { getCDNUrl } from '../services/githubService';
 import { productsIn } from '../lib/catalog';
 import { faqSchema, shortName } from '../lib/seoContent';
 import type { GuideLink } from '../lib/usaGuides';
-import { USA_COUNTRY, USA_DELIVERY_USD, USA_PATH, USA_TEAM_MESSAGE, deliveredUsd, usaFaq, usaQuestionMessage, usdRange, usWeight } from '../lib/usa';
+import { questionMessage } from '../lib/abroad';
+import { USA_COUNTRY, USA_DELIVERY_USD, USA_PATH, USA_SHOP, deliveredUsd, usaFaq, usdRange, usWeight } from '../lib/usa';
 import { USA_GUIDES_PATH, countryAlternates } from '../lib/usaRegion';
 
 const SITE = 'https://wularsports.com';
@@ -101,7 +102,7 @@ export const UsaView: FC<{ guides: GuideLink[] }> = ({ guides }) => {
                     </p>
                     <div className="usa-actions">
                         <a href="#prices" className="btn usa-btn">Shop bats</a>
-                        <UsaWhatsApp message={usaQuestionMessage()} source="usa_page_top">Ask us on WhatsApp</UsaWhatsApp>
+                        <UsaWhatsApp message={questionMessage(USA_SHOP)} source="page_top">Ask us on WhatsApp</UsaWhatsApp>
                     </div>
                 </div>
                 <div className="usa-hero-photos">
@@ -160,40 +161,8 @@ export const UsaView: FC<{ guides: GuideLink[] }> = ({ guides }) => {
                 </section>
             )}
 
-            <section className="usa-section usa-split">
-                <div>
-                    <h2>How to order from the USA</h2>
-                    <ol className="usa-steps">
-                        <li><strong>Choose your bat and size.</strong> Not sure? Ask us, we will help you pick.</li>
-                        <li><strong>Buy it your way.</strong> Tap Buy now to pay in dollars by card, or Buy on WhatsApp to order in a chat with us.</li>
-                        <li><strong>We send your bat</strong> from Srinagar, knocked in and oiled, with a cover, toe guard and extra grip, and give you a tracking number.</li>
-                    </ol>
-                    <p>You can also email us at <a href="mailto:wularsports@gmail.com?subject=Bat%20order%20from%20the%20USA">wularsports@gmail.com</a>.</p>
-                </div>
-                <div className="usa-team">
-                    <h2>Ordering for your team?</h2>
-                    <p>
-                        Send us one list with each player&rsquo;s bat and size, and one address. Several bats in one box usually cost
-                        less per bat to send, so we give you one delivery price for the whole box.
-                    </p>
-                    <UsaWhatsApp message={USA_TEAM_MESSAGE} source="usa_page_team" className="btn usa-btn">Get a team price</UsaWhatsApp>
-                </div>
-            </section>
-
-            <section className="usa-section usa-maker">
-                <Image src="/images/moin-wani-ceo-wular-sports.jpg" alt="Moin Wani, CEO of Wular Sports" width={640} height={800} sizes="(max-width: 860px) 100vw, 340px" />
-                <div>
-                    <h2>Who makes your bat</h2>
-                    <p>
-                        We are a family business in Srinagar, Kashmir. Parvez Ahmad Wani started the factory in 2015 and leads
-                        manufacturing and quality control. His son Moin Wani runs the online shop and customer service. Moin played
-                        leather ball cricket for about ten years and has played tennis ball cricket since 2023.
-                    </p>
-                    <p>
-                        So when you message us, you talk to the people who make the bat. <Link href="/about">See the workshop on video</Link>
-                    </p>
-                </div>
-            </section>
+            <UsaHowToOrder pay="in dollars" />
+            <UsaMaker />
 
             <section className="usa-section" id="guides">
                 <h2>Guides for US players</h2>

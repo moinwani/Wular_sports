@@ -5,6 +5,7 @@ import { productImages, visibleProducts } from '../src/lib/catalog';
 import { isoDateOf, livePosts } from '../src/lib/blog';
 import { STATIC_PAGES, pageUpdated } from '../src/lib/sitePages';
 import { USA_GUIDES, guidePath } from '../src/lib/usaGuides';
+import { batPages } from '../src/lib/usaRegion';
 import { sitePhotoUrl } from '../src/services/githubService';
 
 /**
@@ -30,7 +31,7 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
     const [catalog, blog] = await Promise.all([getCatalog(), getBlog()]);
     const urls: Entry[] = [
         ...STATIC_PAGES.map(path => page(path)),
-        ...visibleProducts(catalog.products).flatMap(p => [page(`/product/${p.id}`, productImages(p)), page(`/usa/${p.id}`, productImages(p))]),
+        ...visibleProducts(catalog.products).flatMap(p => batPages(p.id).map(path => page(path, productImages(p)))),
         ...catalog.categories.filter(c => !c.builtIn).map(c => page(c.path)),
         ...USA_GUIDES.map(g => ({ loc: guidePath(g.slug), lastmod: g.updated || g.published, images: [g.photo] })),
         ...livePosts(blog.posts).map(p => ({ loc: `/blog/${p.id}`, lastmod: p.modifiedAt || isoDateOf(p) || undefined, images: [p.image] })),

@@ -1,6 +1,7 @@
 import type { ProductFull } from '../types';
 import type { Faq } from './seoContent';
-import { USA_DELIVERY_USD, deliveredUsd, sizeText, usWeight, usdRange } from './usa';
+import { sizeText } from './abroad';
+import { USA_DELIVERY_USD, deliveredUsd, usWeight, usdRange } from './usa';
 
 /**
  * The three US category pages: one for each ball people play with. Prices and

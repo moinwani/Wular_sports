@@ -4,6 +4,8 @@
  * Pure functions: computed in the admin panel from data it already loads.
  */
 
+import { isoCountry } from '../lib/usaRegion';
+
 export const PAID_STATUSES = ['confirmed', 'processing', 'shipped', 'delivered'];
 /** In a paid status and not marked "payment failed" (a COD parcel refused at the door) */
 export const isPaid = (o: any) => PAID_STATUSES.includes(o?.status) && o?.paymentStatus !== 'failed';
@@ -242,7 +244,7 @@ export const exportMetaAudienceCSV = (customers: Customer[]) => download(
             const d = digits(c.phone);
             return [
                 d ? (d.length === 10 ? `91${d}` : d) : '', c.email, fn || '', rest.join(' '),
-                c.city, c.state, c.country === 'India' || !c.country ? 'IN' : c.country === 'United States' ? 'US' : c.country, c.totalSpent || '',
+                c.city, c.state, isoCountry(c.country)?.toUpperCase() || c.country, c.totalSpent || '',
             ];
         }),
     ]

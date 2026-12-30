@@ -1,4 +1,32 @@
 import { readFileSync } from 'fs';
+
+/** Vercel says in this header which country a visitor is in */
+const inCountry = code => ({ type: 'header', key: 'x-vercel-ip-country', value: code });
+/** Set in the browser when a visitor picks another country's shop by hand (chooseShop in src/lib/usaRegion.ts) */
+const pickedNoShop = { type: 'cookie', key: 'ws_shop' };
+
+/**
+ * Visitors in a Gulf country go straight to their own country's shop, so nobody
+ * there sees another country's prices: from the main shop, the US shop and the
+ * shops of the other Gulf countries, and from a bat to the same bat. Articles,
+ * policies and checkouts stay open to everyone. This is only for a page opened
+ * from outside (Google, Instagram, a shared link); inside the site it is up to
+ * src/components/usa/AbroadVisitor.tsx.
+ */
+const GULF = JSON.parse(readFileSync(new URL('./src/data/gulfShops.json', import.meta.url), 'utf8'));
+const BAT = ':id((?!(?:guides|checkout|thank-you)$)[^/]+)';
+const gulfRedirects = GULF.shops.flatMap(({ id, path }) => {
+    const others = GULF.shops.filter(s => s.id !== id).map(s => s.path.slice(1)).join('|');
+    return [
+        ...Object.entries(GULF.pages).map(([page, section]) => [page, path + section]),
+        ['/category/:slug*', path],
+        [`/(product|usa)/${BAT}`, `${path}/:id`],
+        [`/(${others})`, path],
+        [`/(${others})/${BAT}`, `${path}/:id`],
+        ['/shop', path],
+    ].map(([source, destination]) => ({ source, destination, has: [inCountry(id.toUpperCase())], missing: [pickedNoShop], permanent: false }));
+});
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
     reactStrictMode: true,
@@ -47,6 +75,10 @@ const nextConfig = {
                 destination: 'https://wularsports.com/:path',
                 permanent: true,
             },
+            ...gulfRedirects,
+            // One link for everyone, such as in the Instagram profile: it opens the shop of the visitor's country
+            { source: '/shop', destination: '/usa', has: [inCountry('US')], missing: [pickedNoShop], permanent: false },
+            { source: '/shop', destination: '/', permanent: false },
         ];
     },
     async headers() {
@@ -69,6 +101,13 @@ const nextConfig = {
         ].join('; ');
 
         return [
+            {
+                // Tells the browser which Gulf country the visitor is in (homeShop in
+                // src/lib/usaRegion.ts). Visitors anywhere else don't get this cookie
+                source: '/((?!_next/|api/|img/|fonts/|pin/).*)',
+                has: [inCountry(`(?<country>${GULF.shops.map(s => s.id.toUpperCase()).join('|')})`)],
+                headers: [{ key: 'Set-Cookie', value: 'ws_where=:country; Path=/; Max-Age=7200; SameSite=Lax; Secure' }],
+            },
             {
                 // Font files never change under the same name
                 source: '/fonts/:file*',

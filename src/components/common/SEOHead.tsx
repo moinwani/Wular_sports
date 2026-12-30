@@ -24,7 +24,7 @@ interface SEOHeadProps {
     /** Article dates/section for blog posts (Open Graph article tags) */
     article?: { publishedTime?: string; modifiedTime?: string; section?: string; author?: string };
     /** Price of the bat on this page (read by Pinterest, Facebook and AI shopping tools) */
-    price?: { amount: number; currency: 'INR' | 'USD' };
+    price?: { amount: number; currency: string };
 }
 
 export const SEOHead: FC<SEOHeadProps> = ({
@@ -62,7 +62,7 @@ export const SEOHead: FC<SEOHeadProps> = ({
         <meta property="og:site_name" content="Wular Sports" />
         <meta property="og:locale" content={locale} />
         {/* Bing reads the country of a page from this tag */}
-        {locale === 'en_US' && <meta httpEquiv="content-language" content="en-us" />}
+        {locale !== 'en_IN' && <meta httpEquiv="content-language" content={locale.toLowerCase().replace('_', '-')} />}
         {article?.publishedTime && <meta property="article:published_time" content={article.publishedTime} />}
         {article?.modifiedTime && <meta property="article:modified_time" content={article.modifiedTime} />}
         {article?.section && <meta property="article:section" content={article.section} />}

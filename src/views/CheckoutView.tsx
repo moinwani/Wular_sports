@@ -8,7 +8,7 @@ import { CHECKOUT_FORM_KEY, clearSavedForm, useSavedForm } from '../hooks/useSav
 import { useDeliveryBy } from '../hooks/useDeliveryBy';
 import { rememberOrder } from '../utils/lastOrder';
 import { readBagLink } from '../lib/bagLink';
-import { USA_COUNTRY, chooseShop, isUsaVisitor, visitorPath } from '../lib/usaRegion';
+import { chooseShop, shopFor, shopShort, visitorPath, visitorShop, type AbroadId } from '../lib/usaRegion';
 import { getVisitorRef } from '../utils/helpers';
 import { normalizeCouponCode } from '../data/coupons';
 import { couponDiscount, CouponType } from '../lib/marketing';
@@ -26,7 +26,7 @@ import {
     PendingPayment, clearPending, fetchOrderStatus, loadPending, loadRazorpayScript, orderToken, savePending, verifyPayment,
 } from '../services/payment';
 
-/** Downloaded only for buyers in the USA or with a US address */
+/** Downloaded only for buyers in a country with its own shop, or with an address there */
 const UsaOrder = dynamic(() => import('../components/usa/UsaOrder').then(m => ({ default: m.UsaOrder })), { ssr: false });
 
 /** Google Ads conversion action "Purchase" (account AW-18597608223) */
@@ -426,10 +426,13 @@ export const CheckoutView: FC<CheckoutViewProps> = ({ cart, total, onPlaceOrder 
     }, []);
 
     const isIndiaOrder = form.country === 'India';
-    // An order to the USA is paid in the US checkout. Buyers in the USA are asked first: some send a bat to family in India
-    const isUsaOrder = form.country === USA_COUNTRY;
-    const [askCountry, setAskCountry] = useState(false);
-    useEffect(() => setAskCountry(isUsaVisitor()), []);
+    // An order to a country with its own shop is paid in that shop's checkout. Buyers there are asked first: some send a bat to family in India
+    const shopThere = shopFor(form.country);
+    const [askAbout, setAskAbout] = useState<AbroadId | null>(null);
+    useEffect(() => {
+        const theirs = visitorShop();
+        setAskAbout(theirs === 'in' ? null : theirs);
+    }, []);
     const isCOD = form.paymentMethod === 'cod' && isIndiaOrder;
 
     // Coupon state — server revalidates and recomputes the discount
@@ -954,7 +957,7 @@ export const CheckoutView: FC<CheckoutViewProps> = ({ cart, total, onPlaceOrder 
         );
     }
 
-    const delivery = isIndiaOrder ? `Free${arrivesBy ? `, usually by ${arrivesBy}` : ''}` : isUsaOrder ? 'Included in the US total' : 'Quoted on WhatsApp';
+    const delivery = isIndiaOrder ? `Free${arrivesBy ? `, usually by ${arrivesBy}` : ''}` : shopThere ? `Included in the ${shopShort(shopThere)} total` : 'Quoted on WhatsApp';
     const included = `Includes a bat cover, toe guard and extra grip${cartBats > 1 ? ' with every bat' : ''}. Knocked in and oiled.`;
     const toCheck = CHECKOUT_BOXES.filter(([name]) => problems[name]).map(([, label]) => label);
 
@@ -969,8 +972,8 @@ export const CheckoutView: FC<CheckoutViewProps> = ({ cart, total, onPlaceOrder 
                     <h1 className="page-title">Checkout</h1>
                 </div>
 
-                {askCountry && !isUsaOrder && (
-                    <UsaOrder form={form} disabled={isProcessing} india={{ total: rupees(payable), choose: () => { chooseShop('in'); setAskCountry(false); } }} />
+                {askAbout && !shopThere && (
+                    <UsaOrder to={askAbout} form={form} disabled={isProcessing} india={{ total: rupees(payable), choose: () => { chooseShop('in'); setAskAbout(null); } }} />
                 )}
 
                 <ol className="checkout-steps">
@@ -991,7 +994,7 @@ export const CheckoutView: FC<CheckoutViewProps> = ({ cart, total, onPlaceOrder 
                             <span>{isSummaryExpanded ? 'Hide' : 'Show'} Order Summary</span>
                             <Icon name={isSummaryExpanded ? 'fa-chevron-up' : 'fa-chevron-down'} />
                         </div>
-                        {!isUsaOrder && <span className="toggle-total">{rupees(payable)}</span>}
+                        {!shopThere && <span className="toggle-total">{rupees(payable)}</span>}
                     </button>
 
                     <div className="summary-collapsible-content">
@@ -1067,7 +1070,7 @@ export const CheckoutView: FC<CheckoutViewProps> = ({ cart, total, onPlaceOrder 
                             <OrderItems cart={cart} disabled={isProcessing} onChange={clearNotice} />
                             <p className="summary-included">{included}</p>
 
-                            {!isUsaOrder && <div className="summary-totals">
+                            {!shopThere && <div className="summary-totals">
                                 <div className="total-row">
                                     <span>Subtotal</span>
                                     <span>{rupees(total)}</span>
@@ -1092,8 +1095,8 @@ export const CheckoutView: FC<CheckoutViewProps> = ({ cart, total, onPlaceOrder 
                         <div className="payment-section">
                             <h3>How would you like to pay?</h3>
 
-                            {isUsaOrder && <UsaOrder form={form} disabled={isProcessing} />}
-                            {!isIndiaOrder && !isUsaOrder && (
+                            {shopThere && <UsaOrder to={shopThere} form={form} disabled={isProcessing} />}
+                            {!isIndiaOrder && !shopThere && (
                                 <div className="intl-notice">
                                     <Icon name="fa-globe" />
                                     <div>
@@ -1103,7 +1106,7 @@ export const CheckoutView: FC<CheckoutViewProps> = ({ cart, total, onPlaceOrder 
                                 </div>
                             )}
 
-                            {!isUsaOrder && <div className="payment-options">
+                            {!shopThere && <div className="payment-options">
                                 <label className={`payment-option ${isCOD ? '' : 'selected'}`}>
                                     <input
                                         type="radio"
@@ -1166,7 +1169,7 @@ export const CheckoutView: FC<CheckoutViewProps> = ({ cart, total, onPlaceOrder 
                                         <Icon name="fa-lightbulb" /> Choose <strong>Pay online now</strong> and save {rupees(codFee)} in COD charges.
                                     </p>
                                 </div>
-                            ) : !isIndiaOrder && !isUsaOrder && (
+                            ) : !isIndiaOrder && !shopThere && (
                                 <div className="full-payment-note">
                                     <Icon name="fa-check-circle" />
                                     <p>Pay {rupees(payable)} securely via Razorpay now. Delivery charges for your country will be confirmed via WhatsApp or email after order placement.</p>
@@ -1175,7 +1178,7 @@ export const CheckoutView: FC<CheckoutViewProps> = ({ cart, total, onPlaceOrder 
                         </div>
 
                         {/* Coupon: out of the way, so nobody leaves to hunt for a code */}
-                        {isUsaOrder ? null : appliedCoupon ? (
+                        {shopThere ? null : appliedCoupon ? (
                             <div className="coupon-box">
                                 <div className="coupon-applied">
                                     <span><Icon name="fa-check-circle" /> Coupon <strong>{appliedCoupon}</strong> applied — you save {rupees(discount)}</span>
@@ -1250,7 +1253,7 @@ export const CheckoutView: FC<CheckoutViewProps> = ({ cart, total, onPlaceOrder 
                             </div>
                         )}
 
-                        {!isUsaOrder && <button
+                        {!shopThere && <button
                             type="submit"
                             form="checkout-form"
                             className="btn-place-order"
@@ -1279,7 +1282,7 @@ export const CheckoutView: FC<CheckoutViewProps> = ({ cart, total, onPlaceOrder 
                             </a>
                         </p>
 
-                        {!isIndiaOrder && !isUsaOrder && (
+                        {!isIndiaOrder && !shopThere && (
                             <button
                                 type="button"
                                 className="btn-delivery-inquiry"

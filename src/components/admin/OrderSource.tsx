@@ -3,7 +3,7 @@ import { useAdminData } from '../../hooks/useAdminData';
 import { marketingAction } from '../../services/admin';
 import { describeTouch, indexCampaigns, resolveOrderSource } from '../../services/marketing';
 import { isPaidSource, SOURCES, sourceDef } from '../../lib/marketing';
-import { isUsaPath } from '../../lib/usaRegion';
+import { shopAt, shopShort } from '../../lib/usaRegion';
 import { Field, useUi } from './ui';
 
 /** What brought this buyer: what the website worked out, or what the owner picks. Saves by itself. */
@@ -39,6 +39,7 @@ export const OrderSource: FC<{ order: any; label?: string }> = ({ order, label =
 
     const touch = order.attribution?.last || order.attribution?.first;
     const visit = describeTouch(touch);
+    const landedIn = shopAt(touch?.landing || '');
     return (
         <div className="ws-source">
             <Field label={label} hint={visit && visit !== found ? `Their website visit: ${visit}` : undefined}>
@@ -56,7 +57,7 @@ export const OrderSource: FC<{ order: any; label?: string }> = ({ order, label =
                 </Field>
             )}
             {touch?.landing && (
-                <p className="ws-help">First page they opened: <a href={`https://wularsports.com${touch.landing}`} target="_blank" rel="noreferrer">{touch.landing === '/' ? 'homepage' : touch.landing}</a>{isUsaPath(touch.landing) && ' (US shop)'}</p>
+                <p className="ws-help">First page they opened: <a href={`https://wularsports.com${touch.landing}`} target="_blank" rel="noreferrer">{touch.landing === '/' ? 'homepage' : touch.landing}</a>{landedIn !== 'in' && ` (${shopShort(landedIn)} shop)`}</p>
             )}
         </div>
     );

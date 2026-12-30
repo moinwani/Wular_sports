@@ -9,7 +9,8 @@ import { visibleProducts } from '../lib/catalog';
 import { faqSchema, shortName } from '../lib/seoContent';
 import type { GuideLink } from '../lib/usaGuides';
 import { USA_CATEGORIES } from '../lib/usaCategories';
-import { USA_COUNTRY, USA_PATH, deliveredUsd, usaPhotos, usaQuestionMessage, usdRange } from '../lib/usa';
+import { batPhotos, questionMessage } from '../lib/abroad';
+import { USA_COUNTRY, USA_PATH, USA_SHOP, deliveredUsd, usdRange } from '../lib/usa';
 import { countryAlternates } from '../lib/usaRegion';
 
 const SITE = 'https://wularsports.com';
@@ -58,7 +59,7 @@ export const UsaCategoryView: FC<{ id: string; guides: GuideLink[] }> = ({ id, g
                 description={page.description(bats)}
                 keywords={`${page.crumb} USA, ${page.h1}, Kashmir willow cricket bat USA`}
                 canonicalUrl={url}
-                ogImage={bats[0] ? usaPhotos(bats[0])[0] : undefined}
+                ogImage={bats[0] ? batPhotos(bats[0])[0] : undefined}
                 locale="en_US"
                 alternates={countryAlternates(page.path)}
                 structuredData={structuredData}
@@ -88,7 +89,7 @@ export const UsaCategoryView: FC<{ id: string; guides: GuideLink[] }> = ({ id, g
             <section className="usa-section">
                 <h2>Common questions</h2>
                 <UsaFaq faq={faq} />
-                <p className="usa-links">Something else? <UsaWhatsApp message={usaQuestionMessage()} source="usa_category" className="">Ask us on WhatsApp</UsaWhatsApp></p>
+                <p className="usa-links">Something else? <UsaWhatsApp message={questionMessage(USA_SHOP)} source="category" className="">Ask us on WhatsApp</UsaWhatsApp></p>
             </section>
 
             <section className="usa-section">

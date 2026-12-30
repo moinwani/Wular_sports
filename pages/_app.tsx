@@ -12,7 +12,7 @@ import { captureAttribution } from '../src/utils/attributionCapture';
 import { CatalogProvider } from '../src/context/CatalogContext';
 import '../index.css';
 import { oaiPageViewed } from '../src/services/openaiPixel';
-import { inUsaTimeZone, isUsaPath } from '../src/lib/usaRegion';
+import { homeShop, pageLang, shopAt, type ShopId } from '../src/lib/usaRegion';
 
 declare global {
     interface Window {
@@ -24,22 +24,23 @@ const CartSidebar = dynamic(() => import('../src/components/checkout/CartSidebar
 const FloatingButtons = dynamic(() => import('../src/components/common/FloatingButtons').then(m => ({ default: m.FloatingButtons })), { ssr: false });
 const FloatingCallButton = dynamic(() => import('../src/components/common/FloatingButtons').then(m => ({ default: m.FloatingCallButton })), { ssr: false });
 const BagReminder = dynamic(() => import('../src/components/checkout/BagReminder').then(m => ({ default: m.BagReminder })), { ssr: false });
-const UsaVisitor = dynamic(() => import('../src/components/usa/UsaVisitor').then(m => ({ default: m.UsaVisitor })), { ssr: false });
+const AbroadVisitor = dynamic(() => import('../src/components/usa/AbroadVisitor').then(m => ({ default: m.AbroadVisitor })), { ssr: false });
 const ExitIntentPopup = dynamic(() => import('../src/components/common/ExitIntentPopup').then(m => ({ default: m.ExitIntentPopup })), { ssr: false });
 
 function AppShell({ Component, pageProps }: AppProps) {
     const router = useRouter();
     const { cart, cartTotal, isCartOpen, openCart, closeCart, addToCart, removeFromCart, updateQuantity } = useCart();
     const { toast, clearToast } = useToast();
-    const atCheckout = router.pathname === '/checkout' || router.pathname === '/usa/checkout';
-    const usa = isUsaPath(router.pathname);
+    const atCheckout = router.pathname.endsWith('/checkout');
+    const abroad = shopAt(router.pathname) !== 'in';
 
-    // Only the browser knows the visitor's clock, so the page itself is the same for everyone, Google included
-    const [fromUsa, setFromUsa] = useState<boolean | null>(null);
-    useEffect(() => setFromUsa(inUsaTimeZone()), []);
+    // Where the visitor is, is asked in the browser only, so the page itself is the same for everyone, Google included
+    const [home, setHome] = useState<ShopId | null>(null);
+    useEffect(() => setHome(homeShop()), []);
 
-    // _document sets this for the first page; moving between the two shops changes it
-    useEffect(() => { document.documentElement.lang = usa ? 'en-US' : 'en'; }, [usa]);
+    // _document sets this for the first page; moving between the shops changes it
+    const lang = pageLang(router.pathname);
+    useEffect(() => { document.documentElement.lang = lang; }, [lang]);
 
     useEffect(() => {
         captureAttribution();
@@ -82,8 +83,8 @@ function AppShell({ Component, pageProps }: AppProps) {
             {/* A focused checkout: no footer links pulling shoppers away */}
             {!atCheckout && <Footer />}
 
-            {/* The US shop has its own bag, in dollars */}
-            {!usa && (
+            {/* The shops abroad have their own bag, in their own money */}
+            {!abroad && (
                 <CartSidebar
                     isOpen={isCartOpen}
                     onClose={closeCart}
@@ -110,13 +111,13 @@ function AppShell({ Component, pageProps }: AppProps) {
             {!atCheckout && (
                 <>
                     <FloatingButtons />
-                    {/* A call to India from the USA is expensive, and the button covers the price on phones */}
-                    {!usa && fromUsa === false && <><FloatingCallButton /><BagReminder /></>}
+                    {/* A call to India from abroad is expensive, and the button covers the price on phones */}
+                    {!abroad && home === 'in' && <><FloatingCallButton /><BagReminder /></>}
                 </>
             )}
-            {fromUsa && <UsaVisitor />}
+            {home && home !== 'in' && <AbroadVisitor home={home} />}
             {/* Its coupon is for the Indian shop */}
-            {fromUsa === false && <ExitIntentPopup />}
+            {!abroad && home === 'in' && <ExitIntentPopup />}
         </div>
     );
 }

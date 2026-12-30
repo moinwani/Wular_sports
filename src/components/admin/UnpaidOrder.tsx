@@ -3,7 +3,7 @@ import { checkOrderPayment, PaymentCheck } from '../../services/admin';
 import { firstName } from '../../services/customers';
 import { I } from './AdminIcon';
 import { dayAndTime, inr } from './format';
-import { nameOf } from './orderText';
+import { amountText, nameOf } from './orderText';
 import { Notice } from './ui';
 
 const METHODS: Record<string, string> = { card: 'card', netbanking: 'net banking', upi: 'UPI', wallet: 'wallet' };
@@ -39,8 +39,7 @@ export const UnpaidOrder: FC<{ order: any; children: ReactNode }> = ({ order, ch
     if (answer?.paid && !answer.problem) {
         return <Notice tone="green">Razorpay has the money after all. The order is confirmed now, so you can pack it.</Notice>;
     }
-    const due = order.currency === 'USD' ? `$${order.usdTotal}`
-        : order.paymentMethod === 'cod' && order.bookingAmount ? `the ${inr(order.bookingAmount)} booking` : inr(order.total);
+    const due = order.paymentMethod === 'cod' && order.bookingAmount ? `the ${inr(order.bookingAmount)} booking` : amountText(order);
     return (
         <Notice tone="red">
             <p><strong>Not paid. Don’t pack this one yet.</strong></p>

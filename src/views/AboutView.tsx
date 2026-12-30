@@ -38,7 +38,7 @@ const FACTS: [string, React.ReactNode][] = [
     ['How we sell', '2015–2024: direct from the factory, by word of mouth in Kashmir. Since 1 January 2025: online at wularsports.com, Instagram and YouTube'],
     ['What we make', 'Premium Kashmir willow cricket bats: hard tennis bats, soft tennis / tape ball bats and a leather ball bat, plus custom-made bats'],
     ['Coming next', 'More leather ball cricket bats'],
-    ['Delivery', 'Free across India, dispatched within 24 hours (India Post, usually 6–7 business days); international orders on request'],
+    ['Delivery', 'Free across India, dispatched within 24 hours (India Post, usually 6–7 business days). The USA, the UAE, Saudi Arabia, Qatar, Kuwait, Oman and Bahrain have their own shops with prices in their own currency; other countries on request'],
     ['Payment', 'UPI, cards, net banking, or cash on delivery with a ₹500 booking per bat (5% COD fee on the balance)'],
     ['Warranty and returns', '6-month handle warranty; returns for defective bats reported within 3 days of delivery'],
     ['Contact', <><a href={WHATSAPP} target="_blank" rel="noopener noreferrer">WhatsApp +91 93206 22451</a> · <a href="mailto:wularsports@gmail.com">wularsports@gmail.com</a></>],

@@ -35,9 +35,11 @@ const write = (next: UsaBagLine[]) => {
 const subscribe = (l: () => void) => { listeners.add(l); return () => { listeners.delete(l); }; };
 
 export const usaBag = {
-    /** "Buy now" on a bat already in the bag keeps the quantity as it is */
-    add: (id: string, size: string) => {
-        if (!read().some(l => l.id === id && l.size === size)) write([...read(), { id, size, quantity: 1 }]);
+    /** "Buy now" on a bat already in the bag keeps the quantity as it is, unless more are asked for */
+    add: (id: string, size: string, quantity = 1) => {
+        const same = read().findIndex(l => l.id === id && l.size === size);
+        if (same < 0) write([...read(), { id, size, quantity }]);
+        else if (read()[same].quantity < quantity) usaBag.update(same, { quantity });
     },
     /** From a link in a message we sent (lib/bagLink). A bag already started here is left as it is */
     fill: (bats: BagLine[]) => {

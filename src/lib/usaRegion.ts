@@ -5,8 +5,10 @@
  */
 export const isUsaPath = (pathname: string) => pathname === '/usa' || pathname.startsWith('/usa/');
 
-/** Delivery to any US state, per bat, in US dollars (set by the owner, December 2026). Here because the Indian checkout mentions it too */
+/** Delivery to any US state, per bat, in US dollars (set by the owner, December 2026) */
 export const USA_DELIVERY_USD = 30;
+/** The USA in the country list at checkout and on orders */
+export const USA_COUNTRY = 'United States';
 
 /** The US shop's own menu, so a buyer there never lands on a rupee page by accident */
 export const USA_NAV = [
@@ -47,6 +49,14 @@ const INDIAN_TWIN = Object.fromEntries(Object.entries(US_TWIN).map(([indian, us]
 /** The US version of an Indian page, if there is one */
 export const usaTwinOf = (path: string): string | undefined =>
     path.startsWith('/product/') ? `/usa/${path.slice('/product/'.length)}` : US_TWIN[path];
+export const indianTwinOf = (path: string): string | undefined => INDIAN_TWIN[path];
+
+/** Indian pages without a US version, and the US page that comes closest. Not told to Google: it wants true pairs only */
+const US_CLOSEST: Record<string, string> = {
+    '/collection': '/usa',
+    '/tennis-cricket-bats': '/usa/hard-tennis-bats',
+};
+export const usaPageFor = (path: string): string | undefined => usaTwinOf(path) || US_CLOSEST[path];
 
 /** hreflang links for a page and its version for the other country (none if it has no pair) */
 export const countryAlternates = (path: string) => {
@@ -66,3 +76,24 @@ const US_ZONES = /^(US\/.+|Pacific\/Honolulu|America\/(New_York|Detroit|Chicago|
 export const inUsaTimeZone = (): boolean => {
     try { return US_ZONES.test(Intl.DateTimeFormat().resolvedOptions().timeZone); } catch { return false; }
 };
+
+/** The shop a visitor in the USA picked: some buy a bat for family in India */
+const SHOP_KEY = 'ws_shop';
+let picked = ''; // for this visit, in case the browser can't save it (private mode)
+export const chooseShop = (shop: 'in' | 'us') => {
+    picked = shop;
+    try { localStorage.setItem(SHOP_KEY, shop); } catch { /* private mode */ }
+};
+const choseIndia = (): boolean => {
+    try { return (picked || localStorage.getItem(SHOP_KEY)) === 'in'; } catch { return picked === 'in'; }
+};
+
+/**
+ * A visitor in the USA who hasn't picked the Indian shop. Ask only in the browser,
+ * and never to redirect by itself: Google's crawler visits from the USA too, and
+ * would no longer see the Indian pages it shows in India.
+ */
+export const isUsaVisitor = (): boolean => inUsaTimeZone() && !choseIndia();
+
+/** Where a tap on something that leads to `path` takes this visitor: visitors in the USA get the US page */
+export const visitorPath = (path: string): string => (isUsaVisitor() && usaPageFor(path)) || path;

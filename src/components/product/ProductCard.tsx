@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ProductFull } from '../../types';
 import { getCDNUrl } from '../../services/githubService';
 import { productSizes, splitProductName } from '../../lib/catalog';
+import { visitorPath } from '../../lib/usaRegion';
 import { photoAlt } from '../../data/photoAlts';
 import { oaiItemsAdded } from '../../services/openaiPixel';
 
@@ -24,7 +25,7 @@ export const ProductCard: FC<ProductCardProps> = memo(({ product, onAddToCart })
     const needsSizeSelection = sizes.length > 1;
 
     const handleCardClick = () => {
-        router.push(`/product/${product.id}`);
+        router.push(visitorPath(`/product/${product.id}`));
     };
 
     const handleAddToCart = (e: React.MouseEvent) => {
@@ -54,7 +55,7 @@ export const ProductCard: FC<ProductCardProps> = memo(({ product, onAddToCart })
 
     const handleViewDetails = (e: React.MouseEvent) => {
         e.stopPropagation();
-        router.push(`/product/${product.id}`);
+        router.push(visitorPath(`/product/${product.id}`));
     };
 
     const discountAmount = product.originalPrice ? product.originalPrice - product.price : 0;

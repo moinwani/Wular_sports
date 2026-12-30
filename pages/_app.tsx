@@ -1,5 +1,5 @@
 import type { AppProps } from 'next/app';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
@@ -12,7 +12,7 @@ import { captureAttribution } from '../src/utils/attributionCapture';
 import { CatalogProvider } from '../src/context/CatalogContext';
 import '../index.css';
 import { oaiPageViewed } from '../src/services/openaiPixel';
-import { isUsaPath } from '../src/lib/usaRegion';
+import { inUsaTimeZone, isUsaPath } from '../src/lib/usaRegion';
 
 declare global {
     interface Window {
@@ -24,7 +24,7 @@ const CartSidebar = dynamic(() => import('../src/components/checkout/CartSidebar
 const FloatingButtons = dynamic(() => import('../src/components/common/FloatingButtons').then(m => ({ default: m.FloatingButtons })), { ssr: false });
 const FloatingCallButton = dynamic(() => import('../src/components/common/FloatingButtons').then(m => ({ default: m.FloatingCallButton })), { ssr: false });
 const BagReminder = dynamic(() => import('../src/components/checkout/BagReminder').then(m => ({ default: m.BagReminder })), { ssr: false });
-const UsaBar = dynamic(() => import('../src/components/usa/UsaBar').then(m => ({ default: m.UsaBar })), { ssr: false });
+const UsaVisitor = dynamic(() => import('../src/components/usa/UsaVisitor').then(m => ({ default: m.UsaVisitor })), { ssr: false });
 const ExitIntentPopup = dynamic(() => import('../src/components/common/ExitIntentPopup').then(m => ({ default: m.ExitIntentPopup })), { ssr: false });
 
 function AppShell({ Component, pageProps }: AppProps) {
@@ -33,6 +33,10 @@ function AppShell({ Component, pageProps }: AppProps) {
     const { toast, clearToast } = useToast();
     const atCheckout = router.pathname === '/checkout' || router.pathname === '/usa/checkout';
     const usa = isUsaPath(router.pathname);
+
+    // Only the browser knows the visitor's clock, so the page itself is the same for everyone, Google included
+    const [fromUsa, setFromUsa] = useState<boolean | null>(null);
+    useEffect(() => setFromUsa(inUsaTimeZone()), []);
 
     // _document sets this for the first page; moving between the two shops changes it
     useEffect(() => { document.documentElement.lang = usa ? 'en-US' : 'en'; }, [usa]);
@@ -107,10 +111,12 @@ function AppShell({ Component, pageProps }: AppProps) {
                 <>
                     <FloatingButtons />
                     {/* A call to India from the USA is expensive, and the button covers the price on phones */}
-                    {!usa && <><FloatingCallButton /><UsaBar /><BagReminder /></>}
+                    {!usa && fromUsa === false && <><FloatingCallButton /><BagReminder /></>}
                 </>
             )}
-            <ExitIntentPopup />
+            {fromUsa && <UsaVisitor />}
+            {/* Its coupon is for the Indian shop */}
+            {fromUsa === false && <ExitIntentPopup />}
         </div>
     );
 }

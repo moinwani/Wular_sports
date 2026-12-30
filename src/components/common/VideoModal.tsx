@@ -4,6 +4,7 @@ import { useCatalog } from '../../context/CatalogContext';
 import { Testimonial } from '../../types';
 import { Icon } from './Icon';
 import { optimizedImg } from '../../utils/optimizedImg';
+import { visitorPath } from '../../lib/usaRegion';
 
 export interface VideoModalProps {
     testimonials: Testimonial[];
@@ -256,7 +257,7 @@ export const VideoModal: FC<VideoModalProps> = ({ testimonials, initialIndex, on
                                                 testimonial_name: t.name,
                                             });
                                             handleClose();
-                                            router.push(`/product/${product.id}`);
+                                            router.push(visitorPath(`/product/${product.id}`));
                                         }}
                                         style={{
                                             fontSize: '0.8rem',
@@ -374,7 +375,7 @@ export const VideoModal: FC<VideoModalProps> = ({ testimonials, initialIndex, on
                                             testimonial_name: t.name,
                                         });
                                         handleClose();
-                                        router.push(`/product/${product.id}`);
+                                        router.push(visitorPath(`/product/${product.id}`));
                                     }} style={{ padding: '1rem 2.5rem', fontSize: '1rem', boxShadow: '0 0 20px rgba(212, 175, 55, 0.3)' }}>
                                         Shop This Bat
                                     </button>

@@ -389,7 +389,7 @@ export const UsaCheckoutView: FC = () => {
                     {order && order.bats >= 3 && (
                         <p>Ordering for a team? <UsaWhatsApp message={USA_TEAM_MESSAGE} source="usa_checkout_team" className="">Ask for one delivery price</UsaWhatsApp> for the whole box.</p>
                     )}
-                    {message && <p className="usa-error" role="alert">{message}</p>}
+                    {(message || !order) && <p className="usa-error" role="alert">{message || ('error' in priced && priced.error)}</p>}
                     {!cardsOff && <button type="submit" className="btn usa-btn" disabled={busy || !order}>{busy ? 'Please wait…' : `Pay $${order?.usdTotal ?? ''} by card`}</button>}
                     {order && !busy && <UsaWhatsApp message={orderMessage} source="usa_checkout_order" className={cardsOff ? 'btn usa-btn' : 'usa-btn usa-btn-wa'}>Order on WhatsApp</UsaWhatsApp>}
                     {!cardsOff && <p className="usa-secure"><Icon name="fa-lock" /> Card payment in US dollars through Razorpay. We never see your card number.</p>}

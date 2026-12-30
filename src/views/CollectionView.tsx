@@ -8,6 +8,7 @@ import { getCDNUrl } from '../services/githubService';
 import { useCatalog } from '../context/CatalogContext';
 import { productImages, productsIn } from '../lib/catalog';
 import { priceRange, shortName } from '../lib/seoContent';
+import { visitorPath } from '../lib/usaRegion';
 import { photoAlt } from '../data/photoAlts';
 
 /** Short taglines for the original categories; new ones use their description */
@@ -82,7 +83,7 @@ export const CollectionView: FC = () => {
                     <p className="category-lede">{intro}</p>
                     <div className="hub-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem', marginTop: '2rem' }}>
                         {hubCategories.map((cat, catIdx) => (
-                            <div key={cat.id} className="hub-card" onClick={() => router.push(cat.path)}
+                            <div key={cat.id} className="hub-card" onClick={() => router.push(visitorPath(cat.path))}
                                 style={{ cursor: 'pointer', position: 'relative', borderRadius: '15px', border: '2px solid var(--golden)', overflow: 'hidden', aspectRatio: '4/5', transition: 'transform 0.3s ease' }}>
                                 <div className="hub-card-slider" style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}>
                                     {cat.images.map((img, idx) => {

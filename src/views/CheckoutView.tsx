@@ -1,14 +1,14 @@
 import { FC, useCallback, useState, useEffect, useRef } from 'react';
 import { REVIEW_OPTIN_KEY } from '../services/googleCustomerReviews';
+import dynamic from 'next/dynamic';
 import { useRouter } from 'next/router';
-import Link from 'next/link';
 import { CartItem } from '../types';
 import { CHECKOUT_BOXES, CheckoutForm, EMPTY_CHECKOUT_FORM, checkDetails, formProblems, isReadyToPay, toDetails } from '../lib/checkoutForm';
 import { CHECKOUT_FORM_KEY, clearSavedForm, useSavedForm } from '../hooks/useSavedForm';
 import { useDeliveryBy } from '../hooks/useDeliveryBy';
 import { rememberOrder } from '../utils/lastOrder';
 import { readBagLink } from '../lib/bagLink';
-import { USA_DELIVERY_USD } from '../lib/usaRegion';
+import { USA_COUNTRY, chooseShop, isUsaVisitor, visitorPath } from '../lib/usaRegion';
 import { getVisitorRef } from '../utils/helpers';
 import { normalizeCouponCode } from '../data/coupons';
 import { couponDiscount, CouponType } from '../lib/marketing';
@@ -25,6 +25,9 @@ import { oaiCheckoutStarted, oaiOrderCreated } from '../services/openaiPixel';
 import {
     PendingPayment, clearPending, fetchOrderStatus, loadPending, loadRazorpayScript, orderToken, savePending, verifyPayment,
 } from '../services/payment';
+
+/** Downloaded only for buyers in the USA or with a US address */
+const UsaOrder = dynamic(() => import('../components/usa/UsaOrder').then(m => ({ default: m.UsaOrder })), { ssr: false });
 
 /** Google Ads conversion action "Purchase" (account AW-18597608223) */
 const GOOGLE_ADS_PURCHASE = 'AW-18597608223/oZd5CKnq38AdEJ_2g6RF';
@@ -423,6 +426,10 @@ export const CheckoutView: FC<CheckoutViewProps> = ({ cart, total, onPlaceOrder 
     }, []);
 
     const isIndiaOrder = form.country === 'India';
+    // An order to the USA is paid in the US checkout. Buyers in the USA are asked first: some send a bat to family in India
+    const isUsaOrder = form.country === USA_COUNTRY;
+    const [askCountry, setAskCountry] = useState(false);
+    useEffect(() => setAskCountry(isUsaVisitor()), []);
     const isCOD = form.paymentMethod === 'cod' && isIndiaOrder;
 
     // Coupon state — server revalidates and recomputes the discount
@@ -942,12 +949,12 @@ export const CheckoutView: FC<CheckoutViewProps> = ({ cart, total, onPlaceOrder 
                     </p>
                 )}
                 <h2>Your cart is empty</h2>
-                <button className="btn" onClick={() => router.push('/')}>Continue Shopping</button>
+                <button className="btn" onClick={() => router.push(visitorPath('/'))}>Continue Shopping</button>
             </div>
         );
     }
 
-    const delivery = isIndiaOrder ? `Free${arrivesBy ? `, usually by ${arrivesBy}` : ''}` : 'Quoted on WhatsApp';
+    const delivery = isIndiaOrder ? `Free${arrivesBy ? `, usually by ${arrivesBy}` : ''}` : isUsaOrder ? 'Included in the US total' : 'Quoted on WhatsApp';
     const included = `Includes a bat cover, toe guard and extra grip${cartBats > 1 ? ' with every bat' : ''}. Knocked in and oiled.`;
     const toCheck = CHECKOUT_BOXES.filter(([name]) => problems[name]).map(([, label]) => label);
 
@@ -961,6 +968,10 @@ export const CheckoutView: FC<CheckoutViewProps> = ({ cart, total, onPlaceOrder 
                     </button>
                     <h1 className="page-title">Checkout</h1>
                 </div>
+
+                {askCountry && !isUsaOrder && (
+                    <UsaOrder form={form} disabled={isProcessing} india={{ total: rupees(payable), choose: () => { chooseShop('in'); setAskCountry(false); } }} />
+                )}
 
                 <ol className="checkout-steps">
                     <li className="is-done"><Icon name="fa-check" /> Bag</li>
@@ -980,7 +991,7 @@ export const CheckoutView: FC<CheckoutViewProps> = ({ cart, total, onPlaceOrder 
                             <span>{isSummaryExpanded ? 'Hide' : 'Show'} Order Summary</span>
                             <Icon name={isSummaryExpanded ? 'fa-chevron-up' : 'fa-chevron-down'} />
                         </div>
-                        <span className="toggle-total">{rupees(payable)}</span>
+                        {!isUsaOrder && <span className="toggle-total">{rupees(payable)}</span>}
                     </button>
 
                     <div className="summary-collapsible-content">
@@ -1056,7 +1067,7 @@ export const CheckoutView: FC<CheckoutViewProps> = ({ cart, total, onPlaceOrder 
                             <OrderItems cart={cart} disabled={isProcessing} onChange={clearNotice} />
                             <p className="summary-included">{included}</p>
 
-                            <div className="summary-totals">
+                            {!isUsaOrder && <div className="summary-totals">
                                 <div className="total-row">
                                     <span>Subtotal</span>
                                     <span>{rupees(total)}</span>
@@ -1075,26 +1086,24 @@ export const CheckoutView: FC<CheckoutViewProps> = ({ cart, total, onPlaceOrder 
                                     <span>Total</span>
                                     <span>{rupees(payable)}</span>
                                 </div>
-                            </div>
+                            </div>}
                         </div>
 
                         <div className="payment-section">
                             <h3>How would you like to pay?</h3>
 
-                            {!isIndiaOrder && (
+                            {isUsaOrder && <UsaOrder form={form} disabled={isProcessing} />}
+                            {!isIndiaOrder && !isUsaOrder && (
                                 <div className="intl-notice">
                                     <Icon name="fa-globe" />
                                     <div>
                                         <strong>International Order</strong>
                                         <p>Cash on Delivery is only available within India. For international orders, full payment is required. Delivery charges will be communicated to you via WhatsApp or email after your order is placed.</p>
-                                        {form.country === 'United States' && (
-                                            <p>Ordering to the USA? <Link href="/usa">See our US page</Link> for prices in dollars and ${USA_DELIVERY_USD} delivery.</p>
-                                        )}
                                     </div>
                                 </div>
                             )}
 
-                            <div className="payment-options">
+                            {!isUsaOrder && <div className="payment-options">
                                 <label className={`payment-option ${isCOD ? '' : 'selected'}`}>
                                     <input
                                         type="radio"
@@ -1126,7 +1135,7 @@ export const CheckoutView: FC<CheckoutViewProps> = ({ cart, total, onPlaceOrder 
                                         </div>
                                     </label>
                                 )}
-                            </div>
+                            </div>}
 
                             {isCOD ? (
                                 <div className="cod-breakdown">
@@ -1157,7 +1166,7 @@ export const CheckoutView: FC<CheckoutViewProps> = ({ cart, total, onPlaceOrder 
                                         <Icon name="fa-lightbulb" /> Choose <strong>Pay online now</strong> and save {rupees(codFee)} in COD charges.
                                     </p>
                                 </div>
-                            ) : !isIndiaOrder && (
+                            ) : !isIndiaOrder && !isUsaOrder && (
                                 <div className="full-payment-note">
                                     <Icon name="fa-check-circle" />
                                     <p>Pay {rupees(payable)} securely via Razorpay now. Delivery charges for your country will be confirmed via WhatsApp or email after order placement.</p>
@@ -1166,7 +1175,7 @@ export const CheckoutView: FC<CheckoutViewProps> = ({ cart, total, onPlaceOrder 
                         </div>
 
                         {/* Coupon: out of the way, so nobody leaves to hunt for a code */}
-                        {appliedCoupon ? (
+                        {isUsaOrder ? null : appliedCoupon ? (
                             <div className="coupon-box">
                                 <div className="coupon-applied">
                                     <span><Icon name="fa-check-circle" /> Coupon <strong>{appliedCoupon}</strong> applied — you save {rupees(discount)}</span>
@@ -1241,7 +1250,7 @@ export const CheckoutView: FC<CheckoutViewProps> = ({ cart, total, onPlaceOrder 
                             </div>
                         )}
 
-                        <button
+                        {!isUsaOrder && <button
                             type="submit"
                             form="checkout-form"
                             className="btn-place-order"
@@ -1254,7 +1263,7 @@ export const CheckoutView: FC<CheckoutViewProps> = ({ cart, total, onPlaceOrder 
                                     ? `Pay ${rupees(booking)} booking & place order`
                                     : `Pay ${rupees(payable)} & place order`}</>
                             )}
-                        </button>
+                        </button>}
                         <ul className="checkout-promises">
                             <li><Icon name="fa-lock" /> Secure payment by Razorpay. We never see your card or bank details.</li>
                             {isIndiaOrder && <li><Icon name="fa-truck-fast" /> Free delivery{arrivesBy && `, usually by ${arrivesBy}`}</li>}
@@ -1270,7 +1279,7 @@ export const CheckoutView: FC<CheckoutViewProps> = ({ cart, total, onPlaceOrder 
                             </a>
                         </p>
 
-                        {!isIndiaOrder && (
+                        {!isIndiaOrder && !isUsaOrder && (
                             <button
                                 type="button"
                                 className="btn-delivery-inquiry"

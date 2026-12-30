@@ -3,6 +3,7 @@ import { useAdminData } from '../../hooks/useAdminData';
 import { marketingAction } from '../../services/admin';
 import { describeTouch, indexCampaigns, resolveOrderSource } from '../../services/marketing';
 import { isPaidSource, SOURCES, sourceDef } from '../../lib/marketing';
+import { isUsaPath } from '../../lib/usaRegion';
 import { Field, useUi } from './ui';
 
 /** What brought this buyer: what the website worked out, or what the owner picks. Saves by itself. */
@@ -36,7 +37,8 @@ export const OrderSource: FC<{ order: any; label?: string }> = ({ order, label =
         } else toast('Saved');
     };
 
-    const visit = describeTouch(order.attribution?.last || order.attribution?.first);
+    const touch = order.attribution?.last || order.attribution?.first;
+    const visit = describeTouch(touch);
     return (
         <div className="ws-source">
             <Field label={label} hint={visit && visit !== found ? `Their website visit: ${visit}` : undefined}>
@@ -52,6 +54,9 @@ export const OrderSource: FC<{ order: any; label?: string }> = ({ order, label =
                         {marketing.campaigns.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
                     </select>
                 </Field>
+            )}
+            {touch?.landing && (
+                <p className="ws-help">First page they opened: <a href={`https://wularsports.com${touch.landing}`} target="_blank" rel="noreferrer">{touch.landing === '/' ? 'homepage' : touch.landing}</a>{isUsaPath(touch.landing) && ' (US shop)'}</p>
             )}
         </div>
     );

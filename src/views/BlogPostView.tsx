@@ -10,7 +10,7 @@ import { getCDNUrl } from '../services/githubService';
 import { Breadcrumb } from '../components/common/Breadcrumb';
 import { Icon } from '../components/common/Icon';
 import { useToast } from '../context/ToastContext';
-import { countryAlternates } from '../lib/usaRegion';
+import { countryAlternates, visitorPath } from '../lib/usaRegion';
 
 /** "Best …" buying guides linked from every post (general search phrases bring buyers) */
 const BUYING_GUIDES: { id: string; label: string }[] = [
@@ -90,7 +90,7 @@ export const BlogPostView: FC<BlogPostViewProps> = ({ post, relatedPosts, articl
             <article className="blog-post-container">
                 <header className="blog-post-header">
                     <div className="container">
-                        <button className="blog-back-btn" onClick={() => router.push('/blog')}>
+                        <button className="blog-back-btn" onClick={() => router.push(visitorPath('/blog'))}>
                             <Icon name="fa-chevron-left" /> Back to Blog
                         </button>
                         <div className="blog-post-meta-top">
@@ -177,7 +177,7 @@ export const BlogPostView: FC<BlogPostViewProps> = ({ post, relatedPosts, articl
                         <h2 className="more-articles-title">Continue Reading</h2>
                         <div className="blog-grid">
                             {relatedPosts.map(p => (
-                                <article key={p.id} className="blog-card" onClick={() => router.push(`/blog/${p.id}`)} style={{ cursor: 'pointer' }}>
+                                <article key={p.id} className="blog-card" onClick={() => router.push(visitorPath(`/blog/${p.id}`))} style={{ cursor: 'pointer' }}>
                                     <div className="blog-card-image">
                                         <Image src={getCDNUrl(p.image)} alt={photoAlt(p.image, p.title)} width={400} height={250} sizes="(max-width: 768px) 100vw, 400px" />
                                     </div>

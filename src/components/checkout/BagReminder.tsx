@@ -4,7 +4,6 @@ import { useRouter } from 'next/router';
 import { useCart } from '../../context/CartContext';
 import { useDetailsSaved } from '../../hooks/useSavedForm';
 import { shortName } from '../../lib/seoContent';
-import { inUsaTimeZone } from '../../lib/usaRegion';
 import { Icon } from '../common/Icon';
 
 const HIDE_KEY = 'ws_bag_bar_hidden';
@@ -28,7 +27,7 @@ export const BagReminder: FC = () => {
     const [show, setShow] = useState(false);
 
     useEffect(() => {
-        if (closedRecently() || inUsaTimeZone()) return;
+        if (closedRecently()) return;
         const reveal = () => setShow(true);
         window.addEventListener('scroll', reveal, { passive: true, once: true });
         return () => window.removeEventListener('scroll', reveal);

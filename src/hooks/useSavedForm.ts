@@ -15,6 +15,10 @@ type Form = Record<string, string>;
 
 export const clearSavedForm = (key: string) => { try { localStorage.removeItem(key); } catch { /* private mode */ } };
 
+export const saveForm = (key: string, form: Form) => {
+    try { localStorage.setItem(key, JSON.stringify({ at: Date.now(), form })); } catch { /* private mode */ }
+};
+
 /** What was typed last time, or null. Only the boxes in `empty` are read back. */
 export const readSavedForm = <T extends Form>(key: string, empty: T): T | null => {
     try {
@@ -48,7 +52,7 @@ export function useSavedForm<T extends Form>(key: string, empty: T, form: T, set
     useEffect(() => {
         if (loading) return;
         if (Object.keys(empty).every(name => form[name] === empty[name])) { clearSavedForm(key); return; }
-        try { localStorage.setItem(key, JSON.stringify({ at: Date.now(), form })); } catch { /* private mode */ }
+        saveForm(key, form);
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [form, loading]);
 

@@ -7,6 +7,7 @@ import { ProductFull } from '../src/types';
 import { catalogPageProps, PAGE_REVALIDATE_SECONDS } from '../src/lib/catalogServer';
 import { guidesByIds } from '../src/lib/guides';
 import { Guide, HOME_GUIDES } from '../src/lib/seoContent';
+import { visitorPath } from '../src/lib/usaRegion';
 
 export default function HomePage({ guides }: { guides: Guide[] }) {
     const router = useRouter();
@@ -20,7 +21,7 @@ export default function HomePage({ guides }: { guides: Guide[] }) {
 
     return (
         <HomeView
-            onShopCollectionClick={() => router.push('/collection')}
+            onShopCollectionClick={() => router.push(visitorPath('/collection'))}
             onAddToCart={handleAddToCart}
             onImageClick={() => {}}
             onWatchVideo={() => {}}

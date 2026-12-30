@@ -3,7 +3,7 @@ import type { ValidationSchema } from '../utils/inputValidation';
 import { getCDNUrl } from '../services/githubService';
 import { productSizes } from './catalog';
 import { shortName, specOf, type Faq } from './seoContent';
-import { USA_DELIVERY_USD } from './usaRegion';
+import { USA_COUNTRY, USA_DELIVERY_USD } from './usaRegion';
 
 /**
  * The US shop (/usa): dollar prices, texts and order rules. Bat names, photos,
@@ -11,12 +11,11 @@ import { USA_DELIVERY_USD } from './usaRegion';
  * and the delivery charge in usaRegion.ts are the only ones to change by hand.
  */
 export const USA_PATH = '/usa';
-export { USA_DELIVERY_USD };
+export { USA_COUNTRY, USA_DELIVERY_USD };
 /** Added to the price of every bat in the US shop, in US dollars (set by the owner, December 2026) */
 export const USA_EXTRA_USD = 15;
 /** Rupees to one US dollar (December 2026): turns catalog prices into the dollar prices we charge */
 export const INR_PER_USD = 93;
-export const USA_COUNTRY = 'United States';
 
 /** ₹6,200 → 82: whole dollars, rounded up, plus the extra */
 export const toUsd = (inr: number) => Math.ceil(Number(inr || 0) / INR_PER_USD) + USA_EXTRA_USD;

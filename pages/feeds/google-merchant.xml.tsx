@@ -24,7 +24,7 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
             `<g:id>${esc(p.sku || p.id)}</g:id>`,
             `<g:title>${esc(`Wular Sports ${p.name.replace(' — ', ' – ')}`.slice(0, 150))}</g:title>`,
             `<g:description>${esc(p.description.slice(0, 4900))}</g:description>`,
-            `<g:link>${SITE}/product/${esc(p.id)}</g:link>`,
+            `<g:link>${SITE}/product/${esc(p.id)}?shop=in</g:link>`,
             images[0] ? `<g:image_link>${esc(images[0])}</g:image_link>` : '',
             ...images.slice(1, 10).map(u => `<g:additional_image_link>${esc(u)}</g:additional_image_link>`),
             '<g:availability>in_stock</g:availability>',

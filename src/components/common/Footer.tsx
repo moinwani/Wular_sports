@@ -6,15 +6,14 @@ import { INSTAGRAM_LINK, PINTEREST_LINK, YOUTUBE_LINK } from '../../data/constan
 import { subscribe } from '../../services/subscribe';
 import { useToast } from '../../context/ToastContext';
 import { Icon } from './Icon';
-import { useRouter } from 'next/router';
 import { useCatalog } from '../../context/CatalogContext';
-import { GULF_SHOPS, shopMenu } from '../../lib/usaRegion';
+import { GULF_SHOPS, shopMenu, type ShopId } from '../../lib/usaRegion';
 import { ShopLink } from './ShopLink';
 
-export const Footer: FC = memo(() => {
+export const Footer: FC<{ shop: ShopId }> = memo(({ shop }) => {
     const visitorRef = useVisitorRef();
     const { categories } = useCatalog();
-    const abroad = shopMenu(useRouter().pathname);
+    const abroad = shopMenu(shop);
     const { showToast } = useToast();
     const [email, setEmail] = useState('');
     const [submitting, setSubmitting] = useState(false);

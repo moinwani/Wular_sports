@@ -2,18 +2,18 @@ import { FC, useEffect } from 'react';
 import Link from 'next/link';
 import { WHATSAPP_NUMBER, INSTAGRAM_LINK, PINTEREST_LINK } from '../../data/constants';
 import { Icon } from './Icon';
-import { useRouter } from 'next/router';
 import { useCatalog } from '../../context/CatalogContext';
-import { shopMenu } from '../../lib/usaRegion';
+import { shopMenu, type ShopId } from '../../lib/usaRegion';
 
 interface MobileMenuProps {
+    shop: ShopId;
     isOpen: boolean;
     onClose: () => void;
 }
 
-export const MobileMenu: FC<MobileMenuProps> = ({ isOpen, onClose }) => {
+export const MobileMenu: FC<MobileMenuProps> = ({ shop, isOpen, onClose }) => {
     const { categories } = useCatalog();
-    const abroad = shopMenu(useRouter().pathname);
+    const abroad = shopMenu(shop);
     const shopLinks = abroad ? abroad.links : categories.filter(c => c.showInNav).map(c => ({ href: c.path, label: c.navLabel }));
     useEffect(() => {
         document.body.style.overflow = isOpen ? 'hidden' : '';

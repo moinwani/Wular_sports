@@ -8,16 +8,16 @@ import { getCDNUrl } from '../../services/githubService';
 import { Icon } from './Icon';
 import { useCatalog } from '../../context/CatalogContext';
 import { useUsaBag } from '../../hooks/useUsaBag';
-import { shopMenu } from '../../lib/usaRegion';
+import { shopMenu, type ShopId } from '../../lib/usaRegion';
 
 const LOGO_URL = getCDNUrl('assets/images/brand/logo.png');
 
-export const Header: FC = memo(() => {
+export const Header: FC<{ shop: ShopId }> = memo(({ shop }) => {
     const router = useRouter();
     const { cartItemCount, openCart } = useCart();
     const navCategories = useCatalog().categories.filter(c => c.showInNav);
     // In a shop abroad the header is that shop's: its own menu, and a bag in its own money
-    const abroad = shopMenu(router.pathname);
+    const abroad = shopMenu(shop);
     const usaBagCount = useUsaBag().reduce((n, l) => n + l.quantity, 0);
     const [isLogoDimmed, setIsLogoDimmed] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -128,7 +128,7 @@ export const Header: FC = memo(() => {
                 </nav>
             </header>
 
-            <MobileMenu isOpen={isMobileMenuOpen} onClose={() => setIsMobileMenuOpen(false)} />
+            <MobileMenu shop={shop} isOpen={isMobileMenuOpen} onClose={() => setIsMobileMenuOpen(false)} />
         </>
     );
 });

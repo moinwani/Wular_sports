@@ -1,6 +1,6 @@
 
 import { Html, Head, Main, NextScript, type DocumentProps } from 'next/document';
-import { pageLang } from '../src/lib/usaRegion';
+import { CLOCKS, pageLang, shopAt } from '../src/lib/usaRegion';
 
 /**
  * Not on the admin panel: Clarity records sessions, and the admin screens show
@@ -48,11 +48,32 @@ const OPENAI_PIXEL = `(function(w){if(w.location.pathname.indexOf('/admin')===0)
 oaiq("init",{pixelId:"9PvsxTZQb7RNGwGkdNNxgH",debug:false});
 })(window);`;
 
+/**
+ * On US pages only, before anything is shown. Company networks and VPNs make
+ * many people in India look as if they were in the USA, and the server then
+ * opens the US shop for them (next.config.mjs). The clock of their device knows
+ * better: they get the page they asked for (ws_asked) after all, and for a week
+ * the server leaves them there. Without cookies it could not, so they stay here.
+ */
+const BACK_HOME = `(function(w,d){try{
+var asked=(d.cookie.match(/(?:^|; )ws_asked=(\\/(?!\\/)[\\w.\\/-]*)(?:;|$)/)||[])[1];
+if(!asked)return;
+var tail='; Path=/; SameSite=Lax'+(w.location.protocol==='https:'?'; Secure':'');
+d.cookie='ws_asked=; Max-Age=0'+tail;
+var shop=${JSON.stringify(CLOCKS)}[Intl.DateTimeFormat().resolvedOptions().timeZone];
+if(!shop)return;
+d.cookie='ws_shop='+shop+'; Max-Age=604800'+tail;
+if(d.cookie.indexOf('ws_shop='+shop)<0)return;
+d.documentElement.style.visibility='hidden';
+w.location.replace(asked+w.location.search);
+}catch(e){}})(window,document);`;
+
 export default function Document({ __NEXT_DATA__ }: DocumentProps) {
     return (
         <Html lang={pageLang(__NEXT_DATA__.page)}>
             <Head>
                 <meta charSet="UTF-8" />
+                {shopAt(__NEXT_DATA__.page) === 'us' && <script dangerouslySetInnerHTML={{ __html: BACK_HOME }} />}
                 <script dangerouslySetInnerHTML={{ __html: OPENAI_PIXEL }} />
                 {/* Round black badge with the white WS logo (public/). Served from our own
                     domain: Google shows it in a circle next to our search results */}

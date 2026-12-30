@@ -2,21 +2,30 @@ import { readFileSync } from 'fs';
 
 /** Vercel says in this header which country a visitor is in */
 const inCountry = code => ({ type: 'header', key: 'x-vercel-ip-country', value: code });
-/** Set in the browser when a visitor picks another country's shop by hand (chooseShop in src/lib/usaRegion.ts) */
-const pickedNoShop = { type: 'cookie', key: 'ws_shop' };
+/**
+ * A visitor stays where they are if they picked a shop by hand (chooseShop in
+ * src/lib/usaRegion.ts), or if the link names one: "?shop=in". The links in our
+ * Google shopping feeds do. Google wants those pages to be the same for everyone,
+ * in the currency of the feed, wherever they are opened.
+ */
+const pickedNoShop = [{ type: 'cookie', key: 'ws_shop' }, { type: 'query', key: 'shop' }];
 
 /**
- * Visitors in a Gulf country go straight to their own country's shop, so nobody
- * there sees another country's prices: from the main shop, the US shop and the
- * shops of the other Gulf countries, and from a bat to the same bat. Articles,
- * policies and checkouts stay open to everyone. This is only for a page opened
- * from outside (Google, Instagram, a shared link); inside the site it is up to
- * src/components/usa/AbroadVisitor.tsx.
+ * Visitors in the USA and in the Gulf countries get their own country's shop
+ * while the page is still loading, so nobody there sees another country's
+ * prices: in place of the main shop and the shops of the other countries, and
+ * for a bat the same bat. General articles, policies and checkouts stay open to
+ * everyone. This is for a page opened from outside (Google, Instagram, a shared
+ * link); inside the site it is up to src/components/usa/AbroadVisitor.tsx.
  */
-const GULF = JSON.parse(readFileSync(new URL('./src/data/gulfShops.json', import.meta.url), 'utf8'));
-const BAT = ':id((?!(?:guides|checkout|thank-you)$)[^/]+)';
+const read = file => JSON.parse(readFileSync(new URL(`./src/data/${file}.json`, import.meta.url), 'utf8'));
+const GULF = read('gulfShops');
+const USA = read('usaPages');
+const BAT = ':id((?!(?:guides|checkout|thank-you)$)[\\w.-]+)';
+const pathsOf = shops => shops.map(s => s.path.slice(1)).join('|');
+
 const gulfRedirects = GULF.shops.flatMap(({ id, path }) => {
-    const others = GULF.shops.filter(s => s.id !== id).map(s => s.path.slice(1)).join('|');
+    const others = pathsOf(GULF.shops.filter(s => s.id !== id));
     return [
         ...Object.entries(GULF.pages).map(([page, section]) => [page, path + section]),
         ['/category/:slug*', path],
@@ -24,8 +33,52 @@ const gulfRedirects = GULF.shops.flatMap(({ id, path }) => {
         [`/(${others})`, path],
         [`/(${others})/${BAT}`, `${path}/:id`],
         ['/shop', path],
-    ].map(([source, destination]) => ({ source, destination, has: [inCountry(id.toUpperCase())], missing: [pickedNoShop], permanent: false }));
+    ].map(([source, destination]) => ({ source, destination, has: [inCountry(id.toUpperCase())], missing: pickedNoShop, permanent: false }));
 });
+
+/**
+ * In the USA this is for people only. Google's crawler and most AI assistants
+ * visit from the USA: moved along, they would lose sight of the Indian pages,
+ * and those would drop out of Google in India. So a robot always gets the page
+ * it asks for. Browsers say that somebody is opening a page (sec-fetch-dest),
+ * simple robots don't; robots that work with a real browser say who they are
+ * (user-agent: "compatible; …Bot", with a web address) or sign their visits
+ * (signature-agent).
+ */
+const notRobots = [
+    { type: 'header', key: 'user-agent', value: '.*(?:compatible;|http|[Bb]ot|[Cc]rawl|[Ss]pider|[Pp]review|Google-|-Google|GoogleOther|GoogleAgent|-User/|facebookexternal|meta-external|Lighthouse|Headless).*' },
+    { type: 'header', key: 'signature-agent' },
+];
+const peopleInUsa = {
+    has: [inCountry('US'), { type: 'header', key: 'sec-fetch-dest', value: 'document' }],
+    missing: [...pickedNoShop, ...notRobots],
+};
+/** [page, the US page in its place, the page as the visitor asked for it] */
+const usaPages = [
+    ...Object.entries({ ...USA.twins, ...USA.closest }).map(([page, usPage]) => [page, usPage, page]),
+    ['/category/:slug([\\w-]+)', '/usa', '/category/:slug'],
+    [`/:shop(product|${pathsOf(GULF.shops)})/${BAT}`, '/usa/:id', '/:shop/:id'],
+    [`/:shop(${pathsOf(GULF.shops)})`, '/usa', '/:shop'],
+    ['/shop', '/usa', '/shop'],
+];
+const usaRedirects = usaPages.map(([source, destination]) => ({ source, destination, ...peopleInUsa, permanent: false }));
+
+/** Pages, not the files they are made of */
+const ANY_PAGE = '/((?!_next/|api/|img/|fonts/|pin/).*)';
+const setCookie = (name, value, seconds) => ({ key: 'Set-Cookie', value: `${name}=${value}; Path=/; Max-Age=${seconds}; SameSite=Lax; Secure` });
+/**
+ * ws_where tells the browser which country the server saw the visitor in
+ * (homeShop in src/lib/usaRegion.ts). Visitors in India and in countries without
+ * a shop of their own don't get it. ws_asked names the page that a US page took
+ * the place of: somebody whose clock says India gets it back (pages/_document.tsx).
+ * One answer may keep only its last cookie, so ws_asked comes last; the US page
+ * that follows sets ws_where.
+ */
+const countryCookies = [
+    { source: ANY_PAGE, has: [inCountry(`(?<country>${GULF.shops.map(s => s.id.toUpperCase()).join('|')})`)], headers: [setCookie('ws_where', ':country', 7200)] },
+    { source: ANY_PAGE, has: [inCountry('US')], missing: notRobots, headers: [setCookie('ws_where', 'US', 7200)] },
+    ...usaPages.map(([source, , asked]) => ({ source, ...peopleInUsa, headers: [setCookie('ws_asked', asked, 300)] })),
+];
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -56,9 +109,8 @@ const nextConfig = {
     },
     async redirects() {
         // Blog posts taken off the site → the post that replaced each one
-        const retired = JSON.parse(readFileSync(new URL('./src/data/retiredPosts.json', import.meta.url), 'utf8'));
         return [
-            ...Object.entries(retired).map(([from, to]) => ({ source: `/blog/${from}`, destination: to, permanent: true })),
+            ...Object.entries(read('retiredPosts')).map(([from, to]) => ({ source: `/blog/${from}`, destination: to, permanent: true })),
             {
                 // One address for Google: www.wularsports.com → wularsports.com (permanent).
                 // /api is left alone so payment webhooks posted to the www address keep working.
@@ -76,8 +128,9 @@ const nextConfig = {
                 permanent: true,
             },
             ...gulfRedirects,
+            ...usaRedirects,
             // One link for everyone, such as in the Instagram profile: it opens the shop of the visitor's country
-            { source: '/shop', destination: '/usa', has: [inCountry('US')], missing: [pickedNoShop], permanent: false },
+            { source: '/shop', destination: '/usa', has: [inCountry('US')], missing: pickedNoShop, permanent: false },
             { source: '/shop', destination: '/', permanent: false },
         ];
     },
@@ -101,13 +154,7 @@ const nextConfig = {
         ].join('; ');
 
         return [
-            {
-                // Tells the browser which Gulf country the visitor is in (homeShop in
-                // src/lib/usaRegion.ts). Visitors anywhere else don't get this cookie
-                source: '/((?!_next/|api/|img/|fonts/|pin/).*)',
-                has: [inCountry(`(?<country>${GULF.shops.map(s => s.id.toUpperCase()).join('|')})`)],
-                headers: [{ key: 'Set-Cookie', value: 'ws_where=:country; Path=/; Max-Age=7200; SameSite=Lax; Secure' }],
-            },
+            ...countryCookies,
             {
                 // Font files never change under the same name
                 source: '/fonts/:file*',

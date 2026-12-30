@@ -2,10 +2,10 @@ import { FC } from 'react';
 import Link from 'next/link';
 import { abroadShop } from '../../lib/gulf';
 import { money } from '../../lib/abroad';
-import type { GulfId } from '../../lib/usaRegion';
+import type { AbroadId } from '../../lib/usaRegion';
 
-/** The delivery part of the shipping policy, for a visitor in one Gulf country: that country's charge and no other */
-export const GulfDelivery: FC<{ id: GulfId }> = ({ id }) => {
+/** The delivery part of the shipping policy, for a visitor in a country with its own shop: that country's charge and no other */
+export const DeliveryAbroad: FC<{ id: AbroadId }> = ({ id }) => {
     const shop = abroadShop(id)!;
     return (
         <>

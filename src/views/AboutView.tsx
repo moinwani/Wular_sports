@@ -39,7 +39,7 @@ const FACTS: [string, React.ReactNode][] = [
     ['What we make', 'Premium Kashmir willow cricket bats: hard tennis bats, soft tennis / tape ball bats and a leather ball bat, plus custom-made bats'],
     ['Coming next', 'More leather ball cricket bats'],
     ['Delivery', 'Free across India, dispatched within 24 hours (India Post, usually 6–7 business days). The USA, the UAE, Saudi Arabia, Qatar, Kuwait, Oman and Bahrain have their own shops with prices in their own currency; other countries on request'],
-    ['Payment', 'UPI, cards, net banking, or cash on delivery with a ₹500 booking per bat (5% COD fee on the balance)'],
+    ['Payment', 'In India: UPI, cards, net banking, or cash on delivery with a ₹500 booking per bat (5% COD fee on the balance). In the shops for the USA and the Gulf: by card in the money of that country, or on WhatsApp'],
     ['Warranty and returns', '6-month handle warranty; returns for defective bats reported within 3 days of delivery'],
     ['Contact', <><a href={WHATSAPP} target="_blank" rel="noopener noreferrer">WhatsApp +91 93206 22451</a> · <a href="mailto:wularsports@gmail.com">wularsports@gmail.com</a></>],
     ['Official accounts', <>Instagram <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer">@wular.sports</a> · YouTube <a href={YOUTUBE} target="_blank" rel="noopener noreferrer">@wularsports</a> · Pinterest <a href={PINTEREST} target="_blank" rel="noopener noreferrer">@wularsports</a></>],

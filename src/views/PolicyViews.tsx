@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { SEOHead } from '../components/common/SEOHead';
 import { GULF_SHOPS, USA_DELIVERY_USD, visitorShop, type ShopId } from '../lib/usaRegion';
 
-const GulfDelivery = dynamic(() => import('../components/usa/GulfDelivery').then(m => m.GulfDelivery));
+const DeliveryAbroad = dynamic(() => import('../components/usa/DeliveryAbroad').then(m => m.DeliveryAbroad));
 
 export const PrivacyPolicyView: FC = () => (
     <div className="view policy-view">
@@ -93,11 +93,11 @@ export const ReturnPolicyView: FC = () => (
     </div>
 );
 
-/** Someone in a Gulf country reads the delivery charge of that country and no other. The page starts out the same for everyone */
+/** Someone in a country with its own shop reads the delivery charge of that country and no other. The page starts out the same for everyone */
 const DeliveryByCountry: FC = () => {
     const [shop, setShop] = useState<ShopId>('in');
     useEffect(() => setShop(visitorShop()), []);
-    if (shop !== 'in' && shop !== 'us') return <GulfDelivery id={shop} />;
+    if (shop !== 'in') return <DeliveryAbroad id={shop} />;
     return (
         <>
             <h3>Delivery Within India:</h3>

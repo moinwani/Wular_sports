@@ -1,0 +1,77 @@
+{
+    "twins": {
+        "/": "/usa",
+        "/leather-cricket-bats": "/usa/leather-cricket-bats",
+        "/hard-tennis-bats": "/usa/hard-tennis-bats",
+        "/soft-tennis-bats": "/usa/tape-ball-bats",
+        "/blog": "/usa/guides",
+        "/blog/best-cricket-bat-2027": "/usa/guides/best-cricket-bats",
+        "/blog/best-hard-tennis-bat": "/usa/guides/best-hard-tennis-bat",
+        "/blog/best-soft-tennis-bat-2027": "/usa/guides/best-tape-ball-bat",
+        "/blog/kashmir-willow-leather-bat-buying-guide": "/usa/guides/how-to-choose-a-leather-ball-bat",
+        "/blog/best-cricket-bat-for-beginners": "/usa/guides/best-cricket-bat-for-beginners",
+        "/blog/cricket-bats-for-teams-academies-tournaments": "/usa/guides/cricket-bats-for-teams",
+        "/blog/cricket-bat-gift-guide-personalised": "/usa/guides/cricket-gifts",
+        "/blog/choosing-the-right-bat-weight": "/usa/guides/how-heavy-is-a-cricket-bat",
+        "/blog/cricket-bat-size-guide-india": "/usa/guides/cricket-bat-size-chart",
+        "/blog/breaking-the-willow-myth": "/usa/guides/kashmir-willow-vs-english-willow",
+        "/blog/best-scoop-bat-tennis-cricket": "/usa/guides/scoop-cricket-bats",
+        "/blog/hard-tennis-vs-soft-tennis-vs-tape-ball-bat-guide": "/usa/guides/leather-hard-tennis-or-tape-ball",
+        "/blog/how-to-store-a-cricket-bat": "/usa/guides/cricket-bat-care",
+        "/blog/best-bat-for-concrete-matting-cement-pitch": "/usa/guides/cricket-pitches"
+    },
+    "closest": {
+        "/collection": "/usa",
+        "/comparison": "/usa#prices",
+        "/tennis-cricket-bats": "/usa/hard-tennis-bats",
+
+        "/blog/ak-47-edition-honeycomb-scoop-soft-tennis-bat-guide": "/usa/ak-47-honeycomb",
+        "/blog/bahubali-edition-hard-tennis-bat-guide": "/usa/bahubali-edition",
+        "/blog/knight-edition-kashmir-willow-hard-tennis-bat-guide": "/usa/knight-edition-kashmiri-willow-hard-tennis-bat",
+        "/blog/legacy-edition-2-0-review-best-hard-tennis-bat-under-3500": "/usa/legacy-edition-2.0",
+
+        "/blog/best-kashmir-willow-bat": "/usa/guides/best-cricket-bats",
+        "/blog/best-tennis-cricket-bat-2027": "/usa/guides/best-cricket-bats",
+
+        "/blog/best-bat-for-hitting-sixes-tennis-cricket": "/usa/guides/best-hard-tennis-bat",
+        "/blog/best-bat-for-openers-and-finishers-tennis-cricket": "/usa/guides/best-hard-tennis-bat",
+        "/blog/best-bat-for-vicky-ball-heavy-tennis-ball": "/usa/guides/best-hard-tennis-bat",
+        "/blog/best-hard-tennis-bat-under-3000": "/usa/guides/best-hard-tennis-bat",
+        "/blog/best-hard-tennis-bat-under-4000": "/usa/guides/best-hard-tennis-bat",
+        "/blog/heavy-hard-tennis-bat-guide": "/usa/guides/best-hard-tennis-bat",
+        "/blog/how-to-choose-hard-tennis-bat-weight-scoop-edge": "/usa/guides/best-hard-tennis-bat",
+        "/blog/knight-edition-vs-legacy-2-0": "/usa/guides/best-hard-tennis-bat",
+        "/blog/legacy-1-0-vs-legacy-2-0-hard-tennis-bat": "/usa/guides/best-hard-tennis-bat",
+        "/blog/mastering-hard-tennis-cricket-gear": "/usa/guides/best-hard-tennis-bat",
+        "/blog/tennis-cricket-bat-buying-guide-india": "/usa/guides/best-hard-tennis-bat",
+
+        "/blog/how-to-make-tape-ball-cricket": "/usa/guides/best-tape-ball-bat",
+        "/blog/soft-tennis-bat-guide-tape-ball-cricket": "/usa/guides/best-tape-ball-bat",
+        "/blog/wooden-bat-vs-plastic-bat-tennis-ball": "/usa/guides/best-tape-ball-bat",
+
+        "/blog/best-leather-cricket-bat-2027": "/usa/guides/how-to-choose-a-leather-ball-bat",
+        "/blog/best-leather-cricket-bat-under-5000-india": "/usa/guides/how-to-choose-a-leather-ball-bat",
+
+        "/blog/best-cricket-bat-under-2000": "/usa/guides/best-cricket-bat-under-100",
+        "/blog/best-kashmiri-willow-cricket-bat-under-3000": "/usa/guides/best-cricket-bat-under-100",
+
+        "/blog/kashmir-willow-bat-price-india": "/usa/guides/cricket-bat-prices",
+        "/blog/tennis-cricket-bat-price-india": "/usa/guides/cricket-bat-prices",
+        "/blog/why-english-willow-bat-prices-rising-2027": "/usa/guides/cricket-bat-prices",
+
+        "/blog/best-tennis-bat-brand-india": "/usa/guides/where-to-buy-a-cricket-bat",
+        "/blog/buy-cricket-bat-cash-on-delivery-india": "/usa/guides/where-to-buy-a-cricket-bat",
+        "/blog/buy-kashmir-willow-tennis-bat-usa-uk-canada": "/usa/guides/where-to-buy-a-cricket-bat",
+        "/blog/how-cricket-bats-are-packed-and-delivered": "/usa/guides/where-to-buy-a-cricket-bat",
+        "/blog/how-to-buy-cricket-bat-online-india": "/usa/guides/where-to-buy-a-cricket-bat",
+
+        "/blog/35-inch-vs-36-inch-cricket-bat": "/usa/guides/cricket-bat-size-chart",
+        "/blog/kashmir-willow-vs-english-willow-tennis-ball-cricket": "/usa/guides/kashmir-willow-vs-english-willow",
+        "/blog/why-kashmiri-willow-is-perfect-for-hard-tennis-cricket": "/usa/guides/kashmir-willow-vs-english-willow",
+        "/blog/are-scoop-bats-allowed-in-tournaments": "/usa/guides/scoop-cricket-bats",
+        "/blog/scoop-vs-non-scoop-cricket-bat-guide": "/usa/guides/scoop-cricket-bats",
+        "/blog/hard-tennis-ball-weight-guide-130g-140g": "/usa/guides/leather-hard-tennis-or-tape-ball",
+        "/blog/tennis-bat-vs-leather-bat-difference": "/usa/guides/leather-hard-tennis-or-tape-ball",
+        "/blog/tennis-ball-cricket-kit-list": "/usa/guides/cricket-gear-checklist"
+    }
+}

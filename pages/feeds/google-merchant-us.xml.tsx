@@ -38,7 +38,7 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
             `<g:id>${esc(`${p.sku || p.id}-US`)}</g:id>`,
             `<g:title>${esc(title.replace(/ {2,}/g, ' ').slice(0, 150))}</g:title>`,
             `<g:description>${esc(description.slice(0, 4900))}</g:description>`,
-            `<g:link>${SITE}${USA_PATH}/${esc(p.id)}</g:link>`,
+            `<g:link>${SITE}${USA_PATH}/${esc(p.id)}?shop=us</g:link>`,
             images[0] ? `<g:image_link>${esc(images[0])}</g:image_link>` : '',
             ...images.slice(1, 10).map(u => `<g:additional_image_link>${esc(u)}</g:additional_image_link>`),
             '<g:availability>in_stock</g:availability>',

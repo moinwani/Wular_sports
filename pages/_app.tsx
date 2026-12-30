@@ -12,7 +12,7 @@ import { captureAttribution } from '../src/utils/attributionCapture';
 import { CatalogProvider } from '../src/context/CatalogContext';
 import '../index.css';
 import { oaiPageViewed } from '../src/services/openaiPixel';
-import { homeShop, pageLang, shopAt, type ShopId } from '../src/lib/usaRegion';
+import { homeShop, pageLang, shopAt, visitorShop, type ShopId } from '../src/lib/usaRegion';
 
 declare global {
     interface Window {
@@ -27,16 +27,23 @@ const BagReminder = dynamic(() => import('../src/components/checkout/BagReminder
 const AbroadVisitor = dynamic(() => import('../src/components/usa/AbroadVisitor').then(m => ({ default: m.AbroadVisitor })), { ssr: false });
 const ExitIntentPopup = dynamic(() => import('../src/components/common/ExitIntentPopup').then(m => ({ default: m.ExitIntentPopup })), { ssr: false });
 
+const ORDER_PAGE = /\/(checkout|thank-you|order-success)$/;
+
 function AppShell({ Component, pageProps }: AppProps) {
     const router = useRouter();
     const { cart, cartTotal, isCartOpen, openCart, closeCart, addToCart, removeFromCart, updateQuantity } = useCart();
     const { toast, clearToast } = useToast();
     const atCheckout = router.pathname.endsWith('/checkout');
-    const abroad = shopAt(router.pathname) !== 'in';
 
     // Where the visitor is, is asked in the browser only, so the page itself is the same for everyone, Google included
     const [home, setHome] = useState<ShopId | null>(null);
     useEffect(() => setHome(homeShop()), []);
+
+    // The shop around the page: its menu, its footer and its bag. Articles, About and the
+    // policies are the same for all countries, so visitors from abroad keep their own shop there
+    const own = home ? visitorShop() : 'in';
+    const shop = own === 'in' || ORDER_PAGE.test(router.pathname) ? shopAt(router.pathname) : own;
+    const abroad = shop !== 'in';
 
     // _document sets this for the first page; moving between the shops changes it
     const lang = pageLang(router.pathname);
@@ -76,12 +83,12 @@ function AppShell({ Component, pageProps }: AppProps) {
             <Head>
                 <meta name="viewport" content="width=device-width, initial-scale=1" />
             </Head>
-            <Header />
+            <Header shop={shop} />
             <main>
                 <Component {...pageProps} />
             </main>
             {/* A focused checkout: no footer links pulling shoppers away */}
-            {!atCheckout && <Footer />}
+            {!atCheckout && <Footer shop={shop} />}
 
             {/* The shops abroad have their own bag, in their own money */}
             {!abroad && (

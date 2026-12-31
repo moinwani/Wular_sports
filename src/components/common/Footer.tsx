@@ -1,6 +1,6 @@
 import { FC, memo, useState } from 'react';
 import Link from 'next/link';
-import { whatsAppLinkWithRef } from '../../utils/helpers';
+import { thisYear, whatsAppLinkWithRef } from '../../utils/helpers';
 import { useVisitorRef } from '../../hooks/useVisitorRef';
 import { INSTAGRAM_LINK, PINTEREST_LINK, YOUTUBE_LINK } from '../../data/constants';
 import { subscribe } from '../../services/subscribe';
@@ -104,7 +104,7 @@ export const Footer: FC<{ shop: ShopId }> = memo(({ shop }) => {
                             {GULF_SHOPS.map(s => <ShopLink key={s.id} to={s.id} className="legal-link">{s.name} Shop</ShopLink>)}
                         </div>
                     )}
-                        <span className="copyright">© {new Date().getFullYear()} WULAR SPORTS</span>
+                        <span className="copyright" suppressHydrationWarning>© {thisYear()} WULAR SPORTS</span>
                     </div>
                     <div className="footer-social-group">
                         <a href={INSTAGRAM_LINK} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><Icon name="fa-instagram" /></a>

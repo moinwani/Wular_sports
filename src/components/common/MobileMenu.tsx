@@ -4,6 +4,7 @@ import { WHATSAPP_NUMBER, INSTAGRAM_LINK, PINTEREST_LINK } from '../../data/cons
 import { Icon } from './Icon';
 import { useCatalog } from '../../context/CatalogContext';
 import { shopMenu, type ShopId } from '../../lib/usaRegion';
+import { thisYear } from '../../utils/helpers';
 
 interface MobileMenuProps {
     shop: ShopId;
@@ -68,7 +69,7 @@ export const MobileMenu: FC<MobileMenuProps> = ({ shop, isOpen, onClose }) => {
                             ).catch(() => { /* best-effort */ });
                         }}><Icon name="fa-whatsapp" /></a>
                     </div>
-                    <p className="mobile-menu-copyright">© {new Date().getFullYear()} Wular Sports</p>
+                    <p className="mobile-menu-copyright" suppressHydrationWarning>© {thisYear()} Wular Sports</p>
                 </div>
             </div>
         </>

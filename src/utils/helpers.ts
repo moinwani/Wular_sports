@@ -34,6 +34,14 @@ export const whatsAppLinkWithRef = (message: string, ref: string) => {
 /** WhatsApp link with this visitor's Ref — for click handlers (in the browser) */
 export const createWhatsAppLink = (message: string) => whatsAppLinkWithRef(message, getVisitorRef());
 
+/**
+ * This year in India: the same on the server and on every phone, whatever its
+ * clock says. The element that shows it needs suppressHydrationWarning, because
+ * a page saved before New Year still has the old year. Without it React drops
+ * the saved page and builds it all again on the phone.
+ */
+export const thisYear = () => new Date().toLocaleDateString('en-GB', { year: 'numeric', timeZone: 'Asia/Kolkata' });
+
 export const getSpecIcon = (specText: string): string => {
     const text = specText.toLowerCase();
     if (text.includes('weight')) return 'fa-weight-hanging';

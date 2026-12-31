@@ -59,7 +59,7 @@ export const ProductEditor: FC<{
         const problems: string[] = [];
         for (let i = 0; i < list.length; i++) {
             setUploading(list.length > 1 ? `Uploading ${i + 1} of ${list.length}…` : 'Uploading…');
-            const r = await uploadProductPhoto(list[i], f.id || 'new').catch(() => ({ url: undefined, error: 'not uploaded, check your connection' }));
+            const r = await uploadProductPhoto(list[i], f.id || 'new', f.name).catch(() => ({ url: undefined, error: 'not uploaded, check your connection' }));
             if (r.url) {
                 fresh.current.add(r.url);
                 setF(old => ({ ...old, images: [...old.images, r.url!] }));

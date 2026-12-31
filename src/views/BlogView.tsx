@@ -1,6 +1,5 @@
 import { FC, useState } from 'react';
 import { useRouter } from 'next/router';
-import Image from 'next/image';
 import Link from 'next/link';
 import { BlogPost } from '../types';
 import { SEOHead } from '../components/common/SEOHead';
@@ -8,8 +7,9 @@ import { subscribe } from '../services/subscribe';
 import { useToast } from '../context/ToastContext';
 import { getCDNUrl } from '../services/githubService';
 import { Icon } from '../components/common/Icon';
+import { Photo } from '../components/common/Photo';
 import { countryAlternates, visitorPath } from '../lib/usaRegion';
-import { photoAlt } from '../data/photoAlts';
+import { photoAlt } from '../lib/photos';
 
 interface BlogViewProps {
     blogs: BlogPost[];
@@ -52,7 +52,7 @@ export const BlogView: FC<BlogViewProps> = ({ blogs }) => {
                         {blogs.map(post => (
                             <article key={post.id} className="blog-card" onClick={() => router.push(visitorPath(`/blog/${post.id}`))} style={{ cursor: 'pointer' }}>
                                 <div className="blog-card-image">
-                                    <Image src={getCDNUrl(post.image)} alt={photoAlt(post.image, post.title)} width={400} height={250} sizes="(max-width: 768px) 100vw, 400px" />
+                                    <Photo src={getCDNUrl(post.image)} alt={photoAlt(post.image, post.title)} width={400} height={250} sizes="(max-width: 768px) 100vw, 400px" />
                                     <span className="blog-category-tag">{post.category}</span>
                                 </div>
                                 <div className="blog-card-content">

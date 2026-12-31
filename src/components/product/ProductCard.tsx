@@ -1,12 +1,12 @@
 import { FC, memo, RefObject } from 'react';
 import { useRouter } from 'next/router';
-import Image from 'next/image';
 import Link from 'next/link';
+import { Photo } from '../common/Photo';
 import { ProductFull } from '../../types';
 import { getCDNUrl } from '../../services/githubService';
 import { productSizes, splitProductName } from '../../lib/catalog';
 import { visitorPath } from '../../lib/usaRegion';
-import { photoAlt } from '../../data/photoAlts';
+import { photoAlt } from '../../lib/photos';
 import { oaiItemsAdded } from '../../services/openaiPixel';
 
 export interface ProductCardProps {
@@ -65,9 +65,9 @@ export const ProductCard: FC<ProductCardProps> = memo(({ product, onAddToCart })
     return (
         <div className="product-card compact" onClick={handleCardClick}>
             {photo && (
-                <Image
+                <Photo
                     src={getCDNUrl(photo)}
-                    alt={photoAlt(photo, product.name)}
+                    alt={photoAlt(photo, `Wular Sports ${product.name}`)}
                     width={300}
                     height={300}
                     className="product-image"

@@ -228,8 +228,12 @@ async function shrinkPhoto(file: File): Promise<Blob> {
     return out && out.size < file.size ? out : file;
 }
 
-/** Upload one product photo; returns its public address. */
-export const uploadProductPhoto = async (file: File, productId: string): Promise<{ url?: string; error?: string }> => {
+/**
+ * Upload one photo; returns its public address. A photo of a bat is saved under
+ * our brand and the bat's name: picture searches read the file name, and the
+ * phone's own ("WhatsApp Image 2026…") tells them nothing.
+ */
+export const uploadProductPhoto = async (file: File, productId: string, bat?: string): Promise<{ url?: string; error?: string }> => {
     const { getCurrentUser } = await import('./auth');
     const user = getCurrentUser();
     if (!user) return { error: 'Not signed in' };
@@ -237,7 +241,7 @@ export const uploadProductPhoto = async (file: File, productId: string): Promise
     const blob = await shrinkPhoto(file);
     const type = ['image/jpeg', 'image/png', 'image/webp'].includes(blob.type) ? blob.type : 'image/jpeg';
     const ext = type.split('/')[1].replace('jpeg', 'jpg');
-    const name = file.name.replace(/\.[^.]+$/, '') + '.' + ext;
+    const name = (bat === undefined ? file.name.replace(/\.[^.]+$/, '') : `Wular Sports ${bat.trim() || 'cricket bat'}`) + '.' + ext;
     const res = await fetch(`/api/admin/upload?product=${encodeURIComponent(productId || 'new')}&name=${encodeURIComponent(name)}`, {
         method: 'POST',
         headers: { 'Content-Type': type, Authorization: `Bearer ${await user.getIdToken()}` },

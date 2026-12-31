@@ -1,7 +1,7 @@
 import type { GetServerSideProps } from 'next';
 import { getCatalog } from '../src/lib/catalogServer';
 import { getBlog } from '../src/lib/blogServer';
-import { sortCategories, visibleProducts, productsIn } from '../src/lib/catalog';
+import { productImages, sortCategories, visibleProducts, productsIn } from '../src/lib/catalog';
 import { livePosts } from '../src/lib/blog';
 import { HOME_GUIDES, TENNIS_HUB, categoryText, homeFaq, priceRange, shortName, specOf } from '../src/lib/seoContent';
 import { sizeText } from '../src/lib/abroad';
@@ -10,6 +10,7 @@ import { USA_CATEGORIES } from '../src/lib/usaCategories';
 import { guideGroups, guidePath } from '../src/lib/usaGuides';
 import { GULF_SHOPS, USA_GUIDES_PATH } from '../src/lib/usaRegion';
 import { abroadShop } from '../src/lib/gulf';
+import { sitePhotoUrl } from '../src/services/githubService';
 
 /**
  * /llms.txt — a plain-text summary of the shop for AI assistants (ChatGPT,
@@ -37,7 +38,8 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
             specOf(p, 'scoop profile'),
             inr(p.price),
         ].filter(Boolean);
-        return `- [${shortName(p)}](${SITE}/product/${p.id}): ${bits.join(', ')}`;
+        const photo = productImages(p)[0];
+        return `- [${shortName(p)}](${SITE}/product/${p.id}): ${bits.join(', ')}${photo ? `. Photo: ${sitePhotoUrl(photo)}` : ''}`;
     };
 
     const text = [

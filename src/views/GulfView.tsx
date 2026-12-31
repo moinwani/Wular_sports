@@ -1,13 +1,14 @@
 import { FC } from 'react';
-import Image from 'next/image';
 import { SEOHead } from '../components/common/SEOHead';
 import { ShopLink } from '../components/common/ShopLink';
+import { Photo } from '../components/common/Photo';
 import { UsaBats, UsaWhatsApp } from '../components/usa/UsaBat';
 import { UsaFaq, UsaHowToOrder, UsaMaker } from '../components/usa/UsaBlocks';
 import { useCatalog } from '../context/CatalogContext';
 import { useShop } from '../context/ShopContext';
 import { getCDNUrl } from '../services/githubService';
 import { productsIn } from '../lib/catalog';
+import { photoAlt } from '../lib/photos';
 import { faqSchema, shortName } from '../lib/seoContent';
 import { deliveredIn, deliveredRange, inGrams, money, questionMessage, unbroken } from '../lib/abroad';
 import { COUNTRY_TEXT, HEAT_TIPS, gulfFaq } from '../lib/gulfTexts';
@@ -111,8 +112,8 @@ export const GulfView: FC = () => {
                     </div>
                 </div>
                 <div className="usa-hero-photos">
-                    <Image src={getCDNUrl(LAKE_PHOTO)} alt="Legacy Edition 1.0 hard tennis bat held up beside a lake in Kashmir" width={828} height={1104} sizes="(max-width: 860px) 58vw, 400px" priority />
-                    <Image src={getCDNUrl(KNIGHT_PHOTO)} alt="Front and back of the Knight Edition hard tennis bat" width={640} height={953} sizes="(max-width: 860px) 36vw, 250px" priority />
+                    <Photo src={getCDNUrl(LAKE_PHOTO)} alt={photoAlt(LAKE_PHOTO, 'Wular Sports hard tennis bat')} width={828} height={1104} sizes="(max-width: 860px) 58vw, 400px" priority />
+                    <Photo src={getCDNUrl(KNIGHT_PHOTO)} alt={photoAlt(KNIGHT_PHOTO, 'Wular Sports Knight Edition')} width={640} height={953} sizes="(max-width: 860px) 36vw, 250px" priority />
                 </div>
             </header>
 

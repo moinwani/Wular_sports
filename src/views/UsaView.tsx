@@ -1,12 +1,13 @@
 import { FC } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { SEOHead } from '../components/common/SEOHead';
+import { Photo } from '../components/common/Photo';
 import { UsaBats, UsaWhatsApp } from '../components/usa/UsaBat';
 import { UsaFaq, UsaGuideLinks, UsaHowToOrder, UsaMaker } from '../components/usa/UsaBlocks';
 import { useCatalog } from '../context/CatalogContext';
 import { getCDNUrl } from '../services/githubService';
 import { productsIn } from '../lib/catalog';
+import { photoAlt } from '../lib/photos';
 import { faqSchema, shortName } from '../lib/seoContent';
 import type { GuideLink } from '../lib/usaGuides';
 import { questionMessage } from '../lib/abroad';
@@ -106,8 +107,8 @@ export const UsaView: FC<{ guides: GuideLink[] }> = ({ guides }) => {
                     </div>
                 </div>
                 <div className="usa-hero-photos">
-                    <Image src={getCDNUrl(LAKE_PHOTO)} alt="Wular Sports Kashmir willow leather ball bat beside a lake in Kashmir" width={828} height={1154} sizes="(max-width: 860px) 58vw, 400px" priority />
-                    <Image src={getCDNUrl(KNIGHT_PHOTO)} alt="Front and back of the Knight Edition hard tennis bat" width={640} height={953} sizes="(max-width: 860px) 36vw, 250px" priority />
+                    <Photo src={getCDNUrl(LAKE_PHOTO)} alt={photoAlt(LAKE_PHOTO, 'Wular Sports leather ball bat')} width={828} height={1154} sizes="(max-width: 860px) 58vw, 400px" priority />
+                    <Photo src={getCDNUrl(KNIGHT_PHOTO)} alt={photoAlt(KNIGHT_PHOTO, 'Wular Sports Knight Edition')} width={640} height={953} sizes="(max-width: 860px) 36vw, 250px" priority />
                 </div>
             </header>
 

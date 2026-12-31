@@ -1,15 +1,15 @@
 import { FC, ReactNode, useRef, useState } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { Icon } from '../common/Icon';
 import { Lightbox } from '../common/Lightbox';
+import { Photo } from '../common/Photo';
 import { useVisitorRef } from '../../hooks/useVisitorRef';
 import { usaBag } from '../../hooks/useUsaBag';
 import { whatsAppLinkWithRef } from '../../utils/helpers';
 import { productSizes, sizeHelp } from '../../lib/catalog';
 import { shortName } from '../../lib/seoContent';
-import { photoAlt } from '../../data/photoAlts';
+import { photoAlt } from '../../lib/photos';
 import { oaiItemsAdded } from '../../services/openaiPixel';
 import type { ProductFull } from '../../types';
 import { batPhotos, batSpecs, buyMessage, deliveredIn, money, priceIn, unbroken } from '../../lib/abroad';
@@ -91,7 +91,7 @@ export const UsaPhotos: FC<{ product: ProductFull; sizes: string; priority?: boo
                     {photos.map((src, i) => (
                         <button type="button" key={src} className="usa-photo" onClick={() => setZoom({ images: photos, startIndex: i })} aria-label={`${name}, photo ${i + 1}: view full screen`} tabIndex={i === at ? 0 : -1}>
                             {i <= loadTo && (
-                                <Image src={src} alt={photoAlt(src, `${name} by Wular Sports, photo ${i + 1}`)} width={828} height={1104} sizes={sizes} priority={priority && i === 0} loading={i > 0 ? 'eager' : priority ? undefined : 'lazy'} />
+                                <Photo src={src} alt={photoAlt(src, `Wular Sports ${name}, photo ${i + 1}`)} width={828} height={1104} sizes={sizes} priority={priority && i === 0} loading={i > 0 ? 'eager' : priority ? undefined : 'lazy'} />
                             )}
                         </button>
                     ))}
@@ -108,7 +108,7 @@ export const UsaPhotos: FC<{ product: ProductFull; sizes: string; priority?: boo
                 <div className="usa-thumbs">
                     {photos.map((src, i) => (
                         <button type="button" key={src} onClick={() => go(i)} aria-label={`Photo ${i + 1}`} aria-current={i === at}>
-                            <Image src={src} alt={photoAlt(src, `${name}, photo ${i + 1}`)} width={128} height={128} sizes="64px" loading="lazy" />
+                            <Photo src={src} alt={photoAlt(src, `Wular Sports ${name}, photo ${i + 1}`)} width={128} height={128} sizes="64px" loading="lazy" />
                         </button>
                     ))}
                 </div>
@@ -199,7 +199,7 @@ export const UsaPick: FC<{ product: ProductFull; note?: string }> = ({ product, 
     const href = `${shop.path}/${product.id}`;
     return (
         <li className="usa-pick">
-            <Link href={href} tabIndex={-1} aria-hidden="true"><Image src={batPhotos(product)[0]} alt={photoAlt(batPhotos(product)[0], shortName(product))} width={256} height={320} sizes="112px" /></Link>
+            <Link href={href} tabIndex={-1} aria-hidden="true"><Photo src={batPhotos(product)[0]} alt={photoAlt(batPhotos(product)[0], `Wular Sports ${shortName(product)}`)} width={256} height={320} sizes="112px" /></Link>
             <div>
                 <h3><Link href={href}>{shortName(product)}</Link></h3>
                 {note && <p>{note}</p>}

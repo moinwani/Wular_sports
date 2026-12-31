@@ -1,7 +1,7 @@
 import type { GetServerSideProps } from 'next';
 import { getCatalog } from '../../src/lib/catalogServer';
 import { productImages, visibleProducts } from '../../src/lib/catalog';
-import { sitePhotoUrl } from '../../src/services/githubService';
+import { photoCopyUrl } from '../../src/services/githubService';
 
 /**
  * Product feed for Google Merchant Center (free Google Shopping listings) —
@@ -17,7 +17,7 @@ const money = (n: number) => `${Number(n).toFixed(2)} INR`;
 export const getServerSideProps: GetServerSideProps = async ({ res }) => {
     const catalog = await getCatalog();
     const items = visibleProducts(catalog.products).map(p => {
-        const images = productImages(p).map(src => sitePhotoUrl(src));
+        const images = productImages(p).map(src => photoCopyUrl(src));
         const onSale = p.originalPrice > p.price;
         return [
             '<item>',

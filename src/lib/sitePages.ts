@@ -14,9 +14,11 @@ export const STATIC_PAGES = [
 
 /**
  * When what these pages say last really changed. Update a date by hand after a
- * real change to the text, never for a small fix: Google stops trusting a site
- * whose dates move for no reason.
+ * real change to the text or to the data for search engines, never for a small
+ * fix: Google stops trusting a site whose dates move for no reason.
  */
+/** The page of a bat, in every shop. 31 Dec: its photos got names, addresses and descriptions of their own */
+export const BAT_PAGES = '2026-12-31';
 const INDIA_PAGES = '2026-12-25';
 const USA_PAGES = '2026-12-29';
 const GULF_PAGES = '2026-12-30';
@@ -24,7 +26,7 @@ export const pageUpdated = (path: string): string | undefined => {
     const shop = shopAt(path);
     if (shop !== 'in') return shop === 'us' ? USA_PAGES : GULF_PAGES;
     if (path === '/shipping-policy') return '2026-12-30';
-    if (path === '/' || path === '/collection' || path === '/comparison' || path.startsWith('/product/') || path.endsWith('-bats')) return INDIA_PAGES;
+    if (path === '/' || path === '/collection' || path === '/comparison' || path.endsWith('-bats')) return INDIA_PAGES;
     return undefined;
 };
 

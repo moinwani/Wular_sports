@@ -1,6 +1,6 @@
 import { FC, useState, useRef, useEffect } from 'react';
-import Image from 'next/image';
-import { photoAlt } from '../../data/photoAlts';
+import { Photo } from '../common/Photo';
+import { photoAlt } from '../../lib/photos';
 
 export interface VerticalImageGalleryProps {
     images: string[];
@@ -86,9 +86,9 @@ export const VerticalImageGallery: FC<VerticalImageGalleryProps> = ({
                             }
                         }}
                     >
-                        <Image 
+                        <Photo
                             src={src} 
-                            alt={photoAlt(src, `${altText}, photo ${index + 1}`)} 
+                            alt={photoAlt(src, `Wular Sports ${altText}, photo ${index + 1}`)}
                             className="vertical-gallery-image"
                             width={800}
                             height={800}

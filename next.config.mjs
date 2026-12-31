@@ -167,6 +167,12 @@ const nextConfig = {
                 headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
             },
             {
+                // Bat photos under their own names, for search engines, link previews and AI
+                // tools (src/lib/photos.ts). No fingerprint: the address stays the same for good
+                source: '/photos/:file*',
+                headers: [{ key: 'Cache-Control', value: 'public, max-age=86400' }],
+            },
+            {
                 // PIN code → city and state lists for the checkout (public/pin); they change rarely
                 source: '/pin/:file*',
                 headers: [{ key: 'Cache-Control', value: 'public, max-age=604800' }],

@@ -18,7 +18,6 @@ export const BUYING_GUIDES: UsaGuide[] = [
         seoTitle: 'Best Cricket Bats in the USA (2027)',
         description: 'Which cricket bat to buy in the USA in 2027 for leather ball, hard tennis and tape ball cricket, with weights in pounds and delivered prices in dollars.',
         photo: `${PHOTOS}legacy-1.0/photo_6078080698049826392_w.jpg`,
-        photoAlt: 'Legacy Edition 1.0 cricket bats on grass, two showing the front and two showing the scooped back',
         answer: 'The best cricket bat is one made for the ball you play with. Leather ball cricket needs a full-profile bat of about 2 lb 7 oz to 3 lb. A hard tennis ball needs a scooped bat of about 2 lb 2 oz to 2 lb 7 oz. A light tape ball needs a bat closer to 2 lb.',
         published: '2026-12-24',
         content: `
@@ -94,7 +93,6 @@ export const BUYING_GUIDES: UsaGuide[] = [
         seoTitle: 'Best Hard Tennis Ball Cricket Bats in the USA',
         description: 'How to pick a hard tennis ball cricket bat in the USA: weight, edges, scoop and league rules, with four Kashmir willow bats compared in dollars.',
         photo: `${PHOTOS}knight/knight-edition-front-back.jpg`,
-        photoAlt: 'Front and scooped back of the Knight Edition hard tennis cricket bat',
         answer: 'For most US players, the best hard tennis bat weighs 2 lb 2 oz to 2 lb 5 oz and has a hard-pressed willow blade, edges of about 50 mm and a scooped back. From our range we suggest Legacy Edition 1.0 for value, Knight Edition for the best willow and Legacy Edition 2.0 for power.',
         published: '2026-12-24',
         content: `
@@ -175,7 +173,6 @@ export const BUYING_GUIDES: UsaGuide[] = [
         seoTitle: 'Best Tape Ball Cricket Bat in the USA',
         description: 'The best tape ball cricket bat depends on how much tape is on the ball. What weight to buy, how to tape a ball, and where tape ball is played in the USA.',
         photo: `${PHOTOS}ak47-honeycomb/IMG_7831.JPG`,
-        photoAlt: 'Five AK-47 Edition tape ball bats lying on grass, seen from the front',
         answer: 'For a plain tennis ball or a single layer of tape, the best bat is a light, scooped one of about 1 lb 13 oz to 2 lb 2 oz, because a fast swing matters more than extra wood. If your group uses two or more layers of tape, buy a hard tennis bat of 2 lb 2 oz or more.',
         published: '2026-12-24',
         content: `
@@ -239,7 +236,6 @@ export const BUYING_GUIDES: UsaGuide[] = [
         seoTitle: 'How to Choose a Leather Ball Cricket Bat',
         description: 'Weight, size, grains, edges and knocking in: how to choose a leather ball cricket bat in the USA, what the rules allow, and what to check when it arrives.',
         photo: `${PHOTOS}leather-bat/IMG_3628.JPG`,
-        photoAlt: 'Side and back of two Wular Sports leather ball bats leaning against a tree',
         answer: 'Choose a willow bat with a full back, a weight of about 2 lb 7 oz to 3 lb that you can control, and the right length for your height. Make sure it has been knocked in. Kashmir willow suits club games, college cricket and nets. English willow suits high-level matches and costs several times more.',
         published: '2026-12-24',
         content: `
@@ -310,7 +306,6 @@ export const BUYING_GUIDES: UsaGuide[] = [
         seoTitle: 'Best Cricket Bat for Beginners in the USA',
         description: 'New to cricket in the USA? Which bat to buy first, what size and weight, what to skip, and how to hold it, with prices in dollars.',
         photo: `${PHOTOS}legacy-1.0/photo_6078080698049826398_w.jpg`,
-        photoAlt: 'A player holding a Legacy Edition 1.0 bat beside a lake in Kashmir',
         answer: 'Buy a light bat in your size, made for the ball your group plays with. If that is a hard tennis ball, a bat of about 2 lb 2 oz to 2 lb 5 oz is a good first choice. Ours cost {delivered:all} with delivery, depending on the ball. You do not need English willow to learn.',
         published: '2026-12-24',
         updated: '2026-12-29',
@@ -367,7 +362,6 @@ export const BUYING_GUIDES: UsaGuide[] = [
         seoTitle: 'Best Cricket Bats Under $100 in the USA',
         description: 'Kashmir willow bats under $100 for tape ball, hard tennis ball and leather ball cricket in the USA, with each price before and after delivery.',
         photo: `${PHOTOS}bahubali/photo_6078080698049826380_w.jpg`,
-        photoAlt: 'Bahubali Edition hard tennis bats with red handles lying on grass',
         answer: 'For under $100, before delivery, you can buy a good Kashmir willow bat for any kind of cricket. New English willow bats for adults usually cost more. Our bats are {price:soft} for tape ball, {price:hard} for hard tennis balls and {price:leather} for leather ball cricket, plus {delivery} delivery to any US state.',
         published: '2026-12-24',
         updated: '2026-12-29',
@@ -417,7 +411,6 @@ export const BUYING_GUIDES: UsaGuide[] = [
         seoTitle: 'How Much Does a Cricket Bat Cost in the USA?',
         description: 'Cricket bat prices in the USA in December 2026, by type: Kashmir willow, tennis ball and English willow bats, and the reasons English willow costs so much.',
         photo: `${PHOTOS}legacy-1.0/photo_6078080698049826394_w.jpg`,
-        photoAlt: 'Four Legacy Edition 1.0 cricket bats standing in a row on grass',
         answer: 'In December 2026, most Kashmir willow bats in US stores cost $55 to $90, tennis ball bats $38 to $85, and English willow bats from about $110 to more than $1,000, all before shipping. English willow costs more because the trees can take up to 15 years to grow and there are not enough of them.',
         published: '2026-12-24',
         updated: '2026-12-29',
@@ -484,7 +477,6 @@ export const BUYING_GUIDES: UsaGuide[] = [
         seoTitle: 'Where to Buy a Cricket Bat in the USA',
         description: 'Local cricket stores, online shops, marketplaces or straight from the maker: how each way of buying a cricket bat in the USA works, and what to check first.',
         photo: `${PHOTOS}leather-bat/IMG_3630.JPG`,
-        photoAlt: 'Two Wular Sports leather ball bats standing against a tree',
         answer: 'You can buy a cricket bat in the USA from a local cricket store, a US online store, a large marketplace, or directly from a bat maker. A local store lets you hold the bat first. A maker often costs less and can tell you about the wood. Whichever you pick, check the weight, the ball it is made for and the total price.',
         published: '2026-12-24',
         content: `
@@ -541,7 +533,6 @@ export const BUYING_GUIDES: UsaGuide[] = [
         seoTitle: 'Cricket Bats for Teams and Colleges in the USA',
         description: 'How many bats a team needs, which sizes to order, and how to get one delivery price for a whole box of cricket bats to a US club, college or company team.',
         photo: `${PHOTOS}bahubali/photo_6078080698049826382_w.jpg`,
-        photoAlt: 'A row of Bahubali Edition cricket bats with red handles, ready for a team',
         answer: 'For a squad of 12 to 15 players we suggest four shared bats: two in 35 inch, one in 36 inch and one spare. Check your league’s bat rule, make one list of bats and sizes, use one shipping address, and ask for one delivery price. A full box usually costs less per bat to send.',
         published: '2026-12-24',
         content: `
@@ -607,7 +598,6 @@ export const BUYING_GUIDES: UsaGuide[] = [
         seoTitle: 'Cricket Gifts: Buying a Bat for Someone in the USA',
         description: 'Buying a cricket bat as a gift in the USA? The three things to find out first, which bat to choose, safer small gifts, and when to order.',
         photo: `${PHOTOS}legacy-1.0/photo_6078080698049826391_w.jpg`,
-        photoAlt: 'A hand in a red glove holding up a Legacy Edition 1.0 cricket bat beside a lake',
         answer: 'Before you buy a cricket bat as a gift, find out the ball they play with, their height, and whether they are happy with the bat they have. The ball matters most, because a tennis ball bat breaks against a leather ball. If you can’t find out, give a smaller gift or let them pick the bat.',
         published: '2026-12-24',
         content: `

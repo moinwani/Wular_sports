@@ -29,7 +29,6 @@ export interface UsaGuide {
     seoTitle: string;
     description: string;
     photo: string;
-    photoAlt: string;
     /** 40–60 words that answer the question by themselves: what Google and AI assistants quote */
     answer: string;
     content: string;
@@ -103,7 +102,7 @@ const batTable = (aliases: string[], products: ProductFull[]): string => {
 /** A stretch of the article: HTML, or bats to show with photos and buy links */
 export type GuidePart = string | { bats: { id: string; note: string }[] };
 
-export interface GuidePage extends Pick<UsaGuide, 'slug' | 'title' | 'seoTitle' | 'description' | 'photo' | 'photoAlt' | 'published' | 'faq'> {
+export interface GuidePage extends Pick<UsaGuide, 'slug' | 'title' | 'seoTitle' | 'description' | 'photo' | 'published' | 'faq'> {
     group: string;
     updated: string;
     answer: string;
@@ -143,7 +142,7 @@ export function guidePage(slug: string, catalog: ProductFull[]): GuidePage | nul
 
     return {
         slug, title: guide.title, seoTitle: guide.seoTitle, description: fill(guide.description, products, false),
-        photo: guide.photo, photoAlt: guide.photoAlt, published: guide.published, updated: guide.updated || guide.published,
+        photo: guide.photo, published: guide.published, updated: guide.updated || guide.published,
         group: group.name,
         answer: fill(guide.answer, products, false),
         parts,

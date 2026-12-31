@@ -1,14 +1,14 @@
 import { FC, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
-import Image from 'next/image';
 import { BlogPost } from '../types';
 import { SEOHead } from '../components/common/SEOHead';
 import { isoDateOf, isTeamPost, ManagedPost, pageTitleFor } from '../lib/blog';
-import { photoAlt } from '../data/photoAlts';
+import { photoAlt } from '../lib/photos';
 import { getCDNUrl } from '../services/githubService';
 import { Breadcrumb } from '../components/common/Breadcrumb';
 import { Icon } from '../components/common/Icon';
+import { Photo } from '../components/common/Photo';
 import { useToast } from '../context/ToastContext';
 import { countryAlternates, visitorPath } from '../lib/usaRegion';
 
@@ -123,7 +123,7 @@ export const BlogPostView: FC<BlogPostViewProps> = ({ post, relatedPosts, articl
 
                 <div className="blog-post-main-image">
                     <div className="container">
-                        <Image src={getCDNUrl(post.image)} alt={photoAlt(post.image, post.title)} width={800} height={450} sizes="(max-width: 768px) 100vw, 800px" priority />
+                        <Photo src={getCDNUrl(post.image)} alt={photoAlt(post.image, post.title)} width={800} height={450} sizes="(max-width: 768px) 100vw, 800px" priority />
                     </div>
                 </div>
 
@@ -179,7 +179,7 @@ export const BlogPostView: FC<BlogPostViewProps> = ({ post, relatedPosts, articl
                             {relatedPosts.map(p => (
                                 <article key={p.id} className="blog-card" onClick={() => router.push(visitorPath(`/blog/${p.id}`))} style={{ cursor: 'pointer' }}>
                                     <div className="blog-card-image">
-                                        <Image src={getCDNUrl(p.image)} alt={photoAlt(p.image, p.title)} width={400} height={250} sizes="(max-width: 768px) 100vw, 400px" />
+                                        <Photo src={getCDNUrl(p.image)} alt={photoAlt(p.image, p.title)} width={400} height={250} sizes="(max-width: 768px) 100vw, 400px" />
                                     </div>
                                     <div className="blog-card-content">
                                         <h3 className="blog-card-title">

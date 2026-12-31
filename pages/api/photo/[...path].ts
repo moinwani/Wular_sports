@@ -12,8 +12,8 @@ import sharp from 'sharp';
  *
  * /api/photo/repo/assets/images/<file>?v=<fingerprint> serves a photo kept in
  * the repo from the site's own address, as a 1200px JPEG/PNG made at build
- * time (scripts/resize-images.mjs → public/img). Link previews, Google and AI
- * search tools fetch photos from here (see sitePhotoUrl).
+ * time (scripts/resize-images.mjs → public/img): the logo and share picture, and
+ * the bat photos in the Google shopping feeds (see photoCopyUrl).
  */
 const WIDTHS = [128, 256, 384, 640, 828, 1200, 1600];
 

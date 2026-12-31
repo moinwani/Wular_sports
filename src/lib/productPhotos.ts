@@ -27,7 +27,7 @@ const blobTarget = (url: string): string | null => {
 
 export async function savePhoto(folder: string, filename: string, body: Buffer, contentType: string): Promise<string> {
     const safeFolder = folder.replace(/[^a-z0-9.-]/gi, '').slice(0, 60) || 'misc';
-    const safeName = filename.toLowerCase().replace(/[^a-z0-9.-]/g, '-').replace(/-+/g, '-').slice(-60) || 'photo.jpg';
+    const safeName = filename.toLowerCase().replace(/[^a-z0-9.-]/g, '-').replace(/-+/g, '-').slice(-100) || 'photo.jpg';
     const pathname = `products/${safeFolder}/${safeName}`;
     const options = { contentType, addRandomSuffix: true, cacheControlMaxAge: 31536000 };
     try {

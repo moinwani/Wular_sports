@@ -1,7 +1,7 @@
 import type { GetServerSideProps } from 'next';
 import { getCatalog } from '../../src/lib/catalogServer';
 import { visibleProducts } from '../../src/lib/catalog';
-import { sitePhotoUrl } from '../../src/services/githubService';
+import { photoCopyUrl } from '../../src/services/githubService';
 import { batPhotos, batText, sizeText } from '../../src/lib/abroad';
 import { USA_DELIVERY_USD, USA_PATH, toUsd, usaSpecs } from '../../src/lib/usa';
 import { batName } from '../../src/lib/usaGuides';
@@ -32,7 +32,7 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
             ...batText(p), ...details, `Length: ${sizeText(p)}.`,
             'Arrives knocked in and oiled, with a cover, a toe guard and an extra grip.',
         ].join(' ');
-        const images = batPhotos(p).map(sitePhotoUrl);
+        const images = batPhotos(p).map(photoCopyUrl);
         return [
             '<item>',
             `<g:id>${esc(`${p.sku || p.id}-US`)}</g:id>`,

@@ -3,7 +3,7 @@ import { getCatalog } from '../src/lib/catalogServer';
 import { getBlog } from '../src/lib/blogServer';
 import { productImages, visibleProducts } from '../src/lib/catalog';
 import { isoDateOf, livePosts } from '../src/lib/blog';
-import { STATIC_PAGES, pageUpdated } from '../src/lib/sitePages';
+import { BAT_PAGES, STATIC_PAGES, pageUpdated } from '../src/lib/sitePages';
 import { USA_GUIDES, guidePath } from '../src/lib/usaGuides';
 import { batPages } from '../src/lib/usaRegion';
 import { sitePhotoUrl } from '../src/services/githubService';
@@ -25,13 +25,13 @@ const SITE = 'https://wularsports.com';
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 interface Entry { loc: string; lastmod?: string; images?: string[] }
-const page = (path: string, images?: string[]): Entry => ({ loc: path === '/' ? '' : path, lastmod: pageUpdated(path), images });
+const page = (path: string): Entry => ({ loc: path === '/' ? '' : path, lastmod: pageUpdated(path) });
 
 export const getServerSideProps: GetServerSideProps = async ({ res }) => {
     const [catalog, blog] = await Promise.all([getCatalog(), getBlog()]);
     const urls: Entry[] = [
-        ...STATIC_PAGES.map(path => page(path)),
-        ...visibleProducts(catalog.products).flatMap(p => batPages(p.id).map(path => page(path, productImages(p)))),
+        ...STATIC_PAGES.map(page),
+        ...visibleProducts(catalog.products).flatMap(p => batPages(p.id).map((loc): Entry => ({ loc, lastmod: BAT_PAGES, images: productImages(p) }))),
         ...catalog.categories.filter(c => !c.builtIn).map(c => page(c.path)),
         ...USA_GUIDES.map(g => ({ loc: guidePath(g.slug), lastmod: g.updated || g.published, images: [g.photo] })),
         ...livePosts(blog.posts).map(p => ({ loc: `/blog/${p.id}`, lastmod: p.modifiedAt || isoDateOf(p) || undefined, images: [p.image] })),

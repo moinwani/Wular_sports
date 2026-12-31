@@ -19,7 +19,6 @@ export const BAT_GUIDES: UsaGuide[] = [
         seoTitle: 'How Heavy Is a Cricket Bat? Weight in lb and oz',
         description: 'Cricket bat weights in pounds, ounces and grams for leather ball, hard tennis and tape ball bats, with a conversion chart and how to pick the right weight.',
         photo: `${PHOTOS}legacy-2.0/photo_6078080698049826306_w.jpg`,
-        photoAlt: 'Side view of two Legacy Edition 2.0 cricket bats, showing how the wood is thickest low in the blade',
         answer: 'A full-size leather ball cricket bat usually weighs 2 lb 7 oz to 3 lb (1.1 to 1.36 kg). Bats for tennis ball and tape ball cricket are lighter, from about 1 lb 13 oz to 2 lb 7 oz. The Laws of Cricket limit how long, wide and thick a bat can be, but not how much it weighs.',
         published: '2026-12-24',
         content: `
@@ -93,7 +92,6 @@ export const BAT_GUIDES: UsaGuide[] = [
         seoTitle: 'Cricket Bat Size Chart in Feet and Inches',
         description: 'Cricket bat size chart by height in feet and inches, with ages and bat lengths from size 1 to Long Handle, and three ways to check the fit at home.',
         photo: `${PHOTOS}legacy-2.0/photo_6078080698049826303_w.jpg`,
-        photoAlt: 'Two Legacy Edition 2.0 cricket bats side by side, one fitted with a yellow toe guard',
         answer: 'Choose a cricket bat by height. Children up to 5 feet 4 inches use sizes 1 to 6, which run from about 25 to 31.5 inches long. Players from 5 feet 4 to 5 feet 6 use Harrow. Most adults use Short Handle, the standard full size, and players over 6 feet 2 use Long Handle.',
         published: '2026-12-24',
         content: `
@@ -158,7 +156,6 @@ export const BAT_GUIDES: UsaGuide[] = [
         seoTitle: 'Kashmir Willow vs English Willow: US Guide',
         description: 'Kashmir willow or English willow? Weight, rebound, durability and US prices compared, who each one suits, and how to tell them apart before you pay.',
         photo: `${PHOTOS}leather-bat/IMG_3629.JPG`,
-        photoAlt: 'Front of two Kashmir willow leather ball bats, showing the grains on the bare face',
         answer: 'English willow is lighter and has more rebound, so strong players choose it for leather ball matches. Kashmir willow is denser, stands up better to worn balls and rough pitches, and costs far less. For a first bat, college cricket, nets and all tennis ball cricket, buy Kashmir willow.',
         published: '2026-12-24',
         content: `
@@ -233,7 +230,6 @@ export const BAT_GUIDES: UsaGuide[] = [
         seoTitle: 'Scoop Cricket Bats Explained: Are They Better?',
         description: 'What a scoop does to a cricket bat, the main types, whether scoop bats are allowed in US leagues, and why you should not use one with a leather ball.',
         photo: `${PHOTOS}ak47-honeycomb/IMG_7837.JPG`,
-        photoAlt: 'Close-up of the honeycomb scoop on the back of the AK-47 Edition, with long grooves and round holes',
         answer: 'A scoop is wood cut out of the back of a cricket bat. It makes the bat lighter to swing while the edges stay thick. Scoop bats suit hard tennis, soft tennis and tape ball cricket. For leather ball cricket, use a bat with a full back, because the heavier ball can break a scooped one.',
         published: '2026-12-24',
         content: `
@@ -292,7 +288,6 @@ export const BAT_GUIDES: UsaGuide[] = [
         seoTitle: 'Cricket Bat vs Baseball Bat: 7 Differences',
         description: 'Cricket bat vs baseball bat: shape, size limits, weight, wood, handle, swing and care compared, and whether you can play cricket with a baseball bat.',
         photo: `${PHOTOS}leather-bat/IMG_3479.JPG`,
-        photoAlt: 'Front of a Wular Sports leather ball cricket bat leaning against a stone wall, showing the flat face',
         answer: 'A cricket bat has a flat face up to 4.25 inches wide, is made of willow with a cane handle, and weighs about 2 lb 7 oz to 3 lb for adult leather ball cricket. A baseball bat is round, no more than 2.61 inches across in the majors, is cut from one piece of hard wood, and weighs about 2 lb.',
         published: '2026-12-24',
         content: `
@@ -348,7 +343,6 @@ export const BAT_GUIDES: UsaGuide[] = [
         seoTitle: 'Leather, Hard Tennis or Tape Ball Cricket Bat?',
         description: 'Every kind of cricket ball played in the USA, how to tell them apart, what each one weighs, and which bat to use so you don’t break it on day one.',
         photo: `${PHOTOS}ak47-honeycomb/IMG_7836.JPG`,
-        photoAlt: 'Five AK-47 Edition bats lying side by side, showing the back and the edges',
         answer: 'The ball decides the bat. A leather ball needs a full-back willow bat of about 2 lb 7 oz to 3 lb. A hard tennis ball needs a pressed, scooped bat with thick edges. A regular tennis ball, with or without a layer of tape, needs a light bat of about 2 lb. Ask your group which ball they use before you buy.',
         published: '2026-12-24',
         content: `
@@ -409,7 +403,6 @@ export const BAT_GUIDES: UsaGuide[] = [
         seoTitle: 'Cricket Bat Care in the US: Oil, Heat and Storage',
         description: 'How to look after a cricket bat in the USA: oiling, drying, hot cars, humid summers, dry winters, off-season storage, and what to do about cracks.',
         photo: `${PHOTOS}legacy-2.0/photo_6078080698049826305_w.jpg`,
-        photoAlt: 'The toe of a Legacy Edition 2.0 cricket bat fitted with a yellow toe guard',
         answer: 'Keep the bat indoors at room temperature and out of the car. Wipe it dry after every game and leave the toe guard on. Rub a teaspoon of raw linseed oil into the bare face, edges and toe two or three times a season, or when the wood looks pale and dry. Stop playing with it if a crack starts to open.',
         published: '2026-12-24',
         content: `

@@ -21,7 +21,6 @@ export const PLAYING_GUIDES: UsaGuide[] = [
         seoTitle: 'How to Start Playing Cricket in the USA',
         description: 'New to cricket? How to find a game near you in the USA, which format to start with, what to buy first, and the five basics to learn before you play.',
         photo: `${PHOTOS}legacy-1.0/photo_6078080698049826397_w.jpg`,
-        photoAlt: 'A player resting a Legacy Edition 1.0 bat on a wooden deck beside a lake, showing the scooped back',
         answer: 'Find a group first, then buy gear. Look for a tennis ball or tape ball game near you on CricClubs, CricHeroes or Meetup, or ask your parks department or college. Borrow a bat for the first game. Tennis ball cricket is the easiest way in, because all you need is a bat, a ball and sneakers.',
         published: '2026-12-24',
         content: `
@@ -92,7 +91,6 @@ export const PLAYING_GUIDES: UsaGuide[] = [
         seoTitle: 'Tennis Ball Cricket Leagues in the USA',
         description: 'Tennis ball and tape ball cricket leagues in Seattle, Atlanta, Virginia, Minnesota, New England, Chicago, Houston and New York, with links and bat rules.',
         photo: `${PHOTOS}bahubali/photo_6078080698049826381_w.jpg`,
-        photoAlt: 'Bahubali Edition hard tennis ball bats standing on grass, one facing forward',
         answer: 'Tennis ball cricket leagues run in many US cities. Large ones include ARCL in the Seattle area, the Atlanta Cricket League and the Loudoun County league in Virginia, and there are groups in Minnesota, North Carolina, New England, Chicago, Houston and New York. Check each league’s website for open spots, the ball it uses and its bat rules.',
         published: '2026-12-24',
         content: `
@@ -168,7 +166,6 @@ export const PLAYING_GUIDES: UsaGuide[] = [
         seoTitle: 'Cricket for Baseball Players: A Quick Guide',
         description: 'Cricket explained for baseball players: the terms side by side, what carries over, five habits to unlearn, a first practice plan and which bat to start with.',
         photo: `${PHOTOS}leather-bat/IMG_3480.JPG`,
-        photoAlt: 'Side view of a leather ball cricket bat, showing the flat face and the thick back',
         answer: 'Hand-eye skill, throwing and catching carry over right away. What changes is the ball, which usually bounces before it reaches you, and the field, because you can hit in any direction. You don’t have to run when you hit the ball, you have a wicket to protect, and once you are out your batting is over for that game.',
         published: '2026-12-24',
         content: `
@@ -247,7 +244,6 @@ export const PLAYING_GUIDES: UsaGuide[] = [
         seoTitle: 'Backyard Cricket: Rules, Setup and Gear',
         description: 'How to play backyard cricket in the USA: what you need, how to set up a pitch in a yard or driveway, house rules everyone uses, and a format for a cookout.',
         photo: `${PHOTOS}legacy-1.0/photo_6078080698049826395_w.jpg`,
-        photoAlt: 'Front of a Legacy Edition 1.0 cricket bat leaning against a wooden post by a lake',
         answer: 'You need a bat, a tennis ball and something to use as stumps, such as a trash can or a folding chair. Put the bowler 10 to 15 yards from the batter, agree on a few house rules, such as catches with one hand after one bounce, and take turns batting. Three people are enough for a game.',
         published: '2026-12-24',
         content: `
@@ -314,7 +310,6 @@ export const PLAYING_GUIDES: UsaGuide[] = [
         seoTitle: 'Cricket Pitches in the USA: Where to Play',
         description: 'How to find a cricket pitch near you in the USA, when you need a parks permit, how each surface plays, and which bat and shoes to use on it.',
         photo: `${PHOTOS}legacy-1.0/photo_6078080698049826396_w.jpg`,
-        photoAlt: 'Scooped back of a Legacy Edition 1.0 cricket bat leaning against a post beside a lake',
         answer: 'Most cricket in US parks is played on a hard strip covered with artificial turf or matting. To book one you usually need a field permit from the city or county parks department. Some cities let you play without one when nobody has reserved the pitch. The rules differ from place to place, so check the parks website first.',
         published: '2026-12-24',
         content: `
@@ -388,7 +383,6 @@ export const PLAYING_GUIDES: UsaGuide[] = [
         seoTitle: 'Cricket Gear Checklist for US Players',
         description: 'What gear you need for tape ball, hard tennis ball and leather ball cricket in the USA, what to buy first, and what you can reuse from other sports.',
         photo: `${PHOTOS}bahubali/photo_6078080698049826383_w.jpg`,
-        photoAlt: 'Scooped backs of two Bahubali Edition cricket bats lying on grass',
         answer: 'For tape ball or regular tennis ball cricket you need a bat, a ball and sneakers. For a hard tennis ball, add an athletic cup and, if you like, gloves. For leather ball cricket you also need a helmet with a face grille, batting pads, batting gloves and a thigh pad, even in practice.',
         published: '2026-12-24',
         content: `
@@ -455,7 +449,6 @@ export const PLAYING_GUIDES: UsaGuide[] = [
         seoTitle: 'Can You Take a Cricket Bat on a Plane? TSA Rules',
         description: 'TSA does not allow cricket bats in carry-on bags, but you can check one. Bag sizes, airline limits, how to pack a bat, and what to clean off first.',
         photo: `${PHOTOS}leather-bat/IMG_3481.JPG`,
-        photoAlt: 'A leather ball cricket bat with a white grip leaning against a stone wall',
         answer: 'Not in your carry-on. TSA does not allow cricket bats through the checkpoint, but you can pack one in a checked bag. A 36 inch bat needs a bag about 38 inches long. Many airlines charge extra when a bag’s length, width and height add up to more than 62 inches, so check that before you pack.',
         published: '2026-12-24',
         content: `

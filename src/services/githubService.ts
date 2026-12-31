@@ -9,6 +9,7 @@
  * view, which was slow on mobile data and rate-limited by GitHub.
  */
 import ASSET_VERSIONS from '../data/assetVersions.json';
+import { photoPath } from '../lib/photos';
 
 const REPO_OWNER = 'moinwani';
 const REPO_NAME = 'Wular_sports';
@@ -52,13 +53,22 @@ export function getCDNUrl(pathOrUrl: string, sha?: string): string {
 }
 
 /**
- * The same photo served from wularsports.com itself (/api/photo/repo/…, a
- * 1200px JPEG). Used where other services fetch our photos: link previews
- * (og:image), Google's product and article data, and AI search tools. They
- * fetch these more reliably from the site's own address than from jsDelivr
- * or Next's /_next/image (which answers as a download and varies by browser).
+ * The photo's address for other services that fetch it: link previews
+ * (og:image), product and article data, the sitemap and AI search tools. Bat
+ * photos have one named address (/photos/wular-sports-….jpg, a 1200px JPEG),
+ * the same one the pages use (src/components/common/Photo.tsx).
  */
 export function sitePhotoUrl(pathOrUrl: string): string {
+    const path = photoPath(pathOrUrl);
+    return path ? `https://wularsports.com${path}` : photoCopyUrl(pathOrUrl);
+}
+
+/**
+ * The same photo under /api/photo/repo/…, for photos without a name (logo,
+ * share picture). The two Google shopping feeds keep using this address for the
+ * bats too: Merchant Center checks a photo again whenever its address changes.
+ */
+export function photoCopyUrl(pathOrUrl: string): string {
     const url = getCDNUrl(pathOrUrl);
     if (url.startsWith('/assets/')) return `https://wularsports.com/api/photo/repo${url}`;
     return url.startsWith('/') ? `https://wularsports.com${url}` : url;

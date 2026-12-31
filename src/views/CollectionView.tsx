@@ -1,15 +1,15 @@
 import React, { FC, useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
-import Image from 'next/image';
 import Link from 'next/link';
 import { SEOHead } from '../components/common/SEOHead';
+import { Photo } from '../components/common/Photo';
 import { BatTable } from '../components/product/BatTable';
 import { getCDNUrl } from '../services/githubService';
 import { useCatalog } from '../context/CatalogContext';
 import { productImages, productsIn } from '../lib/catalog';
 import { priceRange, shortName } from '../lib/seoContent';
 import { visitorPath } from '../lib/usaRegion';
-import { photoAlt } from '../data/photoAlts';
+import { photoAlt } from '../lib/photos';
 
 /** Short taglines for the original categories; new ones use their description */
 const TAGLINES: Record<string, string> = {
@@ -93,9 +93,9 @@ export const CollectionView: FC = () => {
                                         if (idx > active + 1 && !(active === cat.images.length - 1 && idx === 0)) return null;
                                         return (
                                             <div key={idx} style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', opacity: active === idx ? 1 : 0, transition: 'opacity 1s ease-in-out', zIndex: 1 }}>
-                                                <Image
+                                                <Photo
                                                     src={getCDNUrl(img)}
-                                                    alt={photoAlt(img, `${cat.title} by Wular Sports`)}
+                                                    alt={photoAlt(img, `Wular Sports ${cat.title}`)}
                                                     fill
                                                     sizes="(max-width: 700px) 100vw, 400px"
                                                     style={{ objectFit: 'cover' }}

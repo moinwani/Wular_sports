@@ -1,5 +1,4 @@
 import { FC, useState, useEffect, useRef, useCallback } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { ProductFull } from '../types';
 import { whatsAppLinkWithRef } from '../utils/helpers';
@@ -8,7 +7,7 @@ import { useCatalog, categoryPathFor } from '../context/CatalogContext';
 import { productHighlights, productSizes, productsIn, sizeHelp, splitProductName } from '../lib/catalog';
 import { type Guide, PRODUCT_BENEFIT, faqSchema, productDescription, productFaq, shortName } from '../lib/seoContent';
 import { reviewSchema, type PlayerReview } from '../lib/reviews';
-import { photoAlt } from '../data/photoAlts';
+import { photoAlt } from '../lib/photos';
 import { countryAlternates } from '../lib/usaRegion';
 import { useRouter } from 'next/router';
 import { useCart } from '../context/CartContext';
@@ -18,6 +17,7 @@ import { Lightbox } from '../components/common/Lightbox';
 import { VerticalImageGallery } from '../components/product/VerticalImageGallery';
 import { HorizontalImageGallery } from '../components/product/HorizontalImageGallery';
 import { SEOHead } from '../components/common/SEOHead';
+import { Photo } from '../components/common/Photo';
 import { Breadcrumb } from '../components/common/Breadcrumb';
 import { Icon } from '../components/common/Icon';
 import { WatchBuyVideo } from '../components/product/WatchBuyVideo';
@@ -321,7 +321,7 @@ export const ProductDetailsView: FC<ProductDetailsViewProps> = ({ product, onAdd
                 description={productDescription(product)}
                 keywords={`${product.name}, buy ${product.name}, ${product.category.join(', ')}, cricket bat price, Kashmir willow bat`}
                 ogImage={productImage}
-                imageAlt={photoAlt(productImage, product.name)}
+                imageAlt={photoAlt(productImage, `Wular Sports ${product.name}`)}
                 ogType="product"
                 price={{ amount: product.price, currency: 'INR' }}
                 canonicalUrl={url}
@@ -373,9 +373,9 @@ export const ProductDetailsView: FC<ProductDetailsViewProps> = ({ product, onAdd
                                         setIsLightboxOpen(true);
                                     }}
                                 >
-                                    <Image
+                                    <Photo
                                         src={product.image}
-                                        alt={photoAlt(product.image, product.name)}
+                                        alt={photoAlt(product.image, `Wular Sports ${product.name}`)}
                                         className={isMobile ? "horizontal-gallery-image" : "vertical-gallery-image"}
                                         width={600}
                                         height={600}

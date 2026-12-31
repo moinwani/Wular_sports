@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Writes src/data/assetVersions.json: for every file in assets/ (and
- * public/admin.css), a short
+ * Writes src/data/assetVersions.json: for every file in assets/ (not
+ * assets/uploads, which no page links to) and public/admin.css, a short
  * fingerprint (the same one GitHub shows for the file). Image links carry it
  * as ?v=…, so a photo replaced in the repo shows up straight away, without
  * the visitor's phone asking GitHub for the file list on every page view.
@@ -18,6 +18,7 @@ const out = join(root, 'src', 'data', 'assetVersions.json');
 
 const walk = (dir) => readdirSync(dir).flatMap((name) => {
     const p = join(dir, name);
+    if (p === join(assetsDir, 'uploads')) return [];
     if (statSync(p).isDirectory()) return walk(p);
     return name.startsWith('.') ? [] : [p];
 });

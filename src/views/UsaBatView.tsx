@@ -13,7 +13,7 @@ import { reviewSchema, starsOf, type PlayerReview } from '../lib/reviews';
 import { faqSchema, shortName } from '../lib/seoContent';
 import { oaiProductViewed } from '../services/openaiPixel';
 import type { ProductFull } from '../types';
-import { photoAlt } from '../data/photoAlts';
+import { photoAlt } from '../lib/photos';
 import { useShop } from '../context/ShopContext';
 import { batFaq, batPhotos, batSpecs, batText, deliveredIn, money, priceIn, questionMessage } from '../lib/abroad';
 import type { GuideLink } from '../lib/usaGuides';
@@ -116,7 +116,7 @@ export const UsaBatView: FC<UsaBatViewProps> = ({ product, reviews, category, gu
                 description={description}
                 keywords={`${name} ${shop.name}, ${kind} cricket bat ${shop.name}, Kashmir willow bat ${shop.name}`}
                 ogImage={photos[0]}
-                imageAlt={photoAlt(photos[0], `${name} by Wular Sports`)}
+                imageAlt={photoAlt(photos[0], `Wular Sports ${name}`)}
                 ogType="product"
                 price={{ amount: price, currency: shop.currency }}
                 locale={`en_${shop.iso}`}

@@ -8,7 +8,7 @@ import { photoAlt } from '../lib/photos';
 import { getCDNUrl } from '../services/githubService';
 import { Breadcrumb } from '../components/common/Breadcrumb';
 import { Icon } from '../components/common/Icon';
-import { Photo } from '../components/common/Photo';
+import { BatPhoto, Photo } from '../components/common/Photo';
 import { useToast } from '../context/ToastContext';
 import { countryAlternates, visitorPath } from '../lib/usaRegion';
 
@@ -123,7 +123,7 @@ export const BlogPostView: FC<BlogPostViewProps> = ({ post, relatedPosts, articl
 
                 <div className="blog-post-main-image">
                     <div className="container">
-                        <Photo src={getCDNUrl(post.image)} alt={photoAlt(post.image, post.title)} width={800} height={450} sizes="(max-width: 768px) 100vw, 800px" priority />
+                        <BatPhoto shop="/product" src={getCDNUrl(post.image)} alt={photoAlt(post.image, post.title)} width={800} height={450} sizes="(max-width: 768px) 100vw, 800px" priority />
                     </div>
                 </div>
 

@@ -1,7 +1,7 @@
 import { FC } from 'react';
 import { SEOHead } from '../components/common/SEOHead';
 import { ShopLink } from '../components/common/ShopLink';
-import { Photo } from '../components/common/Photo';
+import { BatPhoto } from '../components/common/Photo';
 import { UsaBats, UsaWhatsApp } from '../components/usa/UsaBat';
 import { UsaFaq, UsaHowToOrder, UsaMaker } from '../components/usa/UsaBlocks';
 import { useCatalog } from '../context/CatalogContext';
@@ -112,8 +112,8 @@ export const GulfView: FC = () => {
                     </div>
                 </div>
                 <div className="usa-hero-photos">
-                    <Photo src={getCDNUrl(LAKE_PHOTO)} alt={photoAlt(LAKE_PHOTO, 'Wular Sports hard tennis bat')} width={828} height={1104} sizes="(max-width: 860px) 58vw, 400px" priority />
-                    <Photo src={getCDNUrl(KNIGHT_PHOTO)} alt={photoAlt(KNIGHT_PHOTO, 'Wular Sports Knight Edition')} width={640} height={953} sizes="(max-width: 860px) 36vw, 250px" priority />
+                    <BatPhoto shop={shop.path} src={getCDNUrl(LAKE_PHOTO)} alt={photoAlt(LAKE_PHOTO, 'Wular Sports hard tennis bat')} width={828} height={1104} sizes="(max-width: 860px) 58vw, 400px" priority />
+                    <BatPhoto shop={shop.path} src={getCDNUrl(KNIGHT_PHOTO)} alt={photoAlt(KNIGHT_PHOTO, 'Wular Sports Knight Edition')} width={640} height={953} sizes="(max-width: 860px) 36vw, 250px" priority />
                 </div>
             </header>
 

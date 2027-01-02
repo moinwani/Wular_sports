@@ -18,6 +18,24 @@ const MOBILE_SLIDES = assetFiles('assets/images/hero/mobile').filter(f => IMAGE.
 const DESKTOP_IMAGE = getCDNUrl(assetFiles('assets/images/hero/desktop').find(f => IMAGE.test(f.name))?.path || 'assets/images/hero/desktop/hero-1.png');
 const ALT = 'Handcrafted Kashmiri Willow Cricket Bats — Wular Sports';
 
+/**
+ * The bat on each photo. The photo fills the first screen of a phone and people
+ * tap it, so it opens that bat (a plain link, for the reason given at BatPhoto).
+ * A new photo needs a line here; without one it opens the page with all bats.
+ */
+const SHOWS: Record<string, string> = {
+    'desktop/hero-1.png': 'legacy-edition',
+    'mobile/hero-1.png': 'legacy-edition',
+    'mobile/hero-2.png': 'legacy-edition',
+    'mobile/hero-3.PNG': 'standard-leather-bat',
+    'mobile/hero-4.png': 'legacy-edition-2.0',
+    'mobile/hero-5.png': 'legacy-edition-2.0',
+};
+const pageOf = (src: string) => {
+    const bat = SHOWS[src.split(/[?#]/)[0].split('/').slice(-2).join('/')];
+    return bat ? `/product/${bat}` : '/collection';
+};
+
 const TICKER = 'Free Delivery Across India ★ Fully Knocked & Oiled ★ Premium Accessories Included\u00a0\u00a0\u00a0★\u00a0\u00a0\u00a0';
 
 const optimised = (src: string) => getImageProps({ src, alt: '', fill: true, sizes: '100vw', quality: 75 }).props;
@@ -66,32 +84,37 @@ export const Hero: FC<HeroProps> = memo(({ onShopCollectionClick }) => {
             <section className="hero" id="home">
                 <div className="hero-slider">
                     <div className={`hero-slide ${currentSlide === 0 ? 'active' : ''}`}>
-                        <picture>
-                            <source media="(min-width: 768px)" srcSet={desktop.srcSet} sizes="100vw" />
-                            <img
-                                src={first.src}
-                                srcSet={first.srcSet}
-                                sizes="100vw"
-                                alt={ALT}
-                                className="hero-photo"
-                                fetchPriority="high"
-                                decoding="async"
-                            />
-                        </picture>
+                        {/* One link for both: the first photo for phones and the one for laptops show the same bat */}
+                        <a href={pageOf(MOBILE_SLIDES[0] || DESKTOP_IMAGE)} tabIndex={currentSlide === 0 ? undefined : -1}>
+                            <picture>
+                                <source media="(min-width: 768px)" srcSet={desktop.srcSet} sizes="100vw" />
+                                <img
+                                    src={first.src}
+                                    srcSet={first.srcSet}
+                                    sizes="100vw"
+                                    alt={ALT}
+                                    className="hero-photo"
+                                    fetchPriority="high"
+                                    decoding="async"
+                                />
+                            </picture>
+                        </a>
                     </div>
                     {showMoreSlides && MOBILE_SLIDES.slice(1).map((src, i) => {
                         const photo = optimised(src);
                         return (
                             <div key={src} className={`hero-slide hero-slide--extra ${currentSlide === i + 1 ? 'active' : ''}`}>
-                                <img
-                                    src={photo.src}
-                                    srcSet={photo.srcSet}
-                                    sizes="100vw"
-                                    alt={`${ALT} — photo ${i + 2}`}
-                                    className="hero-photo"
-                                    loading="lazy"
-                                    decoding="async"
-                                />
+                                <a href={pageOf(src)} tabIndex={currentSlide === i + 1 ? undefined : -1}>
+                                    <img
+                                        src={photo.src}
+                                        srcSet={photo.srcSet}
+                                        sizes="100vw"
+                                        alt={`${ALT} — photo ${i + 2}`}
+                                        className="hero-photo"
+                                        loading="lazy"
+                                        decoding="async"
+                                    />
+                                </a>
                             </div>
                         );
                     })}

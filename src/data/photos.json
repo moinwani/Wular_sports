@@ -1,6 +1,7 @@
 {
   "legacy-1.0": {
     "bat": "Legacy Edition 1.0 hard tennis bat",
+    "page": "legacy-edition",
     "file": "wular-sports-legacy-edition-1.0-hard-tennis-bat",
     "photos": {
       "photo_6078080698049826391_w.jpg": ["front", "front with a black grip, held up beside a lake in Kashmir"],
@@ -15,6 +16,7 @@
   },
   "legacy-2.0": {
     "bat": "Legacy Edition 2.0 hard tennis bat",
+    "page": "legacy-edition-2.0",
     "file": "wular-sports-legacy-edition-2.0-hard-tennis-bat",
     "photos": {
       "photo_6078080698049826302_w.jpg": ["front-and-back", "back with its shallow ramp scoop, beside the front of a second one"],
@@ -26,6 +28,7 @@
   },
   "bahubali": {
     "bat": "Bahubali Edition hard tennis bat",
+    "page": "bahubali-edition",
     "file": "wular-sports-bahubali-edition-hard-tennis-bat",
     "photos": {
       "photo_6078080698049826381_w.jpg": ["front-and-edges", "four bats with red grips on grass, three on their edge and one face up"],
@@ -38,6 +41,7 @@
   },
   "ak47": {
     "bat": "AK-47 Edition soft tennis (tape ball) bat",
+    "page": "ak-47-honeycomb",
     "file": "wular-sports-ak-47-edition-soft-tennis-bat",
     "photos": {
       "IMG_7834.JPG": ["edge", "a hand holding one bat side-on to show its edge, with four more face up on grass"],
@@ -51,6 +55,7 @@
   },
   "leather": {
     "bat": "Kashmir willow leather cricket bat",
+    "page": "standard-leather-bat",
     "file": "wular-sports-kashmir-willow-leather-cricket-bat",
     "photos": {
       "IMG_8444.PNG": ["front", "front with a white grip, standing beside a lake with hills behind it"],
@@ -64,6 +69,7 @@
   },
   "knight": {
     "bat": "Knight Edition hard tennis bat",
+    "page": "knight-edition-kashmiri-willow-hard-tennis-bat",
     "file": "wular-sports-knight-edition-hard-tennis-bat",
     "photos": {
       "knight-edition-front-back.jpg": ["front-and-back", "front and back on grass, with white grips, an arch-shaped scoop and a drilled back"],

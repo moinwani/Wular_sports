@@ -2,7 +2,7 @@ import { FC, Fragment } from 'react';
 import Link from 'next/link';
 import { SEOHead } from '../components/common/SEOHead';
 import { Breadcrumb } from '../components/common/Breadcrumb';
-import { Photo } from '../components/common/Photo';
+import { BatPhoto } from '../components/common/Photo';
 import { UsaPick, UsaWhatsApp } from '../components/usa/UsaBat';
 import { UsaFaq, UsaGuideLinks } from '../components/usa/UsaBlocks';
 import { useCatalog } from '../context/CatalogContext';
@@ -94,7 +94,7 @@ export const UsaGuideView: FC<{ guide: GuidePage }> = ({ guide }) => {
                             By <Link href="/about#ceo">Moin Wani</Link>, CEO of Wular Sports. Updated <time dateTime={guide.updated}>{usDate(guide.updated)}</time>
                         </p>
                     </div>
-                    <Photo src={getCDNUrl(guide.photo)} alt={photoAlt(guide.photo, guide.title)} width={828} height={1035} sizes="(max-width: 860px) 100vw, 360px" priority />
+                    <BatPhoto shop={USA_PATH} src={getCDNUrl(guide.photo)} alt={photoAlt(guide.photo, guide.title)} width={828} height={1035} sizes="(max-width: 860px) 100vw, 360px" priority />
                 </header>
                 <div className="usa-prose">
                     {guide.parts.map((part, i) => (typeof part === 'string'

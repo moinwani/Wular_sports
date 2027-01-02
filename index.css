@@ -442,6 +442,43 @@ main {
     }
 }
 
+/* ===== LOADING LINE ===== */
+/* Runs along the top while the next page is on its way (pages/_app.tsx). A page that comes within 0.15 s shows none */
+.is-loading::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10001;
+    width: 100%;
+    height: 3px;
+    background: var(--golden);
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: page-loading 8s cubic-bezier(0.1, 0.7, 0.3, 1) 0.15s forwards;
+}
+
+@keyframes page-loading {
+    from { transform: scaleX(0.08); }
+    to { transform: scaleX(0.95); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .is-loading::before { transform: none; animation: none; }
+}
+
+/* ===== PHOTOS THAT OPEN THEIR BAT ===== */
+.bat-photo {
+    display: block;
+}
+
+/* Only seen when a photo doesn't load: its description, as plain text */
+.bat-photo,
+.hero-slide a {
+    color: inherit;
+    text-decoration: none;
+}
+
 /* ===== HERO SECTION - Fully visible below announcement bar ===== */
 .hero {
     position: relative;
@@ -477,6 +514,11 @@ main {
     opacity: 1;
 }
 
+/* Every slide is a link and they lie on top of each other: only the one you see takes the tap */
+.hero-slide:not(.active) {
+    pointer-events: none;
+}
+
 .hero-photo {
     position: absolute;
     inset: 0;
@@ -500,7 +542,9 @@ main {
 
 /* Remove dark overlay - client wants full clarity */
 
+/* As wide as the photo: beside the button, a tap goes through to the photo */
 .hero-content-overlay {
+    pointer-events: none;
     position: absolute;
     bottom: 5%;
     left: 50%;
@@ -509,6 +553,10 @@ main {
     text-align: center;
     width: 100%;
     padding: 0 1rem;
+}
+
+.hero-content-overlay .btn-transparent {
+    pointer-events: auto;
 }
 
 .btn-transparent {
@@ -7050,8 +7098,8 @@ button.nav-cart { background: none; border: 0; font: inherit; line-height: inher
 .usa-hero-text > p { font-size: 1.12rem; max-width: 34em; margin-bottom: 1.75rem; }
 .usa-hero-text strong { color: #fff; white-space: nowrap; }
 .usa-hero-photos { display: grid; grid-template-columns: 1.6fr 1fr; gap: 0.75rem; align-items: end; }
-.usa-hero-photos img:first-child { height: 520px; }
-.usa-hero-photos img:last-child { height: 340px; }
+.usa-hero-photos a:first-child img { height: 520px; }
+.usa-hero-photos a:last-child img { height: 340px; }
 
 .usa-section { padding: 0; margin-top: 5rem; text-align: left; overflow: visible; scroll-margin-top: 100px; }
 .usa-section h2 { font-size: 1.9rem; line-height: 1.2; margin-bottom: 0.9rem; text-wrap: balance; }
@@ -7289,8 +7337,8 @@ body.has-buy-bar .usa-bar { bottom: calc(84px + env(safe-area-inset-bottom)); }
     .usa-category p, .usa-page .usa-guide-answer { font-size: 1.08rem; }
     .usa-prose h2 { font-size: 1.45rem; }
     .usa-hero-text > p { font-size: 1.05rem; }
-    .usa-hero-photos img:first-child { height: 330px; }
-    .usa-hero-photos img:last-child { height: 230px; }
+    .usa-hero-photos a:first-child img { height: 330px; }
+    .usa-hero-photos a:last-child img { height: 230px; }
     .usa-section { margin-top: 3.75rem; }
     .usa-section h2 { font-size: 1.6rem; }
     .usa-feature { gap: 1.25rem; }

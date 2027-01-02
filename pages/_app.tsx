@@ -49,6 +49,23 @@ function AppShell({ Component, pageProps }: AppProps) {
     const lang = pageLang(router.pathname);
     useEffect(() => { document.documentElement.lang = lang; }, [lang]);
 
+    // A tap on a link must never look ignored: until the next page is there, a thin
+    // gold line runs along the top (.is-loading in index.css). On a weak connection
+    // that takes seconds, and without a sign people tap again or leave
+    useEffect(() => {
+        const loading = (on: boolean) => document.documentElement.classList.toggle('is-loading', on);
+        const start = (_url: string, { shallow }: { shallow: boolean }) => loading(!shallow);
+        const end = () => loading(false);
+        router.events.on('routeChangeStart', start);
+        router.events.on('routeChangeComplete', end);
+        router.events.on('routeChangeError', end);
+        return () => {
+            router.events.off('routeChangeStart', start);
+            router.events.off('routeChangeComplete', end);
+            router.events.off('routeChangeError', end);
+        };
+    }, []);
+
     useEffect(() => {
         captureAttribution();
 
